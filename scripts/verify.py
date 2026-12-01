@@ -165,7 +165,12 @@ def subitem_display_kind(value):
     return None
 
 
-def normalized_display(value, kind, v2=False):
+def normalized_display(value, kind, v2=False, ranked_items=False):
+    if ranked_items and kind == "Item" and value.startswith("第"):
+        component = value[1:]
+        if component not in JAPANESE:
+            raise ValueError("Invalid ranked item number: " + value)
+        return JAPANESE[component]
     if v2 and kind == "Subitem":
         display_kind = subitem_display_kind(value)
         if display_kind == "iroha":
@@ -384,11 +389,7 @@ def check_tree(ast, man, v2=False):
                 require(node["display"] == "", "Implicit paragraph display")
             elif node["display"]:
                 require(first.startswith(node["display"] + " ") or first.startswith(node["display"] + "　"), "Display/body differs")
-                display = node["display"]
-                if man["schemaVersion"] == "loj/v1alpha3" and kind == "Item" and display.startswith("第"):
-                    number = JAPANESE.get(display[1:])
-                else:
-                    number = normalized_display(display, kind, v2)
+                number = normalized_display(node["display"], kind, v2, ranked_items=man["schemaVersion"] == "loj/v1alpha3")
                 require(number == node["number"], "Display number mismatch")
             else:
                 require(kind == "Paragraph" and node["number"] == "1", "Required display")
