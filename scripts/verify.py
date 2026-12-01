@@ -165,7 +165,12 @@ def subitem_display_kind(value):
     return None
 
 
-def normalized_display(value, kind, v2=False):
+def normalized_display(value, kind, v2=False, ranked_items=False):
+    if ranked_items and kind == "Item" and value.startswith("第"):
+        component = value[1:]
+        if component not in JAPANESE:
+            raise ValueError("Invalid ranked item number: " + value)
+        return JAPANESE[component]
     if v2 and kind == "Subitem":
         display_kind = subitem_display_kind(value)
         if display_kind == "iroha":
@@ -384,7 +389,8 @@ def check_tree(ast, man, v2=False):
                 require(node["display"] == "", "Implicit paragraph display")
             elif node["display"]:
                 require(first.startswith(node["display"] + " ") or first.startswith(node["display"] + "　"), "Display/body differs")
-                require(normalized_display(node["display"], kind, v2) == node["number"], "Display number mismatch")
+                number = normalized_display(node["display"], kind, v2, ranked_items=man["schemaVersion"] == "loj/v1alpha3")
+                require(number == node["number"], "Display number mismatch")
             else:
                 require(kind == "Paragraph" and node["number"] == "1", "Required display")
         for child in children:
@@ -542,11 +548,11 @@ def location_problem(law_path, man, location, rule=None):
 L0_PASS = {"check": "L0", "result": "pass"}
 
 
-SUITES = {"loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
+SUITES = {"loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
           "loj-registry/v1alpha1": ("loj-registry/v1alpha1", "reg"), "loj-registry/v1alpha2": ("loj-registry/v1alpha2", "reg"),
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild")}
-KIND_SCHEMAS = {"loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
+KIND_SCHEMAS = {"loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
                 "loj-glyphs/v1alpha1": "loj-glyphs/v1alpha1/glyphs.schema.json",
                 "loj-registry/v1alpha1": "loj-registry/v1alpha1/record.schema.json",
                 "loj-registry/v1alpha2": "loj-registry/v1alpha2/record.schema.json",
@@ -736,11 +742,10 @@ def audit_suite(name, validators, rules):
             require(bool(errors), ident + " negative case needs an error diagnostic")
         located = [(d["location"], d["rule"]) for d in expected.get("diagnostics", []) if "location" in d]
         if case["input"]["kind"] == "package":
-            v2 = name == "loj/v1alpha2"
             # CONF-01: L1/L2 positives carry the full AST; L0 positives carry the L0 pass result and no AST.
-            require(("ast" in expected) == (case["success"] and v2 and case["check"] != "L0"), ident + " AST presence")
+            require(("ast" in expected) == (case["success"] and case["check"] != "L0"), ident + " AST presence")
             path = ROOT / case["input"]["path"]
-            issues, man = inspect_manifest(path, validators["v1alpha2/manifest.schema.json"], "loj/v1alpha2")
+            issues, man = inspect_manifest(path, validators[f"{folder}/manifest.schema.json"], name)
             for location, rule in located:
                 problem = location_problem(path, man, location, rule)
                 require(problem is None, ident + " diagnostic location " + str(location) + ": " + str(problem))
@@ -750,7 +755,7 @@ def audit_suite(name, validators, rules):
                 require(L0_PASS in expected.get("results", []), ident + " L0 positive must list the L0 pass result")
             elif case["success"]:
                 require(not issues and not man.get("unsupportedFeatures"), ident + " invalid positive Manifest: " + str(issues))
-                validators["v1alpha2/ast.schema.json"].validate(expected["ast"])
+                validators[f"{folder}/ast.schema.json"].validate(expected["ast"])
                 check_positive(path, man, expected, v2=True)
             elif case["check"] == "L0":
                 wanted = {d["rule"] for d in errors}
