@@ -13,6 +13,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 | [v1alpha3](v1alpha3/01-overview.md) | 版パッケージ。号の順位表示を加えた版 | `loj/v1alpha3` | 草案 |
 | [loj-history/v1alpha1](loj-history/v1alpha1/01-history.md) | 履歴マニフェスト（`history.yaml`） | `loj-history/v1alpha1` | 公開 |
 | [loj-glyphs/v1alpha1](loj-glyphs/v1alpha1/01-glyphs.md) | 字体注記（`glyphs.yaml`） | `loj-glyphs/v1alpha1` | 公開 |
+| [loj-glyphs/v1alpha2](loj-glyphs/v1alpha2/01-glyphs.md) | 字体注記。K0単独出典の互換漢字の選択基準を加えた版 | `loj-glyphs/v1alpha2` | 草案 |
 | [loj-registry/v1alpha1](loj-registry/v1alpha1/01-registry.md) | 登録台帳のRecord（`records/<Record ID>.yaml`） | `loj-registry/v1alpha1` | 公開 |
 | [loj-registry/v1alpha2](loj-registry/v1alpha2/01-registry.md) | 登録台帳のRecord（`records/<Record ID>.yaml`）。v1alpha1に名称（`names`）を加えた版 | `loj-registry/v1alpha2` | 草案 |
 | [loj-rebuild/v1alpha1](loj-rebuild/v1alpha1/01-rebuild.md) | 原典からの再構築と再構築報告（`rebuild.yaml`） | `loj-rebuild/v1alpha1` | 公開 |
@@ -62,6 +63,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 | v1alpha3 | BASIC、MAN、MD、HEAD、NUM、DIR、DISP、AST、SRC、ID、REF、PARA、LIST、TABLE、PRE、TOC、AMEND |
 | loj-history/v1alpha1 | HIST、REV |
 | loj-glyphs/v1alpha1 | GLYPH |
+| loj-glyphs/v1alpha2 | GLYPH |
 | loj-registry/v1alpha1 | REG、RID |
 | loj-registry/v1alpha2 | REG、RID |
 | loj-rebuild/v1alpha1 | REB、REBR |
@@ -75,6 +77,8 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 | 1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
 | 2（草案） | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
 | 3（草案） | v1alpha3 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
+| 4（草案） | v1alpha2 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 |
+| 5（草案） | v1alpha3 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 |
 
 - 版を上げるときは、行を加える。行を加えることは、既にある版の意味を変えることではない。
 - `loj/v1alpha1`の版パッケージは、どの組にも含まない。

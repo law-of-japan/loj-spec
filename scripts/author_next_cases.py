@@ -26,11 +26,11 @@ REG_POS = "conformance/loj-registry/v1alpha1/valid/reg-001/registry"
 REG2_POS = "conformance/loj-registry/v1alpha2/valid/reg-001/registry"
 SV = {"hist": "loj-history/v1alpha1", "glyph": "loj-glyphs/v1alpha1", "reg": "loj-registry/v1alpha1",
       "rebuild": "loj-rebuild/v1alpha1", "pkg": "loj/v1alpha2", "common": "common/v1alpha1",
-      "reg2": "loj-registry/v1alpha2"}
+      "reg2": "loj-registry/v1alpha2", "glyph2": "loj-glyphs/v1alpha2"}
 FOLDER = {"hist": "loj-history/v1alpha1", "glyph": "loj-glyphs/v1alpha1", "reg": "loj-registry/v1alpha1",
-          "rebuild": "loj-rebuild/v1alpha1", "common": "common/v1alpha1", "reg2": "loj-registry/v1alpha2"}
+          "rebuild": "loj-rebuild/v1alpha1", "common": "common/v1alpha1", "reg2": "loj-registry/v1alpha2", "glyph2": "loj-glyphs/v1alpha2"}
 # Case ID prefix of a suite key, when it differs from the key (both registry versions use reg-NNN).
-PREFIX = {"reg2": "reg"}
+PREFIX = {"reg2": "reg", "glyph2": "glyph"}
 INDEX = {key: [] for key in FOLDER}
 # CONF-01: the source and the changes of every copied input, by the copy's path; add() moves them to the index.
 DERIVED = {}
@@ -323,6 +323,24 @@ def registry():
                             "    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n")])
     add("reg", "別名と大小文字だけが違うRecord ID", ["RID-01", "RID-02"], "registry", {"kind": "registry", "path": rel(dest)},
         {"results": [{"check": "registry", "result": "fail"}], "diagnostics": [diag("RID-01", SV["reg"])]}, False)
+
+
+def k0_glyphs():
+    source = "conformance/loj-glyphs/v1alpha2/valid/glyph-001/repo"
+    add("glyph2", "K0単独出典の候補と統合漢字", ["GLYPH-06"], "L3", {"kind": "repository", "path": source},
+        {"results": [l3("evidence")]}, True, "evidence")
+    dest = next_dir("glyph2", False) / "repo"
+    version = "versions/q7v3n2xc/"
+    glyphs = version + "glyphs.yaml"
+    compat = chr(0xF99A)
+    mutate(dest, source, [
+        (version + "main.md", "連絡", compat + "絡"),
+        (glyphs, "recorded: 連", "recorded: " + compat),
+        (glyphs, "kind: ambiguous\n    basis: unifiedDefault\n    candidates: [連, " + compat + "]", "kind: selected"),
+        (glyphs, "K0単独出典のため統合漢字を置いた", "書体の字形と似ているため選んだ"),
+    ])
+    add("glyph2", "K0単独出典の互換漢字を選択", ["GLYPH-06"], "L3", {"kind": "repository", "path": rel(dest)},
+        {"results": [l3("evidence", "fail")], "diagnostics": [diag("GLYPH-06", SV["glyph2"])]}, False, "evidence")
 
 
 def registry_names():
@@ -2490,6 +2508,7 @@ def main():
     glyphs()
     registry()
     registry_names()
+    k0_glyphs()
     rebuild()
     cross_record()
     changes_and_references()
