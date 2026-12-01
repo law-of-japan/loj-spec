@@ -76,10 +76,11 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 |---|---|---|---|---|---|---|
 | 1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
 | 2（草案） | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
-| 3（草案） | v1alpha3 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
+| 3（草案） | v1alpha3 | v1alpha1 | v1alpha1 | なし | v1alpha1 | v1alpha1 |
 | 4（草案） | v1alpha2 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 |
-| 5（草案） | v1alpha3 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 |
+| 5（草案） | v1alpha3 | v1alpha1 | v1alpha2 | なし | v1alpha1 | v1alpha1 |
 
+- `loj-rebuild`列の「なし」は、その組を旧リポジトリからの再構築に使えないことを示す。[REB-01](loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)が再構築で指定する版パッケージは`loj/v1alpha2`である。新しく登録するRecordにはREB-01が適用されず、組3・5も使える。
 - 版を上げるときは、行を加える。行を加えることは、既にある版の意味を変えることではない。
 - `loj/v1alpha1`の版パッケージは、どの組にも含まない。
 
