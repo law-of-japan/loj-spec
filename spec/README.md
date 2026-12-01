@@ -10,6 +10,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 |---|---|---|---|
 | [common/v1alpha1](common/v1alpha1/01-overview.md) | 種類にまたがる要件（構成、文字、適合レベル、共通の型、時点値、変更の種類、固定参照、派生ビュー、Record間の検査） | なし（共通の型の版） | 公開 |
 | [v1alpha2](v1alpha2/01-overview.md) | 版パッケージ（`law.yaml`と本文のMarkdown） | `loj/v1alpha2` | 公開 |
+| [v1alpha3](v1alpha3/01-overview.md) | 版パッケージ。号の順位表示を加えた版 | `loj/v1alpha3` | 草案 |
 | [loj-history/v1alpha1](loj-history/v1alpha1/01-history.md) | 履歴マニフェスト（`history.yaml`） | `loj-history/v1alpha1` | 公開 |
 | [loj-glyphs/v1alpha1](loj-glyphs/v1alpha1/01-glyphs.md) | 字体注記（`glyphs.yaml`） | `loj-glyphs/v1alpha1` | 公開 |
 | [loj-registry/v1alpha1](loj-registry/v1alpha1/01-registry.md) | 登録台帳のRecord（`records/<Record ID>.yaml`） | `loj-registry/v1alpha1` | 公開 |
@@ -58,6 +59,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 |---|---|
 | common/v1alpha1 | CORE、CHAR、VAL、SRCM、CONF、TYPE、TIME、CHG、FIXREF、VIEW、XREF |
 | v1alpha2 | BASIC、MAN、MD、HEAD、NUM、DIR、DISP、AST、SRC、ID、REF、PARA、LIST、TABLE、PRE、TOC、AMEND |
+| v1alpha3 | BASIC、MAN、MD、HEAD、NUM、DIR、DISP、AST、SRC、ID、REF、PARA、LIST、TABLE、PRE、TOC、AMEND |
 | loj-history/v1alpha1 | HIST、REV |
 | loj-glyphs/v1alpha1 | GLYPH |
 | loj-registry/v1alpha1 | REG、RID |
@@ -72,6 +74,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 |---|---|---|---|---|---|---|
 | 1 | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
 | 2（草案） | v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
+| 3（草案） | v1alpha3 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
 
 - 版を上げるときは、行を加える。行を加えることは、既にある版の意味を変えることではない。
 - `loj/v1alpha1`の版パッケージは、どの組にも含まない。

@@ -617,7 +617,7 @@ class RestatementTests(unittest.TestCase):
             v.compare_case_ranges({"m": ("a-001", "a-002")}, {"m": ("a-001", "a-002"), "n": ("b-001", "b-001")})
 
     def test_repository_case_table(self):
-        self.assertEqual(v.check_case_ranges(), 7)
+        self.assertEqual(v.check_case_ranges(), len(v.SUITES))
 
     def test_repository_addressee_table(self):
         self.assertGreater(v.check_addressees(), 100)
@@ -944,7 +944,7 @@ class NextSuiteAuditTests(unittest.TestCase):
             self.audit(name, index, expected)
 
     def test_every_suite_passes_with_its_files(self):
-        self.assertEqual(set(self.indexes), {"loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
+        self.assertEqual(set(self.indexes), {"loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-registry/v1alpha1", "loj-registry/v1alpha2",
                                              "loj-rebuild/v1alpha1"})
         for name, index in self.indexes.items():

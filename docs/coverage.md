@@ -50,6 +50,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | ディレクトリ | ケース | 内容 |
 |---|---|---|
 | [conformance/v1alpha2](../conformance/v1alpha2/manifest.json) | pkg-001〜233 | v1alpha1の106件を写したもの（pkg-001〜106。pkg-074の入力は2026-11-13に直した）と、「條」「ノ」「附　則」、無番号の項、表、前文・制定文、目次、いろは・括弧付きの十進の細分、括弧書きを含む条の見出しとその違反（pkg-107〜143）、L0の正例と、診断の位置を固定した負例（pkg-144〜150）、表の結合（pkg-151・152）、未対応の構造の申告の有無（pkg-153・154）、項の見出し（pkg-155〜165）、重複・見出しの違反の診断の位置（pkg-166〜173）、空白の字・表の矩形・附属資料の診断の位置（pkg-174〜182）、項の形式の本則（pkg-183〜191）、改正規定（pkg-192〜207）、列記（pkg-208〜216）、改正の指示の文のない改正規定（pkg-217〜225）、範囲の削除条（pkg-226〜230）、二行割りの引いた字句（pkg-231）、目次の中のATX見出しと`sourceUris`（pkg-232・233） |
+| [conformance/v1alpha3](../conformance/v1alpha3/manifest.json) | pkg-001〜002 | 順位表示の原文と番号の一致・不一致。他の要件のケースは公開前にv1alpha2から移す |
 | [conformance/loj-history/v1alpha1](../conformance/loj-history/v1alpha1/manifest.json) | hist-001〜068 | 祝日法の制定時と最初の改正後の版、履歴だけの法令リポジトリ三つ、その違反、共通の型と時点値の違反。行のkey（hist-031〜033）、効力の終了の根拠と時点（hist-034〜036、hist-052・053）、字体注記のファイルの選び方（hist-047・054・055）、条件の外で禁止するフィールド（hist-056〜061）、段階施行の二つの版（hist-062）、行のkeyの比べない版・表・枝（hist-063〜066）、原典資料の間の文言の食い違い（hist-067・068） |
 | [conformance/loj-glyphs/v1alpha1](../conformance/loj-glyphs/v1alpha1/manifest.json) | glyph-001〜034 | 祝日法の字体注記と、その違反。L1が不合格の版の字体注記（未完了）。改正法（昭和四十一年法律第八十六号）の版の改正内容の中のセルを指す見え消しの注記（glyph-012）。ほかの原典資料で読めた判読困難の字（glyph-013〜020）。二行割りの行の区切りの字間の注記と、注記の範囲とその違反（glyph-021〜027）。異体字セレクタとivd、字体の違い、官報正誤の複製で読めない字（glyph-028〜034） |
 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json) | reg-001〜016 | 六つのRecordの登録台帳、統合したRecordを残した登録台帳と、その違反。IDの再利用（reg-011）、統合先の解決（reg-012・013）、共通の型の違反（reg-014〜016） |
@@ -410,3 +411,10 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/5/else` | `kind`が`Cell`でない | `colspan`、`rowspan` | AST-01 | — |
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/7/else` | `kind`が`Paragraph`でない | `caption` | AST-01 | — |
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/9/else` | `kind`が`Amendment`でない | `instruction` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/0/else` | `kind`が`Article`でない | `status` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/1/else` | `kind`が`Subitem`でない | `level` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/3/else` | `kind`が`Paragraph`でない | `numbering` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/4/else` | `kind`が`Row`でない | `key` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/5/else` | `kind`が`Cell`でない | `colspan`、`rowspan` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/7/else` | `kind`が`Paragraph`でない | `caption` | AST-01 | — |
+| `v1alpha3/ast.schema.json` | `/$defs/node/allOf/9/else` | `kind`が`Amendment`でない | `instruction` | AST-01 | — |
