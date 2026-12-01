@@ -550,10 +550,12 @@ L0_PASS = {"check": "L0", "result": "pass"}
 
 SUITES = {"loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
+          "loj-glyphs/v1alpha2": ("loj-glyphs/v1alpha2", "glyph"),
           "loj-registry/v1alpha1": ("loj-registry/v1alpha1", "reg"), "loj-registry/v1alpha2": ("loj-registry/v1alpha2", "reg"),
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild")}
 KIND_SCHEMAS = {"loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
                 "loj-glyphs/v1alpha1": "loj-glyphs/v1alpha1/glyphs.schema.json",
+                "loj-glyphs/v1alpha2": "loj-glyphs/v1alpha2/glyphs.schema.json",
                 "loj-registry/v1alpha1": "loj-registry/v1alpha1/record.schema.json",
                 "loj-registry/v1alpha2": "loj-registry/v1alpha2/record.schema.json",
                 "loj-rebuild/v1alpha1": "loj-rebuild/v1alpha1/rebuild.schema.json"}
