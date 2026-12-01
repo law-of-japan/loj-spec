@@ -146,7 +146,7 @@
 
 | 用語 | 表記 | 意味 | 定義 |
 |---|---|---|---|
-| 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、[草案のGLYPH-07](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
+| 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、草案のv1alpha2では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | 官報、御署名原本 | — | 官報への掲載で公布された法令では官報が公布された本文。御署名原本は官報を入手できないときに本文を起こせる資料で、字体の照合には使えない | [GLYPH-07](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | Source | `sources`、`kind` | 出典の資料。種類は`promulgation`、`officialCorrection`、`index`、`egov`、`other`。`fixed`で内容を固定できる | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source) |
 | Evidence | `evidence`、`locator` | 主張の出典。Sourceの`id`と、資料の中の箇所の原文表記の組 | [TYPE-03](../spec/common/v1alpha1/05-types.md#type-03-evidence) |

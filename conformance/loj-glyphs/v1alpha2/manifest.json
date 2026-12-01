@@ -92,6 +92,22 @@
       },
       "expected": "conformance/loj-glyphs/v1alpha2/expected/glyph-004.json",
       "success": true
+    },
+    {
+      "id": "glyph-005",
+      "title": "布告文を配布本で照合し、別冊を法令集から翻刻",
+      "requirements": [
+        "GLYPH-07"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha2/valid/glyph-005/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha2/expected/glyph-005.json",
+      "success": true
     }
   ]
 }

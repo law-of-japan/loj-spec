@@ -1,7 +1,7 @@
 schemaVersion: loj-history/v1alpha1
 record: {id: 20990101-imp-1, label: 架空勅令第一号}
 sources:
-  - {id: collection, kind: other, title: 架空文庫B1 架空法令全書 第二巻, uri: 'https://example.org/collection/2', glyphPreservation: preserved}
+  - {id: collection, kind: other, title: 架空文庫B1 架空法令全書 第二巻（底本の字体を保持した画像）, uri: 'https://example.org/collection/2', glyphPreservation: preserved}
 relations: []
 revisions:
   - id: q7v3n2xc
