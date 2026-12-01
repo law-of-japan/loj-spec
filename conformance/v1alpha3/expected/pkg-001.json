@@ -53,6 +53,28 @@
                         }
                       ],
                       "id": "20990101-act-1/main/article/1/paragraph/1/item/2"
+                    },
+                    {
+                      "kind": "Item",
+                      "number": "3",
+                      "display": "三",
+                      "content": [
+                        {
+                          "text": "三　架空の号。\n"
+                        }
+                      ],
+                      "id": "20990101-act-1/main/article/1/paragraph/1/item/3"
+                    },
+                    {
+                      "kind": "Item",
+                      "number": "11",
+                      "display": "第十一",
+                      "content": [
+                        {
+                          "text": "第十一　架空の号。\n"
+                        }
+                      ],
+                      "id": "20990101-act-1/main/article/1/paragraph/1/item/11"
                     }
                   ],
                   "id": "20990101-act-1/main/article/1/paragraph/1",
