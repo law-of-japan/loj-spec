@@ -60,6 +60,38 @@
           ]
         }
       ]
+    },
+    {
+      "id": "glyph-003",
+      "title": "配布本の布告文と指定別冊を照合",
+      "requirements": [
+        "GLYPH-07"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha2/valid/glyph-003/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha2/expected/glyph-003.json",
+      "success": true
+    },
+    {
+      "id": "glyph-004",
+      "title": "配布本未照合で法令集から翻刻",
+      "requirements": [
+        "GLYPH-07"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha2/valid/glyph-004/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha2/expected/glyph-004.json",
+      "success": true
     }
   ]
 }
