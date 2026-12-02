@@ -1117,6 +1117,72 @@ class V1alpha2AuthoringTests(unittest.TestCase):
                         self.assertIn(path, defined)
 
 
+class L2AuthoringTests(unittest.TestCase):
+    """author_l2_cases.py defines every loj/v1alpha3 case from pkg-008 on, as checked in (law-of-japan/loj-spec#216)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import author_l2_cases as a
+        cls.a = a
+
+    def test_index_matches_script(self):
+        self.assertEqual((self.a.DST / "manifest.json").read_text(encoding="utf-8"), self.a.index())
+
+    def test_files_match_script(self):
+        for path, data in self.a.FILES.items():
+            with self.subTest(path=path.relative_to(v.ROOT).as_posix()):
+                self.assertTrue(path.is_file())
+                self.assertEqual(path.read_bytes(), data)
+
+    def test_no_case_outside_script(self):
+        defined = {c["id"] for c in self.a.CASES}
+        folders = set(self.a.FOLDERS)
+        for path in (self.a.DST / "expected").glob("pkg-*.json"):
+            if int(path.stem[4:]) >= self.a.FIRST:
+                with self.subTest(case=path.stem):
+                    self.assertIn(path.stem, defined)
+        for group in ("valid", "invalid"):
+            for path in (self.a.DST / group).glob("pkg-*"):
+                if int(path.name[4:]) >= self.a.FIRST:
+                    with self.subTest(folder=path.relative_to(v.ROOT).as_posix()):
+                        self.assertIn(path, folders)
+                        for file in path.rglob("*"):
+                            if file.is_file():
+                                self.assertIn(file, self.a.FILES)
+
+
+class L2MarkTests(unittest.TestCase):
+    """AST-01/REF-02 of loj/v1alpha3 as audited for positives: inline marks leave their link text in text."""
+
+    def test_inline_marks_are_replaced_by_their_link_text(self):
+        line = "[第一条](lojref:main/article/1)及び[第二条](LOJREF:main/article/2)の例による。\n"
+        self.assertEqual(v.strip_marks(line), "第一条及び第二条の例による。\n")
+
+    def test_other_links_stay(self):
+        line = "[資料](https://example.com)、[記録](loj:loj/20990101-act-1/abcdefgh)、[第一条](#article-1)\n"
+        self.assertEqual(v.strip_marks(line), line)
+
+    def test_node_references_must_match_the_marks(self):
+        ast = {"root": {"kind": "Law", "id": "x", "content": [
+            {"kind": "Paragraph", "id": "x/main/paragraph/1", "content": [{"text": "第一条による。\n"}]}]}}
+        with tempfile.TemporaryDirectory() as folder:
+            law = Path(folder) / "law.yaml"
+            (Path(folder) / "main.md").write_text("[第一条](lojref:main/paragraph/1)による。\n", encoding="utf-8")
+            man = {"documents": [{"path": "main.md", "parent": "main"}]}
+            good = {"ast": ast, "results": [{"check": "L2", "result": "pass"}], "nodeReferences": [
+                {"from": {"node": "x/main/paragraph/1", "offset": 0, "length": 3}, "target": "main/paragraph/1",
+                 "result": "resolved"}]}
+            v.check_node_references("t", law, man, good)
+            shifted = copy.deepcopy(good)
+            shifted["nodeReferences"][0]["from"]["offset"] = 1
+            with self.assertRaises(ValueError):
+                v.check_node_references("t", law, man, shifted)
+            not_applicable = copy.deepcopy(good)
+            not_applicable["results"] = [{"check": "L2", "result": "notApplicable"}]
+            with self.assertRaises(ValueError):
+                v.check_node_references("t", law, man, not_applicable)
+
+
 if __name__ == "__main__":
     unittest.main()
 

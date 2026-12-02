@@ -445,8 +445,18 @@ def expected_trace(node, v2=False):
     return result
 
 
-def source_trace(path, man, v2=False):
-    """Bounded positive-fixture audit. Does not diagnose arbitrary invalid L1 input."""
+# AST-01 of loj/v1alpha3: an inline link whose destination starts with lojref: (an L2 reference mark, REF-02) is
+# replaced in text by its link text. Bounded to the positive fixtures: no title, no nested brackets or parentheses.
+INLINE_MARK = re.compile(r"\[([^\[\]\n]+)\]\((?i:lojref:)([^()\s]*)\)")
+
+
+def strip_marks(line):
+    return INLINE_MARK.sub(r"\1", line)
+
+
+def source_trace(path, man, v2=False, marks=False):
+    """Bounded positive-fixture audit. Does not diagnose arbitrary invalid L1 input.
+    With marks, the L2 reference marks of loj/v1alpha3 are removed from the text (AST-01)."""
     trace, spans, open_stack = [], [], []
     seen_scopes = set()
     for doc in man["documents"]:
@@ -500,19 +510,19 @@ def source_trace(path, man, v2=False):
                 pass  # HEAD-04/AMEND-02: the blank line after a deleted article in an amendment content separates it.
             elif open_stack or appendix:
                 if trace and trace[-1][0] == "text":
-                    trace[-1] = ("text", trace[-1][1] + line)
+                    trace[-1] = ("text", trace[-1][1] + (strip_marks(line) if marks else line))
                 else:
-                    trace.append(("text", line)); spans.append(span)
+                    trace.append(("text", strip_marks(line) if marks else line)); spans.append(span)
             else:
                 require(not clean.strip(), "Positive source has unowned body: " + clean)
         require(not open_stack, "Positive source crosses file boundary")
     return trace, spans
 
 
-def check_positive(path, man, expected, v2=False):
+def check_positive(path, man, expected, v2=False, marks=False):
     ids = check_tree(expected["ast"], man, v2)
     want = expected_trace(expected["ast"]["root"], v2)
-    observed, spans = source_trace(path, man, v2)
+    observed, spans = source_trace(path, man, v2, marks)
     require(observed == [(k, value) for k, value, _ in want], "Source/expected trace mismatch: " + str(path))
     by_id = {ident: span for (kind, _, ident), span in zip(want, spans) if kind in ("heading", "open")}
     for position in expected.get("positions", []):
@@ -521,6 +531,39 @@ def check_positive(path, man, expected, v2=False):
         require(by_id[ident] == {k: v for k, v in position.items() if k != "nodeId"},
                 "Fixed byte position mismatch: " + str(position) + "; observed " + str(by_id[ident]))
     return len(ids)
+
+
+def own_texts(node, found=None):
+    """{node ID: the node's own text, its text children joined in order} (GLYPH-04, REF-07)."""
+    found = {} if found is None else found
+    found[node["id"]] = "".join(child["text"] for child in node["content"] if "text" in child)
+    for child in node["content"]:
+        if "text" not in child:
+            own_texts(child, found)
+    return found
+
+
+def check_node_references(ident, path, man, expected):
+    """REF-07/CONF-01 self-consistency of an L2 positive: the listed references are the inline marks of the source.
+
+    The phrase each reference points at in its node's own text (as written in the expected AST) must be the link
+    text of a mark, mark for mark, and a positive without marks expects L2 notApplicable. Whether a reference
+    resolves is not judged here."""
+    sources = [(path.parent / doc["path"]).read_text(encoding="utf-8") for doc in man["documents"]]
+    link_texts = sorted(m[1] for source in sources for m in INLINE_MARK.finditer(source))
+    texts = own_texts(expected["ast"]["root"])
+    phrases = []
+    for ref in expected.get("nodeReferences", []):
+        place = ref["from"]
+        require(place["node"] in texts, ident + " nodeReferences from an unknown node: " + place["node"])
+        body = texts[place["node"]]
+        require(place["offset"] + place["length"] <= len(body), ident + " nodeReferences outside the text: " + str(place))
+        phrases.append(body[place["offset"]:place["offset"] + place["length"]])
+    if "nodeReferences" in expected:
+        require(sorted(phrases) == link_texts, ident + " nodeReferences do not match the marks of the source: "
+                + str(sorted(phrases)) + " / " + str(link_texts))
+    l2 = [r["result"] for r in expected.get("results", []) if r["check"] == "L2"]
+    require((l2 == ["notApplicable"]) == (not link_texts), ident + " L2 notApplicable must match a source without marks")
 
 
 def location_problem(law_path, man, location, rule=None):
@@ -553,6 +596,8 @@ SUITES = {"loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg
           "loj-glyphs/v1alpha2": ("loj-glyphs/v1alpha2", "glyph"),
           "loj-registry/v1alpha1": ("loj-registry/v1alpha1", "reg"), "loj-registry/v1alpha2": ("loj-registry/v1alpha2", "reg"),
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild")}
+# The common types each suite is checked with (spec/README.md, the table of versions used together).
+SUITE_COMMON = {"loj/v1alpha3": "common/v1alpha2"}
 KIND_SCHEMAS = {"loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
                 "loj-glyphs/v1alpha1": "loj-glyphs/v1alpha1/glyphs.schema.json",
                 "loj-glyphs/v1alpha2": "loj-glyphs/v1alpha2/glyphs.schema.json",
@@ -675,9 +720,12 @@ def check_derivations(ident, case):
     require(match is not None, ident + " expected path is not <suite folder>/expected/<case ID>.json: " + case["expected"])
     own = match.group(1) + "/" + ("valid" if case["success"] else "invalid") + "/" + ident + "/"
     paths = [path.relative_to(ROOT).as_posix() for path in input_files(case)]
+    if case["input"]["kind"] == "package":
+        # A version package is the law.yaml and the Markdown beside it: its copy is the whole directory.
+        paths += [posixpath.dirname(name) for name in paths]
     seen = set()
     for entry in case.get("derivedFrom", []):
-        require(entry["path"] in paths and entry["path"].startswith(own) and entry["path"] not in seen,
+        require(entry["path"] in paths and (entry["path"] + "/").startswith(own) and entry["path"] not in seen,
                 ident + " derivedFrom path is not an own input of the case: " + entry["path"])
         seen.add(entry["path"])
         problem = derivation_problem(entry)
@@ -703,10 +751,13 @@ def audit_suite(name, validators, rules):
     folder, prefix = SUITES[name]
     base = ROOT / "conformance" / folder
     index = read_json(base / "manifest.json")
-    validators["common/v1alpha1/conformance.schema.json"].validate(index)
+    common = SUITE_COMMON.get(name, "common/v1alpha1")
+    # VAL-01/CONF-02: L2 is formal only with the common types that define it (common/v1alpha2).
+    l2_formal = common != "common/v1alpha1"
+    validators[common + "/conformance.schema.json"].validate(index)
     require(index["suite"] == name, "Suite mismatch: " + folder)
     seen, covered, expected_paths = set(), set(), set()
-    stats = {"positive": 0, "negative": 0, "files": 0, "derived": 0}
+    stats = {"positive": 0, "negative": 0, "files": 0, "derived": 0, "l2": 0}
     for case in index["cases"]:
         ident = case["id"]
         require(ident.startswith(prefix + "-") and ident not in seen, "Bad or duplicate case ID: " + ident)
@@ -714,7 +765,8 @@ def audit_suite(name, validators, rules):
         unknown = set(case["requirements"]) - rules
         require(not unknown, ident + " unknown requirement: " + str(unknown))
         covered.update(case["requirements"])
-        require(case["normative"] == (case["check"] != "L2"), ident + " normative/check mismatch")
+        require(case["normative"] == (case["check"] != "L2" or l2_formal), ident + " normative/check mismatch")
+        stats["l2"] += case["check"] == "L2"
         group = "/valid/" if case["success"] else "/invalid/"
         inputs = input_files(case)
         for path in inputs:
@@ -732,7 +784,9 @@ def audit_suite(name, validators, rules):
         require(exp_path.is_file() and case["expected"] not in expected_paths, ident + " expected file")
         expected_paths.add(case["expected"])
         expected = read_json(exp_path)
-        validators["common/v1alpha1/expected.schema.json"].validate(expected)
+        validators[common + "/expected.schema.json"].validate(expected)
+        require("nodeReferences" not in expected or (l2_formal and case["check"] == "L2"),
+                ident + " nodeReferences outside a formal L2 case")
         failed = any(r["result"] == "fail" for r in expected.get("results", []))
         errors = [d for d in expected.get("diagnostics", []) if d["class"] == "error"]
         require(all(d["rule"] in rules for d in expected.get("diagnostics", [])), ident + " unknown diagnostic rule")
@@ -758,7 +812,9 @@ def audit_suite(name, validators, rules):
             elif case["success"]:
                 require(not issues and not man.get("unsupportedFeatures"), ident + " invalid positive Manifest: " + str(issues))
                 validators[f"{folder}/ast.schema.json"].validate(expected["ast"])
-                check_positive(path, man, expected, v2=True)
+                check_positive(path, man, expected, v2=True, marks=l2_formal)
+                if case["check"] == "L2" and l2_formal:
+                    check_node_references(ident, path, man, expected)
             elif case["check"] == "L0":
                 wanted = {d["rule"] for d in errors}
                 require(wanted <= set(issues), ident + " expected L0 rejection absent: " + str(issues))
@@ -784,7 +840,9 @@ def audit_next(validators):
             continue
         count, cov, stats = audit_suite(name, validators, rules)
         covered |= cov
+        kind = "normative" if SUITE_COMMON.get(name, "common/v1alpha1") != "common/v1alpha1" else "informative"
         lines.append(f"{folder}: {count} cases ({stats['positive']} positive, {stats['negative']} negative; "
+                     f"{stats['l2']} L2 cases, {kind}; "
                      f"{stats['files']} input YAML files schema-checked; {stats['derived']} copied inputs match their source)")
     return lines, sorted(rules - covered)
 
@@ -1009,7 +1067,8 @@ def drop_copied_restatements(found, texts):
     kept, seen = [], set()
     for name, number, own, cited in found:
         folder = posixpath.dirname(name.split("/", 1)[1])  # "spec/loj-registry/v1alpha2/x.md" -> "loj-registry/v1alpha2"
-        line = texts[name].splitlines()[number - 1]
+        # A copy may only repoint its links to the common types it is used with (e.g. loj/v1alpha3 to common/v1alpha2).
+        line = re.sub(r"common/v1alpha\d+/", "common/*/", texts[name].splitlines()[number - 1])
         key = (version_kind(folder), posixpath.basename(name), line, own, tuple(cited))
         if key not in seen:
             seen.add(key)

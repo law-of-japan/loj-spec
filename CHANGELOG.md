@@ -2,6 +2,17 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 草案: loj/v1alpha3にL2の参照を加え、common/v1alpha2を設ける（2026-12-03）
+
+[DDR-035](docs/design-decisions/035-l2-references.md)の判断を、規範、schema、EBNF、適合ケースに反映した（[#216](https://github.com/law-of-japan/loj-spec/issues/216)）。草案の版だけを変え、公開した版と凍結した版は変えていない。
+
+- `loj/v1alpha3`の[REF-01〜REF-07](spec/v1alpha3/08-references.md)に、L2の印の構文（REF-02）、印を置けない場所（REF-03）、解決（REF-04）、参照先にできるノード（REF-05）、範囲の両端（REF-06）、判定と結果（REF-07）を定めた。範囲の違反は、形をREF-02、存在をREF-04、両端の関係をREF-06に分け、重ねて報告しない。
+- リンク先の文法を[grammar/v1alpha3/references.ebnf](grammar/v1alpha3/references.ebnf)に加えた。AST-01に、印をリンクのテキストに置き換えて`text`に残す規則を加えた。
+- 共通の型の草案`common/v1alpha2`を設けた。VAL-01でL2の規則を版パッケージの要件に委ね、CONF-01に`nodeReferences`の比べ方を加え、CONF-02からL2の予約を除いた。期待結果と検査報告のschemaに`nodeReferences`を加えた。組み合わせて使える版の表の組3・5・6を`common/v1alpha2`に替えた。
+- `conformance/v1alpha3`にL2のケースpkg-008〜027（正例3件、負例17件）を加えた（`scripts/author_l2_cases.py`）。`loj/v1alpha2`のpkg-026は参考のままとした。
+- `verify.py`が、L2の正例の`nodeReferences`の位置の語句とソースの印のリンクのテキストの一致、印のない正例の対象なしを確かめる。正例の意味木の照合では、印をリンクのテキストに置き換えて比べる。
+- DDR-035の参照先に本則を加え、見出しの中のリンクをHEAD-01の違反だけとするよう改めた。用語集、要件との対応表、制限、実装ガイド、検証記録、READMEを更新した。
+
 ## L2の参照の構文・解決・対象の版をDDR-035に記録（2026-12-03）
 
 [DDR-035](docs/design-decisions/035-l2-references.md)に、L2の参照の設計判断を記した。規範、schema、EBNF、適合ケースはまだ変えていない。反映は[#216](https://github.com/law-of-japan/loj-spec/issues/216)で行う。
