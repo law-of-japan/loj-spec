@@ -44,6 +44,12 @@ def port_case(case):
     if new_dir.exists():
         shutil.rmtree(new_dir)
     shutil.copytree(old_dir, new_dir)
+    title = case["title"]
+    if ident == "pkg-026":
+        # REF-01 leaves L2 syntax open and reserves loj: for fixed references.
+        title = "存在しない条を指すL2の参考例（リンク先は仮表記）"
+        body = new_dir / "main.md"
+        body.write_bytes(body.read_bytes().replace(b"loj:main/article/999", b"#article-999"))
     law = new_dir / "law.yaml"
     raw = law.read_bytes()
     for old, new in [(b'"schemaVersion": "loj/v1alpha1"', b'"schemaVersion": "loj/v1alpha2"'),
@@ -59,7 +65,7 @@ def port_case(case):
                                    for d in expected["diagnostics"]]
     exp_path = "conformance/v1alpha2/expected/" + ident + ".json"
     write_json(ROOT / exp_path, expected)
-    return {"id": ident, "title": case["title"], "requirements": case["requirements"], "check": case["level"],
+    return {"id": ident, "title": title, "requirements": case["requirements"], "check": case["level"],
             "normative": case["normative"],
             "input": {"kind": "package", "path": (new_dir / "law.yaml").relative_to(ROOT).as_posix()},
             "expected": exp_path, "success": case["success"]}
