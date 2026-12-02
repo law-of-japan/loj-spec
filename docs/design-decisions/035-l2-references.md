@@ -94,6 +94,7 @@
   - AST-01で、`text`から印を除くと定める。`[T](lojref:D)`は、リンクのテキスト`T`（原文のMarkdownのまま）に置き換える。
   - 印として認識するかは構文だけで決まり、解決の成否によらない。`lojref:`以外のリンクは、従来どおり`text`に残す。
   - 参照の位置は、印を除いた`text`の中の`{node, offset, length}`で報告する。数え方は、GLYPH-04と同じコードポイント単位とする。`length`は表示語句の長さである。
+  - 不透明な附属資料と目次も、AST-01ではノード自身の`text`を持つ（AppendedMaterialは`text`を一つ以上、Tocはちょうど一つ）。中の印も、ほかのノードと同じく、その`text`から除く。位置は、そのノード（附属資料・目次）のIDと、印を除いた`text`の中の`offset`で報告する。印の認識にはCommonMarkのインラインの解析を使う。このため、附属資料の中のGFMの表の行にある印も、同じく認識する。
 - 理由:
   - 印を付けても外しても、ASTは変わらない。このため、印を付ける変更は`format`（Markdownの書式・マーカーの変更で、ASTが変わらない）に当たり、変更検査（ASTの一致）で確かめられる。
   - 印を`text`に残す案では、印を加える変更がどの変更の種類にも当たらない。法文の誤りを直すのではないので`correction`ではなく、ASTが変わるので`format`でも`metadata`でもない。
@@ -115,7 +116,7 @@
     - 改正規定・改正内容の中の印
     - 参照先の不存在
     - 参照先にできないノード
-    - 範囲の不正
+    - 範囲の不正（両端が存在するが、同じ親でない、kindが異なる、または文書の順で始点が終点より前にない。始点と終点が同じものを含む）。両端のいずれかが存在しない範囲は、参照先の不存在とする
   - L2は、L1の意味ASTを入力に使う。このことを、VAL-02に従って要件に書く。
     - 構文の違反は、CommonMarkの解析だけで判定できるので、L1の結果によらず報告する。
     - 解決と、印の位置の判定には、L1の意味ASTが要る。L1が合格でなければ、これらを判定不能とし、L2を未完了とする。
@@ -130,7 +131,15 @@
   | `lojref:main/article/999` | error（不存在） | 合格 | 不合格 |
   | `lojref:main/article/66:68`。範囲の削除条がある | resolved | 合格 | 合格 |
   | `lojref:main/article/67`。第66条から第68条までが範囲の削除条 | error（不存在） | 合格 | 不合格 |
+  | `lojref:main/article/6..main/article/14`。両端の条がある | resolved | 合格 | 合格 |
+  | `lojref:main/article/14..main/article/6`（始点が後） | error（範囲） | 合格 | 不合格 |
+  | `lojref:main/article/6..main/article/6`（始点と終点が同じ） | error（範囲） | 合格 | 不合格 |
+  | `lojref:main/article/6..main/article/7/paragraph/1`（kindが異なる） | error（範囲） | 合格 | 不合格 |
+  | `lojref:main/article/6/paragraph/2..main/article/7/paragraph/1`（親が異なる） | error（範囲） | 合格 | 不合格 |
+  | `lojref:main/article/6..main/article/999`。第999条がない | error（不存在） | 合格 | 不合格 |
+  | 附属資料の本文の中の`lojref:main/article/25`。第25条がある | resolved | 合格 | 合格 |
   | 改正内容の中の`lojref:` | error（位置） | 合格 | 不合格 |
+  | `lojref:main/article/2/paragraph/1/table/1/row/b6gr/cell/3`。そのセルがある | error（行き先にできないノード） | 合格 | 不合格 |
   | 正しい印がある。マーカーが未閉鎖 | undetermined | 不合格 | 未完了 |
   | `lojref:main//article`の構文の誤りがある。マーカーが未閉鎖 | error（構文） | 不合格 | 不合格 |
 
