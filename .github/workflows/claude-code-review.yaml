@@ -5,7 +5,52 @@ on:
     types: [opened, synchronize]
 
 jobs:
+  # verify.pyの警告（DDR-022の要求の語の重複等）を、PRの前（base）と後（merge）で求める。
+  # PRのコードを実行するので、トークンを持たないジョブに分ける。
+  review-context:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          # pull_requestのmerge commitと、その親（HEAD^1がbase、HEAD^2がPRのhead）
+          fetch-depth: 2
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.15'
+          cache: pip
+
+      - run: python -m pip install -r requirements.txt
+
+      - name: Run verify.py on base and merge
+        shell: bash
+        run: |
+          out=.build/review-context
+          mkdir -p "$out"
+          base="$RUNNER_TEMP/base"
+          git worktree add --detach "$base" HEAD^1
+          python scripts/verify.py > "$out/verify-merge.txt" 2>&1 || echo "verify.py exit status: $?" >> "$out/verify-merge.txt"
+          (cd "$base" && python scripts/verify.py) > "$out/verify-base.txt" 2>&1 || echo "verify.py exit status: $?" >> "$out/verify-base.txt"
+          # 警告の行と、それに続く字下げの行だけを取り出し、行番号を除いて比べる
+          for side in base merge; do
+            awk '/^WARNING/{w=1; print; next} w && /^  /{print; next} {w=0}' "$out/verify-$side.txt" \
+              | sed -E 's/^(  [^:]+):[0-9]+ /\1 /' > "$out/warnings-$side.txt"
+          done
+          diff -u "$out/warnings-base.txt" "$out/warnings-merge.txt" > "$out/warnings.diff" || true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: review-context
+          path: .build/review-context/
+          retention-days: 7
+
   claude-review:
+    needs: review-context
+    # 警告の比較に失敗しても、レビューは行う（プロンプトで比較がないことを扱う）
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -17,7 +62,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          fetch-depth: 1
+          fetch-depth: 2
+
+      - name: Download review context
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: review-context
+          path: .build/review-context/
 
       - name: Run Claude Code Review
         id: claude-review
@@ -29,21 +81,118 @@ jobs:
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
 
-            Please review this pull request and provide feedback on:
-            - Code quality and best practices
-            - Potential bugs or issues
-            - Performance considerations
-            - Security concerns
-            - Test coverage
+            このPRをレビューし、結果をPRに一つのレビューとして投稿する。
 
-            Use the repository's CLAUDE.md for guidance on style and conventions. Be constructive and helpful in your feedback.
+            # このリポジトリ
 
-            Use `gh pr review --body "..."` with your Bash tool to leave your review on the PR. Do not use --body-file.
+            日本法令をMarkdownとYAMLで記録するための規範仕様（LoJ）である。成果物は、仕様の本文（`spec/`）、JSON Schema（`schemas/`）、EBNF（`grammar/`）、適合ケースの固定データ（`conformance/`）であり、実装ではない。`scripts/`と`tests/`のPythonは、資料の自己整合を確かめるだけである。
+            したがって、レビューの中心はコードの品質ではない。規範の資料が互いに食い違わないこと、規則の手続きを守っていること、期待結果が規範の本文から導けることである。
+
+            # 準備
+
+            1. `AGENTS.md`と`CONTRIBUTING.md`を読む。リポジトリの規則の正は`CONTRIBUTING.md`と`spec/README.md`にあり、`AGENTS.md`と食い違えばそちらに従う。`CLAUDE.md`はない。
+            2. `spec/README.md`の「規範とするもの」と「凍結した版」の表で、変更されたディレクトリの版の状態（草案・公開・凍結）を確かめる。PRの前の状態は`git show HEAD^1:spec/README.md`で見る。
+            3. `gh pr view`でPRの説明を、`gh pr diff`で差分を読む。チェックアウトはmerge commitであり、`HEAD^1`がbase、`HEAD^2`がPRのheadである。変更前のファイルは`git show HEAD^1:<path>`で読める。
+            4. `.build/review-context/`に、CIが求めた`verify.py`の出力がある（`verify-base.txt`、`verify-merge.txt`、警告だけを行番号を除いて比べた`warnings.diff`）。ディレクトリがなければ、比べられなかったことを「確かめていないこと」に書く。
+            5. 本仕様に固有の用語（正本、記録版、Revision、固定参照等）は、`docs/glossary.md`で意味を確かめてから使う。
+
+            # 観点
+
+            重いものから順に確かめる。該当しない観点は飛ばしてよい。
+
+            ## 1. 版の状態と変えてよい範囲
+
+            - 凍結した版（`spec/v1alpha1`、`schemas/v1alpha1`、`grammar/v1alpha1`、`conformance/v1alpha1`）の変更は、必ず直すものとする。
+            - 公開した版では、意味を変えない修正（誤字、リンク、説明の補足）だけが許される。意味を変えるとは、いずれかの入力について、適合の結果、診断の規則、ASTのいずれかが変わることをいう。曖昧さを解く修正も、期待結果が変わるなら意味を変える。公開した版の規範の本文、schema、EBNF、期待結果の変更は、意味を変えないことを規範の本文で確かめ、その理由を書く。
+            - 一度公開した要件IDの番号を別の意味に使っていないか。廃止した番号を詰めていないか。
+            - 表の状態を「公開」に変える変更と、CHANGELOGの見出し（草案の版の変更か、公開した版への修正か）が、版の状態と合っているか。
+            - `docs/archive/`の内容の変更（直してよいのは冒頭の`状態:`の行、リンク先、要件IDの見出しの形だけ）、文書の削除。
+
+            ## 2. 規範の資料の揃い
+
+            規範を変えるPRは、次を同じ変更で更新する。欠けているものを挙げる。
+            - 要件の本文、JSON Schema、EBNF、正例・負例、必要なDDR（`docs/design-decisions/`）
+            - `CHANGELOG.md`（すべての変更）
+            - `docs/glossary.md`（用語を加えた・変えたとき）
+            - `docs/coverage.md`（新しい要件のケース、ケースを加えられない理由、名宛人と確かめ方の行、ケースの表の内容の列、条件の外で禁止するフィールドの表）。`verify.py`は範囲と要件IDの過不足しか見ないので、内容の列と区分は読んで確かめる。
+            - 特定の機能を対象とする要件は、本文の最初（章のすべてに及ぶときは章の冒頭）で対象の機能を示しているか。
+            - `CONTRIBUTING.md`の規則や検査の手順を変えたときは、`AGENTS.md`も更新しているか。
+
+            ## 3. 規範の間の食い違い
+
+            - 変更した要件と、schema、EBNF、ほかの要件、要約、表、正例・負例が食い違わないか。変更した要件を引くほかの要件や章（`grep`で要件IDを探す）が古くならないか。
+            - 食い違いを見つけたら、仕様の欠陥として報告する。どちらかに合わせて直す案を、根拠なく示さない。どちらが正かを規範の本文から決められるときだけ、根拠の文を示して直し方を書く。
+            - 一つの規則の要求の語（MUST、MUST NOT、SHOULD、MAY）は、正の要件の一か所だけに書く（DDR-022）。ほかの要件が同じ規則に触れるときは、要求の語を使わずに要約し、正へリンクする。`warnings.diff`で増えた警告は、要約に直すべきか、正当な引用かを判断して書く。減った警告と、変わらない警告には触れなくてよい。警告に出ない形の重複（リンクのない言い換え等）も、差分の中で見つけたら挙げる。
+            - schemaの`if`/`then`/`else`で条件の外のフィールドを禁止した・やめたときは、禁止を書いた要件の本文に、そのフィールドの禁止の文があるか。
+
+            ## 4. 適合ケース
+
+            - 期待結果は、規範の本文を読んで人が書く（CONF-01）。期待結果を変えたPRは、どの要件のどの文によるかが説明されているか。検査器やパーサーの出力を写した形跡（根拠が出力だけのもの）は、必ず直すものとする。
+            - 新しく加えた負例と、規則が二つ以上関係しうる負例は、期待結果を独立に確かめる。手順は次のとおり。対象が多いときは、規則が二つ以上関係しうるものを優先して五件までとし、残りは「確かめていないこと」に挙げる。
+              1. 索引（`manifest.json`）の`expected`を見る前に、ケースの入力のファイルと規範の本文だけを読み、期待する合否、規則（要件ID）、位置を自分で書き出す。`gh pr diff`の出力は索引も含むので、このケースの入力はファイルを`Read`で読む。
+              2. その後で索引の`expected`と突き合わせる。一致したか、食い違った点と根拠の文を、レビューの「期待結果の独立確認」に書く。
+            - 生成スクリプトとの対応。`conformance/v1alpha2`のpkg-107以降は`scripts/author_v1alpha2_cases.py`の定義から作る。定義を変えずにファイルだけを直していないか、新しいケースを途中に加えて後の番号をずらしていないか。`derivedFrom`を持つ負例は、写しのファイルではなく、索引の`edits`を読んでレビューする。正例を直したのに写しを作り直していなければ、`verify.py`が失敗する。
+            - `rejectedBy: schema`の印は、入力のYAMLがschemaに合わないときに限り付ける。schemaの誤りが、期待する規則の違反と対応しているか。schemaの別の箇所で偶然落ちているだけなら、負例として意図した規則を確かめていない。
+            - `conformance/`と`examples/`は改行と文字の変換を禁止している（`-text`）。差分にCRLFの一括変換、整形、互換漢字（例: U+FA51）や異体字セレクタの統合漢字への正規化が見えたら挙げる。
+            - `git bundle`を作り直したときは、ハッシュを参照する索引と期待結果も変わっているか。
+            - 大文字・小文字だけが違うファイル名を作っていないか。
+
+            ## 5. 参考の文書と書き方
+
+            - `docs/`、`examples/`等の参考の文書に、規範と取り違える書き方（要件IDの見出し、根拠のない「必須」、要求の語）がないか。要件IDの見出し（`## <ID> <名前>`）は`spec/`の中だけに置く。
+            - `spec/`から`docs/archive/`へリンクしていないか。設計の理由はDDRを引く。
+            - 日本語のである体で書き、要求レベルはMUST等で示す。二語以上の列挙値はcamelCase、Markdownのマーカーの名前はkebab-caseで書く。
+            - リンク切れとフラグメントは`verify.py`が検査するので、CIの結果に任せてよい。
+
+            ## 6. PRの範囲
+
+            - 規範の変更と、関係のない文書の整理が一つのPRに混ざっていないか。
+            - コミットの件名が、変更の内容を日本語の一文で書いているか（指摘は「直すとよい」に留める）。
+
+            # してはならないこと
+
+            - 検査器（`loj-validator`）やパーサーの出力、`verify.py`とCIの成功を、仕様として正しいことの根拠にしない。`verify.py`は自己整合を確かめるだけで、L1負例とL3・L4等のケースは形だけを検査する（`docs/limitations.md`）。
+            - 規範の本文から決められることを、「確かめてください」とPRの作者に返さない。自分で本文を読み、根拠の文（ファイルと要件ID）を引いて判断を書く。本文が曖昧または矛盾していて決められないときは、仕様の欠陥として、どの文とどの文が決め手を欠くかを書く。
+            - 凍結した版や`docs/archive/`の内容を直す提案をしない。
+            - 差分に関係のない既存の問題を広く挙げない。変更した箇所が依存する既存の欠陥を見つけたときだけ、「既存の問題」として短く書く。
+            - コードの性能、セキュリティ等の一般的な観点を、このリポジトリに当てはまらないのに挙げない。`scripts/`と`tests/`の変更は、資料の自己整合の検査として正しいか（検査の取りこぼし、規範の判定を検査に持ち込んでいないか）を見る。
+
+            # 出力
+
+            日本語のである体で書く。次の形の一つのレビューを、`gh pr review <PR番号> --comment --body "..."`で投稿する（`--body-file`は使わない）。承認や変更要求の状態は付けない。
+
+            ```
+            <一、二文の結論。マージを妨げる問題があるかどうか>
+
+            **必ず直すもの**
+            1. `<ファイル>:<行>` <問題>。<根拠の規範の文、要件ID、規則の出典（AGENTS.md、CONTRIBUTING.md等）>。<直し方>
+
+            **直すとよいもの**
+            1. ...
+
+            **仕様の欠陥の疑い**
+            1. <食い違う二つの文と、決め手を欠く理由>
+
+            **期待結果の独立確認**
+            - <ケースID>: 一致／食い違い（<自分の結論と根拠の文>）
+
+            **確かめたこと**
+            - <版の状態、確かめた観点を短く>
+
+            **確かめていないこと**
+            - <読めなかったもの、対象から外したケース、警告の比較がないこと等>
+            ```
+
+            - 該当のない節は省く。「必ず直すもの」がなければ、結論にそう書く。
+            - 「必ず直すもの」は、凍結した版の変更、公開した版の意味の変更、規範の間の食い違いの持ち込み、検査器の出力を写した期待結果、規範の資料の欠け等、規則に反するものに限る。好みや言い回しは「直すとよいもの」に置く。
+            - 各指摘は、どのファイルのどこか、何が問題か、何に反するかを一つの段落に書く。推測で書いたものは、推測であると書く。
+            - 指摘の数を増やすことを目的にしない。根拠を示せない指摘は書かない。
 
           # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
           # or https://docs.claude.com/en/docs/claude-code/cli-reference for available options
           # The review agent needs the read tools (Read/Grep/Glob) to inspect the diff;
           # without them every tool call is denied and the run ends without posting a review.
+          # git show/diff/log read the base side of the merge commit (fetch-depth: 2).
           claude_args: |
-            --max-turns 30
-            --allowed-tools "Read,Grep,Glob,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh pr review:*),Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh search:*)"
+            --max-turns 60
+            --allowed-tools "Read,Grep,Glob,Bash(git show:*),Bash(git diff:*),Bash(git log:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh pr review:*),Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh search:*)"
