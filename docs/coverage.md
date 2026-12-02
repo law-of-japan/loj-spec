@@ -50,7 +50,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | ディレクトリ | ケース | 内容 |
 |---|---|---|
 | [conformance/v1alpha2](../conformance/v1alpha2/manifest.json) | pkg-001〜233 | v1alpha1の106件を写したもの（pkg-001〜106。pkg-074の入力は2026-11-13に直した）と、「條」「ノ」「附　則」、無番号の項、表、前文・制定文、目次、いろは・括弧付きの十進の細分、括弧書きを含む条の見出しとその違反（pkg-107〜143）、L0の正例と、診断の位置を固定した負例（pkg-144〜150）、表の結合（pkg-151・152）、未対応の構造の申告の有無（pkg-153・154）、項の見出し（pkg-155〜165）、重複・見出しの違反の診断の位置（pkg-166〜173）、空白の字・表の矩形・附属資料の診断の位置（pkg-174〜182）、項の形式の本則（pkg-183〜191）、改正規定（pkg-192〜207）、列記（pkg-208〜216）、改正の指示の文のない改正規定（pkg-217〜225）、範囲の削除条（pkg-226〜230）、二行割りの引いた字句（pkg-231）、目次の中のATX見出しと`sourceUris`（pkg-232・233） |
-| [conformance/v1alpha3](../conformance/v1alpha3/manifest.json) | pkg-001〜007 | 草案。通常の号と並ぶ順位表示・第十一を含む表示の原文と番号の一致・不一致、順位の字種・枝番号・空の成分・項と細分の表示。他の要件のケースは公開前にv1alpha2から移す |
+| [conformance/v1alpha3](../conformance/v1alpha3/manifest.json) | pkg-001〜027 | 草案。通常の号と並ぶ順位表示・第十一を含む表示の原文と番号の一致・不一致、順位の字種・枝番号・空の成分・項と細分の表示（pkg-001〜007）。L2の参照（規範のケース。`common/v1alpha2`のschemaで検査する）: 一つのファイルの中の条・項・号・削除条・範囲の削除条・範囲と、印でないリンク（pkg-008）、分割したファイルの間と附属資料の本文の中の印（pkg-009）、印のない版の対象なし（pkg-010）、参照先の不存在（範囲の削除条の中の条、範囲の端を含む。pkg-011〜013）、範囲の順序・同じ端・親・kind（pkg-014〜017）、セルを指す印（pkg-018）、改正内容の中の印（pkg-019）、印の構文（pkg-020〜025）、L1が不合格のときの未完了と不合格（pkg-026・027）。負例は正例の写しに一か所の変更を加えたもの（`derivedFrom`）で、`scripts/author_l2_cases.py`が展開する。他の要件のケースは公開前にv1alpha2から移す |
 | [conformance/loj-history/v1alpha1](../conformance/loj-history/v1alpha1/manifest.json) | hist-001〜068 | 祝日法の制定時と最初の改正後の版、履歴だけの法令リポジトリ三つ、その違反、共通の型と時点値の違反。行のkey（hist-031〜033）、効力の終了の根拠と時点（hist-034〜036、hist-052・053）、字体注記のファイルの選び方（hist-047・054・055）、条件の外で禁止するフィールド（hist-056〜061）、段階施行の二つの版（hist-062）、行のkeyの比べない版・表・枝（hist-063〜066）、原典資料の間の文言の食い違い（hist-067・068） |
 | [conformance/loj-glyphs/v1alpha1](../conformance/loj-glyphs/v1alpha1/manifest.json) | glyph-001〜034 | 祝日法の字体注記と、その違反。L1が不合格の版の字体注記（未完了）。改正法（昭和四十一年法律第八十六号）の版の改正内容の中のセルを指す見え消しの注記（glyph-012）。ほかの原典資料で読めた判読困難の字（glyph-013〜020）。二行割りの行の区切りの字間の注記と、注記の範囲とその違反（glyph-021〜027）。異体字セレクタとivd、字体の違い、官報正誤の複製で読めない字（glyph-028〜034） |
 | [conformance/loj-glyphs/v1alpha2](../conformance/loj-glyphs/v1alpha2/manifest.json) | glyph-001〜005 | 頒布された勅令の配布本と指定別冊を照合した記録、法令集のみから翻刻した記録、別冊の指定だけを配布本で確かめ、収録した別冊の本文を法令集から翻刻した記録（glyph-003〜005）。資料の同定と照合範囲は原典照合で確かめる。K0単独出典の候補を注記し、K0・J3併存の候補を選択した例と、K0単独の互換漢字を選んだ違反。Unicode 15.1で正規分解のある互換漢字にはIRG出典があり、出典が一つもない実在字のケースは作れない。他の要件のケースは公開前にv1alpha1から移す |
@@ -59,7 +59,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | [conformance/loj-rebuild/v1alpha1](../conformance/loj-rebuild/v1alpha1/manifest.json) | rebuild-001〜007 | 祝日法の再構築報告と、その違反（構造の差の件数はrebuild-005）。共通の型の違反（rebuild-006・007） |
 | [conformance/common/v1alpha1](../conformance/common/v1alpha1/manifest.json) | common-001〜106 | L4の時点の整合（T-04）・番号・公布の時点・全部改正・撤回したRecord・他の登録空間、変更検査、固定参照（`git bundle`の架空の履歴）。変更検査は、ASTを生成できない版と人のレビューの記録（common-025〜027、029〜031、036・037、039、048、053）、種類の宣言の書き方（common-032〜035、038、040、043〜045）、官報正誤（common-041・042）、mergeのcommit（common-046）、正本のデータの外の変更（common-050〜055）、ファイルのモード（common-056〜058）、最初のcommit（common-059〜064）、旧履歴の境界（common-065〜069）。L4の統合・分割・未取得・終点の撤回（common-070〜073、081・082）、番号主張の状態（common-074〜077）、公布の時点を判定しない場合（common-078〜080）。変更検査の一部しか本文がない版（common-083・084）、従属するファイル（common-085〜088）、登録台帳だけの属性の更新（common-089・090）、状態の追加の取り消し（common-091・092）。分割したRecordへの参照の結果の候補（common-093）、関係の撤回の種類（common-094〜096）、Revisionのidの再利用（common-097）、本文のない版の宣言（common-098〜101）、XREF-05・XREF-06の残りの場合（common-102〜106） |
 
-`scripts/verify.py`は、すべての索引・期待結果・正例の入力の形と、要件IDの存在を検査し、v1alpha2の正例のASTを原文と突き合わせる。v1alpha2のL0の正例は、ASTを持たずにL0の`pass`を挙げることと、ManifestがL0の検査を通ることを検査する。期待結果の診断の位置は、`documents`のファイルの中の一つの行（行末の改行を含む）であることだけを検査し（`law.yaml`を指す位置は拒否する。SRC-01はManifestの意味の違反の位置を定めない）、規則が指すべき行かは判定しない。版パッケージのケースを除く負例は、索引の`rejectedBy: schema`の印のとおりに、入力のYAMLがschemaで落ちるか、schemaを通るかを検査する（[CONTRIBUTING](../CONTRIBUTING.md#適合ケースの作り方)）。別の入力の写しに変更を加えて作った入力（索引の`derivedFrom`）は、元に変更を適用し直した結果と一致することを検査する。元の正例だけを直して`author_next_cases.py`を実行し忘れると、ここで失敗する。変更が期待する規則の違反だけを生むかは判定せず、レビューで確かめる。v1alpha2のL1の負例と、L3・L4・登録台帳・再構築報告・変更検査・固定参照のケースの合否は判定しない。検査器で判定する。
+`scripts/verify.py`は、すべての索引・期待結果・正例の入力の形と、要件IDの存在を検査し、v1alpha2の正例のASTを原文と突き合わせる。v1alpha2のL0の正例は、ASTを持たずにL0の`pass`を挙げることと、ManifestがL0の検査を通ることを検査する。期待結果の診断の位置は、`documents`のファイルの中の一つの行（行末の改行を含む）であることだけを検査し（`law.yaml`を指す位置は拒否する。SRC-01はManifestの意味の違反の位置を定めない）、規則が指すべき行かは判定しない。版パッケージのケースを除く負例は、索引の`rejectedBy: schema`の印のとおりに、入力のYAMLがschemaで落ちるか、schemaを通るかを検査する（[CONTRIBUTING](../CONTRIBUTING.md#適合ケースの作り方)）。別の入力の写しに変更を加えて作った入力（索引の`derivedFrom`）は、元に変更を適用し直した結果と一致することを検査する。元の正例だけを直して`author_next_cases.py`を実行し忘れると、ここで失敗する。変更が期待する規則の違反だけを生むかは判定せず、レビューで確かめる。v1alpha2のL1の負例と、L3・L4・登録台帳・再構築報告・変更検査・固定参照のケースの合否は判定しない。検査器で判定する。v1alpha3のL2の正例は、ASTの`text`を、原文から印（インラインリンク）を除いたものと突き合わせ、`nodeReferences`の位置が指す語句の集合が原文の印のリンクのテキストの集合と一致することと、印のない正例だけがL2の対象なしを挙げることを検査する。参照が解決するかと、L2の負例の合否は判定しない。L2のケースの数は、索引ごとに、規範（`common/v1alpha2`と組み合わせる索引）か参考（`loj/v1alpha2`のpkg-026）かを分けて出力する。
 
 ### loj-registry/v1alpha2（草案）で公開の前に写すケース
 
@@ -75,6 +75,10 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 - `value`をコードポイントの列で比べる境界（互換漢字・異体字セレクタだけが違う二つの名称は重複でない）。AGENTS.mdの互換漢字の注意のとおり、スクリプトの中でコードポイントで書く。
 - 確認済みでEvidenceのない名称（REG-06とTYPE-05の両方の違反）。reg-005は、REG-06だけの違反にするため未確認の名称にしている。
 - `commonName`の名称を持つ正例。正例のRecordは実在の法令なので、根拠の資料を確かめた通称で加える（根拠のない通称をケースに書かない）。
+
+### common/v1alpha2（草案）のケース
+
+`common/v1alpha2`は、`common/v1alpha1`にL2の正式な判定と、L2の参照の結果（`nodeReferences`）の報告と比べ方を加えた版であり、独自の索引を持たない。変えた要件（VAL-01、VAL-07、CONF-01、CONF-02、XREF-04）のうち、L2の参照の結果の比べ方は、`conformance/v1alpha3`のpkg-008〜027で確かめる。ほかの要件は意味を変えておらず、ケースは`conformance/common/v1alpha1`と各種類の索引にある。公開の前に、`common/v1alpha2`と組み合わせる版で、これらのケースを写すかを決める（[制限](limitations.md#検証の境界)）。
 
 ### ケースのない要件
 
@@ -326,6 +330,9 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | ID-02 | IDの保持 | データ | 機械検査（L1。ID-01で満たされる） |
 | ID-02 | 重複を自動の連番で解消しない | 実装 | 適合ケース |
 | REF-01 | 全体 | 実装 | 適合ケース |
+| REF-02〜REF-06 | 印の構文、置けない場所、参照先、範囲 | データ | 機械検査（L2） |
+| REF-07 | 印ごとの報告、L1が合格でないときの判定不能、対象なし | 実装 | 適合ケース |
+| REF-07 | 本文の参照に印を付けること、表示語句と参照先の対応 | 入力者 | レビュー |
 | TABLE-01 | 表のマーカーと`number` | データ | 機械検査（L1） |
 | TABLE-01 | 法令の表を箇条書き等で書かない | 入力者 | 原典照合 |
 | TABLE-02 | `key`の形と一意性 | データ | 機械検査（L1） |
@@ -389,6 +396,11 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `common/v1alpha1/expected.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
 | `common/v1alpha1/report.schema.json` | `/properties/references/items/allOf/0/else` | `result`が`candidates`でない | `candidates` | XREF-01 | — |
 | `common/v1alpha1/report.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
+| `common/v1alpha2/conformance.schema.json` | `/properties/cases/items/allOf/1/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
+| `common/v1alpha2/expected.schema.json` | `/properties/references/items/allOf/0/else` | `result`が`candidates`でない | `candidates` | XREF-01 | — |
+| `common/v1alpha2/expected.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
+| `common/v1alpha2/report.schema.json` | `/properties/references/items/allOf/0/else` | `result`が`candidates`でない | `candidates` | XREF-01 | — |
+| `common/v1alpha2/report.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/1/then` | `state: date` | `base`、`calc`、`rule` | TIME-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/5/else` | `state`が`derived`でない | `base`、`calc`、`rule` | TIME-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/6/then` | `state: pending` | `determinedBy`、`value` | TIME-01 | — |

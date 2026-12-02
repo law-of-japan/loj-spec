@@ -2,7 +2,7 @@
 
 2026-12-03採用（草案）。対象: [REF-01](../../spec/v1alpha3/08-references.md)、[AST-01](../../spec/v1alpha3/06-semantic-model.md)、[ID-01・ID-02](../../spec/v1alpha3/07-identifiers.md)、[AMEND-03](../../spec/v1alpha3/09-structures.md)、[VAL-01〜04](../../spec/common/v1alpha1/03-validation.md)、[CONF-01・CONF-02](../../spec/common/v1alpha1/04-conformance.md)、[FIXREF-02・FIXREF-07](../../spec/common/v1alpha1/08-references.md)、[CHG-01](../../spec/common/v1alpha1/07-changes.md)、[GLYPH-04](../../spec/loj-glyphs/v1alpha1/01-glyphs.md)。[law-of-japan/loj-spec#215](https://github.com/law-of-japan/loj-spec/issues/215)による。
 
-本DDRは設計の判断を記す。規範、schema、EBNF、適合ケースへの反映は[law-of-japan/loj-spec#216](https://github.com/law-of-japan/loj-spec/issues/216)で行う。反映するまで、L2は従来どおり正式に合格を宣言できない（[VAL-01](../../spec/common/v1alpha1/03-validation.md)）。論点の一覧は[L2の参照を設計するときに決めること](../l2-design-questions.md)にある。判断に使った実例は、電波法・鉱山保安法・労働省設置法の本文7行から機械で拾った参照の候補23箇所と、人が確かめて採用した11箇所である（[law-of-japan/loj-spec#214](https://github.com/law-of-japan/loj-spec/issues/214)）。
+本DDRは設計の判断を記す。規範は[REF-02〜REF-07](../../spec/v1alpha3/08-references.md)、[参照の文法](../../grammar/v1alpha3/references.ebnf)、`common/v1alpha2`の[VAL-01](../../spec/common/v1alpha2/03-validation.md)・[CONF-01](../../spec/common/v1alpha2/04-conformance.md)にあり、適合ケースは`conformance/v1alpha3`にある（[law-of-japan/loj-spec#216](https://github.com/law-of-japan/loj-spec/issues/216)）。本DDRと規範が食い違う場合は規範に従う。論点の一覧は[L2の参照を設計するときに決めること](../l2-design-questions.md)にある。判断に使った実例は、電波法・鉱山保安法・労働省設置法の本文7行から機械で拾った参照の候補23箇所と、人が確かめて採用した11箇所である（[law-of-japan/loj-spec#214](https://github.com/law-of-japan/loj-spec/issues/214)）。
 
 ## 解決する参照と網羅性
 
@@ -52,7 +52,7 @@
 - 判断基準: `loj:`、通常のURL、ページ内のリンク、相対パスと区別できること。既存の文法の上に乗ること。差分のレビューで、どの語句に印があるかを読み取れること。
 - 採用:
   - 印は、インラインのMarkdownリンクで書く。リンク先は専用のスキームと、参照先のノードIDとする。スキームの名前は`lojref:`とする。
-  - 参照形式のリンク（`[語句][ref]`）、自動リンク（`<lojref:…>`）、titleを持つリンクのうち、リンク先が`lojref:`のものは、構文の違反とする。見出し（`display`）の中の印も違反とする。
+  - 参照形式のリンク（`[語句][ref]`）、自動リンク（`<lojref:…>`）、titleを持つリンクのうち、リンク先が`lojref:`のものは、構文の違反とする。見出し（`display`）の中のリンクは、inlineの装飾の禁止（HEAD-01）の違反であり、印としては扱わない（規範に反映するときに、二つの規則で重ねて違反としないよう改めた）。
   - リンク先が`lojref:`でないリンク（`loj:`、`http(s):`、`#`、相対パス）は、L2の参照として扱わない。本文として保持する（REF-01）。
   - 範囲は、一つの印に両端を`..`で区切って書く。例: `[第六條から第十四條まで](lojref:main/article/6..main/article/14)`。両端は同じ親の同じkindのノードとし、文書の順で始点を終点より前に置く。範囲を、中の各ノードへの参照に展開しない。列挙（「第五項、第六項」）は、語句ごとに別の印を付ける。
 - 理由:
@@ -70,7 +70,7 @@
 - 判断基準: 一つの版パッケージの中で一意に決まること。IDの安定性（ID-02）。#214の標本に現れた参照を書けること。
 - 採用:
   - リンク先には、ID-01の完全なIDから`{law.id}/`を除いた相対形を書く。完全形は使わない。
-  - 参照先にできるノードは、分類、条（削除条を含む）、項、号、細分、列記、附則、附属資料、目次、前文、制定文、表、行とする。
+  - 参照先にできるノードは、本則、分類、条（削除条を含む）、項、号、細分、列記、附則、附属資料、目次、前文、制定文、表、行とする。
   - 範囲の削除条は、範囲のID（例: `main/article/66:68`）で指す。範囲に含まれる条のID（例: `main/article/67`）はノードとして存在しないので、不存在の違反とする。範囲から条を推し量らない。範囲の削除条は条のノードなので、範囲の端にも置ける（例: `main/article/64..main/article/66:68`）。ほかの端と同じく、同じ親・同じkindと文書の順で判定する。
   - 不透明な附属資料と目次は、ノード全体だけを指せる。
   - 参照先にできないノードは、セル、Law、改正規定・改正内容とその子孫とする。

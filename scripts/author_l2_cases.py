@@ -1,0 +1,321 @@
+"""Hand-authored L2 reference cases of loj/v1alpha3 (REF-02 to REF-07, DDR-035).
+
+Authoring helper. Not a parser: every expected tree, text and reference result below is written by hand from
+the spec text. The only computation is data assembly: node IDs joined from their parts as written here, the
+code point offset of a phrase in a text written here, and the copies of positive inputs with the edits listed
+in the index (derivedFrom). CI does not run this script; tests/test_artifacts.py imports it (which writes
+nothing) and checks that the files main() would write match the checked-in files.
+
+It keeps cases pkg-001 to pkg-007 of conformance/v1alpha3/manifest.json and replaces pkg-008 and later.
+New cases go at the end: the case number follows the order of definition.
+"""
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DST = ROOT / "conformance/v1alpha3"
+FIRST = 8
+VERSION = "loj/v1alpha3"
+LAW = {"id": "20990101-act-1", "title": "架空雲保管法（実在しないサンプル）", "type": "act",
+       "number": "架空法律第一号", "promulgatedAt": "2099-01-01", "language": "ja"}
+LID = LAW["id"]
+MAIN = LID + "/main"
+
+
+def manifest(files, **extra):
+    man = {"schemaVersion": VERSION, "law": LAW,
+           "documents": [{"path": name, "parent": parent} for name, parent in files]}
+    man.update(extra)
+    return json.dumps(man, ensure_ascii=False, indent=2) + "\n"
+
+
+def node(kind, ident, number=None, display="", content=None, **extra):
+    value = {"kind": kind, "id": ident, "number": number, "display": display, "content": content or []}
+    value.update(extra)
+    return value
+
+
+def text(value):
+    return {"text": value}
+
+
+def para(parent, number, body, display="", children=()):
+    ident = parent + "/paragraph/" + number
+    return node("Paragraph", ident, number, display, [text(body)] + [c(ident) for c in children], numbering="explicit")
+
+
+def item(number, display, body):
+    return lambda p: node("Item", p + "/item/" + number, number, display, [text(body)])
+
+
+def article(number, display, paragraphs):
+    ident = MAIN + "/article/" + number
+    return node("Article", ident, number, display, [p(ident) for p in paragraphs], status="active")
+
+
+def deleted(number, display):
+    return node("Article", MAIN + "/article/" + number, number, display, [], status="deleted")
+
+
+def ast(main_children, after=()):
+    root = node("Law", LID, None, LAW["title"], [node("MainProvision", MAIN, None, "", main_children)] + list(after))
+    return {"schemaVersion": VERSION, "law": LAW, "root": root}
+
+
+def ref(node_id, body, phrase, target, result="resolved", nth=1):
+    """One reference result: the phrase is looked up in the node's own text as written here (data assembly)."""
+    at = -1
+    for _ in range(nth):
+        at = body.index(phrase, at + 1)
+    return {"from": {"node": node_id, "offset": at, "length": len(phrase)}, "target": target, "result": result}
+
+
+def l2(result):
+    return [{"check": "L2", "result": result}]
+
+
+def diag(rule, cls="error"):
+    return {"rule": rule, "schemaVersion": VERSION, "class": cls}
+
+
+CASES = []
+FILES = {}  # path -> bytes of every file main() writes, except the index
+FOLDERS = []  # the input folder of each case, replaced as a whole by main()
+
+
+def emit(path, data):
+    FILES[path] = data.encode("utf-8") if isinstance(data, str) else data
+
+
+def add_case(title, requirements, success, expected, folder, derived=None):
+    ident = "pkg-%03d" % (FIRST + len(CASES))
+    exp_path = "conformance/v1alpha3/expected/" + ident + ".json"
+    emit(ROOT / exp_path, json.dumps(expected, ensure_ascii=False, indent=2) + "\n")
+    entry = {"id": ident, "title": title, "requirements": requirements, "check": "L2", "normative": True,
+             "input": {"kind": "package", "path": (folder / "law.yaml").relative_to(ROOT).as_posix()},
+             "expected": exp_path, "success": success}
+    if derived:
+        entry["derivedFrom"] = [derived]
+    CASES.append(entry)
+    return ident
+
+
+def next_folder(success):
+    return DST / ("valid" if success else "invalid") / ("pkg-%03d" % (FIRST + len(CASES)))
+
+
+def positive(title, requirements, files, expected, man_extra=None):
+    folder = next_folder(True)
+    FOLDERS.append(folder)
+    emit(folder / "law.yaml", manifest([(name, parent) for name, parent, _ in files], **(man_extra or {})))
+    for name, _, body in files:
+        emit(folder / name, body)
+    return add_case(title, requirements, True, expected, folder)
+
+
+def source_files(source):
+    """The files of a checked-in positive input directory, or of one written above."""
+    found = {path.relative_to(source).as_posix(): data for path, data in FILES.items()
+             if source in path.parents}
+    if found:
+        return found
+    return {path.relative_to(source).as_posix(): path.read_bytes() for path in sorted(source.rglob("*")) if path.is_file()}
+
+
+def negative(title, requirements, source, edits, expected):
+    """A copy of a positive input directory with the edits applied in order (each replaces the first match)."""
+    folder = next_folder(False)
+    FOLDERS.append(folder)
+    built = source_files(source)
+    for edit in edits:
+        body = built[edit["file"]].decode("utf-8")
+        assert edit["old"] in body, (title, edit)
+        built[edit["file"]] = body.replace(edit["old"], edit["new"], 1).encode("utf-8")
+    for name, data in built.items():
+        emit(folder / name, data)
+    derived = {"path": folder.relative_to(ROOT).as_posix(), "from": source.relative_to(ROOT).as_posix(), "edits": edits}
+    return add_case(title, requirements, False, expected, folder, derived)
+
+
+def edit(old, new, file="main.md"):
+    return {"file": file, "old": old, "new": new}
+
+
+def fail(*rules, refs=None, result="fail"):
+    value = {"results": l2(result), "diagnostics": [diag(r) if isinstance(r, str) else diag(*r) for r in rules]}
+    if refs:
+        value["nodeReferences"] = refs
+    return value
+
+
+# --- pkg-008: one file -------------------------------------------------------------------------------
+A1P1 = "この法律は、雲の保管について定める。保管の方法は、第七条による。\n"
+A2P1 = "保管所は、次に掲げる雲を保管する。\n"
+A2P2 = ("２　前項第一号の雲の記録は、[架空の資料](https://example.com/clouds)及び"
+        "[架空の記録](loj:loj/20990101-act-1/abcdefgh)を参考にする。[第一条](#article-1)も同じとする。\n")
+A7P1 = "第二条から第六条までの規定により保管した雲は、第一条及び第二条第二項の定めにかかわらず、第一条から第五条までの例による。\n"
+A7P2 = "２　第三条から第五条まで及び第六条は、削除されている。\n"
+ONE_FILE = (
+    "# 第一条\n<!-- loj:paragraph number=1 -->\n"
+    "この法律は、雲の保管について定める。保管の方法は、[第七条](lojref:main/article/7)による。\n"
+    "<!-- loj:end-paragraph -->\n"
+    "# 第二条\n<!-- loj:paragraph number=1 -->\n" + A2P1 +
+    "<!-- loj:item number=1 -->\n一　積雲\n<!-- loj:end-item -->\n"
+    "<!-- loj:item number=2 -->\n二　層雲\n<!-- loj:end-item -->\n"
+    "<!-- loj:end-paragraph -->\n<!-- loj:paragraph number=2 -->\n"
+    "２　[前項第一号](lojref:main/article/2/paragraph/1/item/1)の雲の記録は、[架空の資料](https://example.com/clouds)及び"
+    "[架空の記録](loj:loj/20990101-act-1/abcdefgh)を参考にする。[第一条](#article-1)も同じとする。\n"
+    "<!-- loj:end-paragraph -->\n"
+    "# 第三条から第五条まで\n削除\n\n"
+    "# 第六条\n削除\n\n"
+    "# 第七条\n<!-- loj:paragraph number=1 -->\n"
+    "[第二条から第六条まで](lojref:main/article/2..main/article/6)の規定により保管した雲は、"
+    "[第一条](lojref:main/article/1)及び[第二条第二項](lojref:main/article/2/paragraph/2)の定めにかかわらず、"
+    "[第一条から第五条まで](lojref:main/article/1..main/article/3:5)の例による。\n"
+    "<!-- loj:end-paragraph -->\n<!-- loj:paragraph number=2 -->\n"
+    "２　[第三条から第五条まで](lojref:main/article/3:5)及び[第六条](lojref:main/article/6)は、削除されている。\n"
+    "<!-- loj:end-paragraph -->\n")
+ONE_AST = ast([
+    article("1", "第一条", [lambda a: para(a, "1", A1P1)]),
+    article("2", "第二条", [lambda a: para(a, "1", A2P1, children=[item("1", "一", "一　積雲\n"), item("2", "二", "二　層雲\n")]),
+                          lambda a: para(a, "2", A2P2, display="２")]),
+    deleted("3:5", "第三条から第五条まで"),
+    deleted("6", "第六条"),
+    article("7", "第七条", [lambda a: para(a, "1", A7P1), lambda a: para(a, "2", A7P2, display="２")])])
+P11 = MAIN + "/article/1/paragraph/1"
+P22 = MAIN + "/article/2/paragraph/2"
+P71 = MAIN + "/article/7/paragraph/1"
+P72 = MAIN + "/article/7/paragraph/2"
+R_ART7 = ref(P11, A1P1, "第七条", "main/article/7")
+R_RANGE = ref(P71, A7P1, "第二条から第六条まで", "main/article/2..main/article/6")
+R_RANGE_DELETED_END = ref(P71, A7P1, "第一条から第五条まで", "main/article/1..main/article/3:5")
+R_RANGE_DELETED = ref(P72, A7P2, "第三条から第五条まで", "main/article/3:5")
+ONE_REFS = [
+    R_ART7,
+    ref(P22, A2P2, "前項第一号", "main/article/2/paragraph/1/item/1"),
+    R_RANGE,
+    ref(P71, A7P1, "第一条", "main/article/1", nth=1),
+    ref(P71, A7P1, "第二条第二項", "main/article/2/paragraph/2"),
+    R_RANGE_DELETED_END,
+    R_RANGE_DELETED,
+    ref(P72, A7P2, "第六条", "main/article/6")]
+positive("一つのファイルの中の参照（条・項・号、削除条、範囲の削除条、範囲、通常のリンクと固定参照の表記のリンク）",
+         ["REF-01", "REF-02", "REF-04", "REF-05", "REF-06", "REF-07", "AST-01"],
+         [("main.md", "main", ONE_FILE)], {"ast": ONE_AST, "results": l2("pass"), "nodeReferences": ONE_REFS})
+ONE = DST / "valid/pkg-008"
+
+# --- pkg-009: split files --------------------------------------------------------------------------
+S_P1 = "保管する雲の種類は、別表第一に掲げる。\n"
+S_P2 = "２　この法律の施行の期日は、附則で定める。\n"
+S_SUPP = "この法律は、公布の日から施行する。ただし、第一条第二項の規定は、別に定める日から施行する。\n"
+S_TABLE = "| 雲 | 根拠 |\n| --- | --- |\n| 積雲 | 第一条第一項 |\n"
+SUPP = LID + "/supplement/original"
+APPX = LID + "/appendix/table-1"
+SPLIT_AST = ast(
+    [article("1", "第一条", [lambda a: para(a, "1", S_P1), lambda a: para(a, "2", S_P2, display="２")])],
+    after=[node("SupplementaryProvision", SUPP, None, "附　則", [para(SUPP, "1", S_SUPP)]),
+           node("AppendedMaterial", APPX, None, "別表第一", [text(S_TABLE)])])
+positive("分割したファイルの間の参照（本則から附則・附属資料、附則から本則、附属資料の本文から本則）",
+         ["REF-04", "REF-05", "REF-07", "AST-01"],
+         [("main.md", "main", "# 第一条\n<!-- loj:paragraph number=1 -->\n"
+           "保管する雲の種類は、[別表第一](lojref:appendix/table-1)に掲げる。\n<!-- loj:end-paragraph -->\n"
+           "<!-- loj:paragraph number=2 -->\n２　この法律の施行の期日は、[附則](lojref:supplement/original)で定める。\n"
+           "<!-- loj:end-paragraph -->\n"),
+          ("supp.md", "supplement/original", "# 附　則\n<!-- loj:paragraph number=1 -->\n"
+           "この法律は、公布の日から施行する。ただし、[第一条第二項](lojref:main/article/1/paragraph/2)の規定は、"
+           "別に定める日から施行する。\n<!-- loj:end-paragraph -->\n"),
+          ("table.md", "appendix/table-1", "# 別表第一\n| 雲 | 根拠 |\n| --- | --- |\n"
+           "| 積雲 | [第一条第一項](lojref:main/article/1/paragraph/1) |\n")],
+         {"ast": SPLIT_AST, "results": l2("pass"), "nodeReferences": [
+             ref(MAIN + "/article/1/paragraph/1", S_P1, "別表第一", "appendix/table-1"),
+             ref(MAIN + "/article/1/paragraph/2", S_P2, "附則", "supplement/original"),
+             ref(SUPP + "/paragraph/1", S_SUPP, "第一条第二項", "main/article/1/paragraph/2"),
+             ref(APPX, S_TABLE, "第一条第一項", "main/article/1/paragraph/1")]},
+         man_extra={"supplements": [{"key": "original", "title": "制定附則"}],
+                    "appendices": [{"key": "table-1", "title": "別表第一"}]})
+SPLIT = DST / "valid/pkg-009"
+
+# --- pkg-010: no marks -----------------------------------------------------------------------------
+N_P1 = ("雲の記録は、[架空の資料](https://example.com/clouds)及び[架空の記録](loj:loj/20990101-act-1/abcdefgh)による。"
+        "[雲の図](figures/cloud.md)と[第一条](#article-1)を参照する。\n")
+positive("印のない版（通常のリンク、固定参照の表記、相対パス、フラグメントのリンクだけ）", ["REF-01", "REF-07"],
+         [("main.md", "main", "# 第一条\n<!-- loj:paragraph number=1 -->\n" + N_P1 + "<!-- loj:end-paragraph -->\n")],
+         {"ast": ast([article("1", "第一条", [lambda a: para(a, "1", N_P1)])]), "results": l2("notApplicable")})
+
+# --- negatives: the target ----------------------------------------------------------------------------
+negative("存在しない条を指す印", ["REF-04"], ONE, [edit("lojref:main/article/7)", "lojref:main/article/999)")],
+         fail("REF-04", refs=[dict(R_ART7, target="main/article/999", result="error")]))
+negative("範囲の削除条に含まれる一つの条のIDを指す印", ["REF-04"], ONE,
+         [edit("lojref:main/article/3:5)", "lojref:main/article/4)")],
+         fail("REF-04", refs=[dict(R_RANGE_DELETED, target="main/article/4", result="error")]))
+negative("終点が存在しない範囲", ["REF-04", "REF-06"], ONE,
+         [edit("lojref:main/article/2..main/article/6)", "lojref:main/article/2..main/article/99)")],
+         fail("REF-04", refs=[dict(R_RANGE, target="main/article/2..main/article/99", result="error")]))
+negative("始点が終点より後の範囲", ["REF-06"], ONE,
+         [edit("lojref:main/article/2..main/article/6)", "lojref:main/article/6..main/article/2)")],
+         fail("REF-06", refs=[dict(R_RANGE, target="main/article/6..main/article/2", result="error")]))
+negative("始点と終点が同じ範囲", ["REF-06"], ONE,
+         [edit("lojref:main/article/2..main/article/6)", "lojref:main/article/6..main/article/6)")],
+         fail("REF-06", refs=[dict(R_RANGE, target="main/article/6..main/article/6", result="error")]))
+negative("親が異なる項の範囲", ["REF-06"], ONE,
+         [edit("lojref:main/article/2..main/article/6)", "lojref:main/article/2/paragraph/2..main/article/7/paragraph/1)")],
+         fail("REF-06", refs=[dict(R_RANGE, target="main/article/2/paragraph/2..main/article/7/paragraph/1", result="error")]))
+negative("kindが異なる範囲（本則から附則まで）", ["REF-06"], SPLIT,
+         [edit("lojref:supplement/original)", "lojref:main..supplement/original)")],
+         fail("REF-06", refs=[ref(MAIN + "/article/1/paragraph/2", S_P2, "附則", "main..supplement/original", "error")]))
+CELL_TEXT = "前項の表の一号倉庫は、白雲を保管する。\n"
+negative("表のセルを指す印", ["REF-05"], ROOT / "conformance/v1alpha2/valid/pkg-110",
+         [edit("loj/v1alpha2", VERSION, "law.yaml"),
+          edit("前項の表は、保管の場所を定める。", "前項の表の[一号倉庫](lojref:main/article/1/paragraph/1/table/1/row/k3v9/cell/2)は、白雲を保管する。")],
+         fail("REF-05"))
+negative("改正内容の中の印", ["REF-03"], ROOT / "conformance/v1alpha2/valid/pkg-192",
+         [edit("loj/v1alpha2", VERSION, "law.yaml"),
+          edit("高い空の雲を観る。", "高い空の[雲](lojref:main/paragraph/1)を観る。")],
+         fail("REF-03"))
+
+# --- negatives: the syntax ------------------------------------------------------------------------------
+negative("文法に合わないリンク先（空の区間）", ["REF-02"], ONE, [edit("lojref:main/article/7)", "lojref:main//article/7)")],
+         fail("REF-02"))
+negative("law.idを含む完全な形のリンク先", ["REF-02"], ONE,
+         [edit("lojref:main/article/7)", "lojref:20990101-act-1/main/article/7)")], fail("REF-02"))
+negative("参照リンクの印", ["REF-02"], ONE,
+         [edit("[第七条](lojref:main/article/7)による。\n", "[第七条][art7]による。\n\n[art7]: lojref:main/article/7\n")],
+         fail("REF-02"))
+negative("自動リンクの印", ["REF-02"], ONE,
+         [edit("[第七条](lojref:main/article/7)", "第七条（<lojref:main/article/7>）")], fail("REF-02"))
+negative("titleを持つ印", ["REF-02"], ONE,
+         [edit("[第七条](lojref:main/article/7)", "[第七条](lojref:main/article/7 \"第七条\")")], fail("REF-02"))
+negative("表示語句が空の印", ["REF-02"], ONE,
+         [edit("[第七条](lojref:main/article/7)", "第七条[](lojref:main/article/7)")], fail("REF-02"))
+
+# --- negatives: L1 does not pass ---------------------------------------------------------------------
+UNCLOSED = edit("削除されている。\n<!-- loj:end-paragraph -->\n", "削除されている。\n")
+negative("L1が不合格で、印に構文の違反がない（L2は未完了）", ["REF-07", "DIR-02"], ONE, [UNCLOSED],
+         fail("DIR-02", ("REF-07", "undetermined"), result="incomplete"))
+negative("L1が不合格で、印に構文の違反がある（L2は不合格）", ["REF-02", "REF-07", "DIR-02"], ONE,
+         [edit("lojref:main/article/7)", "lojref:main//article/7)"), UNCLOSED], fail("DIR-02", "REF-02", ("REF-07", "undetermined")))
+
+
+def index():
+    data = json.loads((DST / "manifest.json").read_text(encoding="utf-8"))
+    kept = [case for case in data["cases"] if int(case["id"].split("-")[1]) < FIRST]
+    data["cases"] = kept + CASES
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def main():
+    for folder in FOLDERS:
+        if folder.exists():
+            shutil.rmtree(folder)
+    for path in (DST / "expected").glob("pkg-*.json"):
+        if int(path.stem.split("-")[1]) >= FIRST:
+            path.unlink()
+    for path, data in FILES.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    (DST / "manifest.json").write_bytes(index().encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()

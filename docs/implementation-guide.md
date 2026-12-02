@@ -16,7 +16,7 @@
 | 検査 | 入力 | 結果の単位 |
 |---|---|---|
 | L0・L1 | 一つの版パッケージ（`law.yaml`とMarkdown） | 版ごと |
-| L2 | 同上 | 予約。合格を宣言できない |
+| L2 | 同上 | 版ごと。`loj/v1alpha3`と`common/v1alpha2`の組で正式（REF-02〜REF-07）。印ごとの結果を`nodeReferences`で報告する。`loj/v1alpha2`の組では予約 |
 | L3 | 一つのRecordの正本の記録版（`history.yaml`、`versions/`、`glyphs.yaml`） | 区分ごと（`historyStructure`、`evidence`。`sourceMatch`は予約） |
 | L4 | 登録台帳と、照合する複数のRecordの履歴マニフェスト | 区分ごと（`relationResolution`、`relationConsistency`、`timeConsistency`。`clauseReference`は予約） |
 | 登録台帳の検査 | 登録台帳のリポジトリ | 適合レベルとは別（REG-01） |
@@ -55,7 +55,8 @@
 - 失敗するケースは、期待する`error`の診断（`rule`と`schemaVersion`の組）をすべて含むことを確かめる。ほかの診断が加わってもよい。部分的なASTは比べない。期待結果の診断に`location`があれば、同じ規則の診断の`location`の`path`・`start`・`end`も一致させる。位置はUTF-8のバイトで数え、行は行末の改行（CRLFは2バイト）まで含む（SRC-01）。重複の「後」は`documents`の順で決め、ファイルの名前の順にはよらない。Manifestの意味の違反には位置を定めないので、期待結果に位置はない。このリポジトリの検査は、期待結果の位置が行の境界にあることだけを確かめ、規則が指すべき行かは確かめていない。位置は規範の本文（SRC-01）に従って報告し、期待結果と食い違ったときは、[CONTRIBUTING](../CONTRIBUTING.md#検査器と期待結果が食い違ったとき)の手続きによる。検査器の出力に合わせて期待結果を直さない。
 - 索引の`derivedFrom`は、写しで作った入力の元と変更の記録である。資料の検査のためのもので、検査器は読まなくてよい。入力はチェックインしたファイルをそのまま読む（CONF-01）。
 - 索引の`rejectedBy: schema`は、入力がschemaに合わない負例の印である。資料の検査のためのもので、ケースを満たすかの判定には使わない。schemaの違反でも、期待結果の規則の診断を報告する必要がある（CONF-01）。
-- 結果は検査（L3・L4は区分）ごとに集計する（CONF-02）。予約の区分、L2、参考のケースを、正式な結果に混ぜない。
+- 版パッケージのL2の正例（`loj/v1alpha3`）では、意味ASTに加えて、期待結果に挙げた`nodeReferences`の`from`・`target`・`result`を比べる。`from`の`offset`と`length`は、印を除いたノード自身の本文の中のコードポイントで数える（REF-07）。L1が不合格の入力のL2のケース（pkg-026・027）は、L1の規則の診断も挙げた負例であり、L2の結果（未完了・不合格）を比べる（CONF-01）。`loj/v1alpha3`の索引と期待結果は、`common/v1alpha2`のschemaで読む。
+- 結果は検査（L3・L4は区分）ごとに集計する（CONF-02）。予約の区分と参考のケース（`loj/v1alpha2`のL2のpkg-026等）を、正式な結果に混ぜない。
 - どの要件にケースがないかは[要件との対応表](coverage.md)にある。
 
 ## v1alpha1から流用できる部分
