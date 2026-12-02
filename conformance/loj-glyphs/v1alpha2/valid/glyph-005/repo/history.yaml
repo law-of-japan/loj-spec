@@ -13,13 +13,13 @@ revisions:
       value: "2099-01-01"
       raw: 二千九十九年一月一日
       precision: day
-      evidence: [{source: notice, locator: 布告文1頁 施行日}]
+      evidence: [{source: notice, locator: 勅令文1頁 施行日}]
       verification: {state: confirmed}
     applicability: {state: unsurveyed}
     text:
       status: complete
       sources:
-        - {source: notice, locator: 布告文1頁 別冊の指定}
+        - {source: notice, locator: 勅令文1頁 別冊の指定}
         - {source: collection, locator: 21頁 別冊第一條}
       glyphCheck: unverified
       correctionsSurveyed: {state: unsurveyed, reason: 正誤を調査していない}

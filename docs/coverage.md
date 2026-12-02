@@ -53,7 +53,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | [conformance/v1alpha3](../conformance/v1alpha3/manifest.json) | pkg-001〜007 | 草案。通常の号と並ぶ順位表示・第十一を含む表示の原文と番号の一致・不一致、順位の字種・枝番号・空の成分・項と細分の表示。他の要件のケースは公開前にv1alpha2から移す |
 | [conformance/loj-history/v1alpha1](../conformance/loj-history/v1alpha1/manifest.json) | hist-001〜068 | 祝日法の制定時と最初の改正後の版、履歴だけの法令リポジトリ三つ、その違反、共通の型と時点値の違反。行のkey（hist-031〜033）、効力の終了の根拠と時点（hist-034〜036、hist-052・053）、字体注記のファイルの選び方（hist-047・054・055）、条件の外で禁止するフィールド（hist-056〜061）、段階施行の二つの版（hist-062）、行のkeyの比べない版・表・枝（hist-063〜066）、原典資料の間の文言の食い違い（hist-067・068） |
 | [conformance/loj-glyphs/v1alpha1](../conformance/loj-glyphs/v1alpha1/manifest.json) | glyph-001〜034 | 祝日法の字体注記と、その違反。L1が不合格の版の字体注記（未完了）。改正法（昭和四十一年法律第八十六号）の版の改正内容の中のセルを指す見え消しの注記（glyph-012）。ほかの原典資料で読めた判読困難の字（glyph-013〜020）。二行割りの行の区切りの字間の注記と、注記の範囲とその違反（glyph-021〜027）。異体字セレクタとivd、字体の違い、官報正誤の複製で読めない字（glyph-028〜034） |
-| [conformance/loj-glyphs/v1alpha2](../conformance/loj-glyphs/v1alpha2/manifest.json) | glyph-001〜005 | 布告の配布本と指定別冊を照合した記録、法令集のみから翻刻した記録、一部だけを配布本と照合した記録（glyph-003〜005）。資料の同定と照合範囲は原典照合で確かめる。K0単独出典の候補を注記し、K0・J3併存の候補を選択した例と、K0単独の互換漢字を選んだ違反。Unicode 15.1で正規分解のある互換漢字にはIRG出典があり、出典が一つもない実在字のケースは作れない。他の要件のケースは公開前にv1alpha1から移す |
+| [conformance/loj-glyphs/v1alpha2](../conformance/loj-glyphs/v1alpha2/manifest.json) | glyph-001〜005 | 頒布された勅令の配布本と指定別冊を照合した記録、法令集のみから翻刻した記録、一部だけを配布本と照合した記録（glyph-003〜005）。資料の同定と照合範囲は原典照合で確かめる。K0単独出典の候補を注記し、K0・J3併存の候補を選択した例と、K0単独の互換漢字を選んだ違反。Unicode 15.1で正規分解のある互換漢字にはIRG出典があり、出典が一つもない実在字のケースは作れない。他の要件のケースは公開前にv1alpha1から移す |
 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json) | reg-001〜016 | 六つのRecordの登録台帳、統合したRecordを残した登録台帳と、その違反。IDの再利用（reg-011）、統合先の解決（reg-012・013）、共通の型の違反（reg-014〜016） |
 | [conformance/loj-registry/v1alpha2](../conformance/loj-registry/v1alpha2/manifest.json) | reg-001〜007 | 草案。名称（REG-06）を持つRecordと持たないRecordの登録台帳と、名称の重複・idの重複・定めのない種別・根拠のない未確認の名称・撤回とした名称、名称の一覧のないRecord（REG-02）。v1alpha1から変えていない要件のケースは、公開の前に写す |
 | [conformance/loj-rebuild/v1alpha1](../conformance/loj-rebuild/v1alpha1/manifest.json) | rebuild-001〜007 | 祝日法の再構築報告と、その違反（構造の差の件数はrebuild-005）。共通の型の違反（rebuild-006・007） |
@@ -346,7 +346,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | GLYPH-04 | ASTを変える変更で、注記が指す字を確かめ直し、同じcommitで更新する | 入力者 | レビュー（解決できない・一致しない注記はL3根拠で機械検査。偶然同じ字の別の位置への対応は原典照合） |
 | GLYPH-02 | 〓の注記、本文だけで状態を表さないこと | データ | 機械検査（L3根拠） |
 | GLYPH-02 | 注記すべき字に当たるか | 入力者 | 原典照合 |
-| GLYPH-07（v1alpha2） | 頒布による公布の原典と底本 | 入力者 | 配布本・底本の同定、照合した範囲、正誤を実際に調査したかは資料と突き合わせて判定する。このため誤った申告をL3（根拠）不合格とする負例は置かない。glyph-003〜005は同じ本文について根拠資料だけを変えた記録例で、いずれもL3（根拠）の期待結果は合格である。機械検査の合格から照合範囲の正しさは推論できない。 |
+| GLYPH-07（v1alpha2） | 頒布による公布の原典と底本 | 入力者 | 配布本・底本の同定と照合した範囲は、資料と突き合わせて判定する（原典照合）。`glyphCheck: verified`で`kind: promulgation`のSourceを一つも指さない記録は機械で判定できる違反だが、本版ではL3（根拠）の規則にしておらず、負例を置かない（[DDR-021](design-decisions/021-glyph-notes.md#布告の頒布で公布された法令v1alpha2)）。glyph-003〜005は同じ本文について根拠資料だけを変えた記録例で、いずれもL3（根拠）の期待結果は合格である。機械検査の合格から照合範囲の正しさは推論できない。 |
 | GLYPH-06（v1alpha2） | K0単独出典の候補からの選択 | 入力者・データ | 紙面との対応は原典照合。K0単独出典かはL3根拠（glyph-001・002）。このリポジトリのCIは入力と期待結果の形を検査し、Unihanを引いた成否の判定は検査器で行う |
 | GLYPH-03、GLYPH-06〜GLYPH-09 | 全体 | 入力者 | 原典照合 |
 | GLYPH-10 | `verified`のSourceの条件 | データ | 機械検査（L3根拠） |

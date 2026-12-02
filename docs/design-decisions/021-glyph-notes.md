@@ -99,10 +99,14 @@
 
 | 確認できた資料 | 制定時のRevisionの記録 |
 |---|---|
-| 頒布された布告文と別冊『刑法』 | 布告文と別冊それぞれの所蔵・資料IDを示すSource（`promulgation`、字形を保持する画像なら `glyphPreservation: preserved`）を作る。`text.sources`で布告文の頁と別冊の各条の頁をそれぞれ指す。収録本文の全範囲を照合し、未決の字を注記したら `verified` とする。 |
-| 『法令全書』のみ | `kind: other` のSourceに『法令全書』明治十三年・国立国会図書館・資料ID 787960と画像の所在を記す。例えば `text.sources` の同じSourceを指すEvidenceに、`locator: 第三十六號 布告文（80コマ）` と `locator: 第四百三十條（111コマ左頁）` を記す。配布本との照合は `unverified`、正誤が未調査なら `unsurveyed` とその理由を記す。 |
+| 頒布された布告文と別冊『刑法』 | 布告文と別冊それぞれの所蔵・資料IDを示すSource（`promulgation`、字形を保持する画像なら `glyphPreservation: preserved`）を作る。`text.sources`で布告文の頁と別冊の各条の頁をそれぞれ指す。収録本文の全範囲を照合し、未決の字を注記したら `text.glyphCheck: verified` とする。 |
+| 『法令全書』のみ | `kind: other` のSourceに『法令全書』明治十三年・国立国会図書館・資料ID 787960と画像の所在を記す。例えば `text.sources` の同じSourceを指すEvidenceに、`locator: 第三十六號 布告文（80コマ）` と `locator: 第四百三十條（111コマ左頁）` を記す。配布本と照合していないので `text.glyphCheck: unverified` とする。読めない字・決められない字の注記は『法令全書』の字について行う。 |
 
 [日本法令索引「刑法改定」](https://dajokan.ndl.go.jp/simple/detail?lawId=00017590)が本文情報として指すのは[『法令全書』の80コマ](https://dl.ndl.go.jp/pid/787960/1/80)である。一部だけを照合した場合も照合状態は版単位であり、個々の範囲は各Evidenceが指す資料と箇所を人が読んで確かめる。
+
+- 制約: `text.glyphCheck: verified` で `text.sources` が `kind: promulgation` のSourceを一つも指さない記録は、配布本と照合していない範囲が残るのでGLYPH-07に反する。この形は機械で判定できるが、本版ではL3（根拠）の規則にしていない。GLYPH-10の機械検査は`glyphPreservation`だけを見るため、底本のSourceが`preserved`ならこの記録も合格する。
+- 制約: HIST-08の`text.correctionsSurveyed`は官報正誤の調査を表すフィールドである。布告等の頒布による公布の正誤（正誤の布告、法令集の正誤表等）を何とし、どこに記録するかは定めていない。GLYPH-07は、正誤の調査状況をHIST-08の定めによるとし、新たな義務を加えない。
+- 再検討: 上の形をL3（根拠）の規則にするとき（負例を加える）。頒布による公布の正誤の記録が必要になったとき。
 
 ## 経緯
 
