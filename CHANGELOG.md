@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## L2の参照の構文・解決・対象の版をDDR-035に記録（2026-12-03）
+
+[DDR-035](docs/design-decisions/035-l2-references.md)に、L2の参照の設計判断を記した。規範、schema、EBNF、適合ケースはまだ変えていない。反映は[#216](https://github.com/law-of-japan/loj-spec/issues/216)で行う。
+
+- 解決するのは、記録者が印を付けた参照だけとする。印は任意とし、L2の合格は網羅性を示さない。
+- 印は、スキーム`lojref:`のインラインのMarkdownリンクで書く。リンク先は、`law.id`を除いたノードIDとする。範囲は`..`で両端を書く。
+- 印はASTの`text`から除き、リンクのテキストだけを残す。解決の結果はASTの外の新しい配列で報告する。
+- 草案の`loj/v1alpha3`にL2を加え、`common/v1alpha2`を設ける。草案の組3・5・6の共通の型を`common/v1alpha2`に替える。
+- [DDR-016](docs/design-decisions/016-l3-l4.md)と[DDR-019](docs/design-decisions/019-fixed-references.md)に、再検討の条件への回答を追記した。[L2の論点の整理](docs/l2-design-questions.md)からDDR-035へリンクした。
+
 ## Claudeによるレビューの観点をこのリポジトリに合わせる（2026-12-02）
 
 `.github/workflows/claude-code-review.yaml`のプロンプトを、汎用のコードレビューから、この仕様のリポジトリの規則に沿ったレビューに改めた。規範と適合ケースは変えていない。

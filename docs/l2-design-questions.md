@@ -1,6 +1,6 @@
 # L2の参照を設計するときに決めること
 
-L2の入力は一つの版パッケージである。L0・L1は本文のリンクを保持し、L2の構文は固定参照の文字列表記と区別する。L2の正式な合格と、L4での他法令の条項参照の解決は予約されている。以下は設計判断を記録する前の論点である。[REF-01](../spec/v1alpha3/08-references.md)、[VAL-01〜03](../spec/common/v1alpha1/03-validation.md)、[XREF-04](../spec/common/v1alpha1/10-cross-record.md)
+L2の入力は一つの版パッケージである。L0・L1は本文のリンクを保持し、L2の構文は固定参照の文字列表記と区別する。L2の正式な合格と、L4での他法令の条項参照の解決は予約されている。以下は設計判断を記録する前の論点である。採用した案と見送った案は、[DDR-035](design-decisions/035-l2-references.md)に記録した。[REF-01](../spec/v1alpha3/08-references.md)、[VAL-01〜03](../spec/common/v1alpha1/03-validation.md)、[XREF-04](../spec/common/v1alpha1/10-cross-record.md)
 
 ## 実例から見た対象と記録の手間
 
