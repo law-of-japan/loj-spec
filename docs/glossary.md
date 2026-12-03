@@ -67,7 +67,7 @@
 | 本則 | MainProvision | 法令の本則のscope。条の形式か項の形式のどちらか | [AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形)、[ID-01](../spec/v1alpha2/07-identifiers.md#id-01-idの導出) |
 | 附則 | SupplementaryProvision、`supplements` | `key`で区別する附則のscope。条の形式か直接の項の形式のどちらか。改正法の附則は収録しない | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | key | `key` | 附則・附属資料を区別する名前（小文字の英数字とハイフン）。位置による自動採番を禁止する。制定時の附則の推奨は`original` | [MAN-01](../spec/v1alpha2/02-manifest.md#man-01-lawyamlの形) |
-| 附属資料 | AppendedMaterial、`appendices` | 別表等。v1alpha2では不透明な本文として保持する。[v1alpha3の草案](../spec/v1alpha3/09-structures.md)では表の構造を記録することもできる | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
+| 附属資料 | AppendedMaterial、`appendices` | 別表等。v1alpha2では不透明な本文として保持する。[v1alpha3](../spec/v1alpha3/09-structures.md)では表の構造を記録することもできる | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | 分類 | Part、Chapter、Section、Subsection、Division | 編・章・節・款・目。rank（1〜5）で入れ子を決める | [HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[HEAD-02](../spec/v1alpha2/04-headings.md#head-02-分類と所属) |
 | rank | — | 分類の深さ。Part=1〜Division=5、Article=6。見出しの`#`の数（Hレベル）ではなくrankで所属を決める | [HEAD-02](../spec/v1alpha2/04-headings.md#head-02-分類と所属) |
 | 条 | Article | `第N条`・`第N條`の見出しで始まる単位。`status`は`active`か`deleted` | [HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形) |
@@ -146,7 +146,7 @@
 
 | 用語 | 表記 | 意味 | 定義 |
 |---|---|---|---|
-| 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、草案のv1alpha2では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
+| 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、v1alpha2では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | 官報、御署名原本 | — | 官報への掲載で公布された法令では官報が公布された本文。御署名原本は官報を入手できないときに本文を起こせる資料で、字体の照合には使えない | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | Source | `sources`、`kind` | 出典の資料。種類は`promulgation`、`officialCorrection`、`index`、`egov`、`other`。`fixed`で内容を固定できる | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source) |
 | Evidence | `evidence`、`locator` | 主張の出典。Sourceの`id`と、資料の中の箇所の原文表記の組 | [TYPE-03](../spec/common/v1alpha1/05-types.md#type-03-evidence) |
