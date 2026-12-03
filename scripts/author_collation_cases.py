@@ -43,10 +43,15 @@ def inputs(folder, mode, text, reading):
         cache = ROOT / folder / "artifacts"
         cache.mkdir(exist_ok=True, parents=True)
         (cache / (digest(PAGE)[7:] + ".bin")).write_bytes(b"wrong" if mode == "digest" else PAGE)
-    if mode in ("partial", "supplement"):
+    if mode in ("partial", "supplement", "variance"):
         sources.append(source("second", OTHER))
     note_source = dict(source="primary", locator="一頁")
     content = dict(status="complete", sources=[note_source], glyphCheck="unverified")
+    if mode == "variance":
+        content["variances"] = [dict(scope=dict(text="第一条第一項", nodes=[PARA]),
+            readings=[dict(source="primary", locator="一頁", raw="施行"),
+                      dict(source="second", locator="一頁", raw="公布")],
+            verification=dict(state="disputed", reason="正誤を確認できない"))]
     if mode in ("illegible", "supplement"):
         content["glyphNotes"] = "versions/" + S + "/glyphs.yaml"
         note = dict(id="g1", node=PARA, offset=0, recorded=text, kind="illegible", verification=CONFIRMED,
@@ -68,7 +73,9 @@ def inputs(folder, mode, text, reading):
         item = dict(nodes=[node], evidence=[ev], verification=CONFIRMED)
         if node == PARA and mode == "partial":
             item["evidence"] = [evidence("second", OTHER)]
-        if mode != "human":
+        if node == PARA and mode == "unverified":
+            item["verification"] = dict(state="unverified", reason="照合前")
+        elif mode != "human":
             item["transcription"] = dict(display=display, text=own)
         entries.append(item)
     write(path + "/collation.yaml", dict(schemaVersion=SUITE, entries=entries))
@@ -91,6 +98,8 @@ def cases():
         ("variationSelector", "翻字だけに異体字セレクタ", "葛", "葛" + chr(0xE0100), "mismatch", None),
         ("unmarked", "注記のない判読不能の字", "〓", "〓", "undetermined", "unsupportedGlyph"),
         ("replacement", "補った出典がない字", "神", "〓", "mismatch", None),
+        ("variance", "未解決の文言の食い違い", "施行", "施行", "undetermined", "variance"),
+        ("unverified", "翻字がなく確認前", "神", "神", "undetermined", "unverified"),
     ]
     index = []
     for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):

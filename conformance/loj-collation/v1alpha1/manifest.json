@@ -285,6 +285,44 @@
       },
       "expected": "conformance/loj-collation/v1alpha1/expected/coll-015.json",
       "success": false
+    },
+    {
+      "id": "coll-016",
+      "title": "未解決の文言の食い違い",
+      "requirements": [
+        "SRCM-01",
+        "COLL-01",
+        "TYPE-02",
+        "TYPE-03"
+      ],
+      "check": "L3",
+      "category": "sourceMatch",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-collation/v1alpha1/valid/coll-016/repo"
+      },
+      "expected": "conformance/loj-collation/v1alpha1/expected/coll-016.json",
+      "success": true
+    },
+    {
+      "id": "coll-017",
+      "title": "翻字がなく確認前",
+      "requirements": [
+        "SRCM-01",
+        "COLL-01",
+        "TYPE-02",
+        "TYPE-03"
+      ],
+      "check": "L3",
+      "category": "sourceMatch",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-collation/v1alpha1/valid/coll-017/repo"
+      },
+      "expected": "conformance/loj-collation/v1alpha1/expected/coll-017.json",
+      "success": true
     }
   ]
 }
