@@ -277,7 +277,7 @@ def check_tree(ast, man, v2=False):
         require(not texts or kind in text_kinds, "Text in structural parent")
         require(all(not ("text" in x and "text" in y) for x, y in zip(content, content[1:])), "Adjacent text")
         implicit = kind == "Amendment" and node.get("instruction") == "implicit"
-        if kind in text_kinds and not (kind == "AmendmentContent" and children) and not implicit:
+        if kind in text_kinds and not (kind in ("AmendmentContent", "AppendedMaterial") and children) and not implicit:
             require(bool("".join(texts).strip()), "Empty body")
         if kind in ("List", "Cell", "Preamble", "EnactStatement", "Toc"):
             require(not children and len(texts) == 1, "Text-only container")
@@ -298,6 +298,9 @@ def check_tree(ast, man, v2=False):
             # LIST-02: an item or subitem never shares its parent with a list (outside an amendment content).
             require(kind == "AmendmentContent" or not lists or
                     all(c["kind"] not in ("Item", "Subitem") for c in children), "Items/subitems mixed with lists: " + ident)
+        if kind == "Table":
+            headers = ["role" in c for c in children]
+            require(headers == sorted(headers, reverse=True), "Non-leading header row: " + ident)
         if kind in ("Table", "Row"):
             require(bool(children) and all(c["kind"] == ("Row" if kind == "Table" else "Cell") for c in children),
                     "Table rows/cells")
@@ -344,7 +347,12 @@ def check_tree(ast, man, v2=False):
             kinds = {subitem_display_kind(c["display"]) or "decimal" for c in children if c["kind"] == "Subitem"}
             require(len(kinds) <= 1, "Sibling subitem displays mix character kinds (DISP-01): " + ident)
         elif kind == "AppendedMaterial":
-            require(not children, "Opaque appendix children")
+            if man["schemaVersion"] == "loj/v1alpha3":
+                require(all(k == "Table" for k in child_kinds), "Appendix children")
+                require([c["number"] for c in children] == [str(i) for i in range(1, len(children) + 1)],
+                        "Appendix table order")
+            else:
+                require(not children, "Opaque appendix children")
         if kind == "MainProvision":
             require(node["display"] == "", "Main display")
         if v2 and kind == "Article" and ":" in node["number"]:
@@ -414,6 +422,8 @@ def marker_attrs(kind, node):
         attrs["instruction"] = "implicit"
     if kind == "Row":
         attrs["key"] = node["key"]
+        if "role" in node:
+            attrs["role"] = node["role"]
     for span in ("rowspan", "colspan"):
         if span in node:
             attrs[span] = str(node[span])
@@ -487,7 +497,9 @@ def source_trace(path, man, v2=False, marks=False):
             marker = re.fullmatch(r"<!-- loj:(" + names + r")((?: [^ ]+)*) -->", clean) if i not in protected else None
             close = re.fullmatch(r"<!-- loj:end-(" + names + r") -->", clean) if i not in protected else None
             if appendix and not (first_scope and i == 0):
-                heading = marker = close = None
+                heading = None
+                if man["schemaVersion"] != "loj/v1alpha3":
+                    marker = close = None
             # Directly inside an amendment content, a heading starts an article of the content (AMEND-02).
             in_content = v2 and bool(open_stack) and trace[open_stack[-1]][1][0] == "amendment-content"
             if heading:

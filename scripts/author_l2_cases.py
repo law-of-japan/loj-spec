@@ -1,4 +1,4 @@
-"""Hand-authored L2 reference cases of loj/v1alpha3 (REF-02 to REF-07, DDR-035).
+"""Hand-authored L2 reference and appendix table cases of loj/v1alpha3 (REF-02 to REF-07, DDR-035).
 
 Authoring helper. Not a parser: every expected tree, text and reference result below is written by hand from
 the spec text. The only computation is data assembly: node IDs joined from their parts as written here, the
@@ -88,11 +88,11 @@ def emit(path, data):
     FILES[path] = data.encode("utf-8") if isinstance(data, str) else data
 
 
-def add_case(title, requirements, success, expected, folder, derived=None):
+def add_case(title, requirements, success, expected, folder, derived=None, check="L2"):
     ident = "pkg-%03d" % (FIRST + len(CASES))
     exp_path = "conformance/v1alpha3/expected/" + ident + ".json"
     emit(ROOT / exp_path, json.dumps(expected, ensure_ascii=False, indent=2) + "\n")
-    entry = {"id": ident, "title": title, "requirements": requirements, "check": "L2", "normative": True,
+    entry = {"id": ident, "title": title, "requirements": requirements, "check": check, "normative": True,
              "input": {"kind": "package", "path": (folder / "law.yaml").relative_to(ROOT).as_posix()},
              "expected": exp_path, "success": success}
     if derived:
@@ -123,7 +123,7 @@ def source_files(source):
     return {path.relative_to(source).as_posix(): path.read_bytes() for path in sorted(source.rglob("*")) if path.is_file()}
 
 
-def negative(title, requirements, source, edits, expected):
+def negative(title, requirements, source, edits, expected, check="L2"):
     """A copy of a positive input directory with the edits applied in order (each replaces the first match)."""
     folder = next_folder(False)
     FOLDERS.append(folder)
@@ -135,7 +135,7 @@ def negative(title, requirements, source, edits, expected):
     for name, data in built.items():
         emit(folder / name, data)
     derived = {"path": folder.relative_to(ROOT).as_posix(), "from": source.relative_to(ROOT).as_posix(), "edits": edits}
-    return add_case(title, requirements, False, expected, folder, derived)
+    return add_case(title, requirements, False, expected, folder, derived, check)
 
 
 def edit(old, new, file="main.md"):
@@ -295,6 +295,101 @@ negative("L1が不合格で、印に構文の違反がない（L2は未完了）
          fail("DIR-02", ("REF-07", "undetermined"), result="incomplete"))
 negative("L1が不合格で、印に構文の違反がある（L2は不合格）", ["REF-02", "REF-07", "DIR-02"], ONE,
          [edit("lojref:main/article/7)", "lojref:main//article/7)"), UNCLOSED], fail("DIR-02", "REF-02", ("REF-07", "undetermined")))
+
+
+# DDR-036. Row order and spans in the expected tree are specified independently of the Markdown.
+def appendix_row(table, key, cells, header=False):
+    ident = APPX + "/table/" + table + "/row/" + key
+    return node("Row", ident, key=key, content=[
+        node("Cell", ident + "/cell/" + str(i), str(i), content=[text(body + "\n")], **attrs)
+        for i, (body, attrs) in enumerate(cells, 1)
+    ], **({"role": "header"} if header else {}))
+
+
+TABLES = next_folder(True)
+TABLE_BODY = "別表の積雲の項による。\n"
+TARGET = "appendix/table-1/table/1"
+ROW_TARGET = TARGET + "/row/m4d9"
+TABLE_AST = ast([article("1", "第一条", [lambda a: para(a, "1", TABLE_BODY)])], after=[
+    node("AppendedMaterial", APPX, display="別表第一", content=[
+        node("Table", APPX + "/table/1", "1", content=[
+            appendix_row("1", "7qx2", [("種類", {"rowspan": 2}), ("保管", {"colspan": 2})], header=True),
+            appendix_row("1", "a2b3", [("場所", {}), ("期間", {})], header=True),
+            appendix_row("1", "m4d9", [("積雲", {}), ("倉庫", {}), ("一年", {})])]),
+        text("備考　期間は入庫の日から数える。\n"),
+        node("Table", APPX + "/table/2", "2", content=[
+            appendix_row("2", "7qx2", [("例外", {})], header=True),
+            appendix_row("2", "b3c4", [("雨雲", {})])])])])
+positive("別表の二つの表と備考、先頭二行と一行の見出し、縦横の結合、表と行への参照",
+         ["TABLE-01", "TABLE-02", "TABLE-03", "TABLE-04", "HEAD-03", "AST-01", "ID-01", "REF-05"],
+         [("main.md", "main", "# 第一条\n<!-- loj:paragraph number=1 -->\n"
+           "[別表](lojref:appendix/table-1/table/1)の[積雲](lojref:appendix/table-1/table/1/row/m4d9)の項による。\n"
+           "<!-- loj:end-paragraph -->\n"),
+          ("table.md", "appendix/table-1", """# 別表第一
+<!-- loj:table number=1 -->
+<!-- loj:row key=7qx2 role=header -->
+<!-- loj:cell rowspan=2 -->
+種類
+<!-- loj:end-cell -->
+<!-- loj:cell colspan=2 -->
+保管
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:row key=a2b3 role=header -->
+<!-- loj:cell -->
+場所
+<!-- loj:end-cell -->
+<!-- loj:cell -->
+期間
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:row key=m4d9 -->
+<!-- loj:cell -->
+積雲
+<!-- loj:end-cell -->
+<!-- loj:cell -->
+倉庫
+<!-- loj:end-cell -->
+<!-- loj:cell -->
+一年
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:end-table -->
+備考　期間は入庫の日から数える。
+<!-- loj:table number=2 -->
+<!-- loj:row key=7qx2 role=header -->
+<!-- loj:cell -->
+例外
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:row key=b3c4 -->
+<!-- loj:cell -->
+雨雲
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:end-table -->
+""")], {"ast": TABLE_AST, "results": l2("pass"), "nodeReferences": [
+             ref(MAIN + "/article/1/paragraph/1", TABLE_BODY, "別表", TARGET),
+             ref(MAIN + "/article/1/paragraph/1", TABLE_BODY, "積雲", ROW_TARGET)]},
+         man_extra={"appendices": [{"key": "table-1", "title": "別表第一"}]})
+
+
+def appendix_error(title, rule, change):
+    negative(title, [rule], TABLES, [change], {"diagnostics": [diag(rule)]}, check="L1")
+
+
+appendix_error("通常の行の後に見出しの行", "TABLE-02", edit("7qx2 role=header", "7qx2", "table.md"))
+appendix_error("別表にマーカーとGFMの表を併記", "TABLE-01",
+               edit("備考", "\n| 雲 |\n| --- |\n| 積雲 |\n\n備考", "table.md"))
+appendix_error("別表の表の外に行", "DIR-02",
+               edit("備考", "<!-- loj:row key=c4d5 -->\n<!-- loj:cell -->\n霧\n<!-- loj:end-cell -->\n"
+                    "<!-- loj:end-row -->\n備考", "table.md"))
+appendix_error("別表の斜線で分けた欄を申告", "BASIC-03",
+               edit('"documents":', '"unsupportedFeatures": ["斜線で分けた欄"],\n  "documents":', "law.yaml"))
+negative("別表のセルを指す印", ["REF-05"], TABLES,
+         [edit(ROW_TARGET + ")", ROW_TARGET + "/cell/1)")], fail("REF-05", refs=[
+             ref(MAIN + "/article/1/paragraph/1", TABLE_BODY, "別表", TARGET),
+             ref(MAIN + "/article/1/paragraph/1", TABLE_BODY, "積雲", ROW_TARGET + "/cell/1", "error")]))
 
 
 def index():

@@ -67,7 +67,7 @@
 | 本則 | MainProvision | 法令の本則のscope。条の形式か項の形式のどちらか | [AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形)、[ID-01](../spec/v1alpha2/07-identifiers.md#id-01-idの導出) |
 | 附則 | SupplementaryProvision、`supplements` | `key`で区別する附則のscope。条の形式か直接の項の形式のどちらか。改正法の附則は収録しない | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | key | `key` | 附則・附属資料を区別する名前（小文字の英数字とハイフン）。位置による自動採番を禁止する。制定時の附則の推奨は`original` | [MAN-01](../spec/v1alpha2/02-manifest.md#man-01-lawyamlの形) |
-| 附属資料 | AppendedMaterial、`appendices` | 別表等。内部を型付けせず、不透明な本文として保持する | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
+| 附属資料 | AppendedMaterial、`appendices` | 別表等。v1alpha2では不透明な本文として保持する。[v1alpha3の草案](../spec/v1alpha3/09-structures.md)では表の構造を記録することもできる | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | 分類 | Part、Chapter、Section、Subsection、Division | 編・章・節・款・目。rank（1〜5）で入れ子を決める | [HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[HEAD-02](../spec/v1alpha2/04-headings.md#head-02-分類と所属) |
 | rank | — | 分類の深さ。Part=1〜Division=5、Article=6。見出しの`#`の数（Hレベル）ではなくrankで所属を決める | [HEAD-02](../spec/v1alpha2/04-headings.md#head-02-分類と所属) |
 | 条 | Article | `第N条`・`第N條`の見出しで始まる単位。`status`は`active`か`deleted` | [HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形) |
