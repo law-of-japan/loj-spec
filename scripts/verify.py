@@ -608,7 +608,8 @@ def location_problem(law_path, man, location, rule=None):
 L0_PASS = {"check": "L0", "result": "pass"}
 
 
-SUITES = {"loj-collation/v1alpha1": ("loj-collation/v1alpha1", "coll"),
+SUITES = {"loj-glyphs/v1alpha3": ("loj-glyphs/v1alpha3", "glyph"),
+          "loj-collation/v1alpha1": ("loj-collation/v1alpha1", "coll"),
           "loj/v1alpha4": ("v1alpha4", "pkg"), "common/v1alpha3": ("common/v1alpha3", "common"),
           "loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
@@ -617,10 +618,12 @@ SUITES = {"loj-collation/v1alpha1": ("loj-collation/v1alpha1", "coll"),
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild"),
           "loj-rebuild/v1alpha2": ("loj-rebuild/v1alpha2", "rebuild")}
 # The common types each suite is checked with (spec/README.md, the table of versions used together).
-SUITE_COMMON = {"loj-collation/v1alpha1": "common/v1alpha3",
+SUITE_COMMON = {"loj-glyphs/v1alpha3": "common/v1alpha3",
+                "loj-collation/v1alpha1": "common/v1alpha3",
                 "loj/v1alpha4": "common/v1alpha3", "common/v1alpha3": "common/v1alpha3",
                 "loj-rebuild/v1alpha2": "common/v1alpha2", "loj/v1alpha3": "common/v1alpha2"}
-KIND_SCHEMAS = {"loj-history/v1alpha2": "loj-history/v1alpha2/history.schema.json",
+KIND_SCHEMAS = {"loj-glyphs/v1alpha3": "loj-glyphs/v1alpha3/glyphs.schema.json",
+                "loj-history/v1alpha2": "loj-history/v1alpha2/history.schema.json",
                 "loj-collation/v1alpha1": "loj-collation/v1alpha1/collation.schema.json",
                 "loj/v1alpha4": "v1alpha4/manifest.schema.json",
                 "loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",

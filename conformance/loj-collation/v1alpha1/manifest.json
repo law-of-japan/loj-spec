@@ -323,6 +323,25 @@
       },
       "expected": "conformance/loj-collation/v1alpha1/expected/coll-017.json",
       "success": true
+    },
+    {
+      "id": "coll-018",
+      "title": "別資料で補った字の両方の出典に実体を指定",
+      "requirements": [
+        "SRCM-01",
+        "COLL-01",
+        "TYPE-02",
+        "TYPE-03"
+      ],
+      "check": "L3",
+      "category": "sourceMatch",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-collation/v1alpha1/valid/coll-018/repo"
+      },
+      "expected": "conformance/loj-collation/v1alpha1/expected/coll-018.json",
+      "success": true
     }
   ]
 }

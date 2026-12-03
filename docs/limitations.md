@@ -2,7 +2,7 @@
 
 ## 正式な範囲
 
-[組み合わせて使える版](../spec/README.md#組み合わせて使える版)の組1〜7は、すべて公開した版からなる（組1は2026-11-26、組2〜6は2026-12-03に公開。組7はこれらの版の組み合わせ）。組8〜10は再構築報告v1alpha2（草案）を含む。組13は履歴v1alpha2と照合記録v1alpha1を使う。組11〜13は版パッケージv1alpha4と共通の型v1alpha3の草案を使う。版の状態は[版の状態](../spec/README.md#版の状態)による。
+[組み合わせて使える版](../spec/README.md#組み合わせて使える版)の組1〜7は、すべて公開した版からなる（組1は2026-11-26、組2〜6は2026-12-03に公開。組7はこれらの版の組み合わせ）。組8〜10は再構築報告v1alpha2（草案）を含む。組13は履歴v1alpha2、[字体注記v1alpha3](../spec/loj-glyphs/v1alpha3/01-glyphs.md)と照合記録v1alpha1を使う。組11〜13は版パッケージv1alpha4と共通の型v1alpha3の草案を使う。版の状態は[版の状態](../spec/README.md#版の状態)による。
 
 | 組 | 版パッケージと共通の型 | 字体注記 | 登録台帳 | 再構築報告 |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@
 | 10（草案） | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha2 | v1alpha2 |
 | 11（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha2 | なし |
 | 12（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha2 | v1alpha2 |
-| 13（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha2 | なし |
+| 13（草案） | v1alpha4・common/v1alpha3 | v1alpha3 | v1alpha2 | なし |
 
 履歴はすべて`loj-history/v1alpha1`である。
 

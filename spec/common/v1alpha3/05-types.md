@@ -40,7 +40,7 @@
 |---|---|---|
 | `source` | 必須 | Sourceの`id` |
 | `locator` | 必須 | 資料の中の箇所の原文表記（例: 附則第一項、1コマ） |
-| `artifacts` | 任意 | 実体のdigestの重複のない一覧（一つ以上） |
+| `artifacts` | 任意 | 実体のdigest（`sha256:`と小文字の16進64桁）の重複のない一覧（一つ以上） |
 
 - `source`は、同じファイルのSourceを指さなければならない（MUST）。Sourceを持たない照合記録・字体注記・再構築報告では、同じ記録版の履歴マニフェストのSourceを指す。
 - `artifacts`に挙げた各digestは、その`source`が指すSourceの`artifacts`になければならない（MUST）。取得を伴わずに検査する。ほかのSourceにだけある値は使えない。

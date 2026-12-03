@@ -944,7 +944,7 @@ class NextSuiteAuditTests(unittest.TestCase):
             self.audit(name, index, expected)
 
     def test_every_suite_passes_with_its_files(self):
-        self.assertEqual(set(self.indexes), {"loj-collation/v1alpha1", "loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
+        self.assertEqual(set(self.indexes), {"loj-glyphs/v1alpha3", "loj-collation/v1alpha1", "loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-glyphs/v1alpha2", "loj-registry/v1alpha1", "loj-registry/v1alpha2",
                                              "loj-rebuild/v1alpha1", "loj-rebuild/v1alpha2"})
         for name, index in self.indexes.items():
@@ -1167,7 +1167,8 @@ class CollationFixtureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)), \
                 mock.patch("author_clause_cases.ROOT", Path(tmp)):
             a.cases()
-            for path in (Path(tmp) / a.C).rglob("*"):
+            a.glyph_cases()
+            for path in (Path(tmp) / "conformance").rglob("*"):
                 if path.is_file():
                     self.assertEqual(path.read_bytes(), (v.ROOT / path.relative_to(tmp)).read_bytes(), path)
 

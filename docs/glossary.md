@@ -151,7 +151,7 @@
 | Source | `sources`、`kind` | 出典の資料。種類は`promulgation`、`officialCorrection`、`index`、`egov`、`other`。履歴v1alpha2では外部資料を`artifacts`で固定する | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source) |
 | 資料の実体 | Artifact、`digest` | 資料の全部または一部のバイト列。保存先によらずSHA-256で識別する。出典から同じ資料の実体を指せる | [TYPE-02・03](../spec/common/v1alpha3/05-types.md) |
 | 照合記録 | `collation.yaml` | ノードと資料の箇所を対応付け、人の確認と任意の翻字を記録する版ごとの正本 | [COLL-01](../spec/loj-collation/v1alpha1/01-collation.md) |
-| Evidence | `evidence`、`locator` | 主張の出典。Sourceの`id`と、資料の中の箇所の原文表記の組 | [TYPE-03](../spec/common/v1alpha1/05-types.md#type-03-evidence) |
+| Evidence | `evidence`、`locator` | 主張の出典。Sourceの`id`と、資料の中の箇所の原文表記の組。組13の[字体注記](../spec/loj-glyphs/v1alpha3/01-glyphs.md)では、`artifacts`でそのSourceの実体も指定できる | [TYPE-03](../spec/common/v1alpha1/05-types.md#type-03-evidence) |
 | 確認状態 | Verification、`verification.state` | `unverified`（未確認）、`confirmed`（確認済み）、`disputed`（疑義あり）、`retracted`（撤回） | [TYPE-04](../spec/common/v1alpha1/05-types.md#type-04-verification) |
 | 確認済みの主張 | — | `verification.state: confirmed`の主張。箇所付きのEvidenceを一つ以上持つ。出典の内容が裏付けるかは機械で判定しない | [TYPE-05](../spec/common/v1alpha1/05-types.md#type-05-確認済みの主張の根拠) |
 | 対象範囲 | Scope、`text`、`nodes` | 関係・条件が及ぶ範囲。`text`は改め文等の原文のまま、`nodes`は同じcommitの版のノードIDの補助 | [TYPE-06](../spec/common/v1alpha1/05-types.md#type-06-scope)、[TYPE-07](../spec/common/v1alpha1/05-types.md#type-07-scopeとノードの照合)、[TYPE-08](../spec/common/v1alpha1/05-types.md#type-08-scopeのノードの記録版) |
