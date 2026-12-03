@@ -11,7 +11,7 @@ Record・Revision・記録版を指す参照の形式と、解決の規則を定
 | 固定参照 | 記録版 | 変わらない | 引用・検証の対象になった本文・根拠・判断を固定する |
 | 条項参照 | Record、版、条項または範囲 | 記録訂正や候補の版によって変わり得る | [本文の印](../../v1alpha4/08-references.md)から解決する。Revision参照にノードを足すものではなく、FIXREF-07の制限の対象外 |
 
-データの中では、次の構造化形式で書く。RevisionRefとFixedRefは[共通の型のschema](../../../schemas/common/v1alpha1/types.schema.json)で定義する。時点値の`sameAs`（[TIME-07](06-time.md)）はRevisionRef、Sourceの`fixed`（[TYPE-02](05-types.md)）でLoJの中の資料を指すものはFixedRefである。
+データの中では、次の構造化形式で書く。RevisionRefとFixedRefは[共通の型のschema](../../../schemas/common/v1alpha3/types.schema.json)で定義する。時点値の`sameAs`（[TIME-07](06-time.md)）はRevisionRef、Sourceの`fixed`（[TYPE-02](05-types.md)）でLoJの中の資料を指すものはFixedRefである。
 
 | 型 | フィールド | 要件 |
 |---|---|---|

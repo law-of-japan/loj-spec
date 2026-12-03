@@ -608,7 +608,8 @@ def location_problem(law_path, man, location, rule=None):
 L0_PASS = {"check": "L0", "result": "pass"}
 
 
-SUITES = {"loj/v1alpha4": ("v1alpha4", "pkg"), "common/v1alpha3": ("common/v1alpha3", "common"),
+SUITES = {"loj-collation/v1alpha1": ("loj-collation/v1alpha1", "coll"),
+          "loj/v1alpha4": ("v1alpha4", "pkg"), "common/v1alpha3": ("common/v1alpha3", "common"),
           "loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
           "loj-glyphs/v1alpha2": ("loj-glyphs/v1alpha2", "glyph"),
@@ -616,9 +617,12 @@ SUITES = {"loj/v1alpha4": ("v1alpha4", "pkg"), "common/v1alpha3": ("common/v1alp
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild"),
           "loj-rebuild/v1alpha2": ("loj-rebuild/v1alpha2", "rebuild")}
 # The common types each suite is checked with (spec/README.md, the table of versions used together).
-SUITE_COMMON = {"loj/v1alpha4": "common/v1alpha3", "common/v1alpha3": "common/v1alpha3",
+SUITE_COMMON = {"loj-collation/v1alpha1": "common/v1alpha3",
+                "loj/v1alpha4": "common/v1alpha3", "common/v1alpha3": "common/v1alpha3",
                 "loj-rebuild/v1alpha2": "common/v1alpha2", "loj/v1alpha3": "common/v1alpha2"}
-KIND_SCHEMAS = {"loj/v1alpha4": "v1alpha4/manifest.schema.json",
+KIND_SCHEMAS = {"loj-history/v1alpha2": "loj-history/v1alpha2/history.schema.json",
+                "loj-collation/v1alpha1": "loj-collation/v1alpha1/collation.schema.json",
+                "loj/v1alpha4": "v1alpha4/manifest.schema.json",
                 "loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
                 "loj-glyphs/v1alpha1": "loj-glyphs/v1alpha1/glyphs.schema.json",
                 "loj-glyphs/v1alpha2": "loj-glyphs/v1alpha2/glyphs.schema.json",
@@ -809,6 +813,14 @@ def audit_suite(name, validators, rules):
         validators[common + "/expected.schema.json"].validate(expected)
         require("nodeReferences" not in expected or (l2_formal and case["check"] == "L2"),
                 ident + " nodeReferences outside a formal L2 case")
+        source_case = case.get("category") == "sourceMatch" and common == "common/v1alpha3"
+        require(("sourceMatch" in expected) == source_case, ident + " sourceMatch presence")
+        if source_case:
+            match = expected["sourceMatch"]
+            nodes = match["nodes"]
+            require(len({(n["revision"], n["node"]) for n in nodes}) == len(nodes), ident + " duplicate source node")
+            for count, result in (("matched", "match"), ("confirmed", "confirmed")):
+                require(match[count] == sum(n["result"] == result for n in nodes), ident + " source count")
         clause_case = case.get("category") == "clauseReference" and common == "common/v1alpha3"
         require(("clauseReferences" in expected) == clause_case, ident + " clauseReferences presence")
         failed = any(r["result"] == "fail" for r in expected.get("results", []))

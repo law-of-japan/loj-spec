@@ -944,7 +944,7 @@ class NextSuiteAuditTests(unittest.TestCase):
             self.audit(name, index, expected)
 
     def test_every_suite_passes_with_its_files(self):
-        self.assertEqual(set(self.indexes), {"loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
+        self.assertEqual(set(self.indexes), {"loj-collation/v1alpha1", "loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-glyphs/v1alpha2", "loj-registry/v1alpha1", "loj-registry/v1alpha2",
                                              "loj-rebuild/v1alpha1", "loj-rebuild/v1alpha2"})
         for name, index in self.indexes.items():
@@ -999,6 +999,7 @@ class NextSuiteAuditTests(unittest.TestCase):
         for name in self.indexes:
             case = self.case(name, False)
             expected = v.read_json(v.ROOT / case["expected"])
+            expected["diagnostics"][0].pop("difference", None)  # only allowed on SRCM-01 errors
             expected["diagnostics"][0]["rule"] = "ZZZ-99"
             with self.subTest(suite=name):
                 self.assert_rejected("unknown diagnostic rule", name, expected={case["expected"]: expected})
@@ -1022,6 +1023,7 @@ class NextSuiteAuditTests(unittest.TestCase):
             case = self.case(name, False)
             expected = v.read_json(v.ROOT / case["expected"])
             for diagnostic in expected["diagnostics"]:
+                diagnostic.pop("difference", None)  # keep the mutation schema-valid
                 diagnostic["class"] = "warning"
             with self.subTest(suite=name):
                 self.assert_rejected("needs an error diagnostic", name, expected={case["expected"]: expected})
@@ -1149,6 +1151,25 @@ class L2AuthoringTests(unittest.TestCase):
                         for file in path.rglob("*"):
                             if file.is_file():
                                 self.assertIn(file, self.a.FILES)
+
+
+class CollationFixtureTests(unittest.TestCase):
+    def test_offline_bytes(self):
+        import hashlib
+        import author_collation_cases as a
+
+        root = v.ROOT / a.C
+        mismatches = []
+        for path in root.rglob("*.bin"):
+            if hashlib.sha256(path.read_bytes()).hexdigest() != path.stem:
+                mismatches.append(path.parents[2].name)
+        self.assertEqual(mismatches, ["coll-011"])
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)), \
+                mock.patch("author_clause_cases.ROOT", Path(tmp)):
+            a.cases()
+            for path in (Path(tmp) / a.C).rglob("*"):
+                if path.is_file():
+                    self.assertEqual(path.read_bytes(), (v.ROOT / path.relative_to(tmp)).read_bytes(), path)
 
 
 class ClauseFixtureTests(unittest.TestCase):
