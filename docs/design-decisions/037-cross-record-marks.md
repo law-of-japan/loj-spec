@@ -1,6 +1,6 @@
 # DDR-037 L4の条項参照の印と解決への引き渡し
 
-2026-12-03採用（設計）。[loj-spec#222](https://github.com/law-of-japan/loj-spec/issues/222)の判断である。印の構文の対象は`loj/v1alpha4`、解決は`common/v1alpha3`とする。現行の[XREF-04](../../spec/common/v1alpha2/10-cross-record.md)は予約のままである。`loj/v1alpha3`でのスキームの予約は[#228](https://github.com/law-of-japan/loj-spec/issues/228)、このDDRに加える解決の判断は[#224](https://github.com/law-of-japan/loj-spec/issues/224)、規範・schema・適合ケースへの反映は[#225](https://github.com/law-of-japan/loj-spec/issues/225)で扱う。L2の公開をこれらの反映に依存させない。
+2026-12-03採用（設計）。[loj-spec#222](https://github.com/law-of-japan/loj-spec/issues/222)の判断である。印の構文の対象は`loj/v1alpha4`、解決は`common/v1alpha3`とする。[解決の判断](https://github.com/law-of-japan/loj-spec/issues/224)も本書にまとめる。`common/v1alpha1`・`common/v1alpha2`のXREF-04は予約のままである。`loj/v1alpha3`のスキームの予約も維持する。
 
 ## 電波法の語句を四通りで比べる
 
@@ -72,3 +72,11 @@ destination = "lojxref:", record, [ "/", revision ], [ "#", node, [ "..", node ]
 | 参照元の施行の時点 | 履歴マニフェストから解決時に得る。版を省いたときの候補の判定に使う |
 
 [DDR-035](035-l2-references.md)の留保に対し、条項参照は[FIXREF-01](../../spec/common/v1alpha2/08-references.md)の分類に独立の種類として加える。番号の経路は法文にある位置を示す補助であり、記録訂正をまたぐノードの同一性を主張しない。FIXREF-07が禁じるRevision参照へのノードの付加は引き続き禁じ、条項参照にはその制限を適用しない。特定の記録版の同じノードを再現する用途には固定参照を使う。
+
+## 版を指定しない印の判定
+
+[解決の規則](../../spec/common/v1alpha3/10-cross-record.md)では、Record、版、ノードの順に絞る。旧法全体なら台帳で止める。指定した版の撤回は誤りであり、統合先を明示し、分割先を一つに決めない。
+
+版を省いた場合は参照元の施行時点で判定する。日付だけで一つを選ぶと、基礎状態から分岐した版や適用関係が未調査の版を落とす。そこで施行済みの系列の先端をすべて調べ、答えが分かれれば判定不能とした。これは印の検査だけに使うため、HIST-07が留保する時点照会の答えにはならない。
+
+施行時点で存在した条が後で消えても、原文を忠実に記録したデータを改正漏れのために不合格にしない。期間中の消失と削除条は警告とする。一方、施行時点の完全な本文にないノードは違反である。未取得、欠落、L1の不合格では不存在を立証できないため、それぞれ理由を分けて未完了とする。

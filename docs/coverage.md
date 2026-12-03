@@ -51,6 +51,8 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 |---|---|---|
 | [conformance/v1alpha2](../conformance/v1alpha2/manifest.json) | pkg-001〜233 | v1alpha1の106件を写したもの（pkg-001〜106。pkg-074の入力は2026-11-13に直した）と、「條」「ノ」「附　則」、無番号の項、表、前文・制定文、目次、いろは・括弧付きの十進の細分、括弧書きを含む条の見出しとその違反（pkg-107〜143）、L0の正例と、診断の位置を固定した負例（pkg-144〜150）、表の結合（pkg-151・152）、未対応の構造の申告の有無（pkg-153・154）、項の見出し（pkg-155〜165）、重複・見出しの違反の診断の位置（pkg-166〜173）、空白の字・表の矩形・附属資料の診断の位置（pkg-174〜182）、項の形式の本則（pkg-183〜191）、改正規定（pkg-192〜207）、列記（pkg-208〜216）、改正の指示の文のない改正規定（pkg-217〜225）、範囲の削除条（pkg-226〜230）、二行割りの引いた字句（pkg-231）、目次の中のATX見出しと`sourceUris`（pkg-232・233） |
 | [conformance/v1alpha3](../conformance/v1alpha3/manifest.json) | pkg-001〜284 | 通常の号と並ぶ順位表示・第十一を含む表示の原文と番号の一致・不一致、順位の字種・枝番号・空の成分・項と細分の表示（pkg-001〜007）。L2の参照（規範のケース。`common/v1alpha2`のschemaで検査する）: 一つのファイルの中の条・項・号・削除条・範囲の削除条・範囲と、印でないリンク（pkg-008）、分割したファイルの間と附属資料の本文の中の印（pkg-009）、印のない版の対象なし（pkg-010）、参照先の不存在（範囲の削除条の中の条、範囲の端を含む。pkg-011〜013）、範囲の順序・同じ端・親・kind（pkg-014〜017）、セルを指す印（pkg-018）、改正内容の中の印（pkg-019）、印の構文（pkg-020〜025）、L1が不合格のときの未完了と不合格（pkg-026・027）。別表の見出し・結合・備考・表と行への参照（pkg-028）、途中の見出し、GFMとの混在、表の外の行、斜線の欄の申告、セルへの参照（pkg-029〜033）。予約に当たらないリンクと印（pkg-034）、予約した各形式とほかの違反・申告との併存（pkg-035〜040）、コロンのエスケープ・文字参照、省略形、予約の対象外（pkg-041〜044）。pkg-008以降の負例は正例の写しに索引に記した変更を加えたもの（`derivedFrom`）で、`scripts/author_l2_cases.py`が展開する。pkg-045〜276はv1alpha2のL0・L1の全232件。[移植元の対応表](#版パッケージの移植元の調べ方)を参照。本文と分割した別表・画像・予約・見出し（pkg-277〜281）、範囲の削除条を指すScope（pkg-282〜284） |
+| [conformance/v1alpha4](../conformance/v1alpha4/manifest.json) | pkg-001〜014 | 条項参照の印、L2との併記、意味AST、見出し・改正規定・構文の違反 |
+| [conformance/common/v1alpha3](../conformance/common/v1alpha3/manifest.json) | common-001〜013 | 施行時点の候補、期間中の変化、削除条、本文なし、未取得、分割、撤回、自身への参照 |
 | [conformance/loj-history/v1alpha1](../conformance/loj-history/v1alpha1/manifest.json) | hist-001〜068 | 祝日法の制定時と最初の改正後の版、履歴だけの法令リポジトリ三つ、その違反、共通の型と時点値の違反。行のkey（hist-031〜033）、効力の終了の根拠と時点（hist-034〜036、hist-052・053）、字体注記のファイルの選び方（hist-047・054・055）、条件の外で禁止するフィールド（hist-056〜061）、段階施行の二つの版（hist-062）、行のkeyの比べない版・表・枝（hist-063〜066）、原典資料の間の文言の食い違い（hist-067・068） |
 | [conformance/loj-glyphs/v1alpha1](../conformance/loj-glyphs/v1alpha1/manifest.json) | glyph-001〜034 | 祝日法の字体注記と、その違反。L1が不合格の版の字体注記（未完了）。改正法（昭和四十一年法律第八十六号）の版の改正内容の中のセルを指す見え消しの注記（glyph-012）。ほかの原典資料で読めた判読困難の字（glyph-013〜020）。二行割りの行の区切りの字間の注記と、注記の範囲とその違反（glyph-021〜027）。異体字セレクタとivd、字体の違い、官報正誤の複製で読めない字（glyph-028〜034） |
 | [conformance/loj-glyphs/v1alpha2](../conformance/loj-glyphs/v1alpha2/manifest.json) | glyph-001〜005 | 頒布された勅令の配布本と指定別冊を照合した記録、法令集のみから翻刻した記録、別冊の指定だけを配布本で確かめ、収録した別冊の本文を法令集から翻刻した記録（glyph-003〜005）。資料の同定と照合範囲は原典照合で確かめる。K0単独出典の候補を注記し、K0・J3併存の候補を選択した例と、K0単独の互換漢字を選んだ違反。Unicode 15.1で正規分解のある互換漢字にはIRG出典があり、出典が一つもない実在字のケースは作れない。他の要件のケースは公開前にv1alpha1から移す |
@@ -99,7 +101,7 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 | CONF-01・02、VAL-01、VAL-03、VAL-05、VAL-07、VAL-08 | 適合の主張とケースの契約そのもの。資料の監査とレビューで確かめる |
 | REB-01（v1alpha2の版の組を除く）・REB-02〜08 | 再構築の作業の手順。結果は再構築報告（REBR）と履歴マニフェストのケースで確かめる |
 | SRC-02 | ファイルを書き出す実装の内部の保持であり、固定した入力と期待結果では表せない（実装の試験） |
-| SRCM-01、XREF-04 | 予約の区分 |
+| SRCM-01 | 予約の区分 |
 | GLYPH-03、GLYPH-07、GLYPH-08 | 本文に置く字の選び方は原典と比べないと判定できない（原典照合） |
 | RID-03、REV-02 | リポジトリの名前と可読ラベルは参照の解決に使わない、という制約 |
 | TIME-05 | `reason`に書く理由の中身と、確認した範囲（SHOULD）は、レビューで確かめる。`reason`があることはTIME-01の必須のフィールドとして検査する（2026-11-12、[law-of-japan/loj-spec#32](https://github.com/law-of-japan/loj-spec/issues/32)） |
@@ -304,14 +306,14 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | VIEW-03 | 決定性、法的な日付を作成の日時に使わない | 実装 | 実装の試験 |
 | VIEW-04 | 派生ビューの単位（commit等）を固定参照として案内しない | 実装 | 実装の試験 |
 | XREF-01〜XREF-03、XREF-05、XREF-06 | 全体 | データ | 機械検査（L4） |
-| XREF-04 | 全体 | データ | 予約 |
+| XREF-04、XREF-07〜XREF-09 | 条項参照の解決 | データ | common/v1alpha3で機械検査（L4）。以前は予約 |
 | BASIC-01、BASIC-04 | 全体 | データ | 機械検査（L0・L1） |
 | BASIC-02 | 入力のバイト | データ | 機械検査（L0） |
 | BASIC-02 | 文字の存在を違反にしない（位置の数え方はSRC-01、元の入力の保持はSRC-02） | 実装 | 適合ケース |
 | BASIC-03 | `unsupportedFeatures`の申告がある版を不合格とする（申告の有無だけを判定する） | データ | 機械検査（L1） |
 | BASIC-03 | 未対応の構造を`unsupportedFeatures`に記録する（申告の漏れ） | 入力者 | 原典照合。機械で認識できる構造は、DISP-01等の違反としてL1で現れる |
 | BASIC-03 | 未表現の構造を本文に隠さない。改正法の附則を写さない | 入力者 | 原典照合 |
-| BASIC-03 | 参考の集計（MAY。v1alpha3ではREF-08も集計の対象外）と、それを適合の主張に使わないこと | 実装 | レビュー |
+| BASIC-03 | 参考の集計（MAY。v1alpha3ではREF-08、v1alpha4ではREF-09も集計の対象外）と、それを適合の主張に使わないこと | 実装 | レビュー |
 | MAN-01〜MAN-03 | 全体 | データ | 機械検査（L0・L1。`law.id`とRecord IDの一致はHIST-02） |
 | MD-01、MD-03 | 全体 | データ | 機械検査（L1） |
 | MD-02 | 本文に保持するもの。リストの番号から項を作らない | 実装 | 適合ケース |
@@ -343,6 +345,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | REF-07 | 印ごとの報告、L1が合格でないときの判定不能、対象なし | 実装 | 適合ケース |
 | REF-07 | 本文の参照に印を付けること、表示語句と参照先の対応 | 入力者 | レビュー |
 | REF-08 | 条項参照のスキームの予約 | データ | 機械検査（L1） |
+| REF-09、REF-10 | 条項参照の印の構文と配置 | データ | 機械検査（L1） |
 | TABLE-01 | 表のマーカーと`number` | データ | 機械検査（L1） |
 | TABLE-01 | 法令の表を箇条書き等で書かない | 入力者 | 原典照合 |
 | TABLE-02 | `key`の形と一意性、v1alpha3の見出しの行が先頭から連続すること | データ | 機械検査（L1） |
@@ -412,6 +415,11 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `common/v1alpha2/expected.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
 | `common/v1alpha2/report.schema.json` | `/properties/references/items/allOf/0/else` | `result`が`candidates`でない | `candidates` | XREF-01 | — |
 | `common/v1alpha2/report.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
+| `common/v1alpha3/conformance.schema.json` | `/properties/cases/items/allOf/1/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
+| `common/v1alpha3/expected.schema.json` | `/properties/references/items/allOf/0/else` | `result`が`candidates`でない | `candidates` | XREF-01 | — |
+| `common/v1alpha3/expected.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
+| `common/v1alpha3/report.schema.json` | `/properties/references/items/allOf/0/else` | `result`が`candidates`でない | `candidates` | XREF-01 | — |
+| `common/v1alpha3/report.schema.json` | `/properties/results/items/allOf/0/else` | `check`がL3・L4でない | `category` | CONF-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/1/then` | `state: date` | `base`、`calc`、`rule` | TIME-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/5/else` | `state`が`derived`でない | `base`、`calc`、`rule` | TIME-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/6/then` | `state: pending` | `determinedBy`、`value` | TIME-01 | — |
@@ -445,3 +453,10 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `v1alpha3/ast.schema.json` | `/$defs/node/allOf/5/else` | `kind`が`Cell`でない | `colspan`、`rowspan` | AST-01 | — |
 | `v1alpha3/ast.schema.json` | `/$defs/node/allOf/7/else` | `kind`が`Paragraph`でない | `caption` | AST-01 | — |
 | `v1alpha3/ast.schema.json` | `/$defs/node/allOf/9/else` | `kind`が`Amendment`でない | `instruction` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/0/else` | `kind`が`Article`でない | `status` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/1/else` | `kind`が`Subitem`でない | `level` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/3/else` | `kind`が`Paragraph`でない | `numbering` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/4/else` | `kind`が`Row`でない | `key`、`role` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/5/else` | `kind`が`Cell`でない | `colspan`、`rowspan` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/7/else` | `kind`が`Paragraph`でない | `caption` | AST-01 | — |
+| `v1alpha4/ast.schema.json` | `/$defs/node/allOf/9/else` | `kind`が`Amendment`でない | `instruction` | AST-01 | — |
