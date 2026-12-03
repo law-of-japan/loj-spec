@@ -607,15 +607,17 @@ SUITES = {"loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
           "loj-glyphs/v1alpha2": ("loj-glyphs/v1alpha2", "glyph"),
           "loj-registry/v1alpha1": ("loj-registry/v1alpha1", "reg"), "loj-registry/v1alpha2": ("loj-registry/v1alpha2", "reg"),
-          "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild")}
+          "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild"),
+          "loj-rebuild/v1alpha2": ("loj-rebuild/v1alpha2", "rebuild")}
 # The common types each suite is checked with (spec/README.md, the table of versions used together).
-SUITE_COMMON = {"loj/v1alpha3": "common/v1alpha2"}
+SUITE_COMMON = {"loj-rebuild/v1alpha2": "common/v1alpha2", "loj/v1alpha3": "common/v1alpha2"}
 KIND_SCHEMAS = {"loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
                 "loj-glyphs/v1alpha1": "loj-glyphs/v1alpha1/glyphs.schema.json",
                 "loj-glyphs/v1alpha2": "loj-glyphs/v1alpha2/glyphs.schema.json",
                 "loj-registry/v1alpha1": "loj-registry/v1alpha1/record.schema.json",
                 "loj-registry/v1alpha2": "loj-registry/v1alpha2/record.schema.json",
-                "loj-rebuild/v1alpha1": "loj-rebuild/v1alpha1/rebuild.schema.json"}
+                "loj-rebuild/v1alpha1": "loj-rebuild/v1alpha1/rebuild.schema.json",
+                "loj-rebuild/v1alpha2": "loj-rebuild/v1alpha2/rebuild.schema.json"}
 
 
 def all_schemas():

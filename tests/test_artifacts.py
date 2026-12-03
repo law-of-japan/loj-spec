@@ -946,7 +946,7 @@ class NextSuiteAuditTests(unittest.TestCase):
     def test_every_suite_passes_with_its_files(self):
         self.assertEqual(set(self.indexes), {"loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-glyphs/v1alpha2", "loj-registry/v1alpha1", "loj-registry/v1alpha2",
-                                             "loj-rebuild/v1alpha1"})
+                                             "loj-rebuild/v1alpha1", "loj-rebuild/v1alpha2"})
         for name, index in self.indexes.items():
             with self.subTest(suite=name):
                 count, covered, stats = self.audit(name)
