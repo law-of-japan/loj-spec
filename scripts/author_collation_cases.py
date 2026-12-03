@@ -3,6 +3,7 @@ import hashlib
 
 from author_clause_cases import COMMON, CONFIRMED, ROOT, S, SRC, PATH, date, package, paragraph, write
 
+GLYPH = "loj-glyphs/v1alpha3"
 SUITE = "loj-collation/v1alpha1"
 C = "conformance/" + SUITE
 TITLE = "架空の法令"
@@ -26,6 +27,10 @@ def evidence(name, data):
 
 
 def inputs(folder, mode, text, reading):
+    fixed = mode in ("fixed", "malformed", "differentSource")
+    variant = mode
+    if fixed:
+        mode = "supplement"
     path = folder + "/versions/" + S
     body = paragraph(text)
     package(path, body.replace("\n", "\r\n") if mode == "crlf" else body, SRC)
@@ -58,7 +63,14 @@ def inputs(folder, mode, text, reading):
                     basis="undetermined" if mode == "illegible" else "otherSource", evidence=[note_source])
         if mode == "supplement":
             note["evidence"].append(dict(source="second", locator="一頁"))
-        write(path + "/glyphs.yaml", dict(schemaVersion="loj-glyphs/v1alpha2", revision=S, notes=[note]))
+        if fixed:
+            note["evidence"] = [ev, evidence("second", OTHER)]
+            (cache / (digest(OTHER)[7:] + ".bin")).write_bytes(OTHER)
+            if variant == "malformed":
+                note["evidence"][1]["artifacts"] = ["sha256:1234"]
+            elif variant == "differentSource":
+                note["evidence"][1]["artifacts"] = [digest(PAGE)]
+        write(path + "/glyphs.yaml", dict(schemaVersion=GLYPH, revision=S, notes=[note]))
     revision = dict(id=S, origin="enactment", status="active", effective=dict(date(1950), evidence=[note_source]),
                     applicability=dict(state="unsurveyed"), text=content)
     write(folder + "/history.yaml", dict(schemaVersion="loj-history/v1alpha1" if mode == "legacy" else "loj-history/v1alpha2",
@@ -100,6 +112,7 @@ def cases():
         ("replacement", "補った出典がない字", "神", "〓", "mismatch", None),
         ("variance", "未解決の文言の食い違い", "施行", "施行", "undetermined", "variance"),
         ("unverified", "翻字がなく確認前", "神", "神", "undetermined", "unverified"),
+        ("fixed", "別資料で補った字の両方の出典に実体を指定", "神", "〓", "match", None),
     ]
     index = []
     for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):
@@ -134,5 +147,32 @@ def cases():
     write(C + "/manifest.json", dict(suite=SUITE, cases=index))
 
 
+def glyph_cases():
+    base = "conformance/" + GLYPH
+    index = []
+    for i, (mode, title) in enumerate([
+        ("fixed", "公布の資料と補った資料の実体を指定"),
+        ("malformed", "補った資料のdigestが短い"),
+        ("differentSource", "ほかのSourceだけにある実体を指定"),
+    ], 1):
+        ident = f"glyph-{i:03}"
+        ok = i == 1
+        folder = C + "/valid/coll-018/repo" if ok else base + "/invalid/" + ident + "/repo"
+        if not ok:
+            inputs(folder, mode, "神", "〓")
+        expected = dict(results=[dict(check="L3", category="evidence", result="pass" if ok else "fail")])
+        if not ok:
+            expected["diagnostics"] = [{"rule": "TYPE-03", "schemaVersion": COMMON, "class": "error"}]
+        path = f"{base}/expected/{ident}.json"
+        write(path, expected)
+        case = dict(id=ident, title=title, requirements=["GLYPH-05", "TYPE-03"], check="L3", category="evidence",
+                    normative=True, input=dict(kind="repository", path=folder), expected=path, success=ok)
+        if mode == "malformed":
+            case["rejectedBy"] = "schema"
+        index.append(case)
+    write(base + "/manifest.json", dict(suite=GLYPH, cases=index))
+
+
 if __name__ == "__main__":
     cases()
+    glyph_cases()

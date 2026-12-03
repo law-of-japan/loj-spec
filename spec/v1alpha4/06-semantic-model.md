@@ -46,7 +46,7 @@
 | `loj/v1alpha3` | なし | 最上位の`schemaVersion`だけを`loj/v1alpha4`に置き換える |
 
 - 各MarkdownファイルのCommonMarkのインラインリンク、参照リンク、自動リンクについて、エスケープと文字参照を解いたリンク先の先頭をASCIIの大小文字を区別せずに調べる。コード内の字列、未使用の定義、画像のリンク先そのものは含めない。
-- `law`、全ノードの順序・種類・属性・ID、`text`、`display`を含む残りの値はすべて保存する。このため、[字体注記](../loj-glyphs/v1alpha2/01-glyphs.md)の`node`・`offset`と[Scope](../common/v1alpha3/05-types.md)の`nodes`はそのまま使える。
+- `law`、全ノードの順序・種類・属性・ID、`text`、`display`を含む残りの値はすべて保存する。このため、字体注記（[組11・12](../loj-glyphs/v1alpha2/01-glyphs.md)・[組13](../loj-glyphs/v1alpha3/01-glyphs.md)）の`node`・`offset`と[Scope](../common/v1alpha3/05-types.md)の`nodes`はそのまま使える。
 - 前提を満たさない入力、表にない移行元、逆向きの変換には対応を定めない。比較できない版の扱いは[CHG-04](../common/v1alpha3/07-changes.md)による。
 
 ## AST-02 意味の検査
