@@ -1014,6 +1014,106 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pkg-041",
+      "title": "予約したリンク先を持つエスケープしたコロン",
+      "requirements": [
+        "REF-08"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-041/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-041.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-041",
+          "from": "conformance/v1alpha3/valid/pkg-034",
+          "edits": [
+            {
+              "file": "main.md",
+              "old": "[記録](loj:loj/20990101-act-1/6w3k9q2p)",
+              "new": "[記録](lojxref\\:x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-042",
+      "title": "予約したリンク先を持つ文字参照で書いたコロン",
+      "requirements": [
+        "REF-08"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-042/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-042.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-042",
+          "from": "conformance/v1alpha3/valid/pkg-034",
+          "edits": [
+            {
+              "file": "main.md",
+              "old": "[記録](loj:loj/20990101-act-1/6w3k9q2p)",
+              "new": "[記録](lojxref&#58;x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-043",
+      "title": "予約したリンク先を持つ省略形の参照リンク",
+      "requirements": [
+        "REF-08"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-043/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-043.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-043",
+          "from": "conformance/v1alpha3/valid/pkg-034",
+          "edits": [
+            {
+              "file": "main.md",
+              "old": "[記録](loj:loj/20990101-act-1/6w3k9q2p)",
+              "new": "[記録]\n\n[記録]: lojxref:x\n\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-044",
+      "title": "コード、画像、未使用の参照定義は予約に当たらない",
+      "requirements": [
+        "REF-08",
+        "REF-07"
+      ],
+      "check": "L2",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/valid/pkg-044/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-044.json",
+      "success": true
     }
   ]
 }

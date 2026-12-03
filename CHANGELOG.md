@@ -4,7 +4,7 @@
 
 ## 草案: loj/v1alpha3で条項参照のスキームを予約する（2026-12-03）
 
-[REF-08](spec/v1alpha3/08-references.md)で`lojxref:`のリンクをL1の違反とし、未対応の構造の申告があっても報告する。理由を[DDR-035](docs/design-decisions/035-l2-references.md)に追記し、pkg-034〜040を加えた（[#228](https://github.com/law-of-japan/loj-spec/issues/228)）。
+[REF-08](spec/v1alpha3/08-references.md)で`lojxref:`のリンクをL1の違反とし、未対応の構造の申告があっても報告する。理由を[DDR-035](docs/design-decisions/035-l2-references.md)に追記し、pkg-034〜044を加えた（[#228](https://github.com/law-of-japan/loj-spec/issues/228)）。
 
 ## L4の条項参照の印の設計を記録する（2026-12-03）
 

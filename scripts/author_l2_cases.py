@@ -419,6 +419,20 @@ for rule, title, change in [
              {"diagnostics": [diag("REF-08"), diag(rule)]}, check="L1")
 
 
+# The reservation applies to the parsed destination, not a substring of the input.
+for title, link in [
+        ("エスケープしたコロン", r"[記録](lojxref\:x)"),
+        ("文字参照で書いたコロン", "[記録](lojxref&#58;x)"),
+        ("省略形の参照リンク", "[記録]\n\n[記録]: lojxref:x\n\n")]:
+    negative("予約したリンク先を持つ" + title, ["REF-08"], LINKS, [edit(ORDINARY, link)],
+             {"diagnostics": [diag("REF-08")]}, check="L1")
+
+EXCLUDED = "`[記録](lojxref:x)`と![図](lojxref:y)\n\n[未使用]: lojxref:z\n"
+positive("コード、画像、未使用の参照定義は予約に当たらない", ["REF-08", "REF-07"],
+         [("main.md", "main", "# 第一条\n<!-- loj:paragraph number=1 -->\n" + EXCLUDED + "<!-- loj:end-paragraph -->\n")],
+         {"ast": ast([article("1", "第一条", [lambda a: para(a, "1", EXCLUDED)])]), "results": l2("notApplicable")})
+
+
 def index():
     data = json.loads((DST / "manifest.json").read_text(encoding="utf-8"))
     kept = [case for case in data["cases"] if int(case["id"].split("-")[1]) < FIRST]
