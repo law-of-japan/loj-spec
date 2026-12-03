@@ -89,7 +89,9 @@
 | pkg-101・102・167 | 未知の版やYAMLの重複キーで版を選べず、診断に示す規則の版がv1alpha2になる。入力の宣言を読めない場合も、適合ケースの対象版は索引で決まる |
 | pkg-283・284 | Scopeのノードの存在だけでは、範囲に含まれる一条の判定不能と番号の不一致を区別できない（[TYPE-07](../spec/common/v1alpha2/05-types.md)） |
 
-これらは[検査器の対応](https://github.com/law-of-japan/loj-validator/issues/105)で再検証する。公開時は対象の仕様と検査器を固定して全件を実行し、結果を公開のPRに添付する（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
+[検査器 651f603](https://github.com/law-of-japan/loj-validator/commit/651f603d5a9e2b477626b40bb0da5ae07e5e51c8)と[仕様 2c47c8d](https://github.com/law-of-japan/loj-spec/commit/2c47c8d543e8bf254425f187da698677259c7d50)で再検証した。上の23件を含め、回帰検査も合わせた9索引の規範の782件すべてが期待結果と一致した。この組み合わせで未解決の食い違いはない。
+
+公開時は対象の仕様と検査器を固定して全件を実行し、結果を公開のPRに添付する（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
 
 ## 凍結した版（loj/v1alpha1）
 
