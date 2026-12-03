@@ -2,6 +2,10 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## L4の条項参照の印の設計を記録する（2026-12-03）
+
+[DDR-037](docs/design-decisions/037-cross-record-marks.md)に、電波法の例、`lojxref:`の構文、解決に渡す情報と固定参照との区別を記した（[#222](https://github.com/law-of-japan/loj-spec/issues/222)）。規範の変更は含まない。
+
 ## 草案: loj/v1alpha3で別表の構造と見出しの行を記録できるようにする（2026-12-03）
 
 [DDR-036](docs/design-decisions/036-appendix-tables.md)に従い、附属資料に本文と同じ表を許し、両方の表に`role=header`を加えた。従来の不透明な附属資料も受け付ける。ASTのschema、マーカーと参照の文法、資料の検査を更新し、pkg-028〜033を加えた（[#220](https://github.com/law-of-japan/loj-spec/issues/220)）。
