@@ -2,6 +2,10 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 版パッケージの移行（草案）
+
+`loj/v1alpha2`・`loj/v1alpha3`から`loj/v1alpha4`への[ASTの対応表](spec/v1alpha4/06-semantic-model.md#旧版からのastの対応表)と変更検査を定めた。組12では再構築報告を保持する。変更検査の7件と[再構築済み7件の調査](docs/design-decisions/039-migration.md)を加えた。
+
 ## 条項参照の印と解決（草案）
 
 組11の`loj/v1alpha4`に[条項参照の印](spec/v1alpha4/08-references.md)を、`common/v1alpha3`に[L4の解決](spec/common/v1alpha3/10-cross-record.md)を加えた。印ごとの報告と期待結果、構文・解決の27件を加えた。公開した版の予約は維持する。
