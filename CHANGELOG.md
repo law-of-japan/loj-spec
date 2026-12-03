@@ -2,6 +2,10 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 条項参照の印と解決（草案）
+
+組11の`loj/v1alpha4`に[条項参照の印](spec/v1alpha4/08-references.md)を、`common/v1alpha3`に[L4の解決](spec/common/v1alpha3/10-cross-record.md)を加えた。印ごとの報告と期待結果、構文・解決の27件を加えた。公開した版の予約は維持する。
+
 ## 再構築報告v1alpha2（草案）
 
 [組8〜10](spec/README.md#組み合わせて使える版)で、これから再構築するRecordの版パッケージに`loj/v1alpha3`を使えるようにした。再構築報告の項目を保ち、schemaと適合ケース8件を加えた。既に再構築したRecordの移行は別に扱う（[DDR-038](docs/design-decisions/038-rebuild-versions.md)）。

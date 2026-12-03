@@ -1,0 +1,292 @@
+{
+  "suite": "common/v1alpha3",
+  "cases": [
+    {
+      "id": "common-001",
+      "title": "改正の前後で存在",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-001/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-001/source",
+          "conformance/common/v1alpha3/valid/common-001/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-001.json",
+      "success": true
+    },
+    {
+      "id": "common-002",
+      "title": "期間中に消失",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-002/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-002/source",
+          "conformance/common/v1alpha3/valid/common-002/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-002.json",
+      "success": true
+    },
+    {
+      "id": "common-003",
+      "title": "期間中に削除条",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-003/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-003/source",
+          "conformance/common/v1alpha3/valid/common-003/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-003.json",
+      "success": true
+    },
+    {
+      "id": "common-004",
+      "title": "施行時に不存在",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-004/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-004/source",
+          "conformance/common/v1alpha3/invalid/common-004/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-004.json",
+      "success": false
+    },
+    {
+      "id": "common-005",
+      "title": "参照先を未取得",
+      "requirements": [
+        "XREF-04",
+        "XREF-07"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-005/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-005/source"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-005.json",
+      "success": true
+    },
+    {
+      "id": "common-006",
+      "title": "本文なし",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-006/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-006/source",
+          "conformance/common/v1alpha3/valid/common-006/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-006.json",
+      "success": true
+    },
+    {
+      "id": "common-007",
+      "title": "系列の先端で結果が分かれる",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-007/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-007/source",
+          "conformance/common/v1alpha3/valid/common-007/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-007.json",
+      "success": true
+    },
+    {
+      "id": "common-008",
+      "title": "撤回した版を指定",
+      "requirements": [
+        "XREF-04",
+        "XREF-07"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-008/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-008/source",
+          "conformance/common/v1alpha3/invalid/common-008/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-008.json",
+      "success": false
+    },
+    {
+      "id": "common-009",
+      "title": "失効した法令全体",
+      "requirements": [
+        "XREF-04",
+        "XREF-07"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-009/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-009/source",
+          "conformance/common/v1alpha3/valid/common-009/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-009.json",
+      "success": true
+    },
+    {
+      "id": "common-010",
+      "title": "Recordの分割",
+      "requirements": [
+        "XREF-04",
+        "XREF-07"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-010/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-010/source"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-010.json",
+      "success": true
+    },
+    {
+      "id": "common-011",
+      "title": "施行時の削除条",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-011/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-011/source",
+          "conformance/common/v1alpha3/valid/common-011/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-011.json",
+      "success": true
+    },
+    {
+      "id": "common-012",
+      "title": "自Recordの版を省略",
+      "requirements": [
+        "XREF-04",
+        "XREF-07"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-012/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-012/source",
+          "conformance/common/v1alpha3/invalid/common-012/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-012.json",
+      "success": false
+    },
+    {
+      "id": "common-013",
+      "title": "範囲の削除条の一条",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-013/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-013/source",
+          "conformance/common/v1alpha3/invalid/common-013/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-013.json",
+      "success": false
+    }
+  ]
+}

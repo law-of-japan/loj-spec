@@ -347,7 +347,7 @@ def check_tree(ast, man, v2=False):
             kinds = {subitem_display_kind(c["display"]) or "decimal" for c in children if c["kind"] == "Subitem"}
             require(len(kinds) <= 1, "Sibling subitem displays mix character kinds (DISP-01): " + ident)
         elif kind == "AppendedMaterial":
-            if man["schemaVersion"] == "loj/v1alpha3":
+            if man["schemaVersion"] in ("loj/v1alpha3", "loj/v1alpha4"):
                 require(all(k == "Table" for k in child_kinds), "Appendix children")
                 require([c["number"] for c in children] == [str(i) for i in range(1, len(children) + 1)],
                         "Appendix table order")
@@ -397,7 +397,7 @@ def check_tree(ast, man, v2=False):
                 require(node["display"] == "", "Implicit paragraph display")
             elif node["display"]:
                 require(first.startswith(node["display"] + " ") or first.startswith(node["display"] + "　"), "Display/body differs")
-                number = normalized_display(node["display"], kind, v2, ranked_items=man["schemaVersion"] == "loj/v1alpha3")
+                number = normalized_display(node["display"], kind, v2, ranked_items=man["schemaVersion"] in ("loj/v1alpha3", "loj/v1alpha4"))
                 require(number == node["number"], "Display number mismatch")
             else:
                 require(kind == "Paragraph" and node["number"] == "1", "Required display")
@@ -460,13 +460,18 @@ def expected_trace(node, v2=False):
 INLINE_MARK = re.compile(r"\[([^\[\]\n]+)\]\((?i:lojref:)([^()\s]*)\)")
 
 
-def strip_marks(line):
+CLAUSE_MARK = re.compile(r"(?<!!)\[([^\[\]\n]+)\]\((?i:lojxref:)([^()\s]*)\)")
+
+
+def strip_marks(line, clauses=False):
+    if clauses:
+        line = CLAUSE_MARK.sub(r"\1", line)
     return INLINE_MARK.sub(r"\1", line)
 
 
 def source_trace(path, man, v2=False, marks=False):
     """Bounded positive-fixture audit. Does not diagnose arbitrary invalid L1 input.
-    With marks, the L2 reference marks of loj/v1alpha3 are removed from the text (AST-01)."""
+    With marks, remove L2 marks and, since loj/v1alpha4, clause marks (AST-01)."""
     trace, spans, open_stack = [], [], []
     seen_scopes = set()
     for doc in man["documents"]:
@@ -498,7 +503,7 @@ def source_trace(path, man, v2=False, marks=False):
             close = re.fullmatch(r"<!-- loj:end-(" + names + r") -->", clean) if i not in protected else None
             if appendix and not (first_scope and i == 0):
                 heading = None
-                if man["schemaVersion"] != "loj/v1alpha3":
+                if man["schemaVersion"] not in ("loj/v1alpha3", "loj/v1alpha4"):
                     marker = close = None
             # Directly inside an amendment content, a heading starts an article of the content (AMEND-02).
             in_content = v2 and bool(open_stack) and trace[open_stack[-1]][1][0] == "amendment-content"
@@ -522,9 +527,9 @@ def source_trace(path, man, v2=False, marks=False):
                 pass  # HEAD-04/AMEND-02: the blank line after a deleted article in an amendment content separates it.
             elif open_stack or appendix:
                 if trace and trace[-1][0] == "text":
-                    trace[-1] = ("text", trace[-1][1] + (strip_marks(line) if marks else line))
+                    trace[-1] = ("text", trace[-1][1] + (strip_marks(line, man["schemaVersion"] == "loj/v1alpha4") if marks else line))
                 else:
-                    trace.append(("text", strip_marks(line) if marks else line)); spans.append(span)
+                    trace.append(("text", strip_marks(line, man["schemaVersion"] == "loj/v1alpha4") if marks else line)); spans.append(span)
             else:
                 require(not clean.strip(), "Positive source has unowned body: " + clean)
         require(not open_stack, "Positive source crosses file boundary")
@@ -603,15 +608,18 @@ def location_problem(law_path, man, location, rule=None):
 L0_PASS = {"check": "L0", "result": "pass"}
 
 
-SUITES = {"loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
+SUITES = {"loj/v1alpha4": ("v1alpha4", "pkg"), "common/v1alpha3": ("common/v1alpha3", "common"),
+          "loj/v1alpha3": ("v1alpha3", "pkg"), "loj/v1alpha2": ("v1alpha2", "pkg"), "common/v1alpha1": ("common/v1alpha1", "common"),
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
           "loj-glyphs/v1alpha2": ("loj-glyphs/v1alpha2", "glyph"),
           "loj-registry/v1alpha1": ("loj-registry/v1alpha1", "reg"), "loj-registry/v1alpha2": ("loj-registry/v1alpha2", "reg"),
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild"),
           "loj-rebuild/v1alpha2": ("loj-rebuild/v1alpha2", "rebuild")}
 # The common types each suite is checked with (spec/README.md, the table of versions used together).
-SUITE_COMMON = {"loj-rebuild/v1alpha2": "common/v1alpha2", "loj/v1alpha3": "common/v1alpha2"}
-KIND_SCHEMAS = {"loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
+SUITE_COMMON = {"loj/v1alpha4": "common/v1alpha3", "common/v1alpha3": "common/v1alpha3",
+                "loj-rebuild/v1alpha2": "common/v1alpha2", "loj/v1alpha3": "common/v1alpha2"}
+KIND_SCHEMAS = {"loj/v1alpha4": "v1alpha4/manifest.schema.json",
+                "loj/v1alpha3": "v1alpha3/manifest.schema.json", "loj/v1alpha2": "v1alpha2/manifest.schema.json", "loj-history/v1alpha1": "loj-history/v1alpha1/history.schema.json",
                 "loj-glyphs/v1alpha1": "loj-glyphs/v1alpha1/glyphs.schema.json",
                 "loj-glyphs/v1alpha2": "loj-glyphs/v1alpha2/glyphs.schema.json",
                 "loj-registry/v1alpha1": "loj-registry/v1alpha1/record.schema.json",
@@ -801,6 +809,8 @@ def audit_suite(name, validators, rules):
         validators[common + "/expected.schema.json"].validate(expected)
         require("nodeReferences" not in expected or (l2_formal and case["check"] == "L2"),
                 ident + " nodeReferences outside a formal L2 case")
+        clause_case = case.get("category") == "clauseReference" and common == "common/v1alpha3"
+        require(("clauseReferences" in expected) == clause_case, ident + " clauseReferences presence")
         failed = any(r["result"] == "fail" for r in expected.get("results", []))
         errors = [d for d in expected.get("diagnostics", []) if d["class"] == "error"]
         require(all(d["rule"] in rules for d in expected.get("diagnostics", [])), ident + " unknown diagnostic rule")

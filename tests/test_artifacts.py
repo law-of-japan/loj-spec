@@ -944,7 +944,7 @@ class NextSuiteAuditTests(unittest.TestCase):
             self.audit(name, index, expected)
 
     def test_every_suite_passes_with_its_files(self):
-        self.assertEqual(set(self.indexes), {"loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
+        self.assertEqual(set(self.indexes), {"loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-glyphs/v1alpha2", "loj-registry/v1alpha1", "loj-registry/v1alpha2",
                                              "loj-rebuild/v1alpha1", "loj-rebuild/v1alpha2"})
         for name, index in self.indexes.items():
@@ -1157,6 +1157,11 @@ class L2MarkTests(unittest.TestCase):
     def test_inline_marks_are_replaced_by_their_link_text(self):
         line = "[第一条](lojref:main/article/1)及び[第二条](LOJREF:main/article/2)の例による。\n"
         self.assertEqual(v.strip_marks(line), "第一条及び第二条の例による。\n")
+
+    def test_clause_marks_are_version_specific(self):
+        line = "[旧法](lojxref:Ab-1)と[第一条](lojref:main/article/1)と![図](lojxref:x)"
+        self.assertEqual(v.strip_marks(line), "[旧法](lojxref:Ab-1)と第一条と![図](lojxref:x)")
+        self.assertEqual(v.strip_marks(line, clauses=True), "旧法と第一条と![図](lojxref:x)")
 
     def test_other_links_stay(self):
         line = "[資料](https://example.com)、[記録](loj:loj/20990101-act-1/abcdefgh)、[第一条](#article-1)\n"
