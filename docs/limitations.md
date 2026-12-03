@@ -93,7 +93,7 @@
 
 [検査器 651f603](https://github.com/law-of-japan/loj-validator/commit/651f603d5a9e2b477626b40bb0da5ae07e5e51c8)と[仕様 2c47c8d](https://github.com/law-of-japan/loj-spec/commit/2c47c8d543e8bf254425f187da698677259c7d50)で再検証した。上の23件を含め、回帰検査も合わせた9索引の規範の782件すべてが期待結果と一致した。この組み合わせで未解決の食い違いはない。
 
-公開の前に（2026-12-03）、検査器の`main`（[efbe34d](https://github.com/law-of-japan/loj-validator/commit/efbe34d9870f312ae126d31ab5345764d0b864c6)。651f603の後に、附属資料のマーカーの判定の順とScopeの照合の区別の修正を含む）で、規範のケースをすべて実行し直した。検査器が固定する仕様の写しは2c47c8dで、置き換えずに実行した。2c47c8dから公開のPRの元のcommitまでの差は、制限一覧と変更履歴だけである。9索引の規範の782件すべてが期待結果と一致した。結果は公開のPRに添付し、このリポジトリには置かない（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
+公開の前に（2026-12-03）、検査器の`main`（[efbe34d](https://github.com/law-of-japan/loj-validator/commit/efbe34d9870f312ae126d31ab5345764d0b864c6)。651f603の後に、附属資料のマーカーの判定の順とScopeの照合の区別の修正を含む）で、規範のケースをすべて実行し直した。検査器が固定する仕様の写しは2c47c8dで、置き換えずに実行した。2c47c8dから公開のPRの元のcommitまでの差は、制限一覧と変更履歴だけである。9索引の規範の782件すべてが期待結果と一致した。結果は公開のPR（[law-of-japan/loj-spec#237](https://github.com/law-of-japan/loj-spec/pull/237#issuecomment-7378405418)）に添付し、このリポジトリには置かない（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
 
 ## 凍結した版（loj/v1alpha1）
 
