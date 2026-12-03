@@ -4,7 +4,7 @@
 
 ## 草案: 版パッケージのL0・L1の規範のケースをv1alpha3に写す（2026-12-03）
 
-v1alpha2の規範の232件をpkg-045〜276に写し、共通の要件の検査に使う索引を[対応表](docs/coverage.md)に記した（[#229](https://github.com/law-of-japan/loj-spec/issues/229)）。
+v1alpha2の規範の232件をpkg-045〜276に写した。分割した別表と予約、範囲の削除条のScopeの照合をpkg-277〜284に加えた。L1の検査一覧に見出しの行を補い、共通の要件の検査に使う索引を[対応表](docs/coverage.md)に記した（[#229](https://github.com/law-of-japan/loj-spec/issues/229)）。
 
 ## 草案: 登録台帳の名称と従来の規則を適合ケースで確かめる（2026-12-03）
 

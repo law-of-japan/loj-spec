@@ -88,13 +88,15 @@ def emit(path, data):
     FILES[path] = data.encode("utf-8") if isinstance(data, str) else data
 
 
-def add_case(title, requirements, success, expected, folder, derived=None, check="L2"):
+def add_case(title, requirements, success, expected, folder, derived=None, check="L2", repository=None):
     ident = "pkg-%03d" % (FIRST + len(CASES))
     exp_path = "conformance/v1alpha3/expected/" + ident + ".json"
     emit(ROOT / exp_path, json.dumps(expected, ensure_ascii=False, indent=2) + "\n")
     entry = {"id": ident, "title": title, "requirements": requirements, "check": check, "normative": True,
              "input": {"kind": "package", "path": (folder / "law.yaml").relative_to(ROOT).as_posix()},
              "expected": exp_path, "success": success}
+    if repository is not None:
+        entry.update(category="evidence", input={"kind": "repository", "path": repository.relative_to(ROOT).as_posix()})
     if derived:
         entry["derivedFrom"] = [derived]
     CASES.append(entry)
@@ -471,6 +473,119 @@ def port_package_cases():
 
 
 port_package_cases()
+
+
+# A split appendix. Its second file consists only of a table. The image uses a reference definition.
+SPLIT_TABLE = next_folder(True)
+IMAGE = "![図][img]\n\n[img]: lojxref:x\n"
+APPENDIX_TEXT = "# 別表第一\n" + IMAGE
+SHORT_TABLE = """<!-- loj:table number=1 -->
+<!-- loj:row role=header key=7qx2 -->
+<!-- loj:cell -->
+種類
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:row key=m4d9 -->
+<!-- loj:cell -->
+積雲
+<!-- loj:end-cell -->
+<!-- loj:end-row -->
+<!-- loj:end-table -->
+"""
+
+
+def short_table(parent):
+    ident = parent + "/table/1"
+    return node("Table", ident, "1", content=[
+        node("Row", ident + "/row/7qx2", key="7qx2", role="header", content=[
+            node("Cell", ident + "/row/7qx2/cell/1", "1", content=[text("種類\n")])]),
+        node("Row", ident + "/row/m4d9", key="m4d9", content=[
+            node("Cell", ident + "/row/m4d9/cell/1", "1", content=[text("積雲\n")])])])
+
+
+positive("本文と分割した別表の見出し行、参照形式の画像、表だけの後続ファイル",
+         ["MAN-03", "REF-08", "TABLE-01", "TABLE-02", "AST-01", "DIR-01"],
+         [("main.md", "main", "# 第一条\n<!-- loj:paragraph number=1 -->\n次の表による。\n" +
+           SHORT_TABLE + "<!-- loj:end-paragraph -->\n"),
+          ("title.md", "appendix/table-1", APPENDIX_TEXT), ("second.md", "appendix/table-1", SHORT_TABLE)],
+         {"ast": ast([article("1", "第一条", [lambda a: para(a, "1", "次の表による。\n", children=[short_table])])],
+                     after=[node("AppendedMaterial", APPX, display="別表第一", content=[text(IMAGE), short_table(APPX)])]),
+          "results": l2("notApplicable")}, man_extra={"appendices": [{"key": "table-1", "title": "別表第一"}]})
+
+for title, rule, change in [
+        ("後続の別表のセルに予約したリンク", "REF-08", edit("積雲", "[積雲](lojxref:x)", "second.md")),
+        ("別のファイルにあるGFMの表も混在になる", "TABLE-01", edit(IMAGE, IMAGE + "\n| 雲 |\n| --- |\n| 雨雲 |\n", "title.md")),
+        ("本文の表で通常の行の後に見出しの行", "TABLE-02",
+         edit(SHORT_TABLE, SHORT_TABLE.replace("role=header ", "").replace("key=m4d9", "key=m4d9 role=header"))),
+        ("行の未知のrole", "DIR-01", edit("role=header", "role=body"))]:
+    negative(title, [rule], SPLIT_TABLE, [change], {"diagnostics": [diag(rule)]}, check="L1")
+
+
+# TYPE-07: the same range label in different scripts, an individual number in it, and a different existing node.
+RANGE_HISTORY = """schemaVersion: loj-history/v1alpha1
+record: {id: 20990101-act-1, label: 架空雲保管法}
+sources:
+  - {id: src-fiction, kind: other, title: 架空の資料}
+relations:
+  - id: rel-amend
+    type: amends
+    from: {id: 20990301-act-2, label: 架空の改正法}
+    evidence: [{source: src-fiction, locator: 本則}]
+    verification: {state: unverified, reason: 架空の資料}
+    status: active
+    items:
+      - id: i1
+        scope: {text: 第二條及ヒ第三條, nodes: ["20990101-act-1/main/article/2:3"]}
+        effective: {state: unknown, reason: 架空の資料}
+        evidence: [{source: src-fiction, locator: 本則}]
+        verification: {state: unverified, reason: 架空の資料}
+revisions:
+  - id: c4f7h2k9
+    origin: enactment
+    effective: {state: unknown, reason: 架空の資料}
+    applicability: {state: unsurveyed}
+    text: {status: absent}
+    status: active
+  - id: d5g8j3m6
+    basedOn: c4f7h2k9
+    basis: [{relation: rel-amend, items: [i1]}]
+    effective: {state: unknown, reason: 架空の資料}
+    applicability: {state: unsurveyed}
+    text:
+      status: complete
+      sources: [{source: src-fiction, locator: 本則}]
+      glyphCheck: unverified
+    status: active
+coverage: {state: unconfirmed}
+"""
+SCOPE_SOURCE = next_folder(True) / "repo"
+for title, result, change in [
+        ("範囲の削除条を異なる字体の範囲で指す", "pass", None),
+        ("範囲の削除条の中の一条だけを指す", "incomplete", edit("第二條及ヒ第三條", "第二條", "history.yaml")),
+        ("範囲の削除条を指す語句に存在する別の条のID", "fail", edit("article/2:3", "article/1", "history.yaml"))]:
+    success = result != "fail"
+    folder = next_folder(success)
+    FOLDERS.append(folder)
+    repo = folder / "repo"
+    derived = None
+    if change is None:
+        emit(repo / "history.yaml", RANGE_HISTORY)
+        emit(repo / "versions/d5g8j3m6/law.yaml", manifest([("main.md", "main")]))
+        emit(repo / "versions/d5g8j3m6/main.md", "# 第一条\n<!-- loj:paragraph number=1 -->\n雲を保管する。\n"
+             "<!-- loj:end-paragraph -->\n# 第二条及び第三条\n削除\n")
+    else:
+        for name, data in source_files(SCOPE_SOURCE).items():
+            if name == change["file"]:
+                data = data.replace(change["old"].encode(), change["new"].encode(), 1)
+            emit(repo / name, data)
+        derived = {"path": repo.relative_to(ROOT).as_posix(), "from": SCOPE_SOURCE.relative_to(ROOT).as_posix(),
+                   "edits": [change]}
+    outcome = {"results": [{"check": "L3", "category": "evidence", "result": result}]}
+    if result != "pass":
+        outcome["diagnostics"] = [{"rule": "TYPE-07", "schemaVersion": "common/v1alpha2",
+                                   "class": "undetermined" if success else "error"}]
+    add_case(title, ["TYPE-07", "TYPE-08", "HEAD-04"], success, outcome, folder, derived, check="L3",
+             repository=repo)
 
 
 def index():

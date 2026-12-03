@@ -7907,6 +7907,218 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pkg-277",
+      "title": "本文と分割した別表の見出し行、参照形式の画像、表だけの後続ファイル",
+      "requirements": [
+        "MAN-03",
+        "REF-08",
+        "TABLE-01",
+        "TABLE-02",
+        "AST-01",
+        "DIR-01"
+      ],
+      "check": "L2",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/valid/pkg-277/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-277.json",
+      "success": true
+    },
+    {
+      "id": "pkg-278",
+      "title": "後続の別表のセルに予約したリンク",
+      "requirements": [
+        "REF-08"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-278/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-278.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-278",
+          "from": "conformance/v1alpha3/valid/pkg-277",
+          "edits": [
+            {
+              "file": "second.md",
+              "old": "積雲",
+              "new": "[積雲](lojxref:x)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-279",
+      "title": "別のファイルにあるGFMの表も混在になる",
+      "requirements": [
+        "TABLE-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-279/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-279.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-279",
+          "from": "conformance/v1alpha3/valid/pkg-277",
+          "edits": [
+            {
+              "file": "title.md",
+              "old": "![図][img]\n\n[img]: lojxref:x\n",
+              "new": "![図][img]\n\n[img]: lojxref:x\n\n| 雲 |\n| --- |\n| 雨雲 |\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-280",
+      "title": "本文の表で通常の行の後に見出しの行",
+      "requirements": [
+        "TABLE-02"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-280/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-280.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-280",
+          "from": "conformance/v1alpha3/valid/pkg-277",
+          "edits": [
+            {
+              "file": "main.md",
+              "old": "<!-- loj:table number=1 -->\n<!-- loj:row role=header key=7qx2 -->\n<!-- loj:cell -->\n種類\n<!-- loj:end-cell -->\n<!-- loj:end-row -->\n<!-- loj:row key=m4d9 -->\n<!-- loj:cell -->\n積雲\n<!-- loj:end-cell -->\n<!-- loj:end-row -->\n<!-- loj:end-table -->\n",
+              "new": "<!-- loj:table number=1 -->\n<!-- loj:row key=7qx2 -->\n<!-- loj:cell -->\n種類\n<!-- loj:end-cell -->\n<!-- loj:end-row -->\n<!-- loj:row key=m4d9 role=header -->\n<!-- loj:cell -->\n積雲\n<!-- loj:end-cell -->\n<!-- loj:end-row -->\n<!-- loj:end-table -->\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-281",
+      "title": "行の未知のrole",
+      "requirements": [
+        "DIR-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha3/invalid/pkg-281/law.yaml"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-281.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-281",
+          "from": "conformance/v1alpha3/valid/pkg-277",
+          "edits": [
+            {
+              "file": "main.md",
+              "old": "role=header",
+              "new": "role=body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-282",
+      "title": "範囲の削除条を異なる字体の範囲で指す",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08",
+        "HEAD-04"
+      ],
+      "check": "L3",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/v1alpha3/valid/pkg-282/repo"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-282.json",
+      "success": true,
+      "category": "evidence"
+    },
+    {
+      "id": "pkg-283",
+      "title": "範囲の削除条の中の一条だけを指す",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08",
+        "HEAD-04"
+      ],
+      "check": "L3",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/v1alpha3/valid/pkg-283/repo"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-283.json",
+      "success": true,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/valid/pkg-283/repo",
+          "from": "conformance/v1alpha3/valid/pkg-282/repo",
+          "edits": [
+            {
+              "file": "history.yaml",
+              "old": "第二條及ヒ第三條",
+              "new": "第二條"
+            }
+          ]
+        }
+      ],
+      "category": "evidence"
+    },
+    {
+      "id": "pkg-284",
+      "title": "範囲の削除条を指す語句に存在する別の条のID",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08",
+        "HEAD-04"
+      ],
+      "check": "L3",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/v1alpha3/invalid/pkg-284/repo"
+      },
+      "expected": "conformance/v1alpha3/expected/pkg-284.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha3/invalid/pkg-284/repo",
+          "from": "conformance/v1alpha3/valid/pkg-282/repo",
+          "edits": [
+            {
+              "file": "history.yaml",
+              "old": "article/2:3",
+              "new": "article/1"
+            }
+          ]
+        }
+      ],
+      "category": "evidence"
     }
   ]
 }
