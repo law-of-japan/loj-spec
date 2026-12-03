@@ -67,7 +67,7 @@
 | 本則 | MainProvision | 法令の本則のscope。条の形式か項の形式のどちらか | [AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形)、[ID-01](../spec/v1alpha2/07-identifiers.md#id-01-idの導出) |
 | 附則 | SupplementaryProvision、`supplements` | `key`で区別する附則のscope。条の形式か直接の項の形式のどちらか。改正法の附則は収録しない | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | key | `key` | 附則・附属資料を区別する名前（小文字の英数字とハイフン）。位置による自動採番を禁止する。制定時の附則の推奨は`original` | [MAN-01](../spec/v1alpha2/02-manifest.md#man-01-lawyamlの形) |
-| 附属資料 | AppendedMaterial、`appendices` | 別表等。v1alpha2では不透明な本文として保持する。[v1alpha3の草案](../spec/v1alpha3/09-structures.md)では表の構造を記録することもできる | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
+| 附属資料 | AppendedMaterial、`appendices` | 別表等。v1alpha2では不透明な本文として保持する。[v1alpha3](../spec/v1alpha3/09-structures.md)では表の構造を記録することもできる | [HEAD-03](../spec/v1alpha2/04-headings.md#head-03-附則と附属資料のscope)、[BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | 分類 | Part、Chapter、Section、Subsection、Division | 編・章・節・款・目。rank（1〜5）で入れ子を決める | [HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[HEAD-02](../spec/v1alpha2/04-headings.md#head-02-分類と所属) |
 | rank | — | 分類の深さ。Part=1〜Division=5、Article=6。見出しの`#`の数（Hレベル）ではなくrankで所属を決める | [HEAD-02](../spec/v1alpha2/04-headings.md#head-02-分類と所属) |
 | 条 | Article | `第N条`・`第N條`の見出しで始まる単位。`status`は`active`か`deleted` | [HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形) |
@@ -146,7 +146,7 @@
 
 | 用語 | 表記 | 意味 | 定義 |
 |---|---|---|---|
-| 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、草案のv1alpha2では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
+| 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、v1alpha2では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | 官報、御署名原本 | — | 官報への掲載で公布された法令では官報が公布された本文。御署名原本は官報を入手できないときに本文を起こせる資料で、字体の照合には使えない | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | Source | `sources`、`kind` | 出典の資料。種類は`promulgation`、`officialCorrection`、`index`、`egov`、`other`。`fixed`で内容を固定できる | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source) |
 | Evidence | `evidence`、`locator` | 主張の出典。Sourceの`id`と、資料の中の箇所の原文表記の組 | [TYPE-03](../spec/common/v1alpha1/05-types.md#type-03-evidence) |
@@ -157,7 +157,7 @@
 | 番号主張 | `numbers` | 法令番号についての、出典付きの主張。`state`（`exists`等）、原表記、構造化した値、`decision`を持つ | [REG-03](../spec/loj-registry/v1alpha1/01-registry.md#reg-03-番号主張) |
 | 採否 | `decision` | 番号主張の`adopted`（採用）、`pending`（保留）、`retracted`（撤回）。採用は同時に一つまで | [REG-03](../spec/loj-registry/v1alpha1/01-registry.md#reg-03-番号主張) |
 | supersedes | `supersedes` | 訂正後の番号主張から訂正前の主張を指す。訂正前の主張は削除しない | [REG-04](../spec/loj-registry/v1alpha1/01-registry.md#reg-04-訂正と履歴) |
-| 名称 | `names`、`kind` | 題名と別に法令を指して使われる名前。`abbreviation`（法令略称）と`commonName`（通称）。出典付きで登録台帳のRecordに置き、参照の解決に使わない。`loj-registry/v1alpha2`（草案）で定める | [REG-06](../spec/loj-registry/v1alpha2/01-registry.md#reg-06-名称) |
+| 名称 | `names`、`kind` | 題名と別に法令を指して使われる名前。`abbreviation`（法令略称）と`commonName`（通称）。出典付きで登録台帳のRecordに置き、参照の解決に使わない。`loj-registry/v1alpha2`で定める | [REG-06](../spec/loj-registry/v1alpha2/01-registry.md#reg-06-名称) |
 | 同一性 | `identity` | Recordが指す対象の確認。資料・調査の記録と確認状態 | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル) |
 | 仮登録 | `status: provisional` | 同一性が未確定の登録。IDはこの段階で発行し、確定しても変えない | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル)、[RID-01](../spec/loj-registry/v1alpha1/02-record-ids.md#rid-01-新しいrecord-idの発行) |
 | Recordの状態 | `status` | `provisional`、`active`、`merged`（統合）、`split`（分割）、`withdrawn`（撤回）。登録の状態であり、効力の終了ではない | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル)、[RID-05](../spec/loj-registry/v1alpha1/02-record-ids.md#rid-05-統合分割撤回) |

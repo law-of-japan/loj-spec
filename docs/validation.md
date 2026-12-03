@@ -2,7 +2,7 @@
 
 ## L2の参照（2026-12-03、#216）
 
-草案の`loj/v1alpha3`と`common/v1alpha2`にL2を加えた変更の記録である（[DDR-035](design-decisions/035-l2-references.md)）。
+`loj/v1alpha3`と`common/v1alpha2`にL2を加えた変更の記録である（[DDR-035](design-decisions/035-l2-references.md)）。
 
 `python scripts/verify.py`（ローカルWindows、Python 3.15.2）の結果:
 

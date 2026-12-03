@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 組3・5・6の4つの版の公開（2026-12-03）
+
+[組み合わせて使える版](spec/README.md#組み合わせて使える版)の組3・5・6で使う4つの版を、草案から公開にした（[版の状態](spec/README.md#版の状態)）。以後、これらの版の意味は変えない。意味を変えるときは、版番号を上げた新しい版を草案として作る（CORE-04）。
+
+- 公開した版: `loj/v1alpha3`、`common/v1alpha2`（共通の型）、`loj-glyphs/v1alpha2`、`loj-registry/v1alpha2`。
+- これで組1〜6はすべて公開した版からなる。対応表の組2〜6から「草案」の印を外した。組2・4は公開済みの`loj/v1alpha2`と、今回公開した`loj-registry/v1alpha2`・`loj-glyphs/v1alpha2`の組である。
+- 公開の前の手順（[CONTRIBUTING](CONTRIBUTING.md#版の状態と公開)）: 組3・5・6に関わる欠陥と準備のissue（#220・#222・#228・#229・#230）を閉じた。規範のケース782件を検査器（`loj-validator` `efbe34d`）で実行し、すべて期待どおりであった（結果は公開のPR [law-of-japan/loj-spec#237](https://github.com/law-of-japan/loj-spec/pull/237#issuecomment-7378405418) に添付した）。公開の後では版番号を上げないと直せない論点を、解決するか制限に書いた。
+- 公開したcommitに、schemaVersionと同じ名前のタグ（共通の型は`common/v1alpha2`）を打つ。
+- 制限・README・用語集・要件との対応表の、これらの版を草案とした記述を直した。`loj-registry/v1alpha2`の冒頭の「本版は草案である」を除いた。意味は変えていない。
+
 ## 組3・5・6の範囲と検査器での試行結果を整理する（2026-12-03）
 
 [制限一覧](docs/limitations.md)にL2、別表、号の順位表示、字体注記、名称と再構築報告の境界を記し、公開に向けて確認した不一致を挙げた（[#230](https://github.com/law-of-japan/loj-spec/issues/230)）。
