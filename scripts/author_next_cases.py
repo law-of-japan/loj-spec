@@ -45,6 +45,7 @@ SCHEMA_REJECTED = {(case.split("-")[0], case) for case in (
     "rebuild-005", "reg-013", "glyph-014", "glyph-015", "glyph-016", "glyph-019", "hist-068", "glyph-033", "reg-015",
     "rebuild-006", "reg-016", "rebuild-007")}
 SCHEMA_REJECTED |= {("reg2", case) for case in ("reg-004", "reg-005", "reg-006", "reg-007")}
+SCHEMA_REJECTED |= {("reg2", f"reg-{n:03}") for n in (12, 13, 14, 17, 20, 22, 23, 26)}
 
 
 def write_json(path, value):
@@ -2499,6 +2500,90 @@ def cross_record_clauses():
         "timeConsistency")
 
 
+def registry_v2_cases():
+    """Port the published registry inputs and hand-written outcomes, then exercise REG-06 and its consumers."""
+    bases = {}
+    assert len(INDEX["reg"]) == 16  # keep the numbers of the subsequent REG-06 cases stable
+    for case in INDEX["reg"]:
+        dest = next_dir("reg2", case["success"]) / "registry"
+        files = {}
+        if case["success"]:
+            source = case["input"]["path"]
+            edits = [("records/" + f.name, "schemaVersion: " + SV["reg"] + "\n",
+                      "schemaVersion: " + SV["reg2"] + "\nnames: []\n")
+                     for f in sorted((ROOT / source / "records").glob("*.yaml"))]
+            bases[source] = rel(dest)
+        else:
+            (copy,) = case["derivedFrom"]
+            source = bases[copy["from"]]
+            edits = [(e["file"], e["old"], e["new"]) for e in copy["edits"] if "old" in e]
+            files = {e["file"]: e["content"].replace(SV["reg"], SV["reg2"] + "\nnames: []", 1)
+                     for e in copy["edits"] if "content" in e}
+        mutate(dest, source, edits, files)
+        expected = json.loads((ROOT / case["expected"]).read_text(encoding="utf-8"))
+        for d in expected.get("diagnostics", []):
+            if d["schemaVersion"] == SV["reg"]:
+                d["schemaVersion"] = SV["reg2"]
+        add("reg2", case["title"], case["requirements"], "registry", {"kind": "registry", "path": rel(dest)},
+            expected, case["success"])
+
+    passed = {"results": [{"check": "registry", "result": "pass"}]}
+    law = "records/20170616-law-63.yaml"
+    dest = next_dir("reg2", True) / "registry"
+    mutate(dest, REG2_POS, [
+        (law, "sources:\n", "sources:\n  - {id: src-asahi, kind: other, title: 朝日新聞社 朝日Teachers’ メール 総合, "
+         "uri: https://nie.asahi.com/sougou-topics.html}\n"),
+        (law, "names: []\n", "names:\n  - id: m1\n    kind: commonName\n    value: 退位特例法\n"
+         "    evidence: [{source: src-asahi, locator: 2017年6月9日東京夕刊の見出し「退位特例法成立　天皇陛下「上皇」に」}]\n"
+         "    verification: {state: confirmed}\n")])
+    add("reg2", "報道の見出しで確認した通称「退位特例法」", ["REG-06", "TYPE-05"], "registry",
+        {"kind": "registry", "path": rel(dest)}, passed, True)
+
+    # Use a fictional source for the spelling boundary. No real law is claimed to have these names.
+    names = ["祝雲法", chr(0xFA51) + "雲法", "祝" + chr(0xE0100) + "雲法"]
+    entries = "".join(f"  - id: m{i}\n    kind: commonName\n    value: {name}\n"
+                      f"    evidence: [{{source: src-fiction, locator: 見出し{i}}}]\n"
+                      "    verification: {state: confirmed}\n" for i, name in enumerate(names, 1))
+    path = "records/20990101-act-1.yaml"
+    record = REGISTRY_FIRST[path].replace(SV["reg"], SV["reg2"]) + "names:\n" + entries
+    source = next_dir("reg2", True) / "registry"
+    (source / "records").mkdir(parents=True, exist_ok=True)
+    (source / path).write_bytes(record.encode("utf-8"))
+    add("reg2", "互換漢字だけ、異体字セレクタだけが異なる通称を区別する（架空）", ["REG-06"], "registry",
+        {"kind": "registry", "path": rel(source)}, passed, True)
+    dest = next_dir("reg2", False) / "registry"
+    mutate(dest, source, [(path, "evidence: [{source: src-fiction, locator: 見出し1}]", "evidence: []")])
+    add("reg2", "確認済みの名称に根拠がない", ["REG-06", "TYPE-05"], "registry",
+        {"kind": "registry", "path": rel(dest)}, {"results": [{"check": "registry", "result": "fail"}],
+         "diagnostics": [diag("REG-06", SV["reg2"]), diag("TYPE-05", SV["common"])]}, False)
+
+    # Exercise two clients of the new registry, without copying every unchanged common rule.
+    assert [c["id"] for c in INDEX["common"][:2]] == ["common-001", "common-002"]
+    for case in INDEX["common"][:2]:
+        inp = dict(case["input"], registry=REG2_POS)
+        if not case["success"]:
+            (copy,) = case["derivedFrom"]
+            dest = next_dir("reg2", False) / "hist-004"
+            edits = [(e["file"], e["old"], e["new"]) for e in copy["edits"]]
+            # Keep the next-day calculation (TIME-03) consistent within the altered history.
+            edits += [("history.yaml", 'value: "2019-05-01"', 'value: "2019-04-30"')] * 2
+            mutate(dest, copy["from"], edits)
+            inp["repositories"] = [inp["repositories"][0], rel(dest)]
+        expected = json.loads((ROOT / case["expected"]).read_text(encoding="utf-8"))
+        add("reg2", "名称を持つ登録台帳で" + case["title"], case["requirements"], "L4", inp, expected,
+            case["success"], case["category"])
+
+    for success, kind in [(True, "metadata"), (False, "revisionAdd")]:
+        bundle = next_dir("reg2", success) / "repo.bundle"
+        (head,) = build_bundle(bundle, [("通称を持つRecordを登録する", kind, False,
+                                         {"space.yaml": REGISTRY_FIRST["space.yaml"], path: record})])
+        expected = {"results": [{"check": "change", "result": "pass" if success else "fail"}]}
+        if not success:
+            expected["diagnostics"] = [diag("CHG-03", SV["common"])]
+        add("reg2", "通称を持つ登録台帳の最初のcommitを" + kind + "とする", ["CHG-03"], "change",
+            {"kind": "change", "repository": "registry", "bundle": rel(bundle), "head": head}, expected, success)
+
+
 def main():
     for suite, folder in FOLDER.items():
         for group in ("invalid", "expected"):
@@ -2557,6 +2642,7 @@ def main():
     revision_id_reuse()
     absent_version_declarations()
     cross_record_clauses()
+    registry_v2_cases()
     assert not DERIVED, sorted(DERIVED)  # every copy is listed by the case that owns it
     marked = {(suite, case["id"]) for suite, cases in INDEX.items() for case in cases if "rejectedBy" in case}
     assert marked == SCHEMA_REJECTED, SCHEMA_REJECTED ^ marked

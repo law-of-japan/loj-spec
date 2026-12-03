@@ -55,26 +55,24 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | [conformance/loj-glyphs/v1alpha1](../conformance/loj-glyphs/v1alpha1/manifest.json) | glyph-001〜034 | 祝日法の字体注記と、その違反。L1が不合格の版の字体注記（未完了）。改正法（昭和四十一年法律第八十六号）の版の改正内容の中のセルを指す見え消しの注記（glyph-012）。ほかの原典資料で読めた判読困難の字（glyph-013〜020）。二行割りの行の区切りの字間の注記と、注記の範囲とその違反（glyph-021〜027）。異体字セレクタとivd、字体の違い、官報正誤の複製で読めない字（glyph-028〜034） |
 | [conformance/loj-glyphs/v1alpha2](../conformance/loj-glyphs/v1alpha2/manifest.json) | glyph-001〜005 | 頒布された勅令の配布本と指定別冊を照合した記録、法令集のみから翻刻した記録、別冊の指定だけを配布本で確かめ、収録した別冊の本文を法令集から翻刻した記録（glyph-003〜005）。資料の同定と照合範囲は原典照合で確かめる。K0単独出典の候補を注記し、K0・J3併存の候補を選択した例と、K0単独の互換漢字を選んだ違反。Unicode 15.1で正規分解のある互換漢字にはIRG出典があり、出典が一つもない実在字のケースは作れない。他の要件のケースは公開前にv1alpha1から移す |
 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json) | reg-001〜016 | 六つのRecordの登録台帳、統合したRecordを残した登録台帳と、その違反。IDの再利用（reg-011）、統合先の解決（reg-012・013）、共通の型の違反（reg-014〜016） |
-| [conformance/loj-registry/v1alpha2](../conformance/loj-registry/v1alpha2/manifest.json) | reg-001〜007 | 草案。名称（REG-06）を持つRecordと持たないRecordの登録台帳と、名称の重複・idの重複・定めのない種別・根拠のない未確認の名称・撤回とした名称、名称の一覧のないRecord（REG-02）。v1alpha1から変えていない要件のケースは、公開の前に写す |
+| [conformance/loj-registry/v1alpha2](../conformance/loj-registry/v1alpha2/manifest.json) | reg-001〜030 | 草案。名称（REG-06）を持つRecordと持たないRecordの登録台帳と、名称の重複・idの重複・定めのない種別・根拠のない未確認の名称・撤回とした名称、名称の一覧のないRecord（REG-02）。従来の登録台帳の規則、通称と表記の境界、確認済みの名称の根拠、L4と変更検査（下表） |
 | [conformance/loj-rebuild/v1alpha1](../conformance/loj-rebuild/v1alpha1/manifest.json) | rebuild-001〜007 | 祝日法の再構築報告と、その違反（構造の差の件数はrebuild-005）。共通の型の違反（rebuild-006・007） |
 | [conformance/common/v1alpha1](../conformance/common/v1alpha1/manifest.json) | common-001〜106 | L4の時点の整合（T-04）・番号・公布の時点・全部改正・撤回したRecord・他の登録空間、変更検査、固定参照（`git bundle`の架空の履歴）。変更検査は、ASTを生成できない版と人のレビューの記録（common-025〜027、029〜031、036・037、039、048、053）、種類の宣言の書き方（common-032〜035、038、040、043〜045）、官報正誤（common-041・042）、mergeのcommit（common-046）、正本のデータの外の変更（common-050〜055）、ファイルのモード（common-056〜058）、最初のcommit（common-059〜064）、旧履歴の境界（common-065〜069）。L4の統合・分割・未取得・終点の撤回（common-070〜073、081・082）、番号主張の状態（common-074〜077）、公布の時点を判定しない場合（common-078〜080）。変更検査の一部しか本文がない版（common-083・084）、従属するファイル（common-085〜088）、登録台帳だけの属性の更新（common-089・090）、状態の追加の取り消し（common-091・092）。分割したRecordへの参照の結果の候補（common-093）、関係の撤回の種類（common-094〜096）、Revisionのidの再利用（common-097）、本文のない版の宣言（common-098〜101）、XREF-05・XREF-06の残りの場合（common-102〜106） |
 
 `scripts/verify.py`は、すべての索引・期待結果・正例の入力の形と、要件IDの存在を検査し、v1alpha2の正例のASTを原文と突き合わせる。v1alpha2のL0の正例は、ASTを持たずにL0の`pass`を挙げることと、ManifestがL0の検査を通ることを検査する。期待結果の診断の位置は、`documents`のファイルの中の一つの行（行末の改行を含む）であることだけを検査し（`law.yaml`を指す位置は拒否する。SRC-01はManifestの意味の違反の位置を定めない）、規則が指すべき行かは判定しない。版パッケージのケースを除く負例は、索引の`rejectedBy: schema`の印のとおりに、入力のYAMLがschemaで落ちるか、schemaを通るかを検査する（[CONTRIBUTING](../CONTRIBUTING.md#適合ケースの作り方)）。別の入力の写しに変更を加えて作った入力（索引の`derivedFrom`）は、元に変更を適用し直した結果と一致することを検査する。元の正例だけを直して`author_next_cases.py`を実行し忘れると、ここで失敗する。変更が期待する規則の違反だけを生むかは判定せず、レビューで確かめる。v1alpha2のL1の負例と、L3・L4・登録台帳・再構築報告・変更検査・固定参照のケースの合否は判定しない。検査器で判定する。v1alpha3のL2の正例は、ASTの`text`を、原文から印（インラインリンク）を除いたものと突き合わせ、`nodeReferences`の位置が指す語句の集合が原文の印のリンクのテキストの集合と一致することと、印のない正例だけがL2の対象なしを挙げることを検査する。参照が解決するかと、L2の負例の合否は判定しない。L2のケースの数は、索引ごとに、規範（`common/v1alpha2`と組み合わせる索引）か参考（`loj/v1alpha2`のpkg-026）かを分けて出力する。
 
-### loj-registry/v1alpha2（草案）で公開の前に写すケース
+### loj-registry/v1alpha2（草案）のケース
 
-`loj-registry/v1alpha2`の索引は、名称（REG-06）とその一覧（REG-02）のケースだけを持つ。次の要件は、v1alpha1から意味を変えておらず、ケースはv1alpha1の索引にだけある。公開の前に、v1alpha2の索引へ写す（[制限](limitations.md#検証の境界)）。
-
-| 要件 | v1alpha1のケース |
+| ケース | 確かめること |
 |---|---|
-| REG-01〜REG-05、RID-01、RID-02、RID-04、RID-05 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json)のreg-001〜016 |
-| REG-02、REG-03、RID-01、RID-05等の登録台帳を入力とするL4・変更検査 | [conformance/common/v1alpha1](../conformance/common/v1alpha1/manifest.json)の、登録台帳を入力とするケース |
+| reg-008〜023 | [v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json)のreg-001〜016と同じ順。Recordをv1alpha2にし、`names: []`を加え、登録台帳の診断の版を変えた。REG-01〜05、RID-01・02・04・05と共通の型の検査を保つ |
+| reg-024 | [朝日新聞社の見出し](https://nie.asahi.com/sougou-topics.html)（2017年6月9日東京夕刊）で確認した「退位特例法」を`commonName`にした正例 |
+| reg-025 | 架空の出典の「祝雲法」の先頭をU+795D、U+FA51、U+795DとU+E0100の列の三通りで書いた。正規化や異体字セレクタの除去をすると重複になる正例 |
+| reg-026 | 確認済みの名称の根拠を空にした負例。REG-06とTYPE-05の両方を期待する。未確認のreg-005と対になる |
+| reg-027・028 | 名称を持つ台帳で関係を解決し、施行の時点の一致・不一致を確かめる（[common-001・002](../conformance/common/v1alpha1/manifest.json)の組み替え） |
+| reg-029・030 | 通称を持つ台帳の最初のcommitで`metadata`と`revisionAdd`を比べる（common-062・063に対応） |
 
-名称のケースのうち、次はまだない。公開の前に加える。
-
-- `value`をコードポイントの列で比べる境界（互換漢字・異体字セレクタだけが違う二つの名称は重複でない）。AGENTS.mdの互換漢字の注意のとおり、スクリプトの中でコードポイントで書く。
-- 確認済みでEvidenceのない名称（REG-06とTYPE-05の両方の違反）。reg-005は、REG-06だけの違反にするため未確認の名称にしている。
-- `commonName`の名称を持つ正例。正例のRecordは実在の法令なので、根拠の資料を確かめた通称で加える（根拠のない通称をケースに書かない）。
+L4と変更検査には、名称を含む台帳を入力にしたケースを別に作った。名称は解決に使わず、変更の種類も変えない。台帳を読む処理との境界を上の二組で確かめ、統合・分割や登録の撤回を含む解決の分岐は既存のcommon-017〜023・070〜073・093、台帳の更新とIDの再利用はcommon-089・090を引き続き使う。登録台帳単独で使える組2に合わせ、この索引の共通の診断は`common/v1alpha1`である。
 
 ### common/v1alpha2（草案）のケース
 
