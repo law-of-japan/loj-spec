@@ -2,6 +2,10 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 草案: 登録台帳の名称と従来の規則を適合ケースで確かめる（2026-12-03）
+
+`loj-registry/v1alpha2`にreg-008〜030を加えた。従来の16件、通称、表記と根拠の境界、台帳を使うL4と変更検査を含む（[対応表](docs/coverage.md)、[#229](https://github.com/law-of-japan/loj-spec/issues/229)）。
+
 ## 草案: loj/v1alpha3で条項参照のスキームを予約する（2026-12-03）
 
 [REF-08](spec/v1alpha3/08-references.md)で`lojxref:`のリンクをL1の違反とし、未対応の構造の申告があっても報告する。理由を[DDR-035](docs/design-decisions/035-l2-references.md)に追記し、pkg-034〜044を加えた（[#228](https://github.com/law-of-japan/loj-spec/issues/228)）。
