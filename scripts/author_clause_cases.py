@@ -184,6 +184,9 @@ def clauses():
         cases.append(dict(id=ident, title=title, requirements=rules, check="L4", category="clauseReference",
                           normative=True, input=dict(kind="records", registry=reg, repositories=repos),
                           expected=path, success=ok))
+    index = ROOT / C / "manifest.json"
+    if index.exists():
+        cases.extend(json.loads(index.read_bytes())["cases"][13:])
     write(C + "/manifest.json", dict(suite=COMMON, cases=cases))
 
 
