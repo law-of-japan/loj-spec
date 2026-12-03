@@ -61,6 +61,7 @@
 | `scripts/author_l2_cases.py` | `conformance/v1alpha3`のpkg-008以降（L2の参照、別表、予約、v1alpha2のL0・L1の移植） | 索引のpkg-008以降と、その入力と期待結果を置き換える。pkg-001〜007は手で保守し、このスクリプトは変えない。pkg-282〜284は範囲の削除条を持つ版を含む履歴のL3根拠を確かめる。pkg-045〜276はv1alpha2の規範の入力と期待結果を版の表記だけ変えて写す。負例は正例（またはv1alpha2のケース）のディレクトリの写しに変更を加えて作り、元と変更を索引の`derivedFrom`に書く。新しいケースは最後に加える。`tests/test_artifacts.py`は、このスクリプトが書く索引とファイルが、チェックインしたものと一致することを確かめる |
 | `scripts/author_clause_cases.py` | v1alpha4のpkg-001〜014とcommon/v1alpha3のcommon-001〜013 | 条項参照の固定入力と手書きの期待結果を展開する |
 | `scripts/author_migration_cases.py` | common/v1alpha3のcommon-014〜020 | 条項参照の後に実行する。移行前後のcommitをbundleにし、索引と期待結果を更新する。生成後は差分とbase・headを確かめる。以後のケースは末尾に加える |
+| `scripts/author_collation_cases.py` | 照合記録のcoll-001〜017 | 合成したバイト列と手書きの期待結果を展開する。末尾に追加し、生成後はハッシュと差分を確認する |
 | `scripts/author_next_cases.py` | 共通・履歴・字体注記・登録台帳・再構築の索引 | 負例は正例の写しに一か所の変更を加えて作り、元と変更を索引の`derivedFrom`に書く。正例のファイルは手で書いて保守する。正例を直したら、このスクリプトを実行して写しを揃える |
 | `scripts/author_data.py` | v1alpha1の資料 | v1alpha1は凍結したので実行しない |
 

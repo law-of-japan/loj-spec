@@ -1,0 +1,138 @@
+"""Hand-written sourceMatch cases with synthetic offline bytes. No validator is used."""
+import hashlib
+
+from author_clause_cases import COMMON, CONFIRMED, ROOT, S, SRC, PATH, date, package, paragraph, write
+
+SUITE = "loj-collation/v1alpha1"
+C = "conformance/" + SUITE
+TITLE = "架空の法令"
+ARTICLE = SRC + "/main/article/1"
+PARA = SRC + PATH
+PAGE = b"synthetic page one"
+OTHER = b"synthetic second page"
+
+
+def digest(data):
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def source(name, data):
+    return dict(id=name, title="架空資料" + name, kind="promulgation" if name == "primary" else "other", glyphPreservation="preserved",
+                artifacts=[dict(digest=digest(data), mediaType="application/octet-stream", size=len(data), part="一頁")])
+
+
+def evidence(name, data):
+    return dict(source=name, locator="一頁", artifacts=[digest(data)])
+
+
+def inputs(folder, mode, text, reading):
+    path = folder + "/versions/" + S
+    body = paragraph(text)
+    package(path, body.replace("\n", "\r\n") if mode == "crlf" else body, SRC)
+    src = source("primary", PAGE)
+    sources = [src]
+    ev = evidence("primary", PAGE)
+    if mode in ("uri", "legacy"):
+        src.pop("artifacts")
+        ev.pop("artifacts")
+        if mode == "uri":
+            src["uri"] = "https://example.org/page"
+        else:
+            src["fixed"] = digest(PAGE)
+    else:
+        cache = ROOT / folder / "artifacts"
+        cache.mkdir(exist_ok=True, parents=True)
+        (cache / (digest(PAGE)[7:] + ".bin")).write_bytes(b"wrong" if mode == "digest" else PAGE)
+    if mode in ("partial", "supplement", "variance"):
+        sources.append(source("second", OTHER))
+    note_source = dict(source="primary", locator="一頁")
+    content = dict(status="complete", sources=[note_source], glyphCheck="unverified")
+    if mode == "variance":
+        content["variances"] = [dict(scope=dict(text="第一条第一項", nodes=[PARA]),
+            readings=[dict(source="primary", locator="一頁", raw="施行"),
+                      dict(source="second", locator="一頁", raw="公布")],
+            verification=dict(state="disputed", reason="正誤を確認できない"))]
+    if mode in ("illegible", "supplement"):
+        content["glyphNotes"] = "versions/" + S + "/glyphs.yaml"
+        note = dict(id="g1", node=PARA, offset=0, recorded=text, kind="illegible", verification=CONFIRMED,
+                    basis="undetermined" if mode == "illegible" else "otherSource", evidence=[note_source])
+        if mode == "supplement":
+            note["evidence"].append(dict(source="second", locator="一頁"))
+        write(path + "/glyphs.yaml", dict(schemaVersion="loj-glyphs/v1alpha2", revision=S, notes=[note]))
+    revision = dict(id=S, origin="enactment", status="active", effective=dict(date(1950), evidence=[note_source]),
+                    applicability=dict(state="unsurveyed"), text=content)
+    write(folder + "/history.yaml", dict(schemaVersion="loj-history/v1alpha1" if mode == "legacy" else "loj-history/v1alpha2",
+          record=dict(id=SRC), sources=sources, relations=[], revisions=[revision],
+          coverage=dict(state="unconfirmed", knownGaps=[dict(text="後の改正")])))
+    if mode in ("legacy", "none"):
+        return
+    entries = []
+    for node, display, own in [(SRC, TITLE, ""), (ARTICLE, "第一条", ""), (PARA, "", reading + "\n")]:
+        if node == PARA and mode == "missing":
+            continue
+        item = dict(nodes=[node], evidence=[ev], verification=CONFIRMED)
+        if node == PARA and mode == "partial":
+            item["evidence"] = [evidence("second", OTHER)]
+        if node == PARA and mode == "unverified":
+            item["verification"] = dict(state="unverified", reason="照合前")
+        elif mode != "human":
+            item["transcription"] = dict(display=display, text=own)
+        entries.append(item)
+    write(path + "/collation.yaml", dict(schemaVersion=SUITE, entries=entries))
+
+
+def cases():
+    rows = [
+        ("compatibility", "互換漢字", chr(0xFA19), "神", "mismatch", None),
+        ("replacement", "誤字", "施工", "施行", "mismatch", None),
+        ("illegible", "判読不能の注記", "〓", "〓", "match", None),
+        ("supplement", "別資料を指す注記に実体の指定がない", "神", "〓", "undetermined", "unfixed"),
+        ("missing", "一つのノードに対応なし", "神", "神", "undetermined", "missingEntry"),
+        ("partial", "二つ目の実体を未取得", "神", "神", "undetermined", "unavailable"),
+        ("human", "人の確認だけ", "神", "神", "confirmed", None),
+        ("crlf", "本文のCRLFと翻字のLF", "神", "神", "match", None),
+        ("uri", "URIだけの出典", "神", "神", "undetermined", "unfixed"),
+        ("legacy", "組11の文字列のfixedだけでは対応なし", "神", "神", "undetermined", "missingEntry"),
+        ("digest", "保存先のバイト列が違う", "神", "神", "undetermined", "digestMismatch"),
+        ("none", "照合記録なし", "神", "神", "undetermined", "missingEntry"),
+        ("variationSelector", "翻字だけに異体字セレクタ", "葛", "葛" + chr(0xE0100), "mismatch", None),
+        ("unmarked", "注記のない判読不能の字", "〓", "〓", "undetermined", "unsupportedGlyph"),
+        ("replacement", "補った出典がない字", "神", "〓", "mismatch", None),
+        ("variance", "未解決の文言の食い違い", "施行", "施行", "undetermined", "variance"),
+        ("unverified", "翻字がなく確認前", "神", "神", "undetermined", "unverified"),
+    ]
+    index = []
+    for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):
+        ident = f"coll-{i:03}"
+        ok = outcome != "mismatch"
+        folder = C + ("/valid/" if ok else "/invalid/") + ident + "/repo"
+        inputs(folder, mode, text, reading)
+        nodes = []
+        for node in (SRC, ARTICLE, PARA):
+            result = outcome if node == PARA or mode in ("human", "uri", "legacy", "digest", "none") else "match"
+            row = dict(revision=S, node=node, result=result)
+            if result == "undetermined":
+                row["reason"] = reason
+            nodes.append(row)
+        status = {"mismatch": "fail", "undetermined": "incomplete"}.get(outcome, "pass")
+        expected = dict(results=[dict(check="L3", category="sourceMatch", result=status)],
+                        sourceMatch=dict(nodes=nodes, matched=sum(n["result"] == "match" for n in nodes),
+                                         confirmed=3 if mode == "human" else 0, networkUsed=False))
+        if status != "pass":
+            diag = {"rule": "SRCM-01", "schemaVersion": COMMON, "class": "error" if not ok else "undetermined"}
+            if not ok:
+                start = 1 if i in (2, 13) else 0
+                diag["difference"] = dict(revision=S, node=PARA, field="text", offset=start,
+                                          length=len(text) - start, recorded=text[start:], transcription=reading[start:],
+                                          kind=mode, evidence=[evidence("primary", PAGE)])
+            expected["diagnostics"] = [diag]
+        path = f"{C}/expected/{ident}.json"
+        write(path, expected)
+        index.append(dict(id=ident, title=title, requirements=["SRCM-01", "COLL-01", "TYPE-02", "TYPE-03"],
+                          check="L3", category="sourceMatch", normative=True, input=dict(kind="repository", path=folder),
+                          expected=path, success=ok))
+    write(C + "/manifest.json", dict(suite=SUITE, cases=index))
+
+
+if __name__ == "__main__":
+    cases()

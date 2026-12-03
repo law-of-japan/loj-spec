@@ -54,6 +54,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | [conformance/v1alpha4](../conformance/v1alpha4/manifest.json) | pkg-001〜014 | 条項参照の印、L2との併記、意味AST、見出し・改正規定・構文の違反 |
 | [conformance/common/v1alpha3](../conformance/common/v1alpha3/manifest.json) | common-001〜020 | 014〜020はASTの移行。001〜013は施行時点の候補、期間中の変化、削除条、本文なし、未取得、分割、撤回、自身への参照 |
 | [conformance/loj-history/v1alpha1](../conformance/loj-history/v1alpha1/manifest.json) | hist-001〜068 | 祝日法の制定時と最初の改正後の版、履歴だけの法令リポジトリ三つ、その違反、共通の型と時点値の違反。行のkey（hist-031〜033）、効力の終了の根拠と時点（hist-034〜036、hist-052・053）、字体注記のファイルの選び方（hist-047・054・055）、条件の外で禁止するフィールド（hist-056〜061）、段階施行の二つの版（hist-062）、行のkeyの比べない版・表・枝（hist-063〜066）、原典資料の間の文言の食い違い（hist-067・068） |
+| [conformance/loj-collation/v1alpha1](../conformance/loj-collation/v1alpha1/manifest.json) | coll-001〜017 | 組13の原典照合と履歴v1alpha2の実体。010は従来の文字列の固定と記録なし（組11）。016・017は未解決の食い違いと確認前。判定不能の理由7種類を含む |
 | [conformance/loj-glyphs/v1alpha1](../conformance/loj-glyphs/v1alpha1/manifest.json) | glyph-001〜034 | 祝日法の字体注記と、その違反。L1が不合格の版の字体注記（未完了）。改正法（昭和四十一年法律第八十六号）の版の改正内容の中のセルを指す見え消しの注記（glyph-012）。ほかの原典資料で読めた判読困難の字（glyph-013〜020）。二行割りの行の区切りの字間の注記と、注記の範囲とその違反（glyph-021〜027）。異体字セレクタとivd、字体の違い、官報正誤の複製で読めない字（glyph-028〜034） |
 | [conformance/loj-glyphs/v1alpha2](../conformance/loj-glyphs/v1alpha2/manifest.json) | glyph-001〜005 | 頒布された勅令の配布本と指定別冊を照合した記録、法令集のみから翻刻した記録、別冊の指定だけを配布本で確かめ、収録した別冊の本文を法令集から翻刻した記録（glyph-003〜005）。資料の同定と照合範囲は原典照合で確かめる。K0単独出典の候補を注記し、K0・J3併存の候補を選択した例と、K0単独の互換漢字を選んだ違反。Unicode 15.1で正規分解のある互換漢字にはIRG出典があり、出典が一つもない実在字のケースは作れない。他の要件のケースは公開前にv1alpha1から移す |
 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json) | reg-001〜016 | 六つのRecordの登録台帳、統合したRecordを残した登録台帳と、その違反。IDの再利用（reg-011）、統合先の解決（reg-012・013）、共通の型の違反（reg-014〜016） |
@@ -101,7 +102,6 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 | CONF-01・02、VAL-01、VAL-03、VAL-05、VAL-07、VAL-08 | 適合の主張とケースの契約そのもの。資料の監査とレビューで確かめる |
 | REB-01（v1alpha2の版の組を除く）・REB-02〜08 | 再構築の作業の手順。結果は再構築報告（REBR）と履歴マニフェストのケースで確かめる |
 | SRC-02 | ファイルを書き出す実装の内部の保持であり、固定した入力と期待結果では表せない（実装の試験） |
-| SRCM-01 | 予約の区分 |
 | GLYPH-03、GLYPH-07、GLYPH-08 | 本文に置く字の選び方は原典と比べないと判定できない（原典照合） |
 | RID-03、REV-02 | リポジトリの名前と可読ラベルは参照の解決に使わない、という制約 |
 | TIME-05 | `reason`に書く理由の中身と、確認した範囲（SHOULD）は、レビューで確かめる。`reason`があることはTIME-01の必須のフィールドとして検査する（2026-11-12、[law-of-japan/loj-spec#32](https://github.com/law-of-japan/loj-spec/issues/32)） |
@@ -274,7 +274,8 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | VAL-03 | 登録空間の入力がない場合の判定不能 | 実装 | 実装の試験 |
 | VAL-05 | 区分ごとの判定と報告 | 実装 | 適合ケース |
 | VAL-05 | 区分を付けずにL3合格と主張しない | 実装 | レビュー |
-| SRCM-01 | 全体 | 実装 | 原典照合 |
+| SRCM-01 | ノードの照合と集計 | 実装 | 機械検査（L3原典照合）。画像と翻字の対応は人が確認 |
+| COLL-01 | 照合記録の形、ノードと出典 | データ | 機械検査（L3原典照合）。官報正誤の反映と箇所は人が確認 |
 | CONF-01 | 索引・期待結果の形 | 仕様の資料 | 機械検査（`verify.py`） |
 | CONF-01 | ケースを満たす条件 | 実装 | 適合ケース |
 | CONF-01 | 期待結果を規範の本文から定め、規範の判定を行う処理の出力から作らない | 仕様の資料 | レビュー |
@@ -284,8 +285,9 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | TYPE-01 | 形、登録空間とRecord IDの組で指すこと | データ | 機械検査（その型を使うファイルの検査） |
 | TYPE-01 | 発行したRecord IDで指し、仮の値（`unregistered`等）を置かない | 入力者 | レビュー（仮の値はRecord IDの文字種に合うことがあり、機械では区別できない。登録台帳にないIDは関係の解決（L4）で未取得と報告され、違反にならない） |
 | TYPE-03〜TYPE-05、TYPE-08 | 全体 | データ | 機械検査（その型を使うファイルの検査） |
-| TYPE-02 | Sourceの形、`glyphPreservation`、`fixed`の形 | データ | 機械検査（同上） |
+| TYPE-02 | SourceとArtifactの形、`glyphPreservation`、`fixed`の形 | データ | 機械検査（同上） |
 | TYPE-02 | 旧形式のURIを自動で根拠に認定しない | 入力者 | レビュー |
+| TYPE-02 | オフラインの既定、完全性と真正性の区別 | 実装 | 実装の試験。coll-006・011は未取得とハッシュ不一致 |
 | TYPE-06 | Scopeの形 | データ | 機械検査（同上） |
 | TYPE-06 | `text`を原文のまま記録する | 入力者 | 原典照合 |
 | TYPE-07 | Scopeとノードの照合 | データ | 機械検査（L3根拠） |
@@ -425,6 +427,10 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/5/else` | `state`が`derived`でない | `base`、`calc`、`rule` | TIME-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/6/then` | `state: pending` | `determinedBy`、`value` | TIME-01 | — |
 | `common/v1alpha1/types.schema.json` | `/$defs/TimePoint/allOf/7/then` | `state`が`unknown`・`notApplicable` | `raw`、`value` | TIME-01 | — |
+| `common/v1alpha3/types.schema.json` | `/$defs/TimePoint/allOf/1/then` | `state: date` | `base`、`calc`、`rule` | TIME-01 | — |
+| `common/v1alpha3/types.schema.json` | `/$defs/TimePoint/allOf/5/else` | `state`が`derived`でない | `base`、`calc`、`rule` | TIME-01 | — |
+| `common/v1alpha3/types.schema.json` | `/$defs/TimePoint/allOf/6/then` | `state: pending` | `determinedBy`、`value` | TIME-01 | — |
+| `common/v1alpha3/types.schema.json` | `/$defs/TimePoint/allOf/7/then` | `state`が`unknown`・`notApplicable` | `raw`、`value` | TIME-01 | — |
 | `loj-history/v1alpha1/history.schema.json` | `/properties/revisions/items/properties/applicability/allOf/0/else` | `state`が`conditions`でない | `conditions` | HIST-07 | — |
 | `loj-history/v1alpha1/history.schema.json` | `/properties/revisions/items/properties/text/properties/correctionsSurveyed/allOf/0/then` | `state: surveyed` | `reason` | HIST-08 | — |
 | `loj-history/v1alpha1/history.schema.json` | `/properties/revisions/items/properties/text/properties/correctionsSurveyed/allOf/1/then` | `state: unsurveyed` | `evidence` | HIST-08 | — |
@@ -436,6 +442,17 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `loj-history/v1alpha1/history.schema.json` | `/properties/revisions/items/allOf/2/else` | `status`が`merged`・`split`でない | `replacedBy` | HIST-10 | — |
 | `loj-history/v1alpha1/history.schema.json` | `/properties/termination/items/allOf/0/then` | `type`が`repealed`・`totallyRevised` | `effective`、`evidence`、`verification` | HIST-12 | — |
 | `loj-history/v1alpha1/history.schema.json` | `/properties/termination/items/allOf/0/else` | `type`が`repealed`・`totallyRevised`でない | `relation` | HIST-12 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/properties/applicability/allOf/0/else` | `state`が`conditions`でない | `conditions` | HIST-07 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/properties/text/properties/correctionsSurveyed/allOf/0/then` | `state: surveyed` | `reason` | HIST-08 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/properties/text/properties/correctionsSurveyed/allOf/1/then` | `state: unsurveyed` | `evidence` | HIST-08 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/properties/text/allOf/0/else` | `status`が`complete`・`partial`でない | `glyphCheck`、`glyphNotes`、`package`、`sources` | HIST-08 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/properties/text/allOf/1/else` | `status`が`partial`でない | `gaps` | HIST-08 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/properties/text/allOf/2/then` | `status: absent` | `correctionsSurveyed`、`variances` | HIST-08 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/allOf/0/then` | `origin`を持つ | `basedOn`、`basis` | HIST-04、HIST-05 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/allOf/1/else` | `origin`が`totalRevision`でない | `totallyRevises` | HIST-04 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/revisions/items/allOf/2/else` | `status`が`merged`・`split`でない | `replacedBy` | HIST-10 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/termination/items/allOf/0/then` | `type`が`repealed`・`totallyRevised` | `effective`、`evidence`、`verification` | HIST-12 | — |
+| `loj-history/v1alpha2/history.schema.json` | `/properties/termination/items/allOf/0/else` | `type`が`repealed`・`totallyRevised`でない | `relation` | HIST-12 | — |
 | `loj-rebuild/v1alpha1/rebuild.schema.json` | `/properties/differences/items/allOf/4/else` | `class`が`glyph`でない | `count`、`examples` | REBR-05 | — |
 | `loj-rebuild/v1alpha2/rebuild.schema.json` | `/properties/differences/items/allOf/4/else` | `class`が`glyph`でない | `count`、`examples` | REBR-05 | — |
 | `loj-registry/v1alpha1/record.schema.json` | `/allOf/1/else` | `status`が`merged`・`split`でない | `replacedBy` | REG-02 | — |

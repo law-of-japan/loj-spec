@@ -1,6 +1,6 @@
 # 共通の要件 v1alpha3 — 構成
 
-本版は[common/v1alpha2](../v1alpha2/01-overview.md)に[条項参照の解決](10-cross-record.md)を加えた草案である。型のschemaは[共通の型](../../../schemas/common/v1alpha1/types.schema.json)を引き続き使う。索引・期待結果・報告のschemaは[本版のschema](../../../schemas/common/v1alpha3/expected.schema.json)による。
+本版は[common/v1alpha2](../v1alpha2/01-overview.md)に[条項参照の解決](10-cross-record.md)と[原典照合](03-validation.md#srcm-01-l3の原典照合)を加えた草案である。[共通の型](../../../schemas/common/v1alpha3/types.schema.json)を使う種類では資料の実体を指せる。以前の型を参照するファイルは引き続きその版の型と規則で読む。索引・期待結果・報告のschemaは[本版のschema](../../../schemas/common/v1alpha3/expected.schema.json)による。
 
 本ディレクトリの要件は[対応表](../../README.md#組み合わせて使える版)で本版を使う組に適用する。
 
@@ -8,7 +8,7 @@
 
 - LoJのデータは、次の正本と、正本から生成する派生ビュー（[VIEW-01](09-views.md)）からなる。
   - 登録台帳: 法令を同定するRecordの集合。法令リポジトリとは別の一つのリポジトリに置く。
-  - 法令リポジトリ: 一つのRecordの履歴。履歴マニフェストと、版ごとの版パッケージ・字体注記と、再構築報告を置く。
+  - 法令リポジトリ: 一つのRecordの履歴。履歴マニフェストと、版ごとの版パッケージ・字体注記・照合記録と、再構築報告を置く。
 - 正本ブランチのGit履歴を、記録版の履歴とする。旧リポジトリのcommitの上に始めた正本ブランチでは、旧履歴のcommitは記録版の履歴に含まない（[CHG-03](07-changes.md#chg-03-種類の宣言)）。正本の変更は、変更の種類を宣言した正本ブランチのcommitとして記録する（[CHG-03](07-changes.md)）。編集の体制と作業の進め方は、運用で定める（[要件の適用対象](../../README.md#要件の適用対象)）。正本ブランチの履歴を、force push等で書き換えてはならない（MUST NOT）。
 - 適合の判定と固定参照の対象は正本だけである。派生ビューは判定の対象にも、判断の根拠にもならない。
 
@@ -17,8 +17,9 @@
 | ファイル | 置き場所 | schemaVersionの接頭辞 | 要件 |
 |---|---|---|---|
 | 版パッケージ（`law.yaml`と本文） | 法令リポジトリの`versions/<revision_id>/` | `loj/` | v1alpha4 |
-| 履歴マニフェスト（`history.yaml`） | 法令リポジトリの最上位 | `loj-history/` | loj-history/v1alpha1 |
+| 履歴マニフェスト（`history.yaml`） | 法令リポジトリの最上位 | `loj-history/` | loj-history/v1alpha1・v1alpha2 |
 | 字体注記（`glyphs.yaml`） | 版パッケージと同じディレクトリ | `loj-glyphs/` | loj-glyphs/v1alpha2 |
+| 照合記録（`collation.yaml`） | 版パッケージと同じディレクトリ | `loj-collation/` | loj-collation/v1alpha1 |
 | 再構築報告（`rebuild.yaml`） | 法令リポジトリの最上位 | `loj-rebuild/` | [対応表](../../README.md#組み合わせて使える版)による |
 | 登録台帳のRecord（`records/<Record ID>.yaml`） | 登録台帳のリポジトリ | `loj-registry/` | loj-registry/v1alpha2 |
 
@@ -47,6 +48,6 @@
 
 ## CORE-05 種類ごとの版と対応表
 
-- 5種類のファイルは、それぞれ独立に版番号を上げる。一つの種類の変更で、ほかの種類の版番号を上げない。
+- 6種類のファイルは、それぞれ独立に版番号を上げる。一つの種類の変更で、ほかの種類の版番号を上げない。
 - 組み合わせて使える版（共通の型の版を含む）は、[規範仕様の入口](../../README.md)の対応表で公開する。
 - 対応表にない組み合わせを、検査器は処理しなくてよい（MAY）。処理しない場合は、不合格ではなく処理不能として報告する（[VAL-04](03-validation.md)）。

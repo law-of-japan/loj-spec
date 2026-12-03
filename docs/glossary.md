@@ -148,7 +148,9 @@
 |---|---|---|---|
 | 原典、原典資料 | — | 本文や判断の根拠となる資料。版の本文の字体の根拠は公布された本文。官報と官報正誤のほか、v1alpha2では公布に用いた布告等の配布本・指定別冊を含む | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | 官報、御署名原本 | — | 官報への掲載で公布された法令では官報が公布された本文。御署名原本は官報を入手できないときに本文を起こせる資料で、字体の照合には使えない | [GLYPH-07（v1alpha2）](../spec/loj-glyphs/v1alpha2/01-glyphs.md#glyph-07-字体の根拠とする資料)、[GLYPH-07（v1alpha1）](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
-| Source | `sources`、`kind` | 出典の資料。種類は`promulgation`、`officialCorrection`、`index`、`egov`、`other`。`fixed`で内容を固定できる | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source) |
+| Source | `sources`、`kind` | 出典の資料。種類は`promulgation`、`officialCorrection`、`index`、`egov`、`other`。履歴v1alpha2では外部資料を`artifacts`で固定する | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source) |
+| 資料の実体 | Artifact、`digest` | 資料の全部または一部のバイト列。保存先によらずSHA-256で識別する。出典から同じ資料の実体を指せる | [TYPE-02・03](../spec/common/v1alpha3/05-types.md) |
+| 照合記録 | `collation.yaml` | ノードと資料の箇所を対応付け、人の確認と任意の翻字を記録する版ごとの正本 | [COLL-01](../spec/loj-collation/v1alpha1/01-collation.md) |
 | Evidence | `evidence`、`locator` | 主張の出典。Sourceの`id`と、資料の中の箇所の原文表記の組 | [TYPE-03](../spec/common/v1alpha1/05-types.md#type-03-evidence) |
 | 確認状態 | Verification、`verification.state` | `unverified`（未確認）、`confirmed`（確認済み）、`disputed`（疑義あり）、`retracted`（撤回） | [TYPE-04](../spec/common/v1alpha1/05-types.md#type-04-verification) |
 | 確認済みの主張 | — | `verification.state: confirmed`の主張。箇所付きのEvidenceを一つ以上持つ。出典の内容が裏付けるかは機械で判定しない | [TYPE-05](../spec/common/v1alpha1/05-types.md#type-05-確認済みの主張の根拠) |
@@ -253,8 +255,8 @@
 | 区分 | `category` | L3・L4を分けた検査の単位。L3は`historyStructure`（履歴構造）、`evidence`（根拠）、`sourceMatch`（原典照合）。L4は`relationResolution`（関係の解決）、`relationConsistency`（関係の整合）、`timeConsistency`（時点の整合）、`displayConsistency`（表示の整合）、`clauseReference`（条項参照の解決） | [VAL-05](../spec/common/v1alpha1/03-validation.md#val-05-l3の区分と主張)、[VAL-06](../spec/common/v1alpha1/03-validation.md#val-06-l4の区分) |
 | 要件の適用対象 | — | 要件を適用する対象（データ、入力者、実装）。特定の機能を対象とする要件は、その機能を提供する実装にだけ適用する。法令リポジトリの運用の手順と仕様の資料の管理は、規範ではない | [規範仕様の入口](../spec/README.md#要件の適用対象) |
 | 名宛人、確かめ方 | — | 要求を満たす者（データ、入力者、実装、仕様の資料）と、確かめる方法（機械検査、原典照合、レビュー、適合ケース、実装の試験）。合格は機械検査の要求だけを示す | [CONF-02](../spec/common/v1alpha1/04-conformance.md#conf-02-レベルごとの適合の主張)、[VAL-07](../spec/common/v1alpha1/03-validation.md#val-07-規則と診断)、[要件との対応表](coverage.md#要件の名宛人と確かめ方) |
-| 正式、予約 | — | 正式は本版で合格を宣言できるもの。予約は将来の版で定めるもので、合格を主張できない（原典照合など。条項参照の解決は`common/v1alpha3`で正式。L2は`common/v1alpha1`の組で予約、`common/v1alpha2`以降で正式） | [VAL-01](../spec/common/v1alpha1/03-validation.md#val-01-適合レベルの定義)、[VAL-05](../spec/common/v1alpha1/03-validation.md#val-05-l3の区分と主張)、[VAL-06](../spec/common/v1alpha1/03-validation.md#val-06-l4の区分) |
-| 原典照合 | `sourceMatch` | 版の本文と固定した原典資料の一致を確かめるL3の区分。予約 | [SRCM-01](../spec/common/v1alpha1/03-validation.md#srcm-01-l3の原典照合) |
+| 正式、予約 | — | 正式は本版で合格を宣言できるもの。予約は将来の版で定めるもので、合格を主張できない（原典照合と条項参照の解決は`common/v1alpha3`で正式。L2は`common/v1alpha1`の組で予約、`common/v1alpha2`以降で正式） | [VAL-01](../spec/common/v1alpha1/03-validation.md#val-01-適合レベルの定義)、[VAL-05](../spec/common/v1alpha1/03-validation.md#val-05-l3の区分と主張)、[VAL-06](../spec/common/v1alpha1/03-validation.md#val-06-l4の区分) |
+| 原典照合 | `sourceMatch` | 版の本文と固定した原典資料の一致を確かめるL3の区分。翻字との一致と人の確認だけの件数を分けて示す | [SRCM-01](../spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合) |
 | 結果の値 | 合格、不合格、対象なし、未完了（`pass`、`fail`、`notApplicable`、`incomplete`） | 各レベル・区分の結果。対象なし・未完了を合格とみなさない | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値) |
 | 処理不能 | — | 読めない入力、知らないschemaVersion（知っている種類の知らない版を含む）、対応表にない組み合わせ。結果は未完了とし、不合格にしない。理由はschemaVersionの規則の診断で示す | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値)、[CORE-05](../spec/common/v1alpha1/01-overview.md#core-05-種類ごとの版と対応表) |
 | 警告、判定不能、保留 | `warning`、`undetermined`、`pending` | 不合格の診断と区別して報告するもの。警告・保留だけなら合格。判定不能があれば未完了（警告しか出さない検査の判定不能を除く） | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値)、[HIST-06](../spec/loj-history/v1alpha1/01-history.md#hist-06-版の時間の情報と順序) |

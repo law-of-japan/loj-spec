@@ -1,6 +1,6 @@
 # 共通の型
 
-本章の型は、[共通の型のschema](../../../schemas/common/v1alpha1/types.schema.json)で定義し、各種類のschemaから参照する。
+本章の型は、[共通の型のschema](../../../schemas/common/v1alpha3/types.schema.json)で定義し、各種類のschemaから参照する。
 
 ## TYPE-01 RecordRef
 
@@ -25,10 +25,13 @@
 | `title` | 必須 | 資料の名前 |
 | `uri` | 任意 | 資料の所在 |
 | `glyphPreservation` | 任意 | 資料が字体を保持するか。`preserved`（旧字体・異体字を保持している。例: 官報の画像）／`normalized`（新字体等に置き換えている。例: e-Gov）／`unknown`（確かめていない）。省略は`unknown`と同じ |
-| `fixed` | 任意 | 資料の内容を固定する手段。LoJの中の資料はFixedRef（[FIXREF-01](08-references.md)）のmappingで、LoJの外の資料は固定の手段を記述した文字列（ハッシュ、保存先とcommit等）で書く |
+| `fixed` | 任意 | LoJ内の資料を指すFixedRefのmapping（[FIXREF-01](08-references.md)） |
+| `artifacts` | 任意 | 資料の全部または一部の実体（Artifact）を一つ以上 |
 
 - `uri`だけでは、過去の内容の固定を保証しない。
-- LoJの中の資料を、`fixed`の文字列（文字列表記の`loj:`で始まるものを含む）で固定してはならない（MUST NOT）。`loj:`で始まる文字列は、schemaで拒否する。
+- 本版の型では、外部資料の固定に`fixed`の文字列を使ってはならない（MUST NOT）。外部資料の内容は`artifacts`で固定する。従来の型を使う種類の文字列をArtifactとみなさない。
+- Artifactは`digest`（`sha256:`と小文字の16進64桁）と`mediaType`（媒体型）を持つ。ハッシュは実体の全バイトを対象とし、保存先は記録しない。同じSourceの中でdigestを重複させてはならない（MUST NOT）。任意の`size`はバイト数、`part`は頁などの原文表記である。取得元と取得日を`retrieved`の`from`と`at`（年月日）に記録することが望ましい（SHOULD）。
+- 検査は手元の実体だけを使うことを既定とし、外部からの取得は明示されたときだけ行う。内容のハッシュの一致を真正性の証明として報告してはならない（MUST NOT）。取得した内容が一致しない場合は保存先の欠陥を別に報告し、記録の違反にしない。
 - 旧形式から移したURIを、個別の主張の根拠に自動で認定してはならない（MUST NOT）。
 
 ## TYPE-03 Evidence
@@ -37,8 +40,10 @@
 |---|---|---|
 | `source` | 必須 | Sourceの`id` |
 | `locator` | 必須 | 資料の中の箇所の原文表記（例: 附則第一項、1コマ） |
+| `artifacts` | 任意 | 実体のdigestの重複のない一覧（一つ以上） |
 
-- `source`は、同じファイルのSourceを指さなければならない（MUST）。Sourceを持たない字体注記と再構築報告では、同じ記録版の履歴マニフェストのSourceを指す。
+- `source`は、同じファイルのSourceを指さなければならない（MUST）。Sourceを持たない照合記録・字体注記・再構築報告では、同じ記録版の履歴マニフェストのSourceを指す。
+- `artifacts`に挙げた各digestは、その`source`が指すSourceの`artifacts`になければならない（MUST）。取得を伴わずに検査する。ほかのSourceにだけある値は使えない。
 - 箇所のない出典の参照だけで、主張を確認済みにしてはならない（MUST NOT）。
 
 ## TYPE-04 Verification

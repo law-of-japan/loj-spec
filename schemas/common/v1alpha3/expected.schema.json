@@ -92,7 +92,7 @@
           },
           "schemaVersion": {
             "type": "string",
-            "pattern": "^(loj|loj-history|loj-glyphs|loj-registry|loj-rebuild|common)/v[0-9]+(alpha|beta)?[0-9]*$"
+            "pattern": "^(loj|loj-history|loj-glyphs|loj-registry|loj-rebuild|loj-collation|common)/v[0-9]+(alpha|beta)?[0-9]*$"
           },
           "class": {
             "enum": [
@@ -126,6 +126,69 @@
               "end"
             ],
             "additionalProperties": false
+          },
+          "difference": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "$ref": "https://law-of-japan.github.io/loj-spec/schemas/common/v1alpha3/types.schema.json#/$defs/revisionId"
+              },
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "field": {
+                "enum": [
+                  "display",
+                  "text"
+                ]
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "length": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "recorded": {
+                "type": "string"
+              },
+              "transcription": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "compatibility",
+                  "variationSelector",
+                  "replacement",
+                  "insertion",
+                  "deletion"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "https://law-of-japan.github.io/loj-spec/schemas/common/v1alpha3/types.schema.json#/$defs/Evidence",
+                  "required": [
+                    "artifacts"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "revision",
+              "node",
+              "field",
+              "offset",
+              "length",
+              "recorded",
+              "transcription",
+              "kind",
+              "evidence"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -133,7 +196,19 @@
           "schemaVersion",
           "class"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "dependentSchemas": {
+          "difference": {
+            "properties": {
+              "rule": {
+                "const": "SRCM-01"
+              },
+              "class": {
+                "const": "error"
+              }
+            }
+          }
+        }
       },
       "minItems": 1
     },
@@ -429,6 +504,95 @@
         "additionalProperties": false
       },
       "uniqueItems": true
+    },
+    "sourceMatch": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "$ref": "https://law-of-japan.github.io/loj-spec/schemas/common/v1alpha3/types.schema.json#/$defs/revisionId"
+              },
+              "node": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "enum": [
+                  "match",
+                  "confirmed",
+                  "mismatch",
+                  "undetermined"
+                ]
+              },
+              "reason": {
+                "enum": [
+                  "missingEntry",
+                  "unavailable",
+                  "digestMismatch",
+                  "unfixed",
+                  "variance",
+                  "unsupportedGlyph",
+                  "unverified"
+                ]
+              }
+            },
+            "required": [
+              "revision",
+              "node",
+              "result"
+            ],
+            "additionalProperties": false,
+            "dependentSchemas": {
+              "reason": {
+                "properties": {
+                  "result": {
+                    "const": "undetermined"
+                  }
+                }
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "reason"
+                ]
+              },
+              {
+                "properties": {
+                  "result": {
+                    "not": {
+                      "const": "undetermined"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "networkUsed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "nodes",
+        "matched",
+        "confirmed",
+        "networkUsed"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [],
