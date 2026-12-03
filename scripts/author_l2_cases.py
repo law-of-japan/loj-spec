@@ -433,6 +433,46 @@ positive("コード、画像、未使用の参照定義は予約に当たらな�
          {"ast": ast([article("1", "第一条", [lambda a: para(a, "1", EXCLUDED)])]), "results": l2("notApplicable")})
 
 
+def port_package_cases():
+    """Keep the published L0/L1 fixtures byte-for-byte except for the version token in law.yaml.
+
+    These are copies of hand-authored expectations, not results of parsing. Unknown versions stay unknown.
+    The old, informative pkg-026 uses a provisional L2 notation; the new REF-04 cases supersede it.
+    """
+    old = ROOT / "conformance/v1alpha2"
+    cases = json.loads((old / "manifest.json").read_text(encoding="utf-8"))["cases"]
+    assert len(cases) == 233
+    for case in cases:
+        if case["id"] == "pkg-026":
+            assert not case["normative"]
+            continue
+        assert case["normative"] and case["check"] in ("L0", "L1")
+        folder = next_folder(case["success"])
+        FOLDERS.append(folder)
+        source = (ROOT / case["input"]["path"]).parent
+        data = source_files(source)
+        edits = []
+        if case["id"] not in ("pkg-058", "pkg-124"):
+            count = 2 if case["id"] == "pkg-059" else 1  # duplicate YAML key
+            assert data["law.yaml"].count(b"loj/v1alpha2") == count
+            data["law.yaml"] = data["law.yaml"].replace(b"loj/v1alpha2", VERSION.encode())
+            edits = [edit("loj/v1alpha2", VERSION, "law.yaml")] * count
+        for name, body in data.items():
+            emit(folder / name, body)
+        expected = json.loads((ROOT / case["expected"]).read_text(encoding="utf-8"))
+        if "ast" in expected:
+            expected["ast"]["schemaVersion"] = VERSION
+        for d in expected.get("diagnostics", []):
+            assert d["schemaVersion"] == "loj/v1alpha2"
+            d["schemaVersion"] = VERSION
+        derived = {"path": folder.relative_to(ROOT).as_posix(), "from": source.relative_to(ROOT).as_posix(),
+                   "edits": edits}
+        add_case(case["title"], case["requirements"], case["success"], expected, folder, derived, case["check"])
+
+
+port_package_cases()
+
+
 def index():
     data = json.loads((DST / "manifest.json").read_text(encoding="utf-8"))
     kept = [case for case in data["cases"] if int(case["id"].split("-")[1]) < FIRST]
