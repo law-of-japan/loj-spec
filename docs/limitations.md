@@ -7,16 +7,18 @@
 | 組 | 版パッケージと共通の型 | 字体注記 | 登録台帳 | 再構築報告 |
 |---|---|---|---|---|
 | 1 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
+| 2 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
 | 3 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha1 | なし |
+| 4 | v1alpha2・common/v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 |
 | 5 | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha1 | なし |
 | 6 | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha2 | なし |
 
-履歴はすべて`loj-history/v1alpha1`である。組2・4はv1alpha2の版パッケージに、それぞれ登録台帳・字体注記の草案を組み合わせる。
+履歴はすべて`loj-history/v1alpha1`である。
 
 - 版パッケージ（`loj/v1alpha2`）のL0・L1: 編〜目、条、項、号、細分1〜10、枝番号、削除条、本則、keyを持つ附則、不透明な附属資料、無番号の項、項・号・細分の本文の中の表、前文と制定文、不透明な目次（[BASIC-03](../spec/v1alpha2/01-overview.md)）。
 - 組3・5・6では、L0・L1に加えて同じ版の本文に付けた印のL2を定める。ファイルをまたぐ参照、削除条と範囲の両端を扱い、印がなければ対象なしである（[REF-02〜07](../spec/v1alpha3/08-references.md)）。L1では号の順位表示、本文と別表の見出しの行、附属資料単位での表の構造を扱う（[DISP-01](../spec/v1alpha3/05-directives.md)、[TABLE-01〜04](../spec/v1alpha3/09-structures.md)）。
 - 組5・6の字体注記は、布告等の配布本との照合とK0単独出典の互換漢字の選択を扱う（[字体注記の草案](../spec/loj-glyphs/v1alpha2/01-glyphs.md)）。組6では法令略称と通称を出典付きで登録できる（[REG-06](../spec/loj-registry/v1alpha2/01-registry.md)）。
-- L3の履歴構造と根拠、L4の関係の解決・関係の整合・時点の整合・表示の整合（表示の食い違いは警告だけ）（[VAL-05・VAL-06](../spec/common/v1alpha1/03-validation.md)）。
+- L3の履歴構造と根拠、L4の関係の解決・関係の整合・時点の整合・表示の整合（表示の食い違いは警告だけ。[VAL-05・VAL-06](../spec/common/v1alpha1/03-validation.md)）。
 - 登録台帳・対応する組での再構築報告・変更の種類・固定参照の検査。これらは適合レベルとは別に報告する。
 
 日本法令全体の表現を保証するものではない。
@@ -80,7 +82,7 @@
 
 ### 組3・5・6の公開に向けた試行（2026-12-03）
 
-[検査器の実装 ea3299e](https://github.com/law-of-japan/loj-validator/commit/ea3299e000fd51c225f3a35d6e5ee3b34d4a4099)の固定仕様と識別子を[仕様 caf2d55](https://github.com/law-of-japan/loj-spec/commit/caf2d551f667650a28eec96a74535223465706ab)に差し替え、`next_conformance`で実行した。v1alpha3は284件中261件が一致した。ほかの索引の規範の498件はすべて一致した。これは公開判定前の比較である。
+[検査器の実装 ea3299e](https://github.com/law-of-japan/loj-validator/commit/ea3299e000fd51c225f3a35d6e5ee3b34d4a4099)の固定仕様と識別子を、[移植のPR](https://github.com/law-of-japan/loj-spec/pull/235)の[仕様 caf2d55](https://github.com/law-of-japan/loj-spec/commit/caf2d551f667650a28eec96a74535223465706ab)に差し替え、`next_conformance`で実行した。v1alpha3は284件中261件が一致した。ほかの索引の規範の498件はすべて一致した。以下は公開判定前の比較である。実行結果は、このリポジトリの資料の検査では確かめない。
 
 | 不一致 | この時点の制限 |
 |---|---|
