@@ -8074,6 +8074,7 @@
       },
       "expected": "conformance/v1alpha3/expected/pkg-283.json",
       "success": true,
+      "category": "evidence",
       "derivedFrom": [
         {
           "path": "conformance/v1alpha3/valid/pkg-283/repo",
@@ -8086,8 +8087,7 @@
             }
           ]
         }
-      ],
-      "category": "evidence"
+      ]
     },
     {
       "id": "pkg-284",
@@ -8105,6 +8105,7 @@
       },
       "expected": "conformance/v1alpha3/expected/pkg-284.json",
       "success": false,
+      "category": "evidence",
       "derivedFrom": [
         {
           "path": "conformance/v1alpha3/invalid/pkg-284/repo",
@@ -8117,8 +8118,7 @@
             }
           ]
         }
-      ],
-      "category": "evidence"
+      ]
     }
   ]
 }
