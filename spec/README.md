@@ -18,6 +18,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 | [loj-registry/v1alpha1](loj-registry/v1alpha1/01-registry.md) | 登録台帳のRecord（`records/<Record ID>.yaml`） | `loj-registry/v1alpha1` | 公開 |
 | [loj-registry/v1alpha2](loj-registry/v1alpha2/01-registry.md) | 登録台帳のRecord（`records/<Record ID>.yaml`）。v1alpha1に名称（`names`）を加えた版 | `loj-registry/v1alpha2` | 公開 |
 | [loj-rebuild/v1alpha1](loj-rebuild/v1alpha1/01-rebuild.md) | 原典からの再構築と再構築報告（`rebuild.yaml`） | `loj-rebuild/v1alpha1` | 公開 |
+| [loj-rebuild/v1alpha2](loj-rebuild/v1alpha2/01-rebuild.md) | 原典からの再構築と再構築報告（`rebuild.yaml`） | `loj-rebuild/v1alpha2` | 草案 |
 
 - 「状態」の列の意味は、[版の状態](#版の状態)で定める。
 - `spec/`の下でMarkdownを置くディレクトリは、この表と「[凍結した版](#凍結した版)」の表のディレクトリだけとする。版のディレクトリの下にディレクトリを作って、Markdownを置かない。
@@ -69,6 +70,7 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 | loj-registry/v1alpha1 | REG、RID |
 | loj-registry/v1alpha2 | REG、RID |
 | loj-rebuild/v1alpha1 | REB、REBR |
+| loj-rebuild/v1alpha2 | REB、REBR |
 
 ## 組み合わせて使える版
 
@@ -83,8 +85,11 @@ LoJ（Law of Japan）のデータの規範仕様の入口である。本書は�
 | 5 | v1alpha3 | v1alpha1 | v1alpha2 | なし | v1alpha1 | v1alpha2 |
 | 6 | v1alpha3 | v1alpha1 | v1alpha2 | なし | v1alpha2 | v1alpha2 |
 | 7 | v1alpha2 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha2 | v1alpha1 |
+| 8（草案） | v1alpha3 | v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha2 |
+| 9（草案） | v1alpha3 | v1alpha1 | v1alpha2 | v1alpha2 | v1alpha1 | v1alpha2 |
+| 10（草案） | v1alpha3 | v1alpha1 | v1alpha2 | v1alpha2 | v1alpha2 | v1alpha2 |
 
-- `loj-rebuild`列の「なし」は、その組に再構築報告の版が一つも含まれないことを示す。[REB-01](loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)が旧リポジトリからの再構築で指定する版パッケージは`loj/v1alpha2`である。このため、再構築には組1・2・4・7を使える。新しく登録するRecordにはREB-01が適用されず、組3・5・6も使える。
+- `loj-rebuild`列の「なし」は、その組に再構築報告の版が一つも含まれないことを示す。[REB-01](loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)が旧リポジトリからの再構築で指定する版パッケージは`loj/v1alpha2`である。この版で再構築する組は1・2・4・7である。[再構築報告v1alpha2のREB-01](loj-rebuild/v1alpha2/01-rebuild.md)では、組8〜10で`loj/v1alpha3`を使う。新しく登録するRecordにはREB-01が適用されず、組3・5・6も使える。
   - 再構築報告は正本のファイルであり（[REBR-01](loj-rebuild/v1alpha1/02-report.md#rebr-01-置き場所と形式)）、再構築を終えた後に取り除く規則はない。
   - このため、再構築報告を持つ法令リポジトリは、再構築の後に版を加えても、組3・5・6のいずれにも当たらない。組3・5・6で読もうとすれば、対応表にない組み合わせとして処理不能となる（[CORE-05](common/v1alpha1/01-overview.md)、[VAL-04](common/v1alpha1/03-validation.md)）。
   - これは対応表とREBR-01から導かれることで、新しい規則ではない。

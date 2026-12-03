@@ -227,6 +227,8 @@
 
 ## 再構築
 
+再構築報告の項目は両版で共通である。[v1alpha1](../spec/loj-rebuild/v1alpha1/01-rebuild.md)は版パッケージを`loj/v1alpha2`に指定し、[v1alpha2](../spec/loj-rebuild/v1alpha2/01-rebuild.md)は[対応表](../spec/README.md#組み合わせて使える版)の同じ組の版を使う。
+
 | 用語 | 表記 | 意味 | 定義 |
 |---|---|---|---|
 | 再構築 | — | 旧リポジトリのRecordを、原典から履歴マニフェスト・版パッケージ・字体注記へ作り直して移す作業。旧本文は本文の根拠にせず、下書きにだけ使える | [REB-01](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)、[REB-03](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-03-本文の出どころ) |

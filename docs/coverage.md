@@ -57,6 +57,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json) | reg-001〜016 | 六つのRecordの登録台帳、統合したRecordを残した登録台帳と、その違反。IDの再利用（reg-011）、統合先の解決（reg-012・013）、共通の型の違反（reg-014〜016） |
 | [conformance/loj-registry/v1alpha2](../conformance/loj-registry/v1alpha2/manifest.json) | reg-001〜030 | 名称（REG-06）を持つRecordと持たないRecordの登録台帳と、名称の重複・idの重複・定めのない種別・根拠のない未確認の名称・撤回とした名称、名称の一覧のないRecord（REG-02）。従来の登録台帳の規則、通称と表記の境界、確認済みの名称の根拠、L4と変更検査（下表） |
 | [conformance/loj-rebuild/v1alpha1](../conformance/loj-rebuild/v1alpha1/manifest.json) | rebuild-001〜007 | 祝日法の再構築報告と、その違反（構造の差の件数はrebuild-005）。共通の型の違反（rebuild-006・007） |
+| [conformance/loj-rebuild/v1alpha2](../conformance/loj-rebuild/v1alpha2/manifest.json) | rebuild-001〜008 | 組8の正例と、v1alpha1から写した違反（002〜007）。008はREB-01の指定と異なる版パッケージを使った組で、VAL-04により処理不能（未完了） |
 | [conformance/common/v1alpha1](../conformance/common/v1alpha1/manifest.json) | common-001〜106 | L4の時点の整合（T-04）・番号・公布の時点・全部改正・撤回したRecord・他の登録空間、変更検査、固定参照（`git bundle`の架空の履歴）。変更検査は、ASTを生成できない版と人のレビューの記録（common-025〜027、029〜031、036・037、039、048、053）、種類の宣言の書き方（common-032〜035、038、040、043〜045）、官報正誤（common-041・042）、mergeのcommit（common-046）、正本のデータの外の変更（common-050〜055）、ファイルのモード（common-056〜058）、最初のcommit（common-059〜064）、旧履歴の境界（common-065〜069）。L4の統合・分割・未取得・終点の撤回（common-070〜073、081・082）、番号主張の状態（common-074〜077）、公布の時点を判定しない場合（common-078〜080）。変更検査の一部しか本文がない版（common-083・084）、従属するファイル（common-085〜088）、登録台帳だけの属性の更新（common-089・090）、状態の追加の取り消し（common-091・092）。分割したRecordへの参照の結果の候補（common-093）、関係の撤回の種類（common-094〜096）、Revisionのidの再利用（common-097）、本文のない版の宣言（common-098〜101）、XREF-05・XREF-06の残りの場合（common-102〜106） |
 
 `scripts/verify.py`は、すべての索引・期待結果・正例の入力の形と、要件IDの存在を検査し、v1alpha2の正例のASTを原文と突き合わせる。v1alpha2のL0の正例は、ASTを持たずにL0の`pass`を挙げることと、ManifestがL0の検査を通ることを検査する。期待結果の診断の位置は、`documents`のファイルの中の一つの行（行末の改行を含む）であることだけを検査し（`law.yaml`を指す位置は拒否する。SRC-01はManifestの意味の違反の位置を定めない）、規則が指すべき行かは判定しない。版パッケージのケースを除く負例は、索引の`rejectedBy: schema`の印のとおりに、入力のYAMLがschemaで落ちるか、schemaを通るかを検査する（[CONTRIBUTING](../CONTRIBUTING.md#適合ケースの作り方)）。別の入力の写しに変更を加えて作った入力（索引の`derivedFrom`）は、元に変更を適用し直した結果と一致することを検査する。元の正例だけを直して`author_next_cases.py`を実行し忘れると、ここで失敗する。変更が期待する規則の違反だけを生むかは判定せず、レビューで確かめる。v1alpha2のL1の負例と、L3・L4・登録台帳・再構築報告・変更検査・固定参照のケースの合否は判定しない。検査器で判定する。v1alpha3のL2の正例は、ASTの`text`を、原文から印（インラインリンク）を除いたものと突き合わせ、`nodeReferences`の位置が指す語句の集合が原文の印のリンクのテキストの集合と一致することと、印のない正例だけがL2の対象なしを挙げることを検査する。参照が解決するかと、L2の負例の合否は判定しない。L2のケースの数は、索引ごとに、規範（`common/v1alpha2`と組み合わせる索引）か参考（`loj/v1alpha2`のpkg-026）かを分けて出力する。
@@ -86,7 +87,7 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 
 ### common/v1alpha2のケース
 
-`common/v1alpha2`は、`common/v1alpha1`にL2の正式な判定と、L2の参照の結果（`nodeReferences`）の報告と比べ方を加えた版であり、独自の索引を持たない。変えた要件（VAL-01、VAL-07、CONF-01、CONF-02、XREF-04）のうち、L2の参照の結果の比べ方は、`conformance/v1alpha3`のpkg-008〜028、pkg-033・034・044・277で確かめる。ほかの要件は意味を変えておらず、ケースは`conformance/common/v1alpha1`と各種類の索引にある。同じ入力と判定を二重に保守しないため、共通の型・変更検査・L4の規則は[common/v1alpha1](../conformance/common/v1alpha1/manifest.json)のcommon-001〜106と履歴のhist-001〜068を共用する。版パッケージのL0・L1は入力の版と診断・ASTの版が変わるので、v1alpha3の索引に写した。字体注記の不変の規則はglyph-001〜034（v1alpha1）、版による差はglyph-001〜005（v1alpha2）で確かめる。組3・5・6での再構築報告は対象外である。
+`common/v1alpha2`は、`common/v1alpha1`にL2の正式な判定と、L2の参照の結果（`nodeReferences`）の報告と比べ方を加えた版であり、独自の索引を持たない。変えた要件（VAL-01、VAL-07、CONF-01、CONF-02、XREF-04）のうち、L2の参照の結果の比べ方は、`conformance/v1alpha3`のpkg-008〜028、pkg-033・034・044・277で確かめる。ほかの要件は意味を変えておらず、ケースは`conformance/common/v1alpha1`と各種類の索引にある。同じ入力と判定を二重に保守しないため、共通の型・変更検査・L4の規則は[common/v1alpha1](../conformance/common/v1alpha1/manifest.json)のcommon-001〜106と履歴のhist-001〜068を共用する。版パッケージのL0・L1は入力の版と診断・ASTの版が変わるので、v1alpha3の索引に写した。字体注記の不変の規則はglyph-001〜034（v1alpha1）、版による差はglyph-001〜005（v1alpha2）で確かめる。組3・5・6での再構築報告は対象外である。組8〜10の再構築報告はv1alpha2の索引で確かめる。
 
 ### ケースのない要件
 
@@ -96,7 +97,7 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 |---|---|
 | CORE-01〜05、CHAR-02〜05、VIEW-01〜07 | データの構成・作業・派生処理の制約であり、一つの入力の成否として検査できない。CORE-03（YAML）の違反は各系列の01で、CHAR-01はpkg-106で確かめる |
 | CONF-01・02、VAL-01、VAL-03、VAL-05、VAL-07、VAL-08 | 適合の主張とケースの契約そのもの。資料の監査とレビューで確かめる |
-| REB-01〜08 | 再構築の作業の手順。結果は再構築報告（REBR）と履歴マニフェストのケースで確かめる |
+| REB-01（v1alpha2の版の組を除く）・REB-02〜08 | 再構築の作業の手順。結果は再構築報告（REBR）と履歴マニフェストのケースで確かめる |
 | SRC-02 | ファイルを書き出す実装の内部の保持であり、固定した入力と期待結果では表せない（実装の試験） |
 | SRCM-01、XREF-04 | 予約の区分 |
 | GLYPH-03、GLYPH-07、GLYPH-08 | 本文に置く字の選び方は原典と比べないと判定できない（原典照合） |
@@ -258,7 +259,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | CORE-02 | 知らない版として読まない。表示用の値を根拠・順序・同定に使わない | 実装 | 適合ケース、実装の試験 |
 | CORE-03 | 全体 | データ | 機械検査（MAN-01、各系列の01） |
 | CORE-04 | 全体 | 仕様の資料 | レビュー（版の状態の表の形は`verify.py`が検査する） |
-| CORE-05 | 対応表 | 仕様の資料 | レビュー。再構築に使える組1・2・4・7について、表の版パッケージ・履歴マニフェスト・再構築報告の版を[REB-01](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)と照合する。表と要件の整合は個々の法令データの適合ケースでは検査できない。組7を含め、各組を処理できるかは実装の試験で確かめる |
+| CORE-05 | 対応表 | 仕様の資料 | レビュー。再構築に使える組1・2・4・7について、表の版パッケージ・履歴マニフェスト・再構築報告の版を[REB-01](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)と照合する。組8〜10は[再構築報告v1alpha2のREB-01](../spec/loj-rebuild/v1alpha2/01-rebuild.md)と照合する。表と要件の整合は個々の法令データの適合ケースでは検査できない。組7を含め、各組を処理できるかは実装の試験で確かめる |
 | CORE-05 | 対応表にない組み合わせの扱い | 実装 | 実装の試験（処理不能の扱いはVAL-04） |
 | CHAR-01 | 原典の文字の区別を保ってコードポイントを選ぶ | 入力者 | 原典照合 |
 | CHAR-01 | コードポイント列を保持し、正規化しない | 実装 | 適合ケース（pkg-106） |
@@ -378,7 +379,8 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | RID-01 | 登録台帳の中のIDの衝突（別名と大小文字の違いを含む） | データ | 機械検査（登録台帳の検査） |
 | RID-03 | 全体 | 実装 | 実装の試験 |
 | RID-05 | 凍結したリポジトリを削除しない | 入力者 | レビュー |
-| REB-01〜REB-08 | 全体 | 入力者 | レビュー（結果は再構築報告と履歴マニフェストの機械検査で一部を確かめる。本文の出どころは原典照合） |
+| REB-01 | v1alpha2の版の組 | データ | 機械検査（表にない組はREBR-01の診断で処理不能とし、結果は未完了。rebuild-008） |
+| REB-01〜REB-08 | 版の組以外の手順 | 入力者 | レビュー（結果は再構築報告と履歴マニフェストの機械検査で一部を確かめる。本文の出どころは原典照合） |
 | REBR-01、REBR-02、REBR-04 | 形と参照 | データ | 機械検査（再構築報告の検査） |
 | REBR-03 | `sourceChecks`の形 | データ | 機械検査（再構築報告の検査） |
 | REBR-03 | `preserved`でない資料から起こした本文を原典どおりと主張しない | 入力者 | レビュー |
@@ -426,6 +428,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `loj-history/v1alpha1/history.schema.json` | `/properties/termination/items/allOf/0/then` | `type`が`repealed`・`totallyRevised` | `effective`、`evidence`、`verification` | HIST-12 | — |
 | `loj-history/v1alpha1/history.schema.json` | `/properties/termination/items/allOf/0/else` | `type`が`repealed`・`totallyRevised`でない | `relation` | HIST-12 | — |
 | `loj-rebuild/v1alpha1/rebuild.schema.json` | `/properties/differences/items/allOf/4/else` | `class`が`glyph`でない | `count`、`examples` | REBR-05 | — |
+| `loj-rebuild/v1alpha2/rebuild.schema.json` | `/properties/differences/items/allOf/4/else` | `class`が`glyph`でない | `count`、`examples` | REBR-05 | — |
 | `loj-registry/v1alpha1/record.schema.json` | `/allOf/1/else` | `status`が`merged`・`split`でない | `replacedBy` | REG-02 | — |
 | `loj-registry/v1alpha2/record.schema.json` | `/allOf/1/else` | `status`が`merged`・`split`でない | `replacedBy` | REG-02 | — |
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/0/else` | `kind`が`Article`でない | `status` | AST-01 | — |

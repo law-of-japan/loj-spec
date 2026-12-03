@@ -26,11 +26,11 @@ REG_POS = "conformance/loj-registry/v1alpha1/valid/reg-001/registry"
 REG2_POS = "conformance/loj-registry/v1alpha2/valid/reg-001/registry"
 SV = {"hist": "loj-history/v1alpha1", "glyph": "loj-glyphs/v1alpha1", "reg": "loj-registry/v1alpha1",
       "rebuild": "loj-rebuild/v1alpha1", "pkg": "loj/v1alpha2", "common": "common/v1alpha1",
-      "reg2": "loj-registry/v1alpha2", "glyph2": "loj-glyphs/v1alpha2"}
+      "reg2": "loj-registry/v1alpha2", "glyph2": "loj-glyphs/v1alpha2", "rebuild2": "loj-rebuild/v1alpha2"}
 FOLDER = {"hist": "loj-history/v1alpha1", "glyph": "loj-glyphs/v1alpha1", "reg": "loj-registry/v1alpha1",
-          "rebuild": "loj-rebuild/v1alpha1", "common": "common/v1alpha1", "reg2": "loj-registry/v1alpha2", "glyph2": "loj-glyphs/v1alpha2"}
+          "rebuild": "loj-rebuild/v1alpha1", "common": "common/v1alpha1", "reg2": "loj-registry/v1alpha2", "glyph2": "loj-glyphs/v1alpha2", "rebuild2": "loj-rebuild/v1alpha2"}
 # Case ID prefix of a suite key, when it differs from the key (both registry versions use reg-NNN).
-PREFIX = {"reg2": "reg", "glyph2": "glyph"}
+PREFIX = {"reg2": "reg", "glyph2": "glyph", "rebuild2": "rebuild"}
 INDEX = {key: [] for key in FOLDER}
 # CONF-01: the source and the changes of every copied input, by the copy's path; add() moves them to the index.
 DERIVED = {}
@@ -46,6 +46,9 @@ SCHEMA_REJECTED = {(case.split("-")[0], case) for case in (
     "rebuild-006", "reg-016", "rebuild-007")}
 SCHEMA_REJECTED |= {("reg2", case) for case in ("reg-004", "reg-005", "reg-006", "reg-007")}
 SCHEMA_REJECTED |= {("reg2", f"reg-{n:03}") for n in (12, 13, 14, 17, 20, 22, 23, 26)}
+
+
+SCHEMA_REJECTED |= {("rebuild2", f"rebuild-{n:03}") for n in (2, 5, 6, 7)}
 
 
 def write_json(path, value):
@@ -374,6 +377,29 @@ def registry_names():
 
 
 # --- loj-rebuild -------------------------------------------------------------
+def rebuild_v2_cases():
+    # Group 8 keeps the history and glyph versions. Copy only the input edits from the earlier cases.
+    positive = next_dir("rebuild2", True) / "repo"
+    packages = ["versions/" + rev + "/law.yaml" for rev in ("98mj5vgx", "zwgmz1rt")]
+    mutate(positive, HIST_POS, [("rebuild.yaml", SV["rebuild"], SV["rebuild2"])] +
+           [(path, "loj/v1alpha2", "loj/v1alpha3") for path in packages])
+    add("rebuild2", "組8での祝日法の再構築", ["REB-01", *INDEX["rebuild"][0]["requirements"]], "rebuild",
+        {"kind": "repository", "path": rel(positive)}, {"results": [{"check": "rebuild", "result": "pass"}]}, True)
+    rules = ["REBR-02", "REBR-02", "REBR-04", "REBR-05", "TYPE-04", "TYPE-05"]
+    for case, rule in zip(INDEX["rebuild"][1:7], rules, strict=True):
+        dest = next_dir("rebuild2", False) / "repo"
+        edits = case["derivedFrom"][0]["edits"]
+        mutate(dest, positive, [(e["file"], e["old"], e["new"]) for e in edits])
+        version = "common/v1alpha2" if rule.startswith("TYPE-") else SV["rebuild2"]
+        add("rebuild2", case["title"], case["requirements"], "rebuild", {"kind": "repository", "path": rel(dest)},
+            {"results": [{"check": "rebuild", "result": "fail"}], "diagnostics": [diag(rule, version)]}, False)
+    dest = next_dir("rebuild2", False) / "repo"
+    mutate(dest, positive, [(path, "loj/v1alpha3", "loj/v1alpha2") for path in packages])
+    add("rebuild2", "再構築報告v1alpha2に対して版パッケージがv1alpha2", ["REB-01", "REBR-01", "VAL-04"], "rebuild",
+        {"kind": "repository", "path": rel(dest)},
+        {"results": [{"check": "rebuild", "result": "incomplete"}], "diagnostics": [diag("REBR-01", SV["rebuild2"])]}, False)
+
+
 def rebuild():
     add("rebuild", "祝日法の再構築報告", ["REBR-01", "REBR-02", "REBR-03", "REBR-04", "REBR-05"], "rebuild",
         {"kind": "repository", "path": HIST_POS}, {"results": [{"check": "rebuild", "result": "pass"}]}, True)
@@ -2643,6 +2669,7 @@ def main():
     absent_version_declarations()
     cross_record_clauses()
     registry_v2_cases()
+    rebuild_v2_cases()
     assert not DERIVED, sorted(DERIVED)  # every copy is listed by the case that owns it
     marked = {(suite, case["id"]) for suite, cases in INDEX.items() for case in cases if "rejectedBy" in case}
     assert marked == SCHEMA_REJECTED, SCHEMA_REJECTED ^ marked
