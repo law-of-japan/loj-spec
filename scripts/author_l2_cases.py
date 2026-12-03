@@ -392,6 +392,33 @@ negative("別表のセルを指す印", ["REF-05"], TABLES,
              ref(MAIN + "/article/1/paragraph/1", TABLE_BODY, "積雲", ROW_TARGET + "/cell/1", "error")]))
 
 
+# REF-08: the reservation is independent of the L2 mark next to the ordinary link.
+LINKS = next_folder(True)
+ORDINARY = "[記録](loj:loj/20990101-act-1/6w3k9q2p)"
+LINK_TEXT = ORDINARY + "は第一条による。\n"
+positive("loj:のリンクを保持し、lojref:の印だけを解決する", ["REF-01", "REF-08", "REF-07"],
+         [("main.md", "main", "# 第一条\n<!-- loj:paragraph number=1 -->\n" + ORDINARY +
+           "は[第一条](lojref:main/article/1)による。\n<!-- loj:end-paragraph -->\n")],
+         {"ast": ast([article("1", "第一条", [lambda a: para(a, "1", LINK_TEXT)])]), "results": l2("pass"),
+          "nodeReferences": [ref(MAIN + "/article/1/paragraph/1", LINK_TEXT, "第一条", "main/article/1")]})
+
+RESERVED = edit(ORDINARY, "[記録](lojxref:7qx2m4d9ab)")
+for title, change in [
+        ("インラインリンク", RESERVED),
+        ("参照リンク", edit(ORDINARY, "[記録][old]\n\n[old]: lojxref:7qx2m4d9ab\n\n")),
+        ("自動リンク", edit(ORDINARY, "<lojxref:7qx2m4d9ab>")),
+        ("大文字のスキーム", edit(ORDINARY, "[記録](LOJXREF:7qx2m4d9ab)"))]:
+    negative("予約したlojxref:の" + title, ["REF-08"], LINKS, [change],
+             {"diagnostics": [diag("REF-08")]}, check="L1")
+
+for rule, title, change in [
+        ("DIR-02", "項が閉じていない", edit("<!-- loj:end-paragraph -->\n", "")),
+        ("BASIC-03", "未対応の構造を申告した",
+         edit('"documents":', '"unsupportedFeatures": ["図"],\n  "documents":', "law.yaml"))]:
+    negative(title + "場合も予約したリンクを報告する", ["REF-08", rule], LINKS, [RESERVED, change],
+             {"diagnostics": [diag("REF-08"), diag(rule)]}, check="L1")
+
+
 def index():
     data = json.loads((DST / "manifest.json").read_text(encoding="utf-8"))
     kept = [case for case in data["cases"] if int(case["id"].split("-")[1]) < FIRST]

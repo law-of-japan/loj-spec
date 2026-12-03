@@ -189,3 +189,11 @@
 - [law-of-japan/loj-spec#213](https://github.com/law-of-japan/loj-spec/pull/213)で論点を整理した。
 - [law-of-japan/loj-spec#214](https://github.com/law-of-japan/loj-spec/issues/214)で、実在法令の本文で印を付ける手間を調べた。
 - [law-of-japan/loj-spec#215](https://github.com/law-of-japan/loj-spec/issues/215)で方針を決めた。版パッケージは、当初`loj/v1alpha4`を新たに設ける案だった。v1alpha3を先に公開する予定がないので、v1alpha3に改めた。
+
+## 追記（2026-12-03） 条項参照のスキームの予約
+
+[DDR-037](037-cross-record-marks.md)で選んだ`lojxref:`を、[REF-08](../../spec/v1alpha3/08-references.md)で予約する（[#228](https://github.com/law-of-japan/loj-spec/issues/228)）。通常のリンクとして受け付けると、次の版で印に変わったとき、同じ本文からリンク先が消えて字体注記の位置がずれ得る。
+
+- 本文の意味を変える拡張を黙って受け入れないというBASIC-04の考え方に従い、予約したマーカーと同じL1で拒む。Manifestやバイトの検査であるL0には置かない。L2に置くと、`lojref:`の印がなくL2が対象なしの版で見落とす。
+- Markdownを読めば判定できるため、意味ASTが作れないときも報告する。未対応の構造の申告で予約の診断が参考扱いにならないようにBASIC-03にも例外を記す。申告した時点でL1は不合格であり、その結果は変わらない。
+- 予約の判定はスキームだけで完結する。L2の印のリンク先の文法を拡張せず、`loj:`のリンクの保持も変えない。L4の解決と報告は後の版で扱う。

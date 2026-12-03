@@ -2,6 +2,10 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 草案: loj/v1alpha3で条項参照のスキームを予約する（2026-12-03）
+
+[REF-08](spec/v1alpha3/08-references.md)で`lojxref:`のリンクをL1の違反とし、未対応の構造の申告があっても報告する。理由を[DDR-035](docs/design-decisions/035-l2-references.md)に追記し、pkg-034〜040を加えた（[#228](https://github.com/law-of-japan/loj-spec/issues/228)）。
+
 ## L4の条項参照の印の設計を記録する（2026-12-03）
 
 [DDR-037](docs/design-decisions/037-cross-record-marks.md)に、電波法の例、`lojxref:`の構文、解決に渡す情報と固定参照との区別を記した（[#222](https://github.com/law-of-japan/loj-spec/issues/222)）。規範の変更は含まない。
