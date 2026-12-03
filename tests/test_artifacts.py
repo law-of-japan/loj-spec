@@ -1151,6 +1151,20 @@ class L2AuthoringTests(unittest.TestCase):
                                 self.assertIn(file, self.a.FILES)
 
 
+class ClauseFixtureTests(unittest.TestCase):
+    def test_authored_cases_match(self):
+        import author_clause_cases as a
+
+        def files(root, folder):
+            return {p.relative_to(root): p.read_bytes() for p in (root / folder).rglob("*") if p.is_file()}
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)):
+            a.packages()
+            a.clauses()
+            for folder in (a.P, a.C):
+                self.assertEqual(files(a.ROOT, folder), files(v.ROOT, folder))
+
+
 class L2MarkTests(unittest.TestCase):
     """AST-01/REF-02 of loj/v1alpha3 as audited for positives: inline marks leave their link text in text."""
 

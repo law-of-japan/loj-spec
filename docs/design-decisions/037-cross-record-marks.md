@@ -1,6 +1,6 @@
 # DDR-037 L4の条項参照の印と解決への引き渡し
 
-2026-12-03採用（設計）。[loj-spec#222](https://github.com/law-of-japan/loj-spec/issues/222)の判断である。印の構文の対象は`loj/v1alpha4`、解決は`common/v1alpha3`とする。[解決の判断](https://github.com/law-of-japan/loj-spec/issues/224)も本書にまとめる。v1alpha3の予約は維持する。
+2026-12-03採用（設計）。[loj-spec#222](https://github.com/law-of-japan/loj-spec/issues/222)の判断である。印の構文の対象は`loj/v1alpha4`、解決は`common/v1alpha3`とする。[解決の判断](https://github.com/law-of-japan/loj-spec/issues/224)も本書にまとめる。`common/v1alpha1`・`common/v1alpha2`のXREF-04は予約のままである。`loj/v1alpha3`のスキームの予約も維持する。
 
 ## 電波法の語句を四通りで比べる
 

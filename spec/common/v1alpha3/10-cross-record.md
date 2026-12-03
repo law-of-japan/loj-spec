@@ -38,6 +38,21 @@ L4「他法令との参照整合性」の検査を、Record間の参照につい
   - `target`はCommonMarkが解いたリンク先の`lojxref:`より後の文字列である。`result`に加え、解決に使ったRecord ID（統合先を含む）を`records`、候補のrevision_idを`revisions`に重複なく列挙する。該当がなければ空配列とする。Recordの分割では分割元と分割先を`records`に、版の分割では分割先を`revisions`に列挙する。
   - `snapshots`は判定に使った登録台帳・参照元・参照先の記録版（`repository`と完全な`commit`）の集合である。記録版を特定できない入力では判明したものだけを挙げ、適合の主張の制限は[VAL-03](03-validation.md)による。
 
+## XREF-05 表示の整合
+
+- 版パッケージの`law.number`（[MAN-01](../../v1alpha4/02-manifest.md)）を、登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha2/01-registry.md)）と比べる。対象は、Recordの法令リポジトリのすべての版パッケージとする。
+- 採用中の主張の`state`が`exists`または`illegible`の場合、`law.number`は、`raw`と一致するか、`structured.period.raw`の後に区切りを入れずに`raw`を続けた文字列と一致しなければならない（`structured.period`がなければ、`raw`との一致だけを見る）。一致しない場合（`law.number`が`null`の場合を含む）は、警告とする。
+- 採用中の主張の`state`が`nonexistent`または`unknown`の場合、`law.number`が`null`でなければ、警告とする。
+- 採用中の主張がない場合と、採用中の主張の`state`が`conflicting`の場合は、判定しない。
+- 表示用の値の誤りであり、不合格にしない。字は正規化せずに比べる。
+
+## XREF-06 公布の時点の整合
+
+- 同じ起点のRecord（`from`）を持つ関係が、複数のRecordの履歴マニフェストにある場合に、関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）を比べる。一つの改正法令の公布の時点は一つだからである。
+- 起点が同じかは、`from`を[XREF-01](#xref-01-関係の解決)で解決した結果（登録空間とRecord IDの組。統合したRecordは統合先）で決める。分割したRecordに解決した関係は、比べない。
+- 両方が確定日（[TIME-03](06-time.md)）で食い違えば、違反とする。一方が確定日でない場合は、判定不能として報告する。一方だけが`promulgated`を持つ場合と、比べる関係のRecordを収録していない場合は、判定しない。
+- 撤回した関係（`status: retracted`）は比べない。同じRecordの履歴マニフェストの中の関係どうしも、本要件では比べない。
+
 ## XREF-07 条項参照のRecordと指定した版
 
 - 印のRecord IDを同じ登録空間で[XREF-01](#xref-01-関係の解決)の手順で解決する。台帳または登録がなければ`unavailable`、登録の撤回は`nonexistent`、分割は`candidates`として止める。統合は統合先をたどる。
@@ -55,18 +70,3 @@ L4「他法令との参照整合性」の検査を、Record間の参照につい
 - 各候補の版パッケージのL1を本検査の中で判定し、その意味ASTを使う。本文が`absent`なら`noText`、取得できなければ`unavailable`、L1が不合格なら`invalidAst`とする。`partial`の`gaps`でScopeの`nodes`が示す欠落に対象が重なる場合と、`text`だけで重なりを決められない場合は`noText`とする。欠落と不存在を区別する。
 - 参照先の`law.id`で完全なIDを作り、[REF-04〜06](../../v1alpha4/08-references.md)と同じく、両端の存在、対象にできる種類、範囲の親・種類・順を調べる。不在は`missing`、種類または範囲の誤りは`invalidTarget`、ほかは`resolved`である。範囲の削除条の中の一条を補わない。解決した対象が削除条（`status: deleted`）なら警告（`warning`）を付ける。
 - 版を省いた印がTで解決したときは、参照元の版を直接の基礎状態とするactiveの版の施行日のうち最初の日を上限とする。後続がなければ上限はない。上限が確定しないときは後の変化を推定しない。Tより後、上限より前に施行された参照先のactiveの後続版（候補に由来し施行日が確定した版）ごとに、対象がなくなるか削除条になった場合は警告を報告しなければならない（MUST）。この再検査で印や区分の結果を変えず、後続版をTの候補に加えない。
-
-## XREF-05 表示の整合
-
-- 版パッケージの`law.number`（[MAN-01](../../v1alpha4/02-manifest.md)）を、登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha2/01-registry.md)）と比べる。対象は、Recordの法令リポジトリのすべての版パッケージとする。
-- 採用中の主張の`state`が`exists`または`illegible`の場合、`law.number`は、`raw`と一致するか、`structured.period.raw`の後に区切りを入れずに`raw`を続けた文字列と一致しなければならない（`structured.period`がなければ、`raw`との一致だけを見る）。一致しない場合（`law.number`が`null`の場合を含む）は、警告とする。
-- 採用中の主張の`state`が`nonexistent`または`unknown`の場合、`law.number`が`null`でなければ、警告とする。
-- 採用中の主張がない場合と、採用中の主張の`state`が`conflicting`の場合は、判定しない。
-- 表示用の値の誤りであり、不合格にしない。字は正規化せずに比べる。
-
-## XREF-06 公布の時点の整合
-
-- 同じ起点のRecord（`from`）を持つ関係が、複数のRecordの履歴マニフェストにある場合に、関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）を比べる。一つの改正法令の公布の時点は一つだからである。
-- 起点が同じかは、`from`を[XREF-01](#xref-01-関係の解決)で解決した結果（登録空間とRecord IDの組。統合したRecordは統合先）で決める。分割したRecordに解決した関係は、比べない。
-- 両方が確定日（[TIME-03](06-time.md)）で食い違えば、違反とする。一方が確定日でない場合は、判定不能として報告する。一方だけが`promulgated`を持つ場合と、比べる関係のRecordを収録していない場合は、判定しない。
-- 撤回した関係（`status: retracted`）は比べない。同じRecordの履歴マニフェストの中の関係どうしも、本要件では比べない。
