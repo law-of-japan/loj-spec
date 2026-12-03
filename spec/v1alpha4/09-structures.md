@@ -300,7 +300,7 @@
 - 改正内容の中の項・号・細分に、改正規定を置いてはならない（MUST NOT）。改正内容の入れ子は、本版では未対応である（[AMEND-03](#amend-03-改正規定の範囲)）。
 - 改正内容の中のノードのIDは、改正内容のIDを親として（条は改正内容のIDに直接）ID-01で導く。IDは`/amendment/{number}/content/`を含むので、改正法自身の条・項のIDと衝突しない。
   - 例: `20990101-act-1/supplement/original/paragraph/6/amendment/1/content/article/5/paragraph/1`、`20990101-act-1/main/paragraph/1/amendment/1/content/table/1/row/k3v9/cell/2`
-- 改正内容の中のノードも、ほかのノードと同じく、IDと本文の位置で指す（loj-glyphsの[GLYPH-04](../loj-glyphs/v1alpha2/01-glyphs.md)）。原典の改正内容の中の見え消し（GLYPH-09）は、その字を含むノード（例: 表のセル）のIDと、そのノードの本文の中の位置で、`kind: sourceEdit`として記録する。
+- 改正内容の中のノードも、ほかのノードと同じく、IDと本文の位置で指す（loj-glyphsのGLYPH-04、[組11・12](../loj-glyphs/v1alpha2/01-glyphs.md)・[組13](../loj-glyphs/v1alpha3/01-glyphs.md)）。原典の改正内容の中の見え消し（GLYPH-09）は、その字を含むノード（例: 表のセル）のIDと、そのノードの本文の中の位置で、`kind: sourceEdit`として記録する。
 - 改正内容の中の表の行の`key`（[TABLE-02](#table-02-行のkey)）は、改正法の版パッケージの中のその表の行を識別する。被改正法令の表の行の`key`とは関係がなく、合わせることを求めない。
 
 ## AMEND-03 改正規定の範囲
