@@ -1,6 +1,6 @@
 # 本文の中の参照
 
-本章は、本文の中のリンクの扱い（L0・L1）と、L2の参照の印の構文・解決・結果を定める。L2の判定の入力は一つの版パッケージである（[VAL-03](../common/v1alpha2/03-validation.md)）。設計の理由は[DDR-035](../../docs/design-decisions/035-l2-references.md)にある。
+本章は、本文の中のリンクの扱い（L0・L1）、条項参照のスキームの予約（L1、REF-08）と、L2の参照の印の構文・解決・結果を定める。L2の判定の入力は一つの版パッケージである（[VAL-03](../common/v1alpha2/03-validation.md)）。設計の理由は[DDR-035](../../docs/design-decisions/035-l2-references.md)にある。
 
 ## REF-01 L0・L1でのリンクの扱い
 
