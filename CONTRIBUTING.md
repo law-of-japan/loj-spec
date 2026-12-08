@@ -105,6 +105,17 @@ python -m unittest discover -s tests -v
 - CIと`verify.py`の成功を、「すべての仕様に適合済み」と表示しない。検査の範囲は[制限](docs/limitations.md#検証の境界)にある。
 - ケースを加えるときは、規範の該当箇所をレビューする。
 
+## GitHub Actions の依存の固定
+
+ワークフローが使う Actions は、`.github/workflows/actions.lock` に記録したコミットで実行されます（[Workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles)、[loj-spec#249](https://github.com/law-of-japan/loj-spec/issues/249)）。このファイルは `gh actions-lock` が生成するもので、手で編集しません。
+
+- 準備：`gh extension install github/gh-actions-lock`
+- ワークフローを加えたとき、`uses:` を変えたとき：リポジトリの根で `gh actions-lock` を実行し、ワークフローと `actions.lock` の変更を同じPRに含めます。`@v4` のような参照は、`@v4.4.0` のような完全なタグに書き換わります。
+- 記録したコミットを上流の新しいコミットへ進めるとき：`gh actions-lock --relock` を実行します。
+- `--accept-moved` は、記録したコミットが上流から消えた理由を確かめるまで使いません。
+- PRでは、`verify-lockfile` ワークフローが `gh actions-lock --verify` で食い違いを検査します。手元では、`gh actions-lock --verify-local` でネットワークを使わずに確かめられます。
+- レビューでは、`actions.lock` の差分で、加わった・変わった依存の `commit` と出所（`owner_id`・`repo_id`）が意図したものかを確かめます。lockfile は意図しない変更を防ぐもので、依存が安全であることを保証するものではありません。
+
 ## そのほか
 
 - 独立した実装から矛盾が見つかった場合は、最小の入力、要件ID、期待する意味、実際の挙動を提出する。適合ケースの期待結果の疑いは、「[期待結果の確かめ方](#期待結果の確かめ方)」の報告の形による。
