@@ -11,6 +11,7 @@ repository. The output is a reading aid: it makes no conformance judgement and i
 """
 import argparse
 import difflib
+import functools
 import re
 import sys
 
@@ -67,9 +68,16 @@ def sections(folder):
 
     A requirement section (`## <ID> <name>`, up to the next `##` or `#`) is keyed by its ID. Other text is keyed
     by "<file>" (the title and the text before the first `##`) or "<file>#<heading>".
+    Read once per run: several IDs on one command line would otherwise read every version for each ID.
+    The cache is keyed by verify.ROOT too, so tests that point ROOT elsewhere get their own entries.
     """
+    return dict(_sections(verify.ROOT, folder))
+
+
+@functools.lru_cache(maxsize=None)
+def _sections(root, folder):
     found = {}
-    for path in sorted((verify.ROOT / "spec" / folder).glob("*.md")):
+    for path in sorted((root / "spec" / folder).glob("*.md")):
         lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
         starts, fence = [0], None
         for number, line in enumerate(lines):
