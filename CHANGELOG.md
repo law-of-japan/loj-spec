@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 本文のない版の派生ビューでの扱い（草案）
+
+common/v1alpha3の[VIEW-02](spec/common/v1alpha3/09-views.md#view-02-選択規則と主張の限界)・[VIEW-05](spec/common/v1alpha3/09-views.md#view-05-版間差分)で、列に含めた本文のない版（`text.status: absent`）と本文の一部が欠けた版（`partial`）の扱いを定めた（[law-of-japan/loj-spec#253](https://github.com/law-of-japan/loj-spec/issues/253)）。理由は[DDR-013](docs/design-decisions/013-derived-views.md#列に含めた本文のない版の示し方とその期間差分の扱い)にある。
+
+- VIEW-02の表に、本文のない版と本文の一部が欠けた版（`gaps`の原文）の行を加えた。
+- 列に含めた本文のない版の期間の状態として、ほかの版の本文を示すことを禁じ、本文がないことを示すことを求めた。`partial`の版の`gaps`の範囲を、ほかの版の本文で補うことも禁じた。
+- VIEW-05で、基礎状態の版の本文がないとき、ほかの版との差分をその改正の変化として示すことを禁じ、またいで比べる場合は間の本文のない版を示すことを求めた。
+- 付録A（参考）に、本文のない版のcommitに版パッケージを置かない例を加えた。
+
 ## 要件を引く補助と仕様の読み方
 
 版ごとに全体を写した`spec/`を通して読まずに済むように、`scripts/req.py`を加えた（[law-of-japan/loj-spec#250](https://github.com/law-of-japan/loj-spec/issues/250)）。[AGENTS.md](AGENTS.md#仕様の読み方)に、これを使った読む順を書いた。規範は変えていない。
