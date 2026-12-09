@@ -170,7 +170,39 @@ def glyph_cases():
         if mode == "malformed":
             case["rejectedBy"] = "schema"
         index.append(case)
+    # GLYPH-10 (#256): a verified Revision points to a promulgation Source, with or without glyphs.yaml.
+    for i, (kinds, title) in enumerate([
+        (["promulgation"], "公布の原典を指して字体を照合済みにする"),
+        (["other"], "底本だけを指して字体を照合済みにする"),
+        (["officialCorrection", "other"], "官報正誤と底本だけを指して字体を照合済みにする"),
+    ], len(index) + 1):
+        ident = f"glyph-{i:03}"
+        ok = "promulgation" in kinds
+        folder = base + ("/valid/" if ok else "/invalid/") + ident + "/repo"
+        verified_inputs(folder, kinds)
+        expected = dict(results=[dict(check="L3", category="evidence", result="pass" if ok else "fail")])
+        if not ok:
+            expected["diagnostics"] = [{"rule": "GLYPH-10", "schemaVersion": GLYPH, "class": "error"}]
+        path = f"{base}/expected/{ident}.json"
+        write(path, expected)
+        index.append(dict(id=ident, title=title, requirements=["GLYPH-10", "GLYPH-07", "TYPE-02"], check="L3",
+                          category="evidence", normative=True, input=dict(kind="repository", path=folder),
+                          expected=path, success=ok))
     write(base + "/manifest.json", dict(suite=GLYPH, cases=index))
+
+
+def verified_inputs(folder, kinds):
+    """A verified Revision without glyphs.yaml whose text.sources point to Sources of the given kinds."""
+    names = {"promulgation": "gazette", "officialCorrection": "correction", "other": "collection"}
+    titles = {"promulgation": "架空官報 第一号", "officialCorrection": "架空官報 第五号 正誤", "other": "架空法令全書 第一巻"}
+    package(folder + "/versions/" + S, paragraph("神"), SRC)
+    sources = [dict(id=names[k], kind=k, title=titles[k], glyphPreservation="preserved") for k in kinds]
+    cited = [dict(source=names[k], locator="一頁") for k in kinds]
+    content = dict(status="complete", sources=cited, glyphCheck="verified")
+    revision = dict(id=S, origin="enactment", status="active", effective=dict(date(1950), evidence=cited[-1:]),
+                    applicability=dict(state="unsurveyed"), text=content)
+    write(folder + "/history.yaml", dict(schemaVersion="loj-history/v1alpha2", record=dict(id=SRC), sources=sources,
+          relations=[], revisions=[revision], coverage=dict(state="unconfirmed", knownGaps=[dict(text="後の改正")])))
 
 
 if __name__ == "__main__":

@@ -119,7 +119,7 @@
 | 時点照会 | — | 指定した日・対象・条件に適用されるRevisionを求めること。本版では規範にしない | [HIST-07](../spec/loj-history/v1alpha1/01-history.md#hist-07-適用関係) |
 | 経過措置による併存 | — | 新旧の状態が同時に適用される状態。`basedOn`の分岐と適用関係で表す | [HIST-04](../spec/loj-history/v1alpha1/01-history.md#hist-04-起点と基礎状態)、[HIST-07](../spec/loj-history/v1alpha1/01-history.md#hist-07-適用関係) |
 | 本文の状態 | `text.status` | `complete`（そろっている）、`partial`（一部欠ける。欠落は`gaps`）、`absent`（本文がない） | [HIST-08](../spec/loj-history/v1alpha1/01-history.md#hist-08-本文の状態) |
-| 字体の照合状態 | `text.glyphCheck` | `verified`（原典の字体と照合した）、`unverified`（照合していない）。`verified`には、字体を保持するSourceを`text.sources`で指す | [HIST-08](../spec/loj-history/v1alpha1/01-history.md#hist-08-本文の状態)、[GLYPH-10](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-10-照合状態との関係) |
+| 字体の照合状態 | `text.glyphCheck` | `verified`（原典の字体と照合した）、`unverified`（照合していない）。`verified`には、字体を保持するSourceを`text.sources`で指す。字体注記v1alpha3では、公布の原典（`kind: promulgation`）のSourceも指す | [HIST-08](../spec/loj-history/v1alpha1/01-history.md#hist-08-本文の状態)、[GLYPH-10](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-10-照合状態との関係)、[GLYPH-10（v1alpha3）](../spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-10-照合状態との関係) |
 | 資料の間の食い違い | `text.variances` | 原典資料の間で文言が違い、官報正誤で解けていないもの。資料ごとの文言を並べ、`disputed`として記録する | [HIST-08](../spec/loj-history/v1alpha1/01-history.md#hist-08-本文の状態)、[GLYPH-07](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-07-字体の根拠とする資料) |
 | 官報正誤の確認 | `text.correctionsSurveyed` | 版の本文について官報正誤を確かめたか。`surveyed`、`unsurveyed` | [HIST-08](../spec/loj-history/v1alpha1/01-history.md#hist-08-本文の状態)、[REB-05](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-05-原典の入手経路と記録) |
 | 収録範囲 | `coverage` | 収録の網羅性の確認状態（`confirmed`／`unconfirmed`）と既知の欠落。Revisionの数を網羅性の根拠にしない | [HIST-11](../spec/loj-history/v1alpha1/01-history.md#hist-11-収録範囲) |
