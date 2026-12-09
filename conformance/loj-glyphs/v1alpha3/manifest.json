@@ -52,6 +52,60 @@
       },
       "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-003.json",
       "success": false
+    },
+    {
+      "id": "glyph-004",
+      "title": "公布の原典を指して字体を照合済みにする",
+      "requirements": [
+        "GLYPH-10",
+        "GLYPH-07",
+        "TYPE-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha3/valid/glyph-004/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-004.json",
+      "success": true
+    },
+    {
+      "id": "glyph-005",
+      "title": "底本だけを指して字体を照合済みにする",
+      "requirements": [
+        "GLYPH-10",
+        "GLYPH-07",
+        "TYPE-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha3/invalid/glyph-005/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-005.json",
+      "success": false
+    },
+    {
+      "id": "glyph-006",
+      "title": "官報正誤と底本だけを指して字体を照合済みにする",
+      "requirements": [
+        "GLYPH-10",
+        "GLYPH-07",
+        "TYPE-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha3/invalid/glyph-006/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-006.json",
+      "success": false
     }
   ]
 }

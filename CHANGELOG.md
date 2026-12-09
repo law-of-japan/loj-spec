@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 字体を照合済みにした版が指す公布の原典（草案）
+
+[字体注記v1alpha3のGLYPH-10](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-10-照合状態との関係)で、`text.glyphCheck: verified`の版の`text.sources`が`kind: promulgation`のSourceを一つ以上指すことを求めた（[law-of-japan/loj-spec#256](https://github.com/law-of-japan/loj-spec/issues/256)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md#照合済みの版が指す公布の原典v1alpha3)にある。公開したv1alpha2は変えていない。
+
+- 『法令全書』等の底本（`kind: other`）だけから起こした版を`verified`にした記録を、L3（根拠）の違反にした。官報正誤（`officialCorrection`）のSourceは公布の原典に数えない。
+- `glyphPreservation`の条件と合わせて、字体注記のファイルがない版にも適用し、組の`loj-glyphs`列の版で決めることを書いた。
+- GLYPH-07に、この検査がGLYPH-10によることの要約を加えた。履歴v1alpha2のschemaの`glyphCheck`に`$comment`を加えた。
+- 正例1件（glyph-004）と負例2件（glyph-005・006）を加えた。
+
 ## 本文のない版の派生ビューでの扱い（草案）
 
 common/v1alpha3の[VIEW-02](spec/common/v1alpha3/09-views.md#view-02-選択規則と主張の限界)・[VIEW-05](spec/common/v1alpha3/09-views.md#view-05-版間差分)で、列に含めた本文のない版（`text.status: absent`）と本文の一部が欠けた版（`partial`）の扱いを定めた（[law-of-japan/loj-spec#253](https://github.com/law-of-japan/loj-spec/issues/253)）。理由は[DDR-013](docs/design-decisions/013-derived-views.md#列に含めた本文のない版の示し方とその期間差分の扱い)にある。
