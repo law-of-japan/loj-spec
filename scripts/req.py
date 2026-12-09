@@ -142,6 +142,8 @@ def print_diff(folder, brief=False):
     labels = {"added": "追加", "removed": "削除", "changed": "変更", "renamed": "版の表記だけ変更"}
     for kind, label in labels.items():
         print(f"{label}（{len(result[kind])}）: " + (", ".join(result[kind]) or "なし"))
+    if result["renamed"]:
+        print("注意: 版の表記だけの変更でも、リンク先の版が変われば引く要件は変わりうる。引く先の版の--diffで確かめる。")
     if brief:
         return
     for key in result["changed"]:

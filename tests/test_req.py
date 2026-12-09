@@ -83,6 +83,7 @@ class ReqLookupTests(unittest.TestCase):
         text = out.getvalue()
         self.assertIn("common/v1alpha2\t草案", text)
         self.assertIn("変更（1）: CORE-02", text)
+        self.assertIn("注意: 版の表記だけの変更でも", text)
         self.assertIn("CORE-02: common/v1alpha1, common/v1alpha2（表示: spec/common/v1alpha2）", text)
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
             req.main(["--diff", "v1alpha1"])
