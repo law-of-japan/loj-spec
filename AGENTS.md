@@ -19,9 +19,37 @@
 | `docs/design-decisions/` | 設計判断の記録（DDR） | 参考。設計の理由はここを引く |
 | `docs/archive/` | 役目を終えた文書 | 規範ではない。内容を変えない |
 | `examples/` | `loj/v1alpha1`の架空法令の例 | 参考。凍結した版の例 |
-| `scripts/`、`tests/` | 資料の検査（`verify.py`）、適合ケースを展開する補助、検査のテスト | — |
+| `scripts/`、`tests/` | 資料の検査（`verify.py`）、要件を引く補助（`req.py`）、適合ケースを展開する補助、検査のテスト | — |
 
 `.build/`、`.research/`、`.venv/`はGitの管理外の作業場所である。成果物を置かない。
+
+## 仕様の読み方
+
+`spec/`は版ごとに全体を写して作るので、同じ要件が二つ以上の版にある。異なる要件IDは見出しの数の半分にも満たない。全体を読まず、次の順で読む。
+
+1. 作業の対象の版を決める。各種類の最新の版（凍結を除く）は次で分かる。版の状態の正は[規範仕様の入口](spec/README.md#規範とするもの)の表であり、`req.py`はそれを読むだけである。
+
+   ```sh
+   python scripts/req.py --current
+   ```
+
+2. 対象の版が直前の版から変えた要件を見る。`--brief`で一覧だけを出す。リンクの版や`schemaVersion`の表記だけが変わった節は、「版の表記だけ変更」に分けて挙げ、差分を出さない。この分類は、`v1alpha3`のような表記を一つにまとめて文字列を比べた結果にすぎない。リンク先の版が変われば引く要件の中身も変わりうるので、その節が引く要件が変わったかは、引く先の版の`--diff`で確かめる。
+
+   ```sh
+   python scripts/req.py --diff v1alpha4 --brief
+   python scripts/req.py --diff common/v1alpha3
+   ```
+
+3. 要件IDで本文を引く。どの版にあるかと、最新の版の節を出す。ほかの版は`--version`で指定する。
+
+   ```sh
+   python scripts/req.py REF-09 VAL-04
+   python scripts/req.py REF-08 --version v1alpha3
+   ```
+
+4. 要件を引く要約や関係する節は、要件IDで`spec/`を検索して見つける（例: `rg "REF-09" spec/v1alpha4 spec/common/v1alpha3`）。[要件との対応表](docs/coverage.md)と[用語集](docs/glossary.md)も、通して読まずに要件IDや用語で検索する。
+
+公開・凍結した版の本文は、その版を直すときか、版の間の違いを確かめるときだけ読む。`req.py`の出力は読むための補助で、適合を判定せず、正でもない。引用や判断の根拠には`spec/`のファイルを示す。
 
 ## 検査
 
