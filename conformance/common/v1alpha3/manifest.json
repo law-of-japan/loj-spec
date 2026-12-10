@@ -676,6 +676,60 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-035.json",
       "success": true
+    },
+    {
+      "id": "common-036",
+      "title": "訂正で前に字を加え、後ろの注記の位置を直し忘れる",
+      "requirements": [
+        "CHG-02",
+        "GLYPH-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-036/repo.bundle",
+        "base": "4f6f40b545150e3521902578fde9bd0ad71a20e5",
+        "head": "89a83dbdaadb629db03799262fcbb8a54f07b5e3"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-036.json",
+      "success": true
+    },
+    {
+      "id": "common-037",
+      "title": "訂正で前に字を加え、後ろの注記の位置を直す",
+      "requirements": [
+        "CHG-02",
+        "GLYPH-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-037/repo.bundle",
+        "base": "4f6f40b545150e3521902578fde9bd0ad71a20e5",
+        "head": "01ec8f2d5dde1fca99b6ba10ba5c4422ae886733"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-037.json",
+      "success": true
+    },
+    {
+      "id": "common-038",
+      "title": "訂正で変わった部分にかかる注記を付け替える",
+      "requirements": [
+        "CHG-02",
+        "GLYPH-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-038/repo.bundle",
+        "base": "4f6f40b545150e3521902578fde9bd0ad71a20e5",
+        "head": "7338c6e0fc67eae62bbf3fdd64b899ea01b1cfe0"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-038.json",
+      "success": true
     }
   ]
 }
