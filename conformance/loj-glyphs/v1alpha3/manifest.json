@@ -106,6 +106,41 @@
       },
       "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-006.json",
       "success": false
+    },
+    {
+      "id": "glyph-007",
+      "title": "別資料で補った字の箇所の役割の欠落",
+      "requirements": [
+        "GLYPH-05",
+        "TYPE-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha3/invalid/glyph-007/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-007.json",
+      "success": false,
+      "rejectedBy": "schema"
+    },
+    {
+      "id": "glyph-008",
+      "title": "別資料で補った字の箇所の役割の取り違え",
+      "requirements": [
+        "GLYPH-05",
+        "TYPE-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha3/invalid/glyph-008/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-008.json",
+      "success": false
     }
   ]
 }

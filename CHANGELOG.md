@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 別資料で補った字の箇所の役割（草案）
+
+loj-glyphs/v1alpha3の[GLYPH-05](spec/loj-glyphs/v1alpha3/01-glyphs.md)で、`illegible`・`basis: otherSource`の注記の`evidence`の各項目に、読めない箇所か読めた箇所かを示す`role`（`illegible`／`readable`）を求めることにした（[law-of-japan/loj-spec#269](https://github.com/law-of-japan/loj-spec/issues/269)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md)にある。
+
+- `role: illegible`の項目は公布された本文のSourceを、`role: readable`の項目はそれと異なり`kind`が`egov`・`index`でないSourceを指す。どちらも一つ以上とした。ほかの注記の`evidence`は`role`を持たない。
+- 字体注記のschemaに、`role`を持つEvidenceの形を加えた。
+- 負例glyph-007（`role`の欠落）・glyph-008（役割の取り違え）を加え、別資料で補った字の既存の例（coll-004・coll-018、glyph-002・003）の入力に役割を加えた。期待結果は変わらない。
+
 ## 組に当たらないRecordの処理不能の理由の診断（草案）
 
 common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md)で、各ファイルの版は知っているがRecordのファイルの版の組み合わせが組に当たらないための処理不能の理由を、CORE-05の診断（`schemaVersion: common/v1alpha3`）で示すことにした（[law-of-japan/loj-spec#275](https://github.com/law-of-japan/loj-spec/issues/275)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。

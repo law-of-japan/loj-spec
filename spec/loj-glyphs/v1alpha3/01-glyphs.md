@@ -77,7 +77,7 @@ GLYPH-10には、`text.glyphCheck: verified`の版が`kind: promulgation`のSour
 | `basis` | `ambiguous`で必須。`illegible`で任意 | 本文の字の決め方（GLYPH-06）。`unifiedDefault`／`otherSource`／`sameSource`／`provisional`／`undetermined`。`illegible`では`otherSource`／`undetermined`だけとし、省略は`undetermined`と同じ |
 | `description` | `unencodable`・`sourceEdit`で必須 | 字の説明（構成要素の記述、IDS等）。`sourceEdit`では訂正前の字句と訂正の方法 |
 | `ivd` | 異体字セレクタを含む`recorded`で必須 | 使ったIVDのコレクションと登録の並び。`collection`（例: `Moji_Joho`）と`sequence`（`recorded`の字と異体字セレクタのコードポイントの列。例: `845B E0100`） |
-| `evidence` | 必須 | 原典資料と箇所。画像の資料では頁・コマと位置。`variance`では、両方の字の資料を含む。`illegible`の`basis: otherSource`では、読めない箇所と、読めた資料の箇所を含む |
+| `evidence` | 必須 | 原典資料と箇所。画像の資料では頁・コマと位置。`variance`では、両方の字の資料を含む。`illegible`の`basis: otherSource`では、読めない箇所と、読めた資料の箇所を含み、各項目の`role`でどちらの箇所かを示す（`illegible`／`readable`） |
 | `verification` | 必須 | 確認状態 |
 
 - 各出典には[TYPE-03](../../common/v1alpha3/05-types.md)の`artifacts`で、同じ記録版の履歴マニフェストの当該Sourceにある実体のdigestを列挙できる。書式と参照先は取得せずにL3の根拠で確かめる。
@@ -87,7 +87,9 @@ GLYPH-10には、`text.glyphCheck: verified`の版が`kind: promulgation`のSour
 - `illegible`の`basis`は、`otherSource`または`undetermined`でなければならない（MUST）。
 - `illegible`・`basis: otherSource`の注記は、次を満たさなければならない（MUST）。
   - `recorded`は〓を含まない。続いて読めない字は、一つの注記にまとめてよい。
-  - `evidence`は、二つ以上の異なるSourceを指す。そのうち一つ以上は、公布された本文のSource（`kind`が`promulgation`または`officialCorrection`。[TYPE-02](../../common/v1alpha3/05-types.md)）であり、それとは別の一つ以上は、`kind`が`egov`・`index`でないSourceである。前者の箇所は読めない箇所を、後者の箇所は字を読めた箇所を示す。どの箇所がどちらを示すかと、読めた資料が原典資料であることは、原典照合で確かめる。
+  - `evidence`の各項目は`role`を持つ。`role: illegible`の項目は読めない箇所を示し、公布された本文のSource（`kind`が`promulgation`または`officialCorrection`。[TYPE-02](../../common/v1alpha3/05-types.md)）を指す。`role: readable`の項目は字を読めた箇所を示し、`role: illegible`の項目のどれとも異なるSourceで、`kind`が`egov`・`index`でないものを指す。どちらの項目も一つ以上ある。
+  - 示した箇所が実際に読めない・読めた箇所であることと、読めた資料が原典資料であることは、原典照合で確かめる。
+- `illegible`・`basis: otherSource`でない注記の`evidence`の項目は、`role`を持ってはならない（MUST NOT）。
 - `recorded`が異体字セレクタ（U+FE00〜U+FE0F、U+E0100〜U+E01EF）を含む注記は、`ivd`を持たなければならない（MUST）。IVDのコレクションを明示する理由は、GLYPH-06の5にある。異体字セレクタを含まない注記は、`ivd`を持ってはならない（MUST NOT）。
 
 ## GLYPH-06 コードポイントの選択基準
