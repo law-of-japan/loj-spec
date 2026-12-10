@@ -8,7 +8,7 @@ v1alpha4に[HEAD-05](spec/v1alpha4/04-headings.md#head-05-底本の誤りのあ�
 
 - 見出しの直前の行に置く、終了のマーカーを持たない`heading`のマーカー（`kind`、`number`）を加えた（DIR-01、DIR-02、EBNF）。マーカーを付けた見出しは、ラベルの形を検査せず、与えた種類と番号で所属と一意性を決める。
 - 形と番号の合う見出しと、範囲のラベルの見出しには付けられない。底本の誤植であることと根拠は、原典照合とcommitの本文で確かめる。
-- v1alpha4に、正例2件（pkg-022・023）と負例4件（pkg-024〜027）と、ケースを展開する`scripts/author_heading_marker_cases.py`を加えた。`scripts/verify.py`の正例の突き合わせがマーカーを読むようにした。
+- v1alpha4に、正例3件（pkg-022・023・028）と負例6件（pkg-024〜027・029・030）と、ケースを展開する`scripts/author_heading_marker_cases.py`を加えた。`scripts/verify.py`の正例の突き合わせがマーカーを読むようにした。
 
 ## L4でRecordごとに組を決める（草案）
 

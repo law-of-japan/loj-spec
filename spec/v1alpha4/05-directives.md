@@ -52,7 +52,7 @@
   | `amendment-content` | Amendment |
   | `row` | Table |
   | `cell` | Row |
-  | `heading` | 次の行の見出しが置かれる位置による（[HEAD-05](04-headings.md#head-05-底本の誤りのある見出し)） |
+  | `heading` | なし（文書の直下）、または改正内容。開いているほかのコンテナの中に置けない（[HEAD-05](04-headings.md#head-05-底本の誤りのある見出し)） |
   | `enact-statement`、`toc`、`preamble` | なし（文書の直下。位置は[PRE-01](09-structures.md)・[PRE-02](09-structures.md)・[TOC-01](09-structures.md)） |
 
 - 兄弟の同じ種類・同じlevelの`number`は一意とする。

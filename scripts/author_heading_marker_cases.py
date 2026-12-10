@@ -48,9 +48,10 @@ def sections(marker="kind=section number=4", middle="節四節　家資分散ニ
     return out
 
 
-def sections_ast(meta):
-    secs = [node("Section", f"/main/chapter/2/section/{n}", str(n), label, [art(i, art_label, text)])
-            for i, (n, (label, art_label, text)) in enumerate(zip(range(3, 6), SECTIONS), 1)]
+def sections_ast(meta, middle=None):
+    labels = [middle if middle and n == 4 else label for n, (label, _, _) in zip(range(3, 6), SECTIONS)]
+    secs = [node("Section", f"/main/chapter/2/section/{n}", str(n), shown, [art(i, art_label, text)])
+            for i, (n, shown, (_, art_label, text)) in enumerate(zip(range(3, 6), labels, SECTIONS), 1)]
     chapter = node("Chapter", "/main/chapter/2", "2", "第二章　架空ノ罪", secs)
     return root(meta, [chapter])
 
@@ -82,6 +83,15 @@ CASES = [
     ("形と番号の合う見出しのheading", sections(middle="第四節　家資分散ニ關スル罪"), None, "HEAD-05"),
     ("headingと見出しの間の空行", sections(gap="\n"), None, ["HEAD-05", "HEAD-01"]),
     ("headingで与えた番号の重複", sections(marker="kind=section number=3"), None, "HEAD-02"),
+    ("底本の誤植で種類の違う形の節の見出し", sections(middle="第四章\u3000家資分散ニ關スル罪"),
+     lambda meta: sections_ast(meta, "第四章\u3000家資分散ニ關スル罪"), None),
+    ("範囲のラベルの見出しのheading",
+     article("第百十九條", "甲ヲ罰ス") + "<!-- loj:heading kind=article number=120 -->\n# 第百二十條及ヒ第百二十一條\n削除\n",
+     None, "HEAD-05"),
+    ("項の中のheading",
+     "# 第一條\n<!-- loj:paragraph number=1 -->\n甲ヲ罰ス\n<!-- loj:heading kind=article number=2 -->\n# 弟二條\n"
+     "<!-- loj:end-paragraph -->\n<!-- loj:paragraph number=1 -->\n乙ヲ罰ス\n<!-- loj:end-paragraph -->\n",
+     None, ["HEAD-05", "DIR-02"]),
 ]
 
 
