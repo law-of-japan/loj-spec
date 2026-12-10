@@ -243,7 +243,7 @@ CHG-03のmergeのcommit（2026-11-16、[law-of-japan/loj-spec#120](https://githu
 - 境界の子を`format`と宣言する負例（common-069。CHG-03）。common-060と同じく、`revisionAdd`でない最初のcommitである。
 - 加えていないケース: 旧履歴にmergeのcommitを含むもの（旧履歴のcommitを報告しない同じ文の範囲で、common-065と同じ結果になる）、`head`から到達できない境界・登録台帳のリポジトリに与えた境界（common-068と同じ文の範囲）、境界の木に正本のデータのファイルの名前のファイルがあるもの（境界の木と比べない同じ文の範囲）、`rebuild.yaml`を置く最初のcommit（上の#152の項と同じ）。
 
-TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`derived`に`value`を書いた負例（hist-044）と、`value`の書式（`YYYY-MM-DD`）に反する負例（hist-045）がある。`calc`のない`derived`の`value`を検査せず、結果を未完了にしないこと（2026-11-16、[law-of-japan/loj-spec#136](https://github.com/law-of-japan/loj-spec/issues/136)）は、`calc`のない施行の時点を持ち、L3（履歴構造）の合格を期待するhist-001が当たる。警告を出すかは任意（MAY）なので、警告は期待結果に挙げない。
+TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`derived`に`value`を書いた負例（hist-044）と、`value`の書式（`YYYY-MM-DD`）に反する負例（hist-045）がある。`calc`のない`derived`の`value`を検査せず、結果を未完了にしないこと（2026-11-16、[law-of-japan/loj-spec#136](https://github.com/law-of-japan/loj-spec/issues/136)）は、`calc`のない施行の時点を持ち、L3（履歴構造）の合格を期待するhist-001が当たる。警告を出すかは任意（MAY）なので、警告は期待結果に挙げない。common/v1alpha3で加えた、`calc`の表で表せる`rule`に`calc`を書くSHOULD（2026-12-10、[law-of-japan/loj-spec#264](https://github.com/law-of-japan/loj-spec/issues/264)）は、適合の結果を変えないのでケースを加えていない。表せるかは入力者の判断であり、レビューで確かめる。
 
 フィールドの改名（2026-11-12、[law-of-japan/loj-spec#29](https://github.com/law-of-japan/loj-spec/issues/29)）は、改めたschemaで正例のYAMLを検査して確かめる。`law.yaml`の`sourceUris`（旧`sources`）は任意のフィールドで、使用例の正例（pkg-233）を2026-11-25に加えた。`sourceUris`はASTに現れないので、期待結果のASTは置かない場合（pkg-001）と同じである。旧名は閉じたschemaにより未知のフィールドとして拒否されるが、旧名を使う負例は加えていない（未知のフィールドの負例は、Manifestのpkgのケースと、Revisionのhist-005にある）。
 
@@ -296,6 +296,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | TYPE-07 | Scopeとノードの照合 | データ | 機械検査（L3根拠）。common/v1alpha3では、別表等の附属資料の名前で指す部分を判定不能とする（common-021〜024、[DDR-042](design-decisions/042-appendix-scope-labels.md)） |
 | TYPE-07 | 照合の補助だけで`nodes`を確定しない | 入力者 | レビュー |
 | TIME-01、TIME-03、TIME-04、TIME-06、TIME-07 | 全体 | データ | 機械検査（その型を使うファイルの検査） |
+| TIME-03 | `calc`の表で表せる`rule`に`calc`を書く（SHOULD。common/v1alpha3） | 入力者 | レビュー（`calc`のない`derived`を警告する実装では、その警告が目印になる） |
 | TIME-02 | 形と原表記の保存 | データ | 機械検査（同上） |
 | TIME-02 | 暦や精度が不明な値を推定で`date`にしない | 入力者 | 原典照合 |
 | TIME-05 | 確認した範囲を書く（SHOULD） | 入力者 | レビュー |

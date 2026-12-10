@@ -9,6 +9,10 @@
 - `scripts/req.py --index`を加えた。版ごとの要件（ID、名前、ファイルと行、要求の語、引く要件ID）と、要件IDごとの適合ケースをJSONで出す。生成した索引はリポジトリに置かない。
 - `scripts/verify.py`は、凍結した版を除く要件IDのうち、適合ケースがなく、[要件との対応表](docs/coverage.md#ケースのない要件)の表にも挙げていないものを失敗とする。表が未知の要件IDを挙げることも失敗とする。表の「CONF-01・02」のような書き方を読めるようにした。
 
+## calcの表で表せるruleのcalc（草案）
+
+common/v1alpha3の[TIME-03](spec/common/v1alpha3/06-time.md#time-03-derivedとcalc)で、`rule`が`calc`の表のいずれかで表せるなら`calc`を書くことをSHOULDとした（[law-of-japan/loj-spec#264](https://github.com/law-of-japan/loj-spec/issues/264)）。理由は[DDR-014](docs/design-decisions/014-revisions-and-time.md#derivedの計算calc)の追記にある。適合の結果は変わらないので、ケースは加えていない。
+
 ## 別表を指すScopeの部分の照合（草案）
 
 common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、別表等の附属資料の名前で指す部分（「別表第一」等）を、番号で照合できない部分とし、判定不能とした（[law-of-japan/loj-spec#259](https://github.com/law-of-japan/loj-spec/issues/259)）。理由は[DDR-042](docs/design-decisions/042-appendix-scope-labels.md)にある。
