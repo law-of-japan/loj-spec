@@ -5,6 +5,7 @@
     python scripts/req.py REF-02 --version v1alpha3
     python scripts/req.py --diff v1alpha4    what changed from the previous version of the same kind
     python scripts/req.py --diff v1alpha4 --brief
+    python scripts/req.py --index            every requirement of every version as JSON (see index())
 
 Versions come from the state tables in spec/README.md (verify.check_states()); nothing is written to the
 repository. The output is a reading aid: it makes no conformance judgement and is not a source of truth.
@@ -12,6 +13,7 @@ repository. The output is a reading aid: it makes no conformance judgement and i
 import argparse
 import difflib
 import functools
+import json
 import re
 import sys
 
@@ -24,6 +26,9 @@ VERSION_TOKEN = re.compile(r"(?<![A-Za-z0-9])v\d+(?:alpha|beta)\d+(?![0-9])")
 SECTION = re.compile(r"#{1,2} ")
 # `## <ID> <name>`; the frozen v1alpha1 writes `## <ID>` alone.
 REQUIREMENT = re.compile(r"## ([A-Z]+-\d+)(?: |\n|$)")
+REQUIREMENT_KEY = re.compile(r"[A-Z]+-\d+")  # the key sections() gives a requirement section
+# Requirement words (spec/README.md); the longer forms first so "MUST NOT" is not read as "MUST".
+WORD = re.compile(r"(?<![A-Za-z0-9_])(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)(?![A-Za-z0-9_])")
 # A heading inside a fenced code block (an example of a law's Markdown) does not start a section.
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 
@@ -155,6 +160,53 @@ def print_diff(folder, brief=False):
         print(f"\n+++ {folder} {key}（追加）\n" + after[key].rstrip("\n"))
 
 
+def index():
+    """A machine-readable index of the requirements, generated from spec/ (law-of-japan/loj-spec#255).
+
+    spec/ stays the source of truth: the index is read from it and from the conformance manifests on each run,
+    and never written to the repository.
+    - "versions": for each version directory (state from spec/README.md), each requirement section with its ID,
+      name, file and line, the requirement words it uses, and the requirement IDs it cites (any ID with a
+      section somewhere in spec/, other than its own).
+    - "cases": for each requirement ID, the conformance cases whose index lists it, from every manifest.
+      A case tests the versions its suite is used with (spec/README.md); this index does not resolve which.
+    Whether a word belongs to the requirement's own rule or to a summary is not told apart (verify.py warns
+    about restatements), and a citation does not say which version it points to.
+    """
+    kinds = versions()
+    known = {key for listed in kinds.values() for name, _ in listed for key in sections(name) if REQUIREMENT_KEY.fullmatch(key)}
+    result = []
+    for kind, listed in sorted(kinds.items()):
+        for folder, state in listed:
+            # sections() splits the files in their sorted order without gaps (ReqRepositoryTests), so a section's
+            # file and line follow from the sections before it; searching for its text could hit another place.
+            files = [(path.name, len(path.read_text(encoding="utf-8")))
+                     for path in sorted((verify.ROOT / "spec" / folder).glob("*.md"))]
+            requirements, file_number, offset, line = [], 0, 0, 1
+            for key, text in sections(folder).items():
+                while offset == files[file_number][1]:
+                    file_number, offset, line = file_number + 1, 0, 1
+                name, start = files[file_number][0], line
+                offset, line = offset + len(text), line + text.count("\n")
+                if not REQUIREMENT_KEY.fullmatch(key):
+                    continue
+                heading, _, body = text.partition("\n")
+                requirements.append({
+                    "id": key, "name": heading[3 + len(key):].strip(), "file": "spec/" + folder + "/" + name,
+                    "line": start, "words": sorted(set(WORD.findall(body))),
+                    "cites": sorted({ref for ref in verify.REQUIREMENT_REF.findall(body) if ref in known and ref != key})})
+            result.append({"directory": folder, "kind": kind or "loj", "state": state, "requirements": requirements})
+    cases = {}
+    for manifest in sorted((verify.ROOT / "conformance").glob("**/manifest.json")):
+        where = manifest.relative_to(verify.ROOT).as_posix()
+        for case in verify.read_json(manifest)["cases"]:
+            for ident in case["requirements"]:
+                cases.setdefault(ident, []).append({"manifest": where, "case": case["id"]})
+    return {"note": "Generated from spec/ and conformance/ by scripts/req.py --index; spec/ is the source of truth. "
+                    "A reading aid, not a conformance judgement.",
+            "versions": result, "cases": dict(sorted(cases.items()))}
+
+
 def print_current():
     for kind, (folder, state) in sorted(current().items()):
         print(f"{folder}\t{state}")
@@ -167,13 +219,19 @@ def main(argv=None):
     parser.add_argument("--current", action="store_true", help="種類ごとの最新の版（凍結を除く）と状態")
     parser.add_argument("--diff", metavar="VERSION", help="同じ種類の直前の版からの変更")
     parser.add_argument("--brief", action="store_true", help="--diffで、変わった節の一覧だけを出す")
+    parser.add_argument("--index", action="store_true", help="全版の要件の索引をJSONで出す（spec/から生成する）")
     args = parser.parse_args(argv)
-    if not (args.ids or args.current or args.diff):
-        parser.error("要件ID、--current、--diffのいずれかを指定する")
+    if not (args.ids or args.current or args.diff or args.index):
+        parser.error("要件ID、--current、--diff、--indexのいずれかを指定する")
+    if args.index and (args.ids or args.current or args.diff):
+        parser.error("--indexはほかの指定と併せない（出力をJSONだけにするため）")
     # Piped output (an agent reading it) should be UTF-8 whatever the locale; a console keeps its own.
     if not sys.stdout.isatty() and hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
+        if args.index:
+            json.dump(index(), sys.stdout, ensure_ascii=False, indent=1)
+            print()
         if args.current:
             print_current()
         if args.diff:

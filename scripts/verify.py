@@ -1136,9 +1136,21 @@ def addressee_table_ids(text):
     require(rows, "docs/coverage.md addressee table is empty")
     ids = set()
     for row in rows:
-        for series, first, last in ID_OR_RANGE.findall(row.strip("|").split("|")[0]):
-            for number in range(int(first), int(last or first) + 1):
-                ids.add("%s-%02d" % (series, number))
+        ids |= expand_ids(row.strip("|").split("|")[0])
+    return ids
+
+
+# 「CONF-01・02」: further numbers of the same series joined with 「・」 after an ID.
+ID_FOLLOWERS = re.compile(r"([A-Z]+)-(\d+)((?:・\d+)+)")
+
+
+def expand_ids(cell):
+    """Requirement IDs written in a table cell: single IDs, ranges (「CHAR-02〜05」) and followers (「CONF-01・02」)."""
+    cell = ID_FOLLOWERS.sub(lambda m: "、".join([m[1] + "-" + m[2]] + [m[1] + "-" + n for n in m[3].split("・")[1:]]), cell)
+    ids = set()
+    for series, first, last in ID_OR_RANGE.findall(cell):
+        for number in range(int(first), int(last or first) + 1):
+            ids.add("%s-%02d" % (series, number))
     return ids
 
 
@@ -1343,6 +1355,45 @@ def check_prohibitions():
     return len(schemas), compare_prohibitions(rows, schemas, sections)
 
 
+UNCOVERED_HEADING = "ケースのない要件"
+
+
+def uncovered_table_ids(text):
+    """Requirement IDs named in the first column of the docs/coverage.md table of requirements without a case."""
+    section = re.search(r"^### " + UNCOVERED_HEADING + r"\n(.*?)(?=^#{1,3} |\Z)", text, re.M | re.S)
+    require(bool(section), "docs/coverage.md has no section: " + UNCOVERED_HEADING)
+    rows = []
+    for line in section[1].splitlines():
+        if line.startswith("|"):
+            rows.append(line)
+        elif rows:
+            break  # only the first table: the paragraphs after it are not reasons for having no case
+    require(len(rows) > 2, "docs/coverage.md section has no table: " + UNCOVERED_HEADING)
+    ids = set()
+    for row in rows[2:]:
+        ids |= expand_ids(row.strip().strip("|").split("|")[0])
+    return ids
+
+
+def compare_uncovered(uncovered, listed, known):
+    """Fail when a requirement has neither a case nor a row in the table, or a row names an unknown ID.
+
+    Whether a listed requirement really cannot have a case is a human judgment (law-of-japan/loj-spec#255);
+    a listed requirement that has a case is allowed, since a row may name only a part of it (「CHG-01の一部」).
+    """
+    require(set(uncovered) <= listed, "Requirements without a case and without a reason in docs/coverage.md ("
+            + UNCOVERED_HEADING + "): " + ", ".join(sorted(set(uncovered) - listed)))
+    require(listed <= known, "docs/coverage.md (" + UNCOVERED_HEADING + ") names unknown requirement IDs: "
+            + ", ".join(sorted(listed - known)))
+
+
+def check_uncovered(uncovered):
+    """Every non-frozen requirement ID without a case is listed with a reason in docs/coverage.md."""
+    listed = uncovered_table_ids((ROOT / "docs/coverage.md").read_text(encoding="utf-8"))
+    compare_uncovered(uncovered, listed, next_rules())
+    return len(listed)
+
+
 CASE_TABLE_HEADING = "次期仕様（loj/v1alpha2と新しい4種類）"
 CASE_RANGE = re.compile(r"([a-z0-9]+)-(\d{3})〜(\d{3})")
 MANIFEST_LINK = re.compile(r"\]\(\.\./(conformance/[^)]+/manifest\.json)\)")
@@ -1459,7 +1510,9 @@ def main():
     print(f"Fictional sample: {node_count} nodes. Uncovered requirement IDs: {', '.join(sorted(rules - covered))}.")
     for line in next_lines:
         print("Next spec suite " + line + ".")
-    print("Next spec requirement IDs without a case: " + (", ".join(uncovered_next) or "none") + ".")
+    reasons = check_uncovered(uncovered_next)
+    print("Next spec requirement IDs without a case: " + (", ".join(uncovered_next) or "none")
+          + f" (each listed with a reason in docs/coverage.md, {reasons} IDs; the reasons are not checked).")
     print("L1 negatives and L3/L4/registry/rebuild/change/reference cases are checked for shape only; "
           "their outcomes need a validator.")
     print("This is not full L1 conformance certification or an egov round-trip test.")
