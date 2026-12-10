@@ -600,6 +600,25 @@ class RestatementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing ; unknown ZZZ-01"):
             v.compare_addressees({"AAA-01", "ZZZ-01"}, {"AAA-01"})
 
+    def test_expand_ids(self):
+        self.assertEqual(v.expand_ids("CONF-01・02、VAL-01、REB-01（一部）・REB-02〜04、CHAR-02〜CHAR-03"),
+                         {"CONF-01", "CONF-02", "VAL-01", "REB-01", "REB-02", "REB-03", "REB-04", "CHAR-02", "CHAR-03"})
+
+    def test_uncovered_table_ids(self):
+        text = ("## 次期仕様\n\n### ケースのない要件\n\n次の要件。\n\n| 要件 | 理由 |\n|---|---|\n"
+                "| CORE-01〜03、CONF-01・02 | x |\n| CHG-01の一部（y） | z |\n\n| VAL-09 | 後の表 |\n\n### 次\n\n| TIME-01 | w |\n")
+        self.assertEqual(v.uncovered_table_ids(text),
+                         {"CORE-01", "CORE-02", "CORE-03", "CONF-01", "CONF-02", "CHG-01"})
+        with self.assertRaises(ValueError):
+            v.uncovered_table_ids("### ケースのない要件\n\nなし。\n")
+
+    def test_uncovered_requirement_rejected(self):
+        v.compare_uncovered(["AAA-01"], {"AAA-01", "AAA-02"}, {"AAA-01", "AAA-02"})
+        with self.assertRaisesRegex(ValueError, "without a reason in docs/coverage.md.*: AAA-03$"):
+            v.compare_uncovered(["AAA-01", "AAA-03"], {"AAA-01"}, {"AAA-01", "AAA-03"})
+        with self.assertRaisesRegex(ValueError, "names unknown requirement IDs: ZZZ-01$"):
+            v.compare_uncovered([], {"ZZZ-01"}, {"AAA-01"})
+
     def test_case_table_ranges(self):
         text = ("## 次期仕様（loj/v1alpha2と新しい4種類）\n\n| ディレクトリ | ケース | 内容 |\n|---|---|---|\n"
                 "| [a](../conformance/a/manifest.json) | a-001〜012 | x |\n\n### 次の表\n\n| 要件 | 理由 |\n|---|---|\n| X | y |\n")

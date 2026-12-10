@@ -49,6 +49,8 @@
 
 4. 要件を引く要約や関係する節は、要件IDで`spec/`を検索して見つける（例: `rg "REF-09" spec/v1alpha4 spec/common/v1alpha3`）。[要件との対応表](docs/coverage.md)と[用語集](docs/glossary.md)も、通して読まずに要件IDや用語で検索する。
 
+要件の一覧を機械で扱うときは、`python scripts/req.py --index`で、版ごとの要件（ID、ファイルと行、要求の語、引く要件ID）と、要件IDごとの適合ケースをJSONで出す。正本は`spec/`のMarkdownであり、索引はそこから生成するだけである（[DDR-043](docs/design-decisions/043-source-of-truth.md)）。
+
 公開・凍結した版の本文は、その版を直すときか、版の間の違いを確かめるときだけ読む。`req.py`の出力は読むための補助で、適合を判定せず、正でもない。引用や判断の根拠には`spec/`のファイルを示す。
 
 ## 検査
@@ -79,7 +81,7 @@ python -m unittest discover -s tests -v
 ## 規範を変えるとき
 
 - 要件の本文、JSON Schema、EBNF、正例・負例、必要なDDRを同じ変更で更新する。
-- 新しい要件には適合ケースを加える。加えられないときは、理由を[要件との対応表](docs/coverage.md)に書く。
+- 新しい要件には適合ケースを加える。加えられないときは、理由を[要件との対応表](docs/coverage.md#ケースのない要件)に書く。どちらもない要件は`verify.py`が失敗とする。
 - 用語を加えた・変えたときは[用語集](docs/glossary.md)を、すべての変更で[CHANGELOG](CHANGELOG.md)を更新する。
 - 要件IDは`## <ID> <名前>`の見出しで付け、系列とディレクトリの対応は[spec/README.md](spec/README.md)の表に従う。要件IDの見出しは`spec/`の中だけに置く。
 - `spec/`から`docs/archive/`へリンクしない。要件は規範を、設計の理由はDDRを引く。

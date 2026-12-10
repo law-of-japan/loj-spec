@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 仕様の正本と要件の索引
+
+仕様の正本は`spec/`のMarkdownのままとし、機械可読な情報は本文から生成して使うことを[DDR-043](docs/design-decisions/043-source-of-truth.md)に記録した（[law-of-japan/loj-spec#255](https://github.com/law-of-japan/loj-spec/issues/255)）。規範は変えていない。
+
+- `scripts/req.py --index`を加えた。版ごとの要件（ID、名前、ファイルと行、要求の語、引く要件ID）と、要件IDごとの適合ケースをJSONで出す。生成した索引はリポジトリに置かない。
+- `scripts/verify.py`は、凍結した版を除く要件IDのうち、適合ケースがなく、[要件との対応表](docs/coverage.md#ケースのない要件)の表にも挙げていないものを失敗とする。表が未知の要件IDを挙げることも失敗とする。表の「CONF-01・02」のような書き方を読めるようにした。
+
 ## 別表を指すScopeの部分の照合（草案）
 
 common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、別表等の附属資料の名前で指す部分（「別表第一」等）を、番号で照合できない部分とし、判定不能とした（[law-of-japan/loj-spec#259](https://github.com/law-of-japan/loj-spec/issues/259)）。理由は[DDR-042](docs/design-decisions/042-appendix-scope-labels.md)にある。

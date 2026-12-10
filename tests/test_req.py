@@ -1,6 +1,7 @@
 """Checks for scripts/req.py, the requirement lookup aid (not a conformance test)."""
 import contextlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -22,7 +23,7 @@ FILES = {
     "common/v1alpha1/01.md": "# common/v1alpha1\n\n前置き。\n\n## CORE-01 構成\n\n- [型](../../schemas/common/v1alpha1/x.json)による。\n\n"
                              "## CORE-02 文字\n\n- 古い文。\n\n## CORE-03 廃止\n\n- 消える。\n\n## 付録\n\n参考。\n",
     "common/v1alpha2/01.md": "# common/v1alpha2\n\n前置き。\n\n## CORE-01 構成\n\n- [型](../../schemas/common/v1alpha2/x.json)による。\n\n"
-                             "## CORE-02 文字\n\n- 新しい文。\n\n## CORE-04 追加\n\n- 例:\n\n```markdown\n# 第一章\n## 第一条\n```\n\n"
+                             "## CORE-02 文字\n\n- 新しい文。\n\n## CORE-04 追加\n\n- MUST NOTとMAYを使い、CORE-02とXX-09を引く。例:\n\n```markdown\n# 第一章\n## 第一条\n```\n\n"
                              "## 付録\n\n参考。\n",
     "v1alpha1/01.md": "# v1alpha1\n\n## BASIC-01\n\n- 古い入力。\n",
     "v1alpha2/01.md": "# v1alpha2\n\n## BASIC-01 入力\n\n- 入力。\n",
@@ -37,6 +38,10 @@ class ReqLookupTests(unittest.TestCase):
             (root / "spec" / name).parent.mkdir(parents=True, exist_ok=True)
             (root / "spec" / name).write_text(text, encoding="utf-8")
         (root / "spec/README.md").write_text(README, encoding="utf-8")
+        manifest = root / "conformance/common/v1alpha1/manifest.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text(json.dumps({"cases": [{"id": "common-001", "requirements": ["CORE-02", "CORE-04"]}]}),
+                            encoding="utf-8")
         self.saved = v.ROOT
         v.ROOT = root.resolve()
 
@@ -76,6 +81,26 @@ class ReqLookupTests(unittest.TestCase):
             with self.subTest(args), self.assertRaises(ValueError):
                 req.lookup(*args)
 
+    def test_index(self):
+        found = req.index()
+        self.assertEqual([(item["directory"], item["kind"], item["state"]) for item in found["versions"]], [
+            ("v1alpha1", "loj", "凍結"), ("v1alpha2", "loj", "公開"),
+            ("common/v1alpha1", "common", "公開"), ("common/v1alpha2", "common", "草案")])
+        listed = found["versions"][3]["requirements"]
+        self.assertEqual([item["id"] for item in listed], ["CORE-01", "CORE-02", "CORE-04"])
+        self.assertEqual(listed[2], {"id": "CORE-04", "name": "追加", "file": "spec/common/v1alpha2/01.md", "line": 13,
+                                     "words": ["MAY", "MUST NOT"], "cites": ["CORE-02"]})
+        self.assertEqual(found["versions"][0]["requirements"][0]["name"], "")  # bare heading of the frozen version
+        self.assertEqual(found["cases"], {
+            "CORE-02": [{"manifest": "conformance/common/v1alpha1/manifest.json", "case": "common-001"}],
+            "CORE-04": [{"manifest": "conformance/common/v1alpha1/manifest.json", "case": "common-001"}]})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            req.main(["--index"])
+        self.assertEqual(json.loads(out.getvalue()), found)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            req.main(["--index", "--current"])
+
     def test_command_line(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -101,6 +126,13 @@ class ReqRepositoryTests(unittest.TestCase):
                                    for path in sorted((v.ROOT / "spec" / folder).glob("*.md")))
                     self.assertEqual("".join(found.values()), text)
         self.assertTrue(set(req.current()) <= set(kinds))
+
+    def test_index_lines_point_at_headings(self):
+        for item in req.index()["versions"]:
+            for found in item["requirements"]:
+                with self.subTest(found["file"] + " " + found["id"]):
+                    line = (v.ROOT / found["file"]).read_text(encoding="utf-8").splitlines()[found["line"] - 1]
+                    self.assertTrue(line.startswith("## " + found["id"]))
 
 
 if __name__ == "__main__":
