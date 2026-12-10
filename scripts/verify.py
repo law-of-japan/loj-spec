@@ -396,7 +396,12 @@ def check_tree(ast, man, v2=False):
             if node.get("numbering") == "implicit":
                 require(node["display"] == "", "Implicit paragraph display")
             elif node["display"]:
-                require(first.startswith(node["display"] + " ") or first.startswith(node["display"] + "　"), "Display/body differs")
+                separated = first.startswith(node["display"] + " ") or first.startswith(node["display"] + "　")
+                # DISP-01 of loj/v1alpha4: a display number with no separator (display-length) is followed on the
+                # same line by a nonblank body.
+                joined = (man["schemaVersion"] == "loj/v1alpha4" and first.startswith(node["display"])
+                          and first[len(node["display"]):].partition("\n")[0].strip() != "")
+                require(separated or joined, "Display/body differs")
                 number = normalized_display(node["display"], kind, v2, ranked_items=man["schemaVersion"] in ("loj/v1alpha3", "loj/v1alpha4"))
                 require(number == node["number"], "Display number mismatch")
             else:
@@ -405,6 +410,19 @@ def check_tree(ast, man, v2=False):
             visit(child, node, scope, quoted)
     visit(root)
     return seen
+
+
+def display_length(node):
+    """DISP-01 of loj/v1alpha4: the display-length a marker carries, or None when the display number is
+    followed by a space (or the node has no display number)."""
+    texts = [c["text"] for c in node["content"] if "text" in c]
+    if not node.get("display") or not texts:
+        return None
+    first = texts[0].lstrip("\r\n")
+    if "caption" in node:
+        first = first.partition("\n")[2].lstrip("\r\n")
+    after = first[len(node["display"]):len(node["display"]) + 1]
+    return None if after in (" ", "\u3000") else str(len(node["display"]))
 
 
 def marker_attrs(kind, node):
@@ -418,6 +436,8 @@ def marker_attrs(kind, node):
         attrs["numbering"] = "implicit"
     if kind == "Paragraph" and "caption" in node:
         attrs["caption"] = "present"
+    if kind in ("Paragraph", "Item", "Subitem") and display_length(node):
+        attrs["display-length"] = display_length(node)
     if kind == "Amendment" and node.get("instruction") == "implicit":
         attrs["instruction"] = "implicit"
     if kind == "Row":

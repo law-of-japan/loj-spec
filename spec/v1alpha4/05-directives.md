@@ -7,9 +7,9 @@
 
   | マーカー | 必須の属性 | 任意の属性 | 要件 |
   |---|---|---|---|
-  | `paragraph` | `number` | `numbering`（`explicit`／`implicit`）、`caption`（`present`） | [PARA-01](09-structures.md)、[PARA-02](09-structures.md) |
-  | `item` | `number` | — | |
-  | `subitem` | `level`、`number` | — | |
+  | `paragraph` | `number` | `numbering`（`explicit`／`implicit`）、`caption`（`present`）、`display-length` | [PARA-01](09-structures.md)、[PARA-02](09-structures.md) |
+  | `item` | `number` | `display-length` | [DISP-01](#disp-01-表示番号) |
+  | `subitem` | `level`、`number` | `display-length` | [DISP-01](#disp-01-表示番号) |
   | `list` | `number` | — | [LIST-01](09-structures.md) |
   | `table` | `number` | — | [TABLE-01](09-structures.md) |
   | `row` | `key` | `role`（`header`） | [TABLE-02](09-structures.md) |
@@ -60,6 +60,11 @@
 ## DISP-01 表示番号
 
 - 表示番号は、本文の最初の空でない行の先頭のtoken（ASCII空白または全角空白で終わる）で検査する。`caption=present`の項では、見出しの行を除き、その次の空でない行で検査する（[PARA-02](09-structures.md)）。
+- マーカーに`display-length`があるときは、その行の先頭から`display-length`の値の数のコードポイントを表示番号とし、空白で終わることを求めない。原典で表示番号と本文の間に区切りがない場合（『法令全書』の「一重罪」等）は、空白を加えずに原文のまま書き、`display-length`に表示番号の字数を書かなければならない（MUST）。漢数字の表示番号に漢字の本文が続くと、区切りなしでは表示番号の終わりが決まらない（「十一人ノ…」は、表示番号が「十一」とも「十」とも読める）ためである。
+  - 表示番号の直後の字がASCII空白または全角空白である場合は、`display-length`を書いてはならない（MUST NOT）。区切りのある表示番号は、先頭のtokenで読む。
+  - `display-length`の字数の表示番号のほかに、同じ行に空でない本文がなければならない（下の箇条）。字数が行の長さ以上であれば違反とする。
+  - `numbering=implicit`の項と、表示番号を置かない第1項には、`display-length`を書いてはならない（MUST NOT）。
+  - 原典に区切りがあるかどうかは、原典と比べて確かめる。区切りの空白を加えて書いた本文は、原典の字の列と一致しない。
 - 表示番号の字種は、種類ごとに次のとおりとする。本文の枝番号は`の`または`ノ`で区切る。
 
   | 種類 | 許す字種 |
