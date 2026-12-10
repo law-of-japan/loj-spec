@@ -178,18 +178,22 @@ def index():
     result = []
     for kind, listed in sorted(kinds.items()):
         for folder, state in listed:
-            files = {path.name: path.read_text(encoding="utf-8")
-                     for path in sorted((verify.ROOT / "spec" / folder).glob("*.md"))}
-            requirements = []
+            # sections() splits the files in their sorted order without gaps (ReqRepositoryTests), so a section's
+            # file and line follow from the sections before it; searching for its text could hit another place.
+            files = [(path.name, len(path.read_text(encoding="utf-8")))
+                     for path in sorted((verify.ROOT / "spec" / folder).glob("*.md"))]
+            requirements, file_number, offset, line = [], 0, 0, 1
             for key, text in sections(folder).items():
+                while offset == files[file_number][1]:
+                    file_number, offset, line = file_number + 1, 0, 1
+                name, start = files[file_number][0], line
+                offset, line = offset + len(text), line + text.count("\n")
                 if not REQUIREMENT_KEY.fullmatch(key):
                     continue
-                name, line = next((name, body[:body.index(text)].count("\n") + 1)
-                                  for name, body in files.items() if text in body)
                 heading, _, body = text.partition("\n")
                 requirements.append({
                     "id": key, "name": heading[3 + len(key):].strip(), "file": "spec/" + folder + "/" + name,
-                    "line": line, "words": sorted(set(WORD.findall(body))),
+                    "line": start, "words": sorted(set(WORD.findall(body))),
                     "cites": sorted({ref for ref in verify.REQUIREMENT_REF.findall(body) if ref in known and ref != key})})
             result.append({"directory": folder, "kind": kind or "loj", "state": state, "requirements": requirements})
     cases = {}
