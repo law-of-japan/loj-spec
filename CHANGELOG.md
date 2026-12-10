@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## L4でRecordごとに組を決める（草案）
+
+common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)で、二つ以上のRecordを読むL4では、組をRecordごとに決めることにした（[law-of-japan/loj-spec#267](https://github.com/law-of-japan/loj-spec/issues/267)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。
+
+- 関係の判定は関係を記録したRecordの組、条項参照は参照元の組の規則で判定する。二つ以上の組に当たるRecordは、共通の型の版が最も新しい組とする。
+- 組に当たらないRecordのファイルを読む判定だけを処理不能とし、ほかの判定を続ける。
+- 公開した共通の型の組で判定するものは、読むRecordがすべて同じ組のときだけ判定する。[制限](docs/limitations.md)に、組1〜10ではRecordを組ごとに分けて検査することを書いた。
+- common/v1alpha3に正例2件（common-040・041）と負例1件（common-042）と、ケースを書き出す`scripts/author_l4_combination_cases.py`を加えた。
+
 ## 表示番号と本文の間に区切りのない号（草案）
 
 v1alpha4の[DISP-01](spec/v1alpha4/05-directives.md#disp-01-表示番号)で、原典で表示番号と本文の間に区切りのない項・号・細分を、空白を加えずに書けるようにした（[law-of-japan/loj-spec#261](https://github.com/law-of-japan/loj-spec/issues/261)）。理由は[DDR-003](docs/design-decisions/003-display.md)にある。
