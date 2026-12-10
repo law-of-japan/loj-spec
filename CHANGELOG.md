@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 表示番号と本文の間に区切りのない号（草案）
+
+v1alpha4の[DISP-01](spec/v1alpha4/05-directives.md#disp-01-表示番号)で、原典で表示番号と本文の間に区切りのない項・号・細分を、空白を加えずに書けるようにした（[law-of-japan/loj-spec#261](https://github.com/law-of-japan/loj-spec/issues/261)）。理由は[DDR-003](docs/design-decisions/003-display.md)にある。
+
+- `paragraph`・`item`・`subitem`のマーカーに、任意の属性`display-length`（表示番号のコードポイントの数）を加えた（DIR-01、EBNF）。区切りのない表示番号では必須とし、表示番号の直後が空白の場合、`numbering=implicit`の項には書けない。ASTは変えない。
+- v1alpha4に、正例1件（pkg-015）と負例6件（pkg-016〜021）と、ケースを展開する`scripts/author_display_length_cases.py`を加えた。
+- `scripts/verify.py`の正例のASTの突き合わせが、`display-length`を読むようにした。
+
 ## 訂正の後の字体注記の位置のずれの警告（草案）
 
 common/v1alpha3の[CHG-02](spec/common/v1alpha3/07-changes.md#chg-02-種類ごとの検査)で、`correction`・`officialCorrection`・`restoration`の変更検査が、本文の変わった部分の前後にある字体注記の`offset`のずれを警告することにした（[law-of-japan/loj-spec#266](https://github.com/law-of-japan/loj-spec/issues/266)）。理由は[DDR-015](docs/design-decisions/015-change-kinds.md#訂正の後の字体注記の位置のずれ2026-12-10)にある。
