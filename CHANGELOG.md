@@ -2,6 +2,10 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## calcの表で表せるruleのcalc（草案）
+
+common/v1alpha3の[TIME-03](spec/common/v1alpha3/06-time.md#time-03-derivedとcalc)で、`rule`が`calc`の表のいずれかで表せるなら`calc`を書くことをSHOULDとした（[law-of-japan/loj-spec#264](https://github.com/law-of-japan/loj-spec/issues/264)）。理由は[DDR-014](docs/design-decisions/014-revisions-and-time.md#derivedの計算calc)の追記にある。適合の結果は変わらないので、ケースは加えていない。
+
 ## 別表を指すScopeの部分の照合（草案）
 
 common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、別表等の附属資料の名前で指す部分（「別表第一」等）を、番号で照合できない部分とし、判定不能とした（[law-of-japan/loj-spec#259](https://github.com/law-of-japan/loj-spec/issues/259)）。理由は[DDR-042](docs/design-decisions/042-appendix-scope-labels.md)にある。
