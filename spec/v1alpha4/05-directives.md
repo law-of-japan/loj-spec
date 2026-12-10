@@ -19,9 +19,10 @@
   | `toc` | — | — | [TOC-01](09-structures.md) |
   | `amendment` | `number` | `instruction`（`implicit`） | [AMEND-01](09-structures.md) |
   | `amendment-content` | — | — | [AMEND-01](09-structures.md)、[AMEND-02](09-structures.md) |
+  | `heading` | `kind`（`part`／`chapter`／`section`／`subsection`／`division`／`article`）、`number` | — | [HEAD-05](04-headings.md#head-05-底本の誤りのある見出し)。終了のマーカーを持たない |
 
 - `<!--`の直後、マーカーの名前と最初の属性の間、属性の間、最後の属性（属性がなければ名前）と`-->`の間には、ASCII空白をちょうど1個置く。タブ、改行、引用符、2個以上の連続した空白、末尾の空白を禁止する。属性の順は任意とする。
-- 未知の属性、属性の重複・欠落、未知のマーカーは違反とする。終了のマーカーは属性を持たない。
+- 未知の属性、属性の重複・欠落、未知のマーカーは違反とする。終了のマーカーは属性を持たない。`end-heading`は未知のマーカーである。
 
 ```markdown
 <!-- loj:paragraph number=1 -->
@@ -37,7 +38,7 @@
 
 ## DIR-02 対応・入れ子・空の禁止
 
-- すべての開始のマーカーは、同じファイルの中に、明示的に対応する終了のマーカーを持たなければならない（MUST）。最も内側を、同じ種類の終了で閉じる。省略、交差、余分な終了、見出しやEOFを越える未閉鎖は違反とする。改正内容の直下の見出しは、改正内容とそれを囲むマーカーを閉じないので、これを越える未閉鎖に当たらない（[AMEND-02](09-structures.md)）。
+- `heading`を除くすべての開始のマーカーは、同じファイルの中に、明示的に対応する終了のマーカーを持たなければならない（MUST）。最も内側を、同じ種類の終了で閉じる。省略、交差、余分な終了、見出しやEOFを越える未閉鎖は違反とする。改正内容の直下の見出しは、改正内容とそれを囲むマーカーを閉じないので、これを越える未閉鎖に当たらない（[AMEND-02](09-structures.md)）。
 - 親は次のとおりでなければならない（MUST）。
 
   | マーカー | 親 |
@@ -51,6 +52,7 @@
   | `amendment-content` | Amendment |
   | `row` | Table |
   | `cell` | Row |
+  | `heading` | 次の行の見出しが置かれる位置による（[HEAD-05](04-headings.md#head-05-底本の誤りのある見出し)） |
   | `enact-statement`、`toc`、`preamble` | なし（文書の直下。位置は[PRE-01](09-structures.md)・[PRE-02](09-structures.md)・[TOC-01](09-structures.md)） |
 
 - 兄弟の同じ種類・同じlevelの`number`は一意とする。

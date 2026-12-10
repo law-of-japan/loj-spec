@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 底本の誤植の見出し（草案）
+
+v1alpha4に[HEAD-05](spec/v1alpha4/04-headings.md#head-05-底本の誤りのある見出し)を加え、底本の誤植で形や番号の合わない構造の見出しを、原文のラベルのまま書けるようにした（[law-of-japan/loj-spec#262](https://github.com/law-of-japan/loj-spec/issues/262)）。理由は[DDR-001](docs/design-decisions/001-headings.md)にある。
+
+- 見出しの直前の行に置く、終了のマーカーを持たない`heading`のマーカー（`kind`、`number`）を加えた（DIR-01、DIR-02、EBNF）。マーカーを付けた見出しは、ラベルの形を検査せず、与えた種類と番号で所属と一意性を決める。
+- 形と番号の合う見出しと、範囲のラベルの見出しには付けられない。底本の誤植であることと根拠は、原典照合とcommitの本文で確かめる。
+- v1alpha4に、正例2件（pkg-022・023）と負例4件（pkg-024〜027）と、ケースを展開する`scripts/author_heading_marker_cases.py`を加えた。`scripts/verify.py`の正例の突き合わせがマーカーを読むようにした。
+
 ## 表示番号と本文の間に区切りのない号（草案）
 
 v1alpha4の[DISP-01](spec/v1alpha4/05-directives.md#disp-01-表示番号)で、原典で表示番号と本文の間に区切りのない項・号・細分を、空白を加えずに書けるようにした（[law-of-japan/loj-spec#261](https://github.com/law-of-japan/loj-spec/issues/261)）。理由は[DDR-003](docs/design-decisions/003-display.md)にある。

@@ -320,6 +320,98 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-021.json",
       "success": false
+    },
+    {
+      "id": "pkg-022",
+      "title": "底本の誤植で形に当たらない節の見出し",
+      "requirements": [
+        "HEAD-05",
+        "AST-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/valid/pkg-022/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-022.json",
+      "success": true
+    },
+    {
+      "id": "pkg-023",
+      "title": "底本の誤植で番号が重なる条の見出し",
+      "requirements": [
+        "HEAD-05",
+        "AST-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/valid/pkg-023/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-023.json",
+      "success": true
+    },
+    {
+      "id": "pkg-024",
+      "title": "形に当たらない見出しのheadingの欠落",
+      "requirements": [
+        "HEAD-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-024/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-024.json",
+      "success": false
+    },
+    {
+      "id": "pkg-025",
+      "title": "形と番号の合う見出しのheading",
+      "requirements": [
+        "HEAD-05"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-025/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-025.json",
+      "success": false
+    },
+    {
+      "id": "pkg-026",
+      "title": "headingと見出しの間の空行",
+      "requirements": [
+        "HEAD-05"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-026/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-026.json",
+      "success": false
+    },
+    {
+      "id": "pkg-027",
+      "title": "headingで与えた番号の重複",
+      "requirements": [
+        "HEAD-02"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-027/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-027.json",
+      "success": false
     }
   ]
 }
