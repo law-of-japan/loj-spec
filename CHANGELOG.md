@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 訂正の後の字体注記の位置のずれの警告（草案）
+
+common/v1alpha3の[CHG-02](spec/common/v1alpha3/07-changes.md#chg-02-種類ごとの検査)で、`correction`・`officialCorrection`・`restoration`の変更検査が、本文の変わった部分の前後にある字体注記の`offset`のずれを警告することにした（[law-of-japan/loj-spec#266](https://github.com/law-of-japan/loj-spec/issues/266)）。理由は[DDR-015](docs/design-decisions/015-change-kinds.md#訂正の後の字体注記の位置のずれ2026-12-10)にある。
+
+- 変更前後の文字列の共通の先頭部分の中の注記は`offset`が同じ、共通の末尾部分の中の注記は長さの差だけずれているはずとし、違えば警告とする。不合格にしない。変わった部分にかかる注記は確かめない。
+- [字体注記v1alpha3のGLYPH-04](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-04-注記の位置)の、変更検査では検出できないという説明を、この警告の要約に改めた。
+- common/v1alpha3に正例4件（common-036〜039）と、ケースを展開する`scripts/author_glyph_shift_cases.py`を加えた。
+
 ## Scopeのtextから番号で指す部分を切り出す規則（草案）
 
 common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、改正の指示の文のまま記録した`text`から、番号で指す部分を切り出す規則を定めた（[law-of-japan/loj-spec#265](https://github.com/law-of-japan/loj-spec/issues/265)）。理由は[DDR-044](docs/design-decisions/044-scope-label-extraction.md)にある。
