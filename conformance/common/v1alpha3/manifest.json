@@ -786,14 +786,14 @@
       "normative": true,
       "input": {
         "kind": "records",
-        "registry": "conformance/common/v1alpha3/valid/common-041/registry",
+        "registry": "conformance/common/v1alpha3/invalid/common-041/registry",
         "repositories": [
-          "conformance/common/v1alpha3/valid/common-041/a",
-          "conformance/common/v1alpha3/valid/common-041/b"
+          "conformance/common/v1alpha3/invalid/common-041/a",
+          "conformance/common/v1alpha3/invalid/common-041/b"
         ]
       },
       "expected": "conformance/common/v1alpha3/expected/common-041.json",
-      "success": true
+      "success": false
     },
     {
       "id": "common-042",

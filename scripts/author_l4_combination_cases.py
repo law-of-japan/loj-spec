@@ -103,9 +103,9 @@ CASES = [
     ("組13のRecordが組11・12のRecordを起点とする関係を記録する",
      ("loj-history/v1alpha1", "loj/v1alpha4"), False, "pass", []),
     ("組に当たらないRecordを読まない判定を続ける",
-     ("loj-history/v1alpha2", "loj/v1alpha3"), False, "incomplete", []),
+     ("loj-history/v1alpha2", "loj/v1alpha3"), False, "incomplete", [diag("CORE-05", SUITE)]),
     ("組に当たらないRecordがあっても、ほかの関係の違反で不合格",
-     ("loj-history/v1alpha2", "loj/v1alpha3"), True, "fail", [diag("XREF-01", SUITE)]),
+     ("loj-history/v1alpha2", "loj/v1alpha3"), True, "fail", [diag("XREF-01", SUITE), diag("CORE-05", SUITE)]),
 ]
 
 
@@ -128,7 +128,9 @@ def l4_combination_cases():
         else:
             last += 1
             ident = f"common-{last:03}"
-        ok = result != "fail"
+        # An expected error diagnostic (here the reason of an unprocessable Record, VAL-04) makes a negative case,
+        # as for the other unprocessable inputs.
+        ok = not any(d["class"] == "error" for d in diagnostics)
         folder = BASE / ("valid" if ok else "invalid") / ident
         records = {f"records/{A}.yaml": registry_record(A), f"records/{B}.yaml": registry_record(B)}
         relations = relation("rel-b", B, "unverified")
