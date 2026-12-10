@@ -4,7 +4,7 @@
 
 ## 組に当たらないRecordの処理不能の理由の診断（草案）
 
-common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md)で、二つ以上のRecordを読む検査でRecordが組に当たらないための処理不能の理由を、CORE-05の診断（`schemaVersion: common/v1alpha3`）で示すことにした（[law-of-japan/loj-spec#275](https://github.com/law-of-japan/loj-spec/issues/275)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。
+common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md)で、各ファイルの版は知っているがRecordのファイルの版の組み合わせが組に当たらないための処理不能の理由を、CORE-05の診断（`schemaVersion: common/v1alpha3`）で示すことにした（[law-of-japan/loj-spec#275](https://github.com/law-of-japan/loj-spec/issues/275)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。
 
 - CORE-05から、処理不能の理由を本要件の規則の診断で報告することへリンクした。
 - common-041・042の期待結果にCORE-05の診断を加えた。041は違反の診断を挙げるので、ほかの処理不能の入力と同じく負例（`invalid/`）に移した。期待結果の合否（未完了・不合格）は変わらない。
