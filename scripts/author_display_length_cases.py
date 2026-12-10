@@ -55,7 +55,7 @@ CASES = [
     ("区切りの空白のある号のdisplay-length", body(item(1, "一　重罪", 1)), "DISP-01"),
     ("display-lengthの字数と番号の不一致", body(item(11, "十一人ノ住居ニ侵入シタル罪", 1)), "DISP-01"),
     ("表示番号だけの号の行", body(item(1, "一", 1)), "DISP-01"),
-    ("表示番号のない第1項のdisplay-length", body(GOOD, "number=1 display-length=1"), "DISP-01"),
+    ("字種に当たらない第1項の表示番号のdisplay-length", body(GOOD, "number=1 display-length=1"), "DISP-01"),
 ]
 
 

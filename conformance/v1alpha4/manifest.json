@@ -293,7 +293,7 @@
     },
     {
       "id": "pkg-020",
-      "title": "表示番号のない第1項のdisplay-length",
+      "title": "字種に当たらない第1項の表示番号のdisplay-length",
       "requirements": [
         "DISP-01"
       ],
