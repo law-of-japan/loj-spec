@@ -642,6 +642,40 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-033.json",
       "success": true
+    },
+    {
+      "id": "common-034",
+      "title": "附則が二つ以上の版で附則で始まる列を判定不能とする",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-034/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-034.json",
+      "success": true
+    },
+    {
+      "id": "common-035",
+      "title": "かぎ括弧の対応が取れないtextを判定不能とする",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-035/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-035.json",
+      "success": true
     }
   ]
 }
