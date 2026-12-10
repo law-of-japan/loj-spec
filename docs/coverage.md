@@ -115,6 +115,8 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 
 機械で検査できるのにケースがない要件は、2026-11-12の時点でない（[law-of-japan/loj-spec#32](https://github.com/law-of-japan/loj-spec/issues/32)の結論（4））。下の段落に、ケースが一部の場合だけにとどまる要件を挙げる。
 
+common/v1alpha3のTYPE-07の、範囲のラベルの形の部分を範囲のノードか両端のノードで一致とする文（2026-12-10、[law-of-japan/loj-spec#265](https://github.com/law-of-japan/loj-spec/issues/265)）は、確かめるケースがない。範囲の削除条を持つ版（v1alpha3のpkg-282〜284と同じ形の入力）を`loj/v1alpha4`で用意する必要があるためである。`text`から番号で指す部分を切り出すほかの規則は、common-025〜035で確かめる。
+
 MD-04の空白の字（2026-11-15、[law-of-japan/loj-spec#72](https://github.com/law-of-japan/loj-spec/issues/72)）は、全角空白だけのセル（pkg-174）とNBSPだけの項（pkg-175）の負例（DIR-02）と、ゼロ幅の字だけのセルの正例（pkg-176）がある。タブ・ほかのZsだけの本文、空白だけの後続のファイル（MAN-03）、構造の外の全角空白だけの行（MD-03）のケースは、同じ定義で判定するので加えていない。
 
 CHG-04（2026-11-12）は、L1が不合格の版を含む`metadata`の変更を判定不能とする正例（common-025）と、その版のファイルを`format`で`LoJ-Reviewed`なしに変える負例（common-026）がある。人のレビューの記録（`LoJ-Reviewed`）を付けた`format`の変換を判定不能とする正例（common-027）は、2026-11-15に加えた（[law-of-japan/loj-spec#63](https://github.com/law-of-japan/loj-spec/issues/63)）。記録がないものとして扱う`LoJ-Reviewed`（CHG-03）の負例は、2026-11-16に加えた（[law-of-japan/loj-spec#86](https://github.com/law-of-japan/loj-spec/issues/86)）。common-027の履歴の`format`のcommitで、`LoJ-Reviewed`を二つ置くもの（common-029）、値が空のもの（common-030）、値が空白だけのもの（common-031）で、どれもCHG-04の違反である。空白だけの値は、gitの`commit`の既定の整形で消えるので、バンドルの中のメッセージのバイト列で固定した。空白だけの値は、U+0020、U+0009、U+0020の三字の値の一例で固定し、どちらか一方だけの値は加えていない。U+3000等、ほかの空白の字だけの値は空でない値（記録）になる（CHG-03のtrailerの構文で、2026-11-16に確かめた）。U+3000だけの値を記録とし、判定不能とする正例（common-039）がある。`format`以外のcommitの`LoJ-Reviewed`のケースは加えていない。結果を変えないものとして、common-025と同じ判定になるためである。一部しか本文がない版（`text.status: partial`）は、2026-11-26に加えた。その版を含む`metadata`の変更を判定不能とする正例（common-083）と、その版のファイルの名前を`format`で`LoJ-Reviewed`なしに改める負例（common-084）である。一部しか本文がない版の`restoration`は、下のcommon-049が当たる。
