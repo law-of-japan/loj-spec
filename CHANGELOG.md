@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 精度が月・年の時点の順序（草案）
+
+[履歴v1alpha2のHIST-06](spec/loj-history/v1alpha2/01-history.md#hist-06-版の時間の情報と順序)と[HIST-12](spec/loj-history/v1alpha2/01-history.md#hist-12-効力の終了)の順序の検査で、精度が月・年の`date`を区間として比べ、区間が重ならなければ順序を決めることにした（[law-of-japan/loj-spec#268](https://github.com/law-of-japan/loj-spec/issues/268)）。理由は[DDR-014](docs/design-decisions/014-revisions-and-time.md#確定日でない時点の順序2026-12-10)の追記にある。
+
+- 区間が重なるとき、`pending`・`unknown`等は、今どおり判定不能とする。確定日の定義（TIME-03）と一致の比較は変えない。
+- どちらの検査も警告しか出さないので、適合の結果は変わらない。
+- common/v1alpha3に正例3件（common-043〜045）と、ケースを書き出す`scripts/author_interval_order_cases.py`を加えた。
+
 ## L4でRecordごとに組を決める（草案）
 
 common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)で、二つ以上のRecordを読むL4では、組をRecordごとに決めることにした（[law-of-japan/loj-spec#267](https://github.com/law-of-japan/loj-spec/issues/267)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。

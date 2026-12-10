@@ -134,8 +134,8 @@
 | 時点値 | TimePoint | 公布・施行・失効等の法的な時点。日付の文字列やnullを直接置かない | [TIME-01](../spec/common/v1alpha1/06-time.md#time-01-時点値の状態)、[CORE-02](../spec/common/v1alpha1/01-overview.md#core-02-ファイルの種類とschemaversion) |
 | 時点値の状態 | `state` | `date`（日が確定）、`derived`（規則で計算できる）、`pending`（法令上まだ定まっていない）、`unknown`（調査上不明）、`notApplicable`（該当しない） | [TIME-01](../spec/common/v1alpha1/06-time.md#time-01-時点値の状態) |
 | 原表記 | `raw` | 原典の表記（和暦・漢数字等）。正規化した値で置き換えない | [TIME-02](../spec/common/v1alpha1/06-time.md#time-02-date)、[REG-03](../spec/loj-registry/v1alpha1/01-registry.md#reg-03-番号主張) |
-| 精度 | `precision` | `date`の値の精度（`day`／`month`／`year`）。日に満たない値は順序の比較に使わない | [TIME-02](../spec/common/v1alpha1/06-time.md#time-02-date) |
-| 確定日 | — | 精度が日の`date`、または`base`が確定日である`derived`。確定日でない時点値は、順序の比較に使わない | [TIME-03](../spec/common/v1alpha1/06-time.md#time-03-derivedとcalc) |
+| 精度 | `precision` | `date`の値の精度（`day`／`month`／`year`）。日に満たない値は、確定日として順序の比較に使わない。loj-history/v1alpha2のHIST-06・HIST-12は、区間として順序の比較に使う | [TIME-02](../spec/common/v1alpha1/06-time.md#time-02-date) |
+| 確定日 | — | 精度が日の`date`、または`base`が確定日である`derived`。確定日でない時点値は、確定日として順序の比較に使わない。loj-history/v1alpha2のHIST-06・HIST-12は、精度が月・年の`date`を区間として順序の比較に使う | [TIME-03](../spec/common/v1alpha1/06-time.md#time-03-derivedとcalc) |
 | 計算規則 | `rule`、`base`、`calc` | `derived`の規則の原文、基準の時点、機械が読める計算（`sameDay`、`nextDay`、`afterElapsed`） | [TIME-03](../spec/common/v1alpha1/06-time.md#time-03-derivedとcalc) |
 | 委任、確定 | `delegation`、`determinedBy` | `pending`の委任先・条件と、確定させた根拠（施行期日政令等）。確定しても委任の記録を消さない | [TIME-04](../spec/common/v1alpha1/06-time.md#time-04-pendingと確定) |
 | 公布の時点 | `promulgated` | 関係の起点の法令（改正法令等）の公布の時点（TimePoint）。終点の履歴マニフェストの関係に記録する。同じ起点の関係どうしの一致をL4の時点の整合で検査する | [HIST-03](../spec/loj-history/v1alpha1/01-history.md#hist-03-関係と内訳)、[XREF-06](../spec/common/v1alpha1/10-cross-record.md#xref-06-公布の時点の整合) |
