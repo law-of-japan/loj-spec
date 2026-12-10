@@ -56,6 +56,9 @@ CASES = [
     ("display-lengthの字数と番号の不一致", body(item(11, "十一人ノ住居ニ侵入シタル罪", 1)), "DISP-01"),
     ("表示番号だけの号の行", body(item(1, "一", 1)), "DISP-01"),
     ("字種に当たらない第1項の表示番号のdisplay-length", body(GOOD, "number=1 display-length=1"), "DISP-01"),
+    ("numbering=implicitの項のdisplay-length",
+     "# 第一条\n<!-- loj:paragraph number=1 numbering=implicit -->\n甲ヲ罰ス\n<!-- loj:end-paragraph -->\n"
+     "<!-- loj:paragraph number=2 numbering=implicit display-length=1 -->\n乙ヲ罰ス\n<!-- loj:end-paragraph -->\n", "DISP-01"),
 ]
 
 
