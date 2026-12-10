@@ -18,4 +18,4 @@
   - 公開した共通の型（v1alpha1・v1alpha2）はRecordごとに組を決める規則を持たず、意味を変えられない。それらの組で判定するものは、判定が読むRecordがすべて同じ組のときだけ判定する。
 - 適合ケース: common/v1alpha3のcommon-040〜042（`scripts/author_l4_combination_cases.py`）。
 - 制約: 組1〜10のRecordを含む登録空間では、組ごとにRecordを分けてL4にかける運用が残る（[制限](../limitations.md)）。条項参照の参照先の版が違う場合のケースは加えていない。組に当たらないRecordの処理不能の理由の診断の規則（どの種類の`schemaVersion`の規則で報告するか）は決めていない。
-- 再検討: 共通の型の次の版を作るとき。組1〜10のRecordが残っている間に、組の違うRecordを一緒に読む必要が出たとき。
+- 再検討: 組に当たらないRecordの処理不能の理由を報告する診断の規則を決めるとき（[law-of-japan/loj-spec#275](https://github.com/law-of-japan/loj-spec/issues/275)）。そのときcommon-041・042の期待結果に理由の診断を加える。共通の型の次の版を作るとき。組1〜10のRecordが残っている間に、組の違うRecordを一緒に読む必要が出たとき。
