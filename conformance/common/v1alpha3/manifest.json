@@ -489,6 +489,159 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-024.json",
       "success": false
+    },
+    {
+      "id": "common-025",
+      "title": "番号で指す部分の後の改正の動作と引いた字句を照合しない",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-025/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-025.json",
+      "success": true
+    },
+    {
+      "id": "common-026",
+      "title": "引いた字句の中の番号で照合しない",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/invalid/common-026/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-026.json",
+      "success": false
+    },
+    {
+      "id": "common-027",
+      "title": "附則の項を並べた下の階層に上の階層を補う",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-027/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-027.json",
+      "success": true
+    },
+    {
+      "id": "common-028",
+      "title": "補った附則の第二項に当たるノードがない",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/invalid/common-028/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-028.json",
+      "success": false
+    },
+    {
+      "id": "common-029",
+      "title": "番号で指す部分に続く内容で指す部分を子孫のノードで指す",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-029/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-029.json",
+      "success": true
+    },
+    {
+      "id": "common-030",
+      "title": "内容で指す部分の前の番号で指す部分が一致しない",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/invalid/common-030/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-030.json",
+      "success": false
+    },
+    {
+      "id": "common-031",
+      "title": "ほかの条項を受けて指す語を判定不能とする",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-031/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-031.json",
+      "success": true
+    },
+    {
+      "id": "common-032",
+      "title": "全部を判定不能とする",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-032/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-032.json",
+      "success": true
+    },
+    {
+      "id": "common-033",
+      "title": "番号で指す部分を含みnodesのないScopeを照合しない",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-033/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-033.json",
+      "success": true
     }
   ]
 }

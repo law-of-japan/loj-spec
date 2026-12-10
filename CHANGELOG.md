@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## Scopeのtextから番号で指す部分を切り出す規則（草案）
+
+common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、改正の指示の文のまま記録した`text`から、番号で指す部分を切り出す規則を定めた（[law-of-japan/loj-spec#265](https://github.com/law-of-japan/loj-spec/issues/265)）。理由は[DDR-044](docs/design-decisions/044-scope-label-extraction.md)にある。
+
+- かぎ括弧の中（引いた字句）と、続く改正の動作の語を照合しない。構造ラベルが続く列を一つの番号で指す部分とし、結ぶ語でつながった下の階層の列には上の階層を補う。
+- 番号で指す部分に内容で指す部分が続くときは、子孫のノードでも一致とした。範囲のラベルの形の部分は、範囲のノードか両端のノードで一致とした。
+- ほかの条項を受けて指す語（「同条」等）と「全部」「全文」を、番号で照合できない部分とし、判定不能とした。
+- 番号で指す部分を含むScopeに`nodes`を書くことをSHOULDとした。`nodes`のないScopeは照合しない。
+- common/v1alpha3に、正例6件（common-025・027・029・031〜033）と負例3件（common-026・028・030）を加えた。
+
 ## calcの表で表せるruleのcalc（草案）
 
 common/v1alpha3の[TIME-03](spec/common/v1alpha3/06-time.md#time-03-derivedとcalc)で、`rule`が`calc`の表のいずれかで表せるなら`calc`を書くことをSHOULDとした（[law-of-japan/loj-spec#264](https://github.com/law-of-japan/loj-spec/issues/264)）。理由は[DDR-014](docs/design-decisions/014-revisions-and-time.md#derivedの計算calc)の追記にある。適合の結果は変わらないので、ケースは加えていない。

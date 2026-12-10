@@ -88,3 +88,4 @@ DDR-016とDDR-019には、2026-12-03に、DDR-035で再検討の条件に答え�
 2026-12-10採用（草案）。
 
 - [042 別表を指すScopeの部分の照合](042-appendix-scope-labels.md)
+- [044 Scopeのtextから番号で指す部分を切り出す規則](044-scope-label-extraction.md)
