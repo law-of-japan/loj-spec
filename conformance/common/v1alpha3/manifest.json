@@ -421,6 +421,74 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-020.json",
       "success": false
+    },
+    {
+      "id": "common-021",
+      "title": "別表を指す部分を附属資料のノードで指す",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-021/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-021.json",
+      "success": true
+    },
+    {
+      "id": "common-022",
+      "title": "別表を指す部分を附則の項の中の表で指す",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-022/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-022.json",
+      "success": true
+    },
+    {
+      "id": "common-023",
+      "title": "条と別表を指す部分の条の番号が一致する",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-023/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-023.json",
+      "success": true
+    },
+    {
+      "id": "common-024",
+      "title": "条と別表を指す部分の条の番号が一致しない",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/invalid/common-024/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-024.json",
+      "success": false
     }
   ]
 }

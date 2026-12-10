@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 別表を指すScopeの部分の照合（草案）
+
+common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、別表等の附属資料の名前で指す部分（「別表第一」等）を、番号で照合できない部分とし、判定不能とした（[law-of-japan/loj-spec#259](https://github.com/law-of-japan/loj-spec/issues/259)）。理由は[DDR-042](docs/design-decisions/042-appendix-scope-labels.md)にある。
+
+- 附属資料のノードは番号を持たず、表題（`display`）とは比べないので、名前の中の番号を照合しない。`nodes`が附属資料でないノード（附則の項の中の表等）を指すことを理由に不合格にしない。同じ`text`の中の番号で指すほかの部分は従来どおり照合する。
+- 判定不能として報告する対象を、内容で指す部分から、番号で照合できない部分の全体に揃えた。番号で指す部分のそれぞれに、その番号の経路を持つノードが`nodes`にあることを求めると明記した。
+- common/v1alpha3に、判定不能の正例3件（common-021〜023）と、条の番号が一致しない負例1件（common-024）を加えた。
+
 ## 字体を照合済みにした版が指す公布の原典（草案）
 
 [字体注記v1alpha3のGLYPH-10](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-10-照合状態との関係)で、`text.glyphCheck: verified`の版の`text.sources`が`kind: promulgation`のSourceを一つ以上指すことを求めた（[law-of-japan/loj-spec#256](https://github.com/law-of-japan/loj-spec/issues/256)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md#照合済みの版が指す公布の原典v1alpha3)にある。公開したv1alpha2は変えていない。
