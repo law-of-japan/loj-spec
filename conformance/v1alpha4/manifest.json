@@ -387,7 +387,8 @@
       "id": "pkg-026",
       "title": "headingと見出しの間の空行",
       "requirements": [
-        "HEAD-05"
+        "HEAD-05",
+        "HEAD-01"
       ],
       "check": "L1",
       "normative": true,

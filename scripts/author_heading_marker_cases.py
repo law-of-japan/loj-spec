@@ -80,7 +80,7 @@ CASES = [
     ("底本の誤植で番号が重なる条の見出し", "".join(article(*a) for a in ARTICLES), articles_ast, None),
     ("形に当たらない見出しのheadingの欠落", sections(marker=None), None, "HEAD-01"),
     ("形と番号の合う見出しのheading", sections(middle="第四節　家資分散ニ關スル罪"), None, "HEAD-05"),
-    ("headingと見出しの間の空行", sections(gap="\n"), None, "HEAD-05"),
+    ("headingと見出しの間の空行", sections(gap="\n"), None, ["HEAD-05", "HEAD-01"]),
     ("headingで与えた番号の重複", sections(marker="kind=section number=3"), None, "HEAD-02"),
 ]
 
@@ -96,8 +96,9 @@ def main():
         folder = P + ("/valid/" if ok else "/invalid/") + ident
         meta = package(folder, text)
         path = f"{P}/expected/{ident}.json"
-        write(path, dict(ast=tree(meta)) if ok else dict(diagnostics=[{"rule": rule, "class": "error", "schemaVersion": PKG}]))
-        manifest["cases"].append(dict(id=ident, title=title, requirements=["HEAD-05", "AST-01"] if ok else [rule],
+        rules = rule if isinstance(rule, list) else [rule]
+        write(path, dict(ast=tree(meta)) if ok else dict(diagnostics=[{"rule": r, "class": "error", "schemaVersion": PKG} for r in rules]))
+        manifest["cases"].append(dict(id=ident, title=title, requirements=["HEAD-05", "AST-01"] if ok else rules,
                                       check="L1", normative=True, input=dict(kind="package", path=folder + "/law.yaml"),
                                       expected=path, success=ok))
     write(P + "/manifest.json", manifest)
