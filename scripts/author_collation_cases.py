@@ -26,7 +26,7 @@ def evidence(name, data):
     return dict(source=name, locator="一頁", artifacts=[digest(data)])
 
 
-def inputs(folder, mode, text, reading):
+def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
     fixed = mode in ("fixed", "malformed", "differentSource")
     variant = mode
     if fixed:
@@ -70,6 +70,11 @@ def inputs(folder, mode, text, reading):
                 note["evidence"][1]["artifacts"] = ["sha256:1234"]
             elif variant == "differentSource":
                 note["evidence"][1]["artifacts"] = [digest(PAGE)]
+        if mode == "supplement":
+            # GLYPH-05 of loj-glyphs/v1alpha3: the primary (promulgation) place is illegible, the other one readable.
+            # Copy: the same evidence objects are written to history.yaml and collation.yaml, which take no role.
+            note["evidence"] = [dict(item, role=role) if role else dict(item)
+                                for item, role in zip(note["evidence"], roles)]
         write(path + "/glyphs.yaml", dict(schemaVersion=GLYPH, revision=S, notes=[note]))
     revision = dict(id=S, origin="enactment", status="active", effective=dict(date(1950), evidence=[note_source]),
                     applicability=dict(state="unsurveyed"), text=content)
@@ -188,6 +193,24 @@ def glyph_cases():
         index.append(dict(id=ident, title=title, requirements=["GLYPH-10", "GLYPH-07", "TYPE-02"], check="L3",
                           category="evidence", normative=True, input=dict(kind="repository", path=folder),
                           expected=path, success=ok))
+    # GLYPH-05 (#269): the roles of the places of an illegible note supplied from another source.
+    for i, (roles, title, rejected) in enumerate([
+        ((None, None), "別資料で補った字の箇所の役割の欠落", True),
+        (("readable", "illegible"), "別資料で補った字の箇所の役割の取り違え", False),
+        (("readable", "readable"), "別資料で補った字の読めない箇所がない", False),
+    ], len(index) + 1):
+        ident = f"glyph-{i:03}"
+        folder = base + "/invalid/" + ident + "/repo"
+        inputs(folder, "supplement", "神", "〓", roles)
+        expected = dict(results=[dict(check="L3", category="evidence", result="fail")],
+                        diagnostics=[{"rule": "GLYPH-05", "schemaVersion": GLYPH, "class": "error"}])
+        path = f"{base}/expected/{ident}.json"
+        write(path, expected)
+        case = dict(id=ident, title=title, requirements=["GLYPH-05", "TYPE-02"], check="L3", category="evidence",
+                    normative=True, input=dict(kind="repository", path=folder), expected=path, success=False)
+        if rejected:
+            case["rejectedBy"] = "schema"
+        index.append(case)
     write(base + "/manifest.json", dict(suite=GLYPH, cases=index))
 
 
