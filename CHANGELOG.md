@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 底本の誤植の見出し（草案）
+
+v1alpha4に[HEAD-05](spec/v1alpha4/04-headings.md#head-05-底本の誤りのある見出し)を加え、底本の誤植で形や番号の合わない構造の見出しを、原文のラベルのまま書けるようにした（[law-of-japan/loj-spec#262](https://github.com/law-of-japan/loj-spec/issues/262)）。理由は[DDR-001](docs/design-decisions/001-headings.md)にある。
+
+- 見出しの直前の行に置く、終了のマーカーを持たない`heading`のマーカー（`kind`、`number`）を加えた（DIR-01、DIR-02、EBNF）。マーカーを付けた見出しは、ラベルの形を検査せず、与えた種類と番号で所属と一意性を決める。
+- 形と番号の合う見出しと、範囲のラベルの見出しには付けられない。底本の誤植であることと根拠は、原典照合とcommitの本文で確かめる。
+- v1alpha4に、正例3件（pkg-022・023・028）と負例6件（pkg-024〜027・029・030）と、ケースを展開する`scripts/author_heading_marker_cases.py`を加えた。`scripts/verify.py`の正例の突き合わせがマーカーを読むようにした。
+
 ## 精度が月・年の時点の順序（草案）
 
 [履歴v1alpha2のHIST-06](spec/loj-history/v1alpha2/01-history.md#hist-06-版の時間の情報と順序)と[HIST-12](spec/loj-history/v1alpha2/01-history.md#hist-12-効力の終了)の順序の検査で、精度が月・年の`date`を区間として比べ、区間が重ならなければ順序を決めることにした（[law-of-japan/loj-spec#268](https://github.com/law-of-japan/loj-spec/issues/268)）。理由は[DDR-014](docs/design-decisions/014-revisions-and-time.md#確定日でない時点の順序2026-12-10)の追記にある。

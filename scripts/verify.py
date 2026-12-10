@@ -365,13 +365,12 @@ def check_tree(ast, man, v2=False):
             for low, high in spans.setdefault(scope, []):
                 require(end < low or high < start, "Overlapping article numbers (HEAD-02): " + ident)
             spans[scope].append((start, end))
-        if kind in RANK and not (kind == "Article" and ":" in node["number"]):
-            unit = {"Part": "編", "Chapter": "章", "Section": "節", "Subsection": "款", "Division": "目", "Article": "条"}[kind]
-            if v2 and kind == "Article":
-                unit = "[条條]"
-            sep = "[のノ]" if v2 else "の"
-            tail = r"(（[^\r\n]+）)?" if kind == "Article" else r"[ 　][^\r\n]+"
-            match = re.fullmatch("第(.+?)" + unit + r"((?:" + sep + r"[^ 　（）]+)*)" + tail, node["display"])
+        if kind in RANK and man["schemaVersion"] == "loj/v1alpha4" and not heading_matches(node, v2):
+            # HEAD-05: a heading marker gives the kind and number; the label is kept as written.
+            require(":" not in node["number"] and node["display"].strip() != "" and "\n" not in node["display"],
+                    "Heading marker label (HEAD-05): " + ident)
+        elif kind in RANK and not (kind == "Article" and ":" in node["number"]):
+            match = heading_label(kind, node["display"], v2)
             require(bool(match), "Invalid heading display")
             if kind == "Article" and match[3]:
                 if v2:
@@ -410,6 +409,30 @@ def check_tree(ast, man, v2=False):
             visit(child, node, scope, quoted)
     visit(root)
     return seen
+
+
+def heading_label(kind, display, v2):
+    """HEAD-01: the match of a division or article label of this kind, else None."""
+    unit = {"Part": "編", "Chapter": "章", "Section": "節", "Subsection": "款", "Division": "目", "Article": "条"}[kind]
+    if v2 and kind == "Article":
+        unit = "[条條]"
+    sep = "[のノ]" if v2 else "の"
+    tail = r"(（[^\r\n]+）)?" if kind == "Article" else r"[ 　][^\r\n]+"
+    return re.fullmatch("第(.+?)" + unit + r"((?:" + sep + r"[^ 　（）]+)*)" + tail, display)
+
+
+def heading_matches(node, v2):
+    """HEAD-05: whether the label is in the HEAD-01 form of the node's kind with its number (so no heading marker).
+    Range labels (HEAD-04) are their own form and never take a marker."""
+    if node["kind"] == "Article" and ":" in node["number"]:
+        return True
+    match = heading_label(node["kind"], node["display"], v2)
+    if not match or (node["kind"] == "Article" and match[3] and not caption_balanced(match[3])):
+        return False
+    try:
+        return normalized_display(match[1] + match[2], node["kind"], v2) == node["number"]
+    except ValueError:
+        return False
 
 
 def display_length(node):
@@ -455,6 +478,8 @@ def expected_trace(node, v2=False):
     result = []
     kind = node["kind"]
     names = {v: k for k, v in CONTAINERS_V2.items()}
+    if v2 and kind in RANK and not heading_matches(node, v2):
+        result.append(("label", {"kind": kind.lower(), "number": node["number"]}, node["id"]))
     if kind in RANK or kind in ("SupplementaryProvision", "AppendedMaterial"):
         result.append(("heading", node["display"], node["id"]))
     if v2 and kind in names:
@@ -521,13 +546,16 @@ def source_trace(path, man, v2=False, marks=False):
             names = "|".join(CONTAINERS_V2) if v2 else "paragraph|item|subitem"
             marker = re.fullmatch(r"<!-- loj:(" + names + r")((?: [^ ]+)*) -->", clean) if i not in protected else None
             close = re.fullmatch(r"<!-- loj:end-(" + names + r") -->", clean) if i not in protected else None
+            label = re.fullmatch(r"<!-- loj:heading((?: [^ ]+)*) -->", clean) if v2 and i not in protected else None
             if appendix and not (first_scope and i == 0):
                 heading = None
                 if man["schemaVersion"] not in ("loj/v1alpha3", "loj/v1alpha4"):
                     marker = close = None
             # Directly inside an amendment content, a heading starts an article of the content (AMEND-02).
             in_content = v2 and bool(open_stack) and trace[open_stack[-1]][1][0] == "amendment-content"
-            if heading:
+            if label:
+                trace.append(("label", dict(pair.split("=", 1) for pair in label[1].split(" ") if pair))); spans.append(span)
+            elif heading:
                 trace.append(("heading", heading[1])); spans.append(span)
             elif marker:
                 attrs = dict(pair.split("=", 1) for pair in marker[2].split(" ") if pair)
