@@ -60,6 +60,7 @@
 | `scripts/author_v1alpha2_cases.py` | `conformance/v1alpha2`のpkg-107以降（v1alpha2で加えた構造） | 索引のpkg-107以降と、その入力と期待結果を置き換える。pkg-107以降のケースは、加えるときも直すときも、このスクリプトに定義を書いて実行する。ケースの番号は定義の順で決まるので、新しいケースは最後に加える。途中に加えると、後のケースの番号が変わる。手でファイルを加えたり直したりすると、次に実行したときに消えるか上書きされる。`tests/test_artifacts.py`は、このスクリプトを読み込み（ファイルは書かない）、スクリプトが書く索引とファイルが、チェックインしたものと一致することを確かめる |
 | `scripts/author_l2_cases.py` | `conformance/v1alpha3`のpkg-008以降（L2の参照、別表、予約、v1alpha2のL0・L1の移植） | 索引のpkg-008以降と、その入力と期待結果を置き換える。pkg-001〜007は手で保守し、このスクリプトは変えない。pkg-282〜284は範囲の削除条を持つ版を含む履歴のL3根拠を確かめる。pkg-045〜276はv1alpha2の規範の入力と期待結果を版の表記だけ変えて写す。負例は正例（またはv1alpha2のケース）のディレクトリの写しに変更を加えて作り、元と変更を索引の`derivedFrom`に書く。新しいケースは最後に加える。`tests/test_artifacts.py`は、このスクリプトが書く索引とファイルが、チェックインしたものと一致することを確かめる |
 | `scripts/author_clause_cases.py` | v1alpha4のpkg-001〜014とcommon/v1alpha3のcommon-001〜013 | 条項参照の固定入力と手書きの期待結果を展開する |
+| `scripts/author_display_length_cases.py` | v1alpha4のpkg-015〜021 | 区切りのない表示番号の`display-length`のケースを展開する。`author_clause_cases.py`が索引を書き直すので、その後に実行する |
 | `scripts/author_migration_cases.py` | common/v1alpha3のcommon-014〜020 | 条項参照の後に実行する。移行前後のcommitをbundleにし、索引と期待結果を更新する。生成後は差分とbase・headを確かめる。以後のケースは末尾に加える |
 | `scripts/author_glyph_shift_cases.py` | common/v1alpha3の字体注記の位置のずれの変更検査（common-036〜039） | 訂正の前後のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
