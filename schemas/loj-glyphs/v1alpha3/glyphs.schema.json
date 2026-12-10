@@ -186,7 +186,7 @@
             }
           },
           {
-            "$comment": "GLYPH-05: illegible takes basis otherSource or undetermined (omitted = undetermined). Without otherSource the recorded text is 〓. With otherSource it has no 〓 and two or more evidence entries; that they point to distinct Sources, one of kind promulgation or officialCorrection and another not of kind egov or index, is checked by the validator. With otherSource every evidence entry has a role (GLYPH-05); that the illegible ones point to a promulgation or officialCorrection Source and the readable ones to a Source not of kind egov or index is checked by the validator.",
+            "$comment": "GLYPH-05: illegible takes basis otherSource or undetermined (omitted = undetermined). Without otherSource the recorded text is 〓. With otherSource it has no 〓 and two or more evidence entries; that they point to distinct Sources, one of kind promulgation or officialCorrection and another not of kind egov or index, is checked by the validator. With otherSource every evidence entry has a role (GLYPH-05); that each role occurs at least once, that the illegible ones point to a promulgation or officialCorrection Source and the readable ones to a Source not of kind egov or index is checked by the validator.",
             "if": {
               "properties": {
                 "kind": {

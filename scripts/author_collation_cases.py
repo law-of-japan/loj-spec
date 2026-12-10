@@ -197,6 +197,7 @@ def glyph_cases():
     for i, (roles, title, rejected) in enumerate([
         ((None, None), "別資料で補った字の箇所の役割の欠落", True),
         (("readable", "illegible"), "別資料で補った字の箇所の役割の取り違え", False),
+        (("readable", "readable"), "別資料で補った字の読めない箇所がない", False),
     ], len(index) + 1):
         ident = f"glyph-{i:03}"
         folder = base + "/invalid/" + ident + "/repo"

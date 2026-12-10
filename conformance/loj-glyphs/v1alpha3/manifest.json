@@ -141,6 +141,23 @@
       },
       "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-008.json",
       "success": false
+    },
+    {
+      "id": "glyph-009",
+      "title": "別資料で補った字の読めない箇所がない",
+      "requirements": [
+        "GLYPH-05",
+        "TYPE-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-glyphs/v1alpha3/invalid/glyph-009/repo"
+      },
+      "expected": "conformance/loj-glyphs/v1alpha3/expected/glyph-009.json",
+      "success": false
     }
   ]
 }

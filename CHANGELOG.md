@@ -8,7 +8,7 @@ loj-glyphs/v1alpha3の[GLYPH-05](spec/loj-glyphs/v1alpha3/01-glyphs.md)で、`il
 
 - `role: illegible`の項目は公布された本文のSourceを、`role: readable`の項目はそれと異なり`kind`が`egov`・`index`でないSourceを指す。どちらも一つ以上とした。ほかの注記の`evidence`は`role`を持たない。
 - 字体注記のschemaに、`role`を持つEvidenceの形を加えた。
-- 負例glyph-007（`role`の欠落）・glyph-008（役割の取り違え）を加え、別資料で補った字の既存の例（coll-004・coll-018、glyph-002・003）の入力に役割を加えた。期待結果は変わらない。
+- 負例glyph-007（`role`の欠落）・glyph-008（役割の取り違え）・glyph-009（読めない箇所がない）を加え、別資料で補った字の既存の例（coll-004・coll-018、glyph-002・003）の入力に役割を加えた。期待結果は変わらない。
 
 ## 組に当たらないRecordの処理不能の理由の診断（草案）
 
