@@ -14,10 +14,13 @@ BASE = ROOT / "conformance" / SUITE
 HISTORY = "loj-history/v1alpha2"
 
 
-def history(enacted, amended):
+def history(enacted, amended, ends=None):
+    termination = ("termination:\n  - type: expired\n    effective: " + ends + "\n"
+                   "    evidence: [{source: src-fiction, locator: 附則}]\n"
+                   "    verification: {state: unverified, reason: 架空の資料}\n") if ends else ""
     return f"""schemaVersion: {HISTORY}
 record: {{id: 8ab2m4d9cd}}
-sources:
+{termination}sources:
   - {{id: src-fiction, kind: other, title: 架空の資料}}
 relations:
   - id: rel-amend
@@ -58,12 +61,15 @@ def month(value, raw):
     return f'{{state: date, value: "{value}", raw: {raw}, precision: month, evidence: [{{source: src-fiction, locator: 附則}}], verification: {{state: unverified, reason: 架空の資料}}}}'
 
 
-# (title, enactment, amendment, diagnostics). Each amendment is in a month; the enactment is a day.
+# (title, enactment, amendment, diagnostics, termination, requirement). The termination is an expiry (HIST-12).
 CASES = [
     ("月の精度の施行時点が基礎状態の確定日より前の月", day("2099-05-01", "令和八十一年五月一日"),
      month("2099-03", "令和八十一年三月"), [diag("HIST-06", HISTORY, "warning")]),
     ("月の精度の施行時点が基礎状態の確定日と同じ月", day("2099-03-15", "令和八十一年三月十五日"),
      month("2099-03", "令和八十一年三月"), [diag("HIST-06", HISTORY, "undetermined")]),
+    ("月の精度の終了の時点より後の月に施行される版", day("2098-01-01", "令和八十年一月一日"),
+     day("2099-05-01", "令和八十一年五月一日"), [diag("HIST-12", HISTORY, "warning")],
+     month("2099-03", "令和八十一年三月"), "HIST-12"),
 ]
 
 
@@ -73,7 +79,8 @@ def interval_order_cases():
     cases = manifest["cases"]
     known = {case["title"]: case["id"] for case in cases}
     last = max(int(case["id"].split("-")[1]) for case in cases)
-    for title, enacted, amended, diagnostics in CASES:
+    for title, enacted, amended, diagnostics, *more in CASES:
+        ends, requirement = more if more else (None, "HIST-06")
         if title in known:
             ident = known[title]
         else:
@@ -81,11 +88,11 @@ def interval_order_cases():
             ident = f"common-{last:03}"
         folder = BASE / "valid" / ident / "repo"
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "history.yaml").write_bytes(history(enacted, amended).encode("utf-8"))
+        (folder / "history.yaml").write_bytes(history(enacted, amended, ends).encode("utf-8"))
         path = BASE / "expected" / (ident + ".json")
         write_json(path, {"results": [{"check": "L3", "category": "historyStructure", "result": "pass"}],
                           "diagnostics": diagnostics})
-        entry = dict(id=ident, title=title, requirements=["HIST-06", "TIME-03", "VAL-04"], check="L3",
+        entry = dict(id=ident, title=title, requirements=[requirement, "TIME-03", "VAL-04"], check="L3",
                      category="historyStructure", normative=True, input=dict(kind="repository", path=rel(folder)),
                      expected=rel(path), success=True)
         found = [i for i, case in enumerate(cases) if case["id"] == ident]

@@ -101,7 +101,7 @@
 - 選択肢: 順序の比較に限り、精度が月・年の`date`を区間として比べる（採用）／確定日の定義を広げて、月・年の`date`も確定日に含める（`value`の要否、`calc`の計算、一致の比較まで変わる）／今どおり判定不能とする。
 - 判断基準: 確定日を前提とするほかの規則を変えないこと。順序が決まるものだけを判定すること。
 - 採用: loj-history/v1alpha2（草案）のHIST-06に区間の比較を定め、HIST-12はそれを引く。区間が重ならなければ順序を決め、重なれば判定不能とする。`pending`・`unknown`・`notApplicable`と、`base`が確定日でない`derived`は区間にしない。確定日の定義（TIME-03）と、一致を比べる検査（XREF-03等）は変えない。
-- 適合ケース: common/v1alpha3のcommon-043・044（`scripts/author_interval_order_cases.py`）。
+- 適合ケース: common/v1alpha3のcommon-043〜045（`scripts/author_interval_order_cases.py`）。
 - 制約: どちらの検査も警告しか出さないので、適合の結果は変わらず、警告と判定不能の報告だけが変わる。`base`が精度が月・年の`date`である`derived`は、区間にしない。
 - 再検討: `derived`の`base`が月・年の`date`の場合の区間が必要になったとき。
 

@@ -8,7 +8,7 @@
 
 - 区間が重なるとき、`pending`・`unknown`等は、今どおり判定不能とする。確定日の定義（TIME-03）と一致の比較は変えない。
 - どちらの検査も警告しか出さないので、適合の結果は変わらない。
-- common/v1alpha3に正例2件（common-043・044）と、ケースを書き出す`scripts/author_interval_order_cases.py`を加えた。
+- common/v1alpha3に正例3件（common-043〜045）と、ケースを書き出す`scripts/author_interval_order_cases.py`を加えた。
 
 ## L4でRecordごとに組を決める（草案）
 
