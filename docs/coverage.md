@@ -272,7 +272,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | CORE-04 | 全体 | 仕様の資料 | レビュー（版の状態の表の形は`verify.py`が検査する） |
 | CORE-05 | 対応表 | 仕様の資料 | レビュー。再構築に使える組1・2・4・7について、表の版パッケージ・履歴マニフェスト・再構築報告の版を[REB-01](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)と照合する。組8〜10・12は[再構築報告v1alpha2のREB-01](../spec/loj-rebuild/v1alpha2/01-rebuild.md)と照合する。表と要件の整合は個々の法令データの適合ケースでは検査できない。組7を含め、各組を処理できるかは実装の試験で確かめる |
 | CORE-05 | 対応表にない組み合わせの扱い | 実装 | 実装の試験（処理不能の扱いはVAL-04） |
-| CORE-05 | L4でRecordごとに組を決める（common/v1alpha3） | データ | 機械検査（L4。common-040〜042、[DDR-045](design-decisions/045-l4-record-combinations.md)）。条項参照の参照先の版が違う場合のケースは加えていない |
+| CORE-05 | L4でRecordごとに組を決める（common/v1alpha3）。組に当たらないRecordの処理不能の理由をCORE-05の診断で示す（VAL-04） | データ | 機械検査（L4。common-040〜042、[DDR-045](design-decisions/045-l4-record-combinations.md)）。条項参照の参照先の版が違う場合のケースは加えていない |
 | CHAR-01 | 原典の文字の区別を保ってコードポイントを選ぶ | 入力者 | 原典照合 |
 | CHAR-01 | コードポイント列を保持し、正規化しない | 実装 | 適合ケース（pkg-106） |
 | CHAR-02〜CHAR-04 | 全体 | 入力者、実装 | 原典照合 |
