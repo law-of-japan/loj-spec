@@ -817,6 +817,42 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-042.json",
       "success": false
+    },
+    {
+      "id": "common-043",
+      "title": "月の精度の施行時点が基礎状態の確定日より前の月",
+      "requirements": [
+        "HIST-06",
+        "TIME-03",
+        "VAL-04"
+      ],
+      "check": "L3",
+      "category": "historyStructure",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-043/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-043.json",
+      "success": true
+    },
+    {
+      "id": "common-044",
+      "title": "月の精度の施行時点が基礎状態の確定日と同じ月",
+      "requirements": [
+        "HIST-06",
+        "TIME-03",
+        "VAL-04"
+      ],
+      "check": "L3",
+      "category": "historyStructure",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-044/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-044.json",
+      "success": true
     }
   ]
 }

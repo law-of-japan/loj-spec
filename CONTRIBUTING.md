@@ -64,6 +64,7 @@
 | `scripts/author_migration_cases.py` | common/v1alpha3のcommon-014〜020 | 条項参照の後に実行する。移行前後のcommitをbundleにし、索引と期待結果を更新する。生成後は差分とbase・headを確かめる。以後のケースは末尾に加える |
 | `scripts/author_glyph_shift_cases.py` | common/v1alpha3の字体注記の位置のずれの変更検査（common-036〜039） | 訂正の前後のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
+| `scripts/author_interval_order_cases.py` | common/v1alpha3の月の精度の時点の順序（common-043・044） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_collation_cases.py` | 照合記録のcoll-001〜018と字体注記v1alpha3のglyph-001〜003 | 合成したバイト列と手書きの期待結果を展開する。末尾に追加し、生成後はハッシュと差分を確認する |
 | `scripts/author_next_cases.py` | 共通・履歴・字体注記・登録台帳・再構築の索引 | 負例は正例の写しに一か所の変更を加えて作り、元と変更を索引の`derivedFrom`に書く。正例のファイルは手で書いて保守する。正例を直したら、このスクリプトを実行して写しを揃える |
 | `scripts/author_data.py` | v1alpha1の資料 | v1alpha1は凍結したので実行しない |
