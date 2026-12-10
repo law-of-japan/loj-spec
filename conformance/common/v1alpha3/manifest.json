@@ -748,6 +748,75 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-039.json",
       "success": true
+    },
+    {
+      "id": "common-040",
+      "title": "組13のRecordが組11・12のRecordを起点とする関係を記録する",
+      "requirements": [
+        "CORE-05",
+        "XREF-01",
+        "VAL-03",
+        "VAL-04"
+      ],
+      "check": "L4",
+      "category": "relationResolution",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-040/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-040/a",
+          "conformance/common/v1alpha3/valid/common-040/b"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-040.json",
+      "success": true
+    },
+    {
+      "id": "common-041",
+      "title": "組に当たらないRecordを読まない判定を続ける",
+      "requirements": [
+        "CORE-05",
+        "XREF-01",
+        "VAL-03",
+        "VAL-04"
+      ],
+      "check": "L4",
+      "category": "relationResolution",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-041/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-041/a",
+          "conformance/common/v1alpha3/valid/common-041/b"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-041.json",
+      "success": true
+    },
+    {
+      "id": "common-042",
+      "title": "組に当たらないRecordがあっても、ほかの関係の違反で不合格",
+      "requirements": [
+        "CORE-05",
+        "XREF-01",
+        "VAL-03",
+        "VAL-04"
+      ],
+      "check": "L4",
+      "category": "relationResolution",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-042/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-042/a",
+          "conformance/common/v1alpha3/invalid/common-042/b"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-042.json",
+      "success": false
     }
   ]
 }
