@@ -730,6 +730,24 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-038.json",
       "success": true
+    },
+    {
+      "id": "common-039",
+      "title": "訂正で後ろに字を加え、前の注記の位置を誤って動かす",
+      "requirements": [
+        "CHG-02",
+        "GLYPH-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-039/repo.bundle",
+        "base": "4f6f40b545150e3521902578fde9bd0ad71a20e5",
+        "head": "dde18a2259c51a7735f4adb7ea2cde25c9e262ce"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-039.json",
+      "success": true
     }
   ]
 }

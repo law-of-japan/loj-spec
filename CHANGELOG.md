@@ -8,7 +8,7 @@ common/v1alpha3の[CHG-02](spec/common/v1alpha3/07-changes.md#chg-02-種類ご�
 
 - 変更前後の文字列の共通の先頭部分の中の注記は`offset`が同じ、共通の末尾部分の中の注記は長さの差だけずれているはずとし、違えば警告とする。不合格にしない。変わった部分にかかる注記は確かめない。
 - [字体注記v1alpha3のGLYPH-04](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-04-注記の位置)の、変更検査では検出できないという説明を、この警告の要約に改めた。
-- common/v1alpha3に正例3件（common-036〜038）と、ケースを展開する`scripts/author_glyph_shift_cases.py`を加えた。
+- common/v1alpha3に正例4件（common-036〜039）と、ケースを展開する`scripts/author_glyph_shift_cases.py`を加えた。
 
 ## Scopeのtextから番号で指す部分を切り出す規則（草案）
 
