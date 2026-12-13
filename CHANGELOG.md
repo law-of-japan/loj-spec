@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 版を省いた条項参照の確定日でない施行時点（草案）
+
+common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)が参照先のすべてのactiveの版に確定日を求め、施行時点が不明な収録開始の起点、施行日が未定の改正、精度が月・年の施行時点を持つ法令への版を省いた印が、常に`uncertainTime`になっていた（[law-of-japan/loj-spec#285](https://github.com/law-of-japan/loj-spec/issues/285)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
+
+- 参照先の各版がT以前かTより後かを、確定日の比較、精度が月・年の`date`の区間の比較、基礎状態の関係、`pending`の扱いの順に決め、決まらない版が残るときだけ`uncertainTime`とした。Tが確定日でなければ従来どおり`uncertainTime`とする。
+- [履歴v1alpha2のHIST-06](spec/loj-history/v1alpha2/01-history.md)の区間の比較の使い道に、XREF-08が同じ比べ方を定めることを書き添えた。
+- 正例5件（common-049〜053）と、ケースを書き出す`scripts/author_xref_time_cases.py`を加えた。
+
 ## 版を省いた条項参照の候補から除く版（草案）
 
 common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)で、候補から除く「他の版の基礎状態になっている版」の「他の版」が、T以前に施行された版に限るかが読み分けられなかった（[law-of-japan/loj-spec#284](https://github.com/law-of-japan/loj-spec/issues/284)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
