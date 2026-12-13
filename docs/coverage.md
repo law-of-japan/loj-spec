@@ -297,7 +297,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | TYPE-03〜TYPE-05、TYPE-08 | 全体 | データ | 機械検査（その型を使うファイルの検査） |
 | TYPE-02 | SourceとArtifactの形、`glyphPreservation`、`fixed`の形 | データ | 機械検査（同上） |
 | TYPE-02 | 旧形式のURIを自動で根拠に認定しない | 入力者 | レビュー |
-| TYPE-02 | オフラインの既定、完全性と真正性の区別 | 実装 | 実装の試験。coll-006・011は未取得とハッシュ不一致 |
+| TYPE-02 | オフラインの既定、完全性と真正性の区別。実体の与え方と取得先は実装が定め、保存先の欠陥は`digestMismatch`で報告する | 実装 | 実装の試験。coll-006・011は未取得とハッシュ不一致（`unavailable`・`digestMismatch`） |
 | TYPE-06 | Scopeの形 | データ | 機械検査（同上） |
 | TYPE-06 | `text`を原文のまま記録する | 入力者 | 原典照合 |
 | TYPE-07 | Scopeとノードの照合 | データ | 機械検査（L3根拠）。common/v1alpha3では、別表等の附属資料の名前で指す部分を判定不能とする（common-021〜024、[DDR-042](design-decisions/042-appendix-scope-labels.md)）。`text`から番号で指す部分を切り出す規則はcommon-025〜035（[DDR-044](design-decisions/044-scope-label-extraction.md)） |
