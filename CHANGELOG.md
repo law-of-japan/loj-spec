@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 再構築報告の検査で組に当たらない理由（草案）
+
+再構築報告v1alpha2の[REBR-01](spec/loj-rebuild/v1alpha2/02-report.md)と、common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md)が、組に当たらない入力の処理不能の理由を別の規則（REBR-01とCORE-05）で示すとしていた（[law-of-japan/loj-spec#281](https://github.com/law-of-japan/loj-spec/issues/281)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。
+
+- 再構築報告の検査では、Recordのファイルの版がどの組にも当たらない理由を、報告の版のREBR-01の診断で示すことにした。VAL-04のCORE-05の診断から、再構築報告の検査を除いた。rebuild-008の期待結果は変わらない。
+- [再構築報告v1alpha2](spec/loj-rebuild/v1alpha2/01-rebuild.md)の冒頭に、引用するほかの種類と共通の型の要件IDは、対応表の該当する組の版を指し、リンクは組8の版を指すことを書いた。
+
 ## 字体注記v1alpha3への移し方（草案）
 
 loj-glyphs/v1alpha3の冒頭の「前版から`schemaVersion`だけを替えて移せる」が、GLYPH-05の`role`と食い違い、CHG-02の`migration`で字体注記をv1alpha3にできる組もなかった（[law-of-japan/loj-spec#280](https://github.com/law-of-japan/loj-spec/issues/280)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md)にある。
