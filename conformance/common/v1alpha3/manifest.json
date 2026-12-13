@@ -925,6 +925,119 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-048.json",
       "success": false
+    },
+    {
+      "id": "common-049",
+      "title": "施行時点が不明な収録開始の起点の後の版が施行済み",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-049/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-049/source",
+          "conformance/common/v1alpha3/valid/common-049/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-049.json",
+      "success": true
+    },
+    {
+      "id": "common-050",
+      "title": "施行日が未定の改正の版がある",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-050/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-050/source",
+          "conformance/common/v1alpha3/valid/common-050/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-050.json",
+      "success": true
+    },
+    {
+      "id": "common-051",
+      "title": "精度が月の施行時点の版がTより後",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-051/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-051/source",
+          "conformance/common/v1alpha3/valid/common-051/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-051.json",
+      "success": true
+    },
+    {
+      "id": "common-052",
+      "title": "精度が月の施行時点の版の区間がTを含む",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-052/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-052/source",
+          "conformance/common/v1alpha3/valid/common-052/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-052.json",
+      "success": true
+    },
+    {
+      "id": "common-053",
+      "title": "施行時点が不明な改正の版がある",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-053/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-053/source",
+          "conformance/common/v1alpha3/valid/common-053/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-053.json",
+      "success": true
     }
   ]
 }
