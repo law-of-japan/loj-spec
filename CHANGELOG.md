@@ -2,6 +2,12 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 附則の第2項に表示番号のない適合ケースの入力（草案）
+
+common/v1alpha3のcommon-021〜035の版パッケージで、附則の`paragraph number=2`の本文に表示番号「２」がなく、[DISP-01](spec/v1alpha4/05-directives.md)（表示番号を省略できるのは第1項だけ）の違反で、15件のどれもL1に合格しなかった。そのため、違反または合格を期待するケース（common-024〜028・030・033）は、TYPE-07の照合まで進めず、期待結果を出せなかった。判定不能を期待するケース（common-021〜023・029・031・032・034・035）は、結果が期待と一致しても、TYPE-07の規則による判定不能と、ASTのない版であることによる判定不能を区別できなかった。
+
+- 15件の`supplement.md`の附則第2項の本文の先頭に「２　」を加えた。期待結果は変わらない。
+
 ## 別資料で補った字の箇所の役割（草案）
 
 loj-glyphs/v1alpha3の[GLYPH-05](spec/loj-glyphs/v1alpha3/01-glyphs.md)で、`illegible`・`basis: otherSource`の注記の`evidence`の各項目に、読めない箇所か読めた箇所かを示す`role`（`illegible`／`readable`）を求めることにした（[law-of-japan/loj-spec#269](https://github.com/law-of-japan/loj-spec/issues/269)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md)にある。
