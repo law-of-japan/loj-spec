@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 照合記録の従属する更新（草案）
+
+common/v1alpha3の[CHG-02](spec/common/v1alpha3/07-changes.md#chg-02-種類ごとの検査)が、従属して更新できるファイルに照合記録を挙げておらず、版の追加・訂正と同じcommitで照合記録を加え・直せるかが決まらなかった（[law-of-japan/loj-spec#283](https://github.com/law-of-japan/loj-spec/issues/283)）。理由は[DDR-015](docs/design-decisions/015-change-kinds.md)にある。
+
+- `correction`・`officialCorrection`・`restoration`で宣言した版の照合記録を、`revisionAdd`で新しい版の照合記録を、従属するファイルとして変えられるようにした。宣言していない版の照合記録を変えた場合は不合格とした。
+- [COLL-01](spec/loj-collation/v1alpha1/01-collation.md)に、この扱いへの案内を書いた。
+- 正例2件（common-046・047）と負例1件（common-048）と、ケースを作る`scripts/author_collation_change_cases.py`を加えた。
+
 ## 組によって版が違う種類の引用（草案）
 
 v1alpha4とcommon/v1alpha3が、組11〜13で版が違う履歴マニフェストの要件を`loj-history/v1alpha1`に固定してリンクしていた（[law-of-japan/loj-spec#282](https://github.com/law-of-japan/loj-spec/issues/282)）。理由は[DDR-022](docs/design-decisions/022-spec-structure.md)にある。
