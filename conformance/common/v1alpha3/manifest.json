@@ -871,6 +871,60 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-045.json",
       "success": true
+    },
+    {
+      "id": "common-046",
+      "title": "訂正と同じcommitで、宣言した版の照合記録を直す",
+      "requirements": [
+        "CHG-02",
+        "COLL-01"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-046/repo.bundle",
+        "base": "4f6af542760629bad47d582c2d3acbb8614f109b",
+        "head": "790d68aa6b6d59099cb3221b44c4fc5061523aa6"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-046.json",
+      "success": true
+    },
+    {
+      "id": "common-047",
+      "title": "版を加えるcommitで、加えた版の照合記録を加える",
+      "requirements": [
+        "CHG-02",
+        "COLL-01"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-047/repo.bundle",
+        "base": "fe9c39c6710ca4d0007f66e124cfdfdaed261ea3",
+        "head": "fe4649d7603acc887dd17aacb84d3149c9dfcb3d"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-047.json",
+      "success": true
+    },
+    {
+      "id": "common-048",
+      "title": "訂正で、宣言していない版の照合記録を変える",
+      "requirements": [
+        "CHG-02",
+        "COLL-01"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-048/repo.bundle",
+        "base": "4f6af542760629bad47d582c2d3acbb8614f109b",
+        "head": "3a6de3f5dbbacc9751f731c71aab365c97c05038"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-048.json",
+      "success": false
     }
   ]
 }
