@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 原典照合で欠落範囲に当たるノード（草案）
+
+common/v1alpha3の[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)が、`partial`の版でどのノードが欠落範囲に当たるかを定めていなかった（[law-of-japan/loj-spec#286](https://github.com/law-of-japan/loj-spec/issues/286)）。理由は[DDR-041](docs/design-decisions/041-source-match.md)にある。
+
+- 欠落範囲に当たるノードを、`text.gaps`のScopeの`nodes`に挙げたノードとその子孫とし、祖先は対象に残すことにした。欠落範囲に当たるノードは`sourceMatch.nodes`に記録しない。
+- `nodes`を持たないScopeが`gaps`にある版は、対象のすべてのノードを判定不能（新しい理由`unresolvedGap`）とした。期待結果と報告のschemaの`reason`に`unresolvedGap`を加えた。
+- 正例2件（coll-019・020）を`scripts/author_collation_cases.py`に加えた。
+
 ## 版を省いた条項参照の確定日でない施行時点（草案）
 
 common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)が参照先のすべてのactiveの版に確定日を求め、施行時点が不明な収録開始の起点、施行日が未定の改正、精度が月・年の施行時点を持つ法令への版を省いた印が、常に`uncertainTime`になっていた（[law-of-japan/loj-spec#285](https://github.com/law-of-japan/loj-spec/issues/285)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。

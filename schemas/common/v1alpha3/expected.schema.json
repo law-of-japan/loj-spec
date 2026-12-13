@@ -536,7 +536,8 @@
                   "unfixed",
                   "variance",
                   "unsupportedGlyph",
-                  "unverified"
+                  "unverified",
+                  "unresolvedGap"
                 ]
               }
             },
