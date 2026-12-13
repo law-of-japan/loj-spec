@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 版を省いた条項参照の候補から除く版（草案）
+
+common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)で、候補から除く「他の版の基礎状態になっている版」の「他の版」が、T以前に施行された版に限るかが読み分けられなかった（[law-of-japan/loj-spec#284](https://github.com/law-of-japan/loj-spec/issues/284)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
+
+- 「他の版」を「集めた版のうちの他の版」と明記し、Tより後に施行された版の基礎状態であることでは除かないと書いた。
+- この読み方は既存のcommon-001の期待結果（候補は改正前の版）と同じであり、期待結果は変わらない。
+
 ## 照合記録の従属する更新（草案）
 
 common/v1alpha3の[CHG-02](spec/common/v1alpha3/07-changes.md#chg-02-種類ごとの検査)が、従属して更新できるファイルに照合記録を挙げておらず、版の追加・訂正と同じcommitで照合記録を加え・直せるかが決まらなかった（[law-of-japan/loj-spec#283](https://github.com/law-of-japan/loj-spec/issues/283)）。理由は[DDR-015](docs/design-decisions/015-change-kinds.md)にある。
