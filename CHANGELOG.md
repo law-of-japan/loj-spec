@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 資料の実体の与え方と保存先の欠陥（草案）
+
+common/v1alpha3の[TYPE-02](spec/common/v1alpha3/05-types.md)が、手元の実体の与え方、外部取得の取得先、保存先の欠陥の報告の形を定めていなかった（[law-of-japan/loj-spec#288](https://github.com/law-of-japan/loj-spec/issues/288)）。理由は[DDR-040](docs/design-decisions/040-artifacts.md)にある。
+
+- Artifactのフィールド（`digest`、`mediaType`、`size`、`part`、`retrieved`）の表を加えた。
+- 手元の実体の与え方と外部取得の取得先は実装が定めることにし、ハッシュが一致した実体だけを使うので判定の結果は与え方によらないことを書いた。
+- 保存先の欠陥の報告を、SRCM-01の判定不能の理由`digestMismatch`とした。期待結果は変わらない。
+
 ## 照合記録の要件の要求レベル（草案）
 
 [COLL-01](spec/loj-collation/v1alpha1/01-collation.md)の要求の語のない制約が、データの違反になるかが読み取れなかった（[law-of-japan/loj-spec#287](https://github.com/law-of-japan/loj-spec/issues/287)）。理由は[DDR-041](docs/design-decisions/041-source-match.md)にある。
