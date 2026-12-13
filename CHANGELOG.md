@@ -7,7 +7,7 @@
 loj-glyphs/v1alpha3の冒頭の「前版から`schemaVersion`だけを替えて移せる」が、GLYPH-05の`role`と食い違い、CHG-02の`migration`で字体注記をv1alpha3にできる組もなかった（[law-of-japan/loj-spec#280](https://github.com/law-of-japan/loj-spec/issues/280)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md)にある。
 
 - [loj-glyphs/v1alpha3](spec/loj-glyphs/v1alpha3/01-glyphs.md)の冒頭で、意味を保つのは`illegible`・`basis: otherSource`の注記を除く場合とし、その注記の`role`は資料と箇所を読んで加えることを書いた。組11から組13へは、一つの`metadata`のcommitで履歴マニフェストと字体注記を移す手順を書いた。
-- common/v1alpha3の[CHG-01・02](spec/common/v1alpha3/07-changes.md)で、`migration`の範囲から字体注記の版の変更を除いた。字体注記v1alpha1からv1alpha2への変更はもともと含めず、v1alpha2からv1alpha3への変更はどの組にも当たらなかったので、変更検査の結果が変わる入力はない。
+- common/v1alpha3の[CHG-01・02](spec/common/v1alpha3/07-changes.md)で、`migration`の範囲から字体注記の版の変更を除き、`glyphs.yaml`の比較に`schemaVersion`を含めた。字体注記v1alpha1からv1alpha2への変更はもともと含めず、v1alpha2からv1alpha3への変更はどの組にも当たらなかったので、変更検査の結果が変わる入力はない。
 
 ## 附則の第2項に表示番号のない適合ケースの入力（草案）
 
