@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 字体注記v1alpha3への移し方（草案）
+
+loj-glyphs/v1alpha3の冒頭の「前版から`schemaVersion`だけを替えて移せる」が、GLYPH-05の`role`と食い違い、CHG-02の`migration`で字体注記をv1alpha3にできる組もなかった（[law-of-japan/loj-spec#280](https://github.com/law-of-japan/loj-spec/issues/280)）。理由は[DDR-021](docs/design-decisions/021-glyph-notes.md)にある。
+
+- [loj-glyphs/v1alpha3](spec/loj-glyphs/v1alpha3/01-glyphs.md)の冒頭で、意味を保つのは`illegible`・`basis: otherSource`の注記を除く場合とし、その注記の`role`は資料と箇所を読んで加えることを書いた。組11から組13へは、一つの`metadata`のcommitで履歴マニフェストと字体注記を移す手順を書いた。
+- common/v1alpha3の[CHG-01・02](spec/common/v1alpha3/07-changes.md)で、`migration`の範囲から字体注記の版の変更を除き、`glyphs.yaml`の比較に`schemaVersion`を含めた。字体注記v1alpha1からv1alpha2への変更はもともと含めず、v1alpha2からv1alpha3への変更はどの組にも当たらなかったので、変更検査の結果が変わる入力はない。
+
 ## 附則の第2項に表示番号のない適合ケースの入力（草案）
 
 common/v1alpha3のcommon-021〜035の版パッケージで、附則の`paragraph number=2`の本文に表示番号「２」がなく、[DISP-01](spec/v1alpha4/05-directives.md)（表示番号を省略できるのは第1項だけ）の違反で、15件のどれもL1に合格しなかった。そのため、違反または合格を期待するケース（common-024〜028・030・033）は、TYPE-07の照合まで進めず、期待結果を出せなかった。判定不能を期待するケース（common-021〜023・029・031・032・034・035）は、結果が期待と一致しても、TYPE-07の規則による判定不能と、ASTのない版であることによる判定不能を区別できなかった。
