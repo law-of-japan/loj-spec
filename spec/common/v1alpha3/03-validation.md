@@ -162,7 +162,8 @@ L3を次の区分に分け、区分ごとに判定・報告する。
 | reason | 判定不能の理由 |
 |---|---|
 | `unresolvedGap` | 版の欠落範囲が`nodes`を持たず、ノードが欠落範囲に当たるかを決められない |
-| `missingEntry` | 対応する照合記録の項目がない |
+| `missingEntry` | ノードを挙げた照合記録の項目がない |
+| `duplicateEntry` | 二つ以上の照合記録の項目がノードを挙げている（[COLL-01](../../loj-collation/v1alpha1/01-collation.md)） |
 | `unfixed` | 必要な出典の一つ以上に実体の指定がない |
 | `digestMismatch` | 得た実体のハッシュが異なる |
 | `unavailable` | 指定された実体を取得できない |

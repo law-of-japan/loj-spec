@@ -380,6 +380,44 @@
       },
       "expected": "conformance/loj-collation/v1alpha1/expected/coll-020.json",
       "success": true
+    },
+    {
+      "id": "coll-021",
+      "title": "一つのノードを二つの項目に挙げる",
+      "requirements": [
+        "SRCM-01",
+        "COLL-01",
+        "TYPE-02",
+        "TYPE-03"
+      ],
+      "check": "L3",
+      "category": "sourceMatch",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-collation/v1alpha1/invalid/coll-021/repo"
+      },
+      "expected": "conformance/loj-collation/v1alpha1/expected/coll-021.json",
+      "success": false
+    },
+    {
+      "id": "coll-022",
+      "title": "意味ASTにないノードを挙げる",
+      "requirements": [
+        "SRCM-01",
+        "COLL-01",
+        "TYPE-02",
+        "TYPE-03"
+      ],
+      "check": "L3",
+      "category": "sourceMatch",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-collation/v1alpha1/invalid/coll-022/repo"
+      },
+      "expected": "conformance/loj-collation/v1alpha1/expected/coll-022.json",
+      "success": false
     }
   ]
 }

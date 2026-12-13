@@ -101,6 +101,12 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
         elif mode != "human":
             item["transcription"] = dict(display=display, text=own)
         entries.append(item)
+        if node == PARA and mode == "duplicate":
+            # COLL-01 (#287): a second item for the same node.
+            entries.append(dict(item))
+    if mode == "unknownNode":
+        # COLL-01 (#287): an item for a node that is not in the semantic AST of the version.
+        entries.append(dict(nodes=[SRC + "/main/article/2"], evidence=[ev], verification=CONFIRMED))
     write(path + "/collation.yaml", dict(schemaVersion=SUITE, entries=entries))
 
 
@@ -126,25 +132,32 @@ def cases():
         ("fixed", "別資料で補った字の両方の出典に実体を指定", "神", "〓", "match", None),
         ("gapNodes", "欠落範囲のノードを対象から除き祖先は照合する", "神", "神", "match", None),
         ("gapText", "字句だけの欠落範囲で対象を決められない", "神", "神", "undetermined", "unresolvedGap"),
+        ("duplicate", "一つのノードを二つの項目に挙げる", "神", "神", "duplicate", "duplicateEntry"),
+        ("unknownNode", "意味ASTにないノードを挙げる", "神", "神", "unknownNode", None),
     ]
     index = []
     for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):
         ident = f"coll-{i:03}"
-        ok = outcome != "mismatch"
+        ok = outcome not in ("mismatch", "duplicate", "unknownNode")
         folder = C + ("/valid/" if ok else "/invalid/") + ident + "/repo"
         inputs(folder, mode, text, reading)
         nodes = []
         for node in (SRC, ARTICLE) if mode == "gapNodes" else (SRC, ARTICLE, PARA):
             result = outcome if node == PARA or mode in ("human", "uri", "legacy", "digest", "none", "gapText") else "match"
+            result = {"duplicate": "undetermined", "unknownNode": "match"}.get(result, result)
             row = dict(revision=S, node=node, result=result)
             if result == "undetermined":
                 row["reason"] = reason
             nodes.append(row)
-        status = {"mismatch": "fail", "undetermined": "incomplete"}.get(outcome, "pass")
+        status = {"mismatch": "fail", "undetermined": "incomplete", "duplicate": "fail", "unknownNode": "fail"}.get(outcome, "pass")
         expected = dict(results=[dict(check="L3", category="sourceMatch", result=status)],
                         sourceMatch=dict(nodes=nodes, matched=sum(n["result"] == "match" for n in nodes),
                                          confirmed=3 if mode == "human" else 0, networkUsed=False))
-        if status != "pass":
+        if mode in ("duplicate", "unknownNode"):
+            expected["diagnostics"] = [{"rule": "COLL-01", "schemaVersion": SUITE, "class": "error"}]
+            if mode == "duplicate":
+                expected["diagnostics"].append({"rule": "SRCM-01", "schemaVersion": COMMON, "class": "undetermined"})
+        elif status != "pass":
             diag = {"rule": "SRCM-01", "schemaVersion": COMMON, "class": "error" if not ok else "undetermined"}
             if not ok:
                 start = 1 if i in (2, 13) else 0
