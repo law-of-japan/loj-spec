@@ -52,6 +52,12 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
         sources.append(source("second", OTHER))
     note_source = dict(source="primary", locator="一頁")
     content = dict(status="complete", sources=[note_source], glyphCheck="unverified")
+    if mode in ("gapNodes", "gapText"):
+        # HIST-08: a partial version; the second half of the paragraph is not recorded (SRCM-01, #286).
+        gap = dict(text="第一条第一項の後半")
+        if mode == "gapNodes":
+            gap["nodes"] = [PARA]
+        content.update(status="partial", gaps=[gap])
     if mode == "variance":
         content["variances"] = [dict(scope=dict(text="第一条第一項", nodes=[PARA]),
             readings=[dict(source="primary", locator="一頁", raw="施行"),
@@ -85,7 +91,7 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
         return
     entries = []
     for node, display, own in [(SRC, TITLE, ""), (ARTICLE, "第一条", ""), (PARA, "", reading + "\n")]:
-        if node == PARA and mode == "missing":
+        if node == PARA and mode in ("missing", "gapNodes"):
             continue
         item = dict(nodes=[node], evidence=[ev], verification=CONFIRMED)
         if node == PARA and mode == "partial":
@@ -118,6 +124,8 @@ def cases():
         ("variance", "未解決の文言の食い違い", "施行", "施行", "undetermined", "variance"),
         ("unverified", "翻字がなく確認前", "神", "神", "undetermined", "unverified"),
         ("fixed", "別資料で補った字の両方の出典に実体を指定", "神", "〓", "match", None),
+        ("gapNodes", "欠落範囲のノードを対象から除き祖先は照合する", "神", "神", "match", None),
+        ("gapText", "字句だけの欠落範囲で対象を決められない", "神", "神", "undetermined", "unresolvedGap"),
     ]
     index = []
     for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):
@@ -126,8 +134,8 @@ def cases():
         folder = C + ("/valid/" if ok else "/invalid/") + ident + "/repo"
         inputs(folder, mode, text, reading)
         nodes = []
-        for node in (SRC, ARTICLE, PARA):
-            result = outcome if node == PARA or mode in ("human", "uri", "legacy", "digest", "none") else "match"
+        for node in (SRC, ARTICLE) if mode == "gapNodes" else (SRC, ARTICLE, PARA):
+            result = outcome if node == PARA or mode in ("human", "uri", "legacy", "digest", "none", "gapText") else "match"
             row = dict(revision=S, node=node, result=result)
             if result == "undetermined":
                 row["reason"] = reason
