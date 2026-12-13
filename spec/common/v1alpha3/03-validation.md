@@ -145,7 +145,7 @@ L3を次の区分に分け、区分ごとに判定・報告する。
 - 欠落範囲に当たるノードは、版の`text.gaps`（[HIST-08](../../loj-history/v1alpha2/01-history.md)）のScopeの`nodes`に挙げたノードと、その子孫とする。範囲の削除条のID（例: `main/article/66:68`）は一つのノードであり、そのノードと子孫だけを除く。版の意味ASTにないノードを挙げた項目は、除くノードがない。ノードの本文の一部だけが欠落する場合も、そのノードを挙げれば、ノード全体を除く。祖先は、子を除いた自身の`display`と本文が収録されているので、対象に残す。欠落範囲に当たるノードは`sourceMatch.nodes`に記録しない。
 - `nodes`を持たないScopeが`gaps`に一つでもある版は、欠落範囲に当たるノードを機械で決められないので、その版の対象のすべてのノード（ほかのScopeの`nodes`で欠落範囲に当たるとしたノードを除く）を判定不能（`unresolvedGap`）とし、ノードを推測しない。条項参照で欠落との重なりを決められない場合を`noText`とする規則（[XREF-09](10-cross-record.md)）と同じ考え方である。
 - [意味AST](../../v1alpha4/06-semantic-model.md)の各ノードのうち、空でない`display`または自身の本文を持つものを対象とする。Lawの表題、条・附則・附属資料等の見出し、表示番号も含む。子を除いた自身の`text`の片を出現順に連結する。印は表示語句だけが残る。マーカーや見出しの記号を補わない。
-- 各ノードに[照合記録](../../loj-collation/v1alpha1/01-collation.md)の項目を対応させる。ファイルがない版も含め、項目がなければ`missingEntry`、項目のEvidenceのうち一つでも`artifacts`の指定を欠けば、Sourceに実体が一つだけでも推定せず`unfixed`とする。従来の履歴の`uri`や`fixed`の文字列だけでは固定にならない。照合記録のない組では、本文のある版を合格にしない。
+- 各ノードに[照合記録](../../loj-collation/v1alpha1/01-collation.md)の項目を対応させる。ファイルがない版も含め、項目がなければ`missingEntry`、二つ以上の項目が挙げるノードは対応させずに`duplicateEntry`（[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）、項目のEvidenceのうち一つでも`artifacts`の指定を欠けば、Sourceに実体が一つだけでも推定せず`unfixed`とする。従来の履歴の`uri`や`fixed`の文字列だけでは固定にならない。照合記録のない組では、本文のある版を合格にしない。
 - 一つの項目に挙げたすべての実体を[TYPE-02](05-types.md)で確かめる。一つでも取得できなければ`unavailable`、ハッシュが一致しなければ`digestMismatch`とする。解けていない`text.variances`にかかるノードは`variance`とする。これらの理由のあるノードは判定不能（`undetermined`）である。他のノードの比較は続ける。
 
 ### 文字の比較
