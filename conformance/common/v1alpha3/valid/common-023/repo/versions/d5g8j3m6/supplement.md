@@ -3,7 +3,7 @@
 この法律は、公布の日から施行する。
 <!-- loj:end-paragraph -->
 <!-- loj:paragraph number=2 -->
-当分の間、別表第一は、次の表とする。
+２　当分の間、別表第一は、次の表とする。
 <!-- loj:table number=1 -->
 <!-- loj:row role=header key=7qx2 -->
 <!-- loj:cell -->
