@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 組によって版が違う種類の引用（草案）
+
+v1alpha4とcommon/v1alpha3が、組11〜13で版が違う履歴マニフェストの要件を`loj-history/v1alpha1`に固定してリンクしていた（[law-of-japan/loj-spec#282](https://github.com/law-of-japan/loj-spec/issues/282)）。理由は[DDR-022](docs/design-decisions/022-spec-structure.md)にある。
+
+- [v1alpha4](spec/v1alpha4/01-overview.md)と[common/v1alpha3](spec/common/v1alpha3/01-overview.md)の冒頭に、組を示して引用する場合を除き、ほかの種類の要件IDは対応表の該当する組のその種類の列の版を指すと書いた。
+- v1alpha4の[REF-04](spec/v1alpha4/08-references.md)の「L4の条項参照として予約している」を、条項参照の印（REF-09）で書き、XREF-04で解決するという案内に直した。
+
 ## 再構築報告の検査で組に当たらない理由（草案）
 
 再構築報告v1alpha2の[REBR-01](spec/loj-rebuild/v1alpha2/02-report.md)と、common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md)が、組に当たらない入力の処理不能の理由を別の規則（REBR-01とCORE-05）で示すとしていた（[law-of-japan/loj-spec#281](https://github.com/law-of-japan/loj-spec/issues/281)）。理由は[DDR-045](docs/design-decisions/045-l4-record-combinations.md)にある。
