@@ -145,7 +145,7 @@ L3を次の区分に分け、区分ごとに判定・報告する。
 - 欠落範囲に当たるノードは、版の`text.gaps`（[HIST-08](../../loj-history/v1alpha2/01-history.md)）のScopeの`nodes`に挙げたノードと、その子孫とする。範囲の削除条のID（例: `main/article/66:68`）は一つのノードであり、そのノードと子孫だけを除く。版の意味ASTにないノードを挙げた項目は、除くノードがない。ノードの本文の一部だけが欠落する場合も、そのノードを挙げれば、ノード全体を除く。祖先は、子を除いた自身の`display`と本文が収録されているので、対象に残す。欠落範囲に当たるノードは`sourceMatch.nodes`に記録しない。
 - `nodes`を持たないScopeが`gaps`に一つでもある版は、欠落範囲に当たるノードを機械で決められないので、その版の対象のすべてのノード（ほかのScopeの`nodes`で欠落範囲に当たるとしたノードを除く）を判定不能（`unresolvedGap`）とし、ノードを推測しない。条項参照で欠落との重なりを決められない場合を`noText`とする規則（[XREF-09](10-cross-record.md)）と同じ考え方である。
 - [意味AST](../../v1alpha4/06-semantic-model.md)の各ノードのうち、空でない`display`または自身の本文を持つものを対象とする。Lawの表題、条・附則・附属資料等の見出し、表示番号も含む。子を除いた自身の`text`の片を出現順に連結する。印は表示語句だけが残る。マーカーや見出しの記号を補わない。
-- 各ノードに[照合記録](../../loj-collation/v1alpha1/01-collation.md)の項目を対応させる。ファイルがない版も含め、項目がなければ`missingEntry`、項目のEvidenceのうち一つでも`artifacts`の指定を欠けば、Sourceに実体が一つだけでも推定せず`unfixed`とする。従来の履歴の`uri`や`fixed`の文字列だけでは固定にならない。照合記録のない組では、本文のある版を合格にしない。
+- 各ノードに[照合記録](../../loj-collation/v1alpha1/01-collation.md)の項目を対応させる。ファイルがない版も含め、項目がなければ`missingEntry`、二つ以上の項目が挙げるノードは対応させずに`duplicateEntry`（[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）、項目のEvidenceのうち一つでも`artifacts`の指定を欠けば、Sourceに実体が一つだけでも推定せず`unfixed`とする。従来の履歴の`uri`や`fixed`の文字列だけでは固定にならない。照合記録のない組では、本文のある版を合格にしない。
 - 一つの項目に挙げたすべての実体を[TYPE-02](05-types.md)で確かめる。一つでも取得できなければ`unavailable`、ハッシュが一致しなければ`digestMismatch`とする。解けていない`text.variances`にかかるノードは`variance`とする。これらの理由のあるノードは判定不能（`undetermined`）である。他のノードの比較は続ける。
 
 ### 文字の比較
@@ -162,7 +162,8 @@ L3を次の区分に分け、区分ごとに判定・報告する。
 | reason | 判定不能の理由 |
 |---|---|
 | `unresolvedGap` | 版の欠落範囲が`nodes`を持たず、ノードが欠落範囲に当たるかを決められない |
-| `missingEntry` | 対応する照合記録の項目がない |
+| `missingEntry` | ノードを挙げた照合記録の項目がない |
+| `duplicateEntry` | 二つ以上の照合記録の項目がノードを挙げている（[COLL-01](../../loj-collation/v1alpha1/01-collation.md)） |
 | `unfixed` | 必要な出典の一つ以上に実体の指定がない |
 | `digestMismatch` | 得た実体のハッシュが異なる |
 | `unavailable` | 指定された実体を取得できない |
@@ -171,5 +172,5 @@ L3を次の区分に分け、区分ごとに判定・報告する。
 | `unverified` | 翻字がなく、人の確認も確定していない |
 
 - `sourceMatch.nodes`に各対象の`revision`、`node`、`result`と、判定不能のときは`reason`を一度ずつ記録する。実際に外部取得を行ったかを`networkUsed`で示す。合格を主張するときは、翻字との一致数`matched`と人の確認だけの数`confirmed`を併記しなければならない（MUST）。この二つの数はRecord全体で数える。
-- 不一致は本要件の`error`、判定不能は`undetermined`の診断とする。版ごとに診断をまとめ、全版を通して[VAL-04](#val-04-結果の値)により区分を判定する。一部だけ比較できたことを合格としてはならない（MUST NOT）。
+- 不一致は本要件の`error`、判定不能は`undetermined`の診断とする。照合記録そのものの違反（ノードの重複、意味ASTにないノード）は、本区分でCOLL-01の`error`として報告する（[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）。版ごとに診断をまとめ、全版を通して[VAL-04](#val-04-結果の値)により区分を判定する。一部だけ比較できたことを合格としてはならない（MUST NOT）。
 - 不一致の診断の`difference`には、`revision`、`node`、`field`（`display`または`text`）、比較した本文の先頭から0始まりのコードポイント位置`offset`と本文側の長さ`length`、両側の文字列`recorded`・`transcription`、資料・箇所・digestを含む`evidence`を挙げる。各フィールドで最長の共通接頭部を除き、残りから最長の共通接尾部を除いた区間を一件として報告する。`kind`は、差に異体字セレクタを含めば`variationSelector`、次に互換漢字を含めば`compatibility`、本文側が空なら`insertion`、翻字側が空なら`deletion`、ほかは`replacement`とする。

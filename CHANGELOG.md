@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 照合記録の要件の要求レベル（草案）
+
+[COLL-01](spec/loj-collation/v1alpha1/01-collation.md)の要求の語のない制約が、データの違反になるかが読み取れなかった（[law-of-japan/loj-spec#287](https://github.com/law-of-japan/loj-spec/issues/287)）。理由は[DDR-041](docs/design-decisions/041-source-match.md)にある。
+
+- 一つのノードを二つ以上の項目に挙げることをMUST NOT、`nodes`のノードが意味ASTにあることをMUSTとし、違反をL3の`sourceMatch`の区分でCOLL-01の`error`として報告することにした。重複したノードは判定不能（新しい理由`duplicateEntry`）とする。意味ASTを得られない版では存在を判定しない。
+- 頁をまたぐ箇所と官報正誤の出典の挙げ方、翻字の書き方を、入力者へのMUST（原典照合で人が確認）とした。
+- common/v1alpha3の[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の理由の表と、期待結果と報告のschemaの`reason`に`duplicateEntry`を加えた。
+- 負例2件（coll-021・022）を`scripts/author_collation_cases.py`に加えた。
+
 ## 原典照合で欠落範囲に当たるノード（草案）
 
 common/v1alpha3の[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)が、`partial`の版でどのノードが欠落範囲に当たるかを定めていなかった（[law-of-japan/loj-spec#286](https://github.com/law-of-japan/loj-spec/issues/286)）。理由は[DDR-041](docs/design-decisions/041-source-match.md)にある。

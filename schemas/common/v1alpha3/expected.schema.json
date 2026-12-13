@@ -531,6 +531,7 @@
               "reason": {
                 "enum": [
                   "missingEntry",
+                  "duplicateEntry",
                   "unavailable",
                   "digestMismatch",
                   "unfixed",
