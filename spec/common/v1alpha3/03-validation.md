@@ -172,5 +172,5 @@ L3を次の区分に分け、区分ごとに判定・報告する。
 | `unverified` | 翻字がなく、人の確認も確定していない |
 
 - `sourceMatch.nodes`に各対象の`revision`、`node`、`result`と、判定不能のときは`reason`を一度ずつ記録する。実際に外部取得を行ったかを`networkUsed`で示す。合格を主張するときは、翻字との一致数`matched`と人の確認だけの数`confirmed`を併記しなければならない（MUST）。この二つの数はRecord全体で数える。
-- 不一致は本要件の`error`、判定不能は`undetermined`の診断とする。版ごとに診断をまとめ、全版を通して[VAL-04](#val-04-結果の値)により区分を判定する。一部だけ比較できたことを合格としてはならない（MUST NOT）。
+- 不一致は本要件の`error`、判定不能は`undetermined`の診断とする。照合記録そのものの違反（ノードの重複、意味ASTにないノード）は、本区分でCOLL-01の`error`として報告する（[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）。版ごとに診断をまとめ、全版を通して[VAL-04](#val-04-結果の値)により区分を判定する。一部だけ比較できたことを合格としてはならない（MUST NOT）。
 - 不一致の診断の`difference`には、`revision`、`node`、`field`（`display`または`text`）、比較した本文の先頭から0始まりのコードポイント位置`offset`と本文側の長さ`length`、両側の文字列`recorded`・`transcription`、資料・箇所・digestを含む`evidence`を挙げる。各フィールドで最長の共通接頭部を除き、残りから最長の共通接尾部を除いた区間を一件として報告する。`kind`は、差に異体字セレクタを含めば`variationSelector`、次に互換漢字を含めば`compatibility`、本文側が空なら`insertion`、翻字側が空なら`deletion`、ほかは`replacement`とする。
