@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 時点値と共通の型の要求の語の重複（草案）
+
+同じ規則の要求の語が二つの要件にあった（[law-of-japan/loj-spec#307](https://github.com/law-of-japan/loj-spec/issues/307)）。いずれもcommon/v1alpha3の変更である。
+
+- 確定日でない時点値を確定日として順序の比較に使わない禁止を、[TIME-03](spec/common/v1alpha3/06-time.md)の一か所にまとめ、確定日でない時点値のすべてに及ぶ形で書いた。[TIME-02](spec/common/v1alpha3/06-time.md)は要約とリンクにした。
+- [TIME-06](spec/common/v1alpha3/06-time.md)の「TYPE-05を満たさなければならない」から要求の語を除き、TYPE-05へのリンクにした。
+- [TYPE-07](spec/common/v1alpha3/05-types.md)の照合のための変換の書き戻しの禁止を、CHAR-05への要約にした。
+- 期待結果は変わらない（順序の比較の禁止を診断の規則とするケースはない）。
+
 ## 時点の区間の定義の正（草案）
 
 精度が月・年の`date`を区間として比べる手順が、loj-history/v1alpha2のHIST-06とcommon/v1alpha3のXREF-08で別々に定義されていた（[law-of-japan/loj-spec#306](https://github.com/law-of-japan/loj-spec/issues/306)）。
