@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 検査の章の再掲の整理（草案）
+
+v1alpha4の検査の章が、要件ごとのL1・L3の分担と文字の存在を違反にしない規則を、要件の本文とほぼ同じ文で再掲していた。L2の合格の限界は、REF-07、検査の章、VAL-01の三か所にあった（[law-of-japan/loj-spec#311](https://github.com/law-of-japan/loj-spec/issues/311)）。
+
+- [検査の章](spec/v1alpha4/10-validation.md)の、TABLE-02、PARA-02、PARA-03、AMEND-01、LIST-01、TABLE-01・TABLE-03のL1・L3の分担の再掲を、各要件の本文によることを示す一つの箇条にまとめた。文字の存在を違反にしない規則はBASIC-02へのリンクにした。
+- L2の合格が示す範囲は[REF-07](spec/v1alpha4/08-references.md)を正とし、検査の章と[VAL-01](spec/common/v1alpha3/03-validation.md)はリンクにした。
+- 期待結果は変わらない。
+
 ## 前置部分の位置と番号のない見出しの規則の正（草案）
 
 v1alpha4で、制定文・目次・前文の位置と順をPRE-01・PRE-02・TOC-01がそれぞれ要求の語付きで書き、番号のない分類・条をHEAD-01の違反とする文がHEAD-03にもあった（[law-of-japan/loj-spec#310](https://github.com/law-of-japan/loj-spec/issues/310)）。
