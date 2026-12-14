@@ -103,7 +103,7 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 
 | 要件 | 理由 |
 |---|---|
-| CORE-01〜05（common/v1alpha3のCORE-03と、CORE-05のRecordごとの組を除く）、CHAR-02〜05、VIEW-01〜07 | データの構成・作業・派生処理の制約であり、一つの入力の成否として検査できない。common/v1alpha1・v1alpha2のCORE-03の違反は`law.yaml`ではMAN-01、そのほかは各系列の01で確かめる。common/v1alpha3のCORE-02の`schemaVersion`の厳密な一致は、知らない版の処理不能のケース（v1alpha2のpkg-058、loj-rebuild/v1alpha2のrebuild-008等）と同じ扱いである。照合記録の大文字・小文字の違い等のケースは、処理不能の照合記録のときの原典照合の各ノードの結果が決まっていない（[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)）ので、加えていない。common/v1alpha3のCORE-03は、版パッケージのバイトの違反をBASIC-02として報告する負例（v1alpha4のpkg-031〜034）で確かめ、そのほかは各系列の01で確かめる。CHAR-01はpkg-106で確かめる |
+| CORE-01〜05（common/v1alpha3のCORE-03と、CORE-05のRecordごとの組を除く）、CHAR-02〜05、VIEW-01〜07 | データの構成・作業・派生処理の制約であり、一つの入力の成否として検査できない。common/v1alpha1・v1alpha2のCORE-03の違反は`law.yaml`ではMAN-01、そのほかは各系列の01で確かめる。common/v1alpha3のCORE-02の`schemaVersion`の厳密な一致は、処理不能の扱いが知らない版と同じである。知らない版の処理不能はv1alpha2・v1alpha3のpkg-058、loj-rebuild/v1alpha2のrebuild-008等で確かめるが、大文字・小文字や前後の空白だけが違う値のケースはない。照合記録の大文字・小文字の違い等のケースは、処理不能の照合記録のときの原典照合の各ノードの結果が決まっていない（[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)）ので、加えていない。common/v1alpha3のCORE-03は、版パッケージのバイトの違反をBASIC-02として報告する負例（v1alpha4のpkg-031〜034）で確かめ、そのほかは各系列の01で確かめる。CHAR-01はpkg-106で確かめる |
 | CONF-01・02、VAL-01、VAL-03、VAL-05、VAL-07、VAL-08 | 適合の主張とケースの契約そのもの。資料の監査とレビューで確かめる |
 | REB-01（v1alpha2の版の組を除く）・REB-02〜08 | 再構築の作業の手順。結果は再構築報告（REBR）と履歴マニフェストのケースで確かめる |
 | SRC-02 | ファイルを書き出す実装の内部の保持であり、固定した入力と期待結果では表せない（実装の試験） |
