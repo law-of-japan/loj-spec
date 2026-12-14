@@ -16,16 +16,20 @@
 
 ## CORE-02 ファイルの種類とschemaVersion
 
-| ファイル | 置き場所 | schemaVersionの接頭辞 | 要件 |
-|---|---|---|---|
-| 版パッケージ（`law.yaml`と本文） | 法令リポジトリの`versions/<revision_id>/` | `loj/` | v1alpha4 |
-| 履歴マニフェスト（`history.yaml`） | 法令リポジトリの最上位 | `loj-history/` | loj-history/v1alpha1・v1alpha2 |
-| 字体注記（`glyphs.yaml`） | 版パッケージと同じディレクトリ | `loj-glyphs/` | loj-glyphs/v1alpha2・v1alpha3 |
-| 照合記録（`collation.yaml`） | 版パッケージと同じディレクトリ | `loj-collation/` | loj-collation/v1alpha1 |
-| 再構築報告（`rebuild.yaml`） | 法令リポジトリの最上位 | `loj-rebuild/` | [対応表](../../README.md#組み合わせて使える版)による |
-| 登録台帳のRecord（`records/<Record ID>.yaml`） | 登録台帳のリポジトリ | `loj-registry/` | loj-registry/v1alpha2 |
+| ファイル | 置き場所 | schemaVersionの接頭辞 | 要件 | 形式の要件 |
+|---|---|---|---|---|
+| 版パッケージ（`law.yaml`と本文） | 法令リポジトリの`versions/<revision_id>/` | `loj/` | v1alpha4 | BASIC-01（`schemaVersion`）。`law.yaml`のschemaはMAN-01 |
+| 履歴マニフェスト（`history.yaml`） | 法令リポジトリの最上位 | `loj-history/` | loj-history/v1alpha1・v1alpha2 | HIST-01 |
+| 字体注記（`glyphs.yaml`） | 版パッケージと同じディレクトリ | `loj-glyphs/` | loj-glyphs/v1alpha2・v1alpha3 | GLYPH-01 |
+| 照合記録（`collation.yaml`） | 版パッケージと同じディレクトリ | `loj-collation/` | loj-collation/v1alpha1 | COLL-01 |
+| 再構築報告（`rebuild.yaml`） | 法令リポジトリの最上位 | `loj-rebuild/` | [対応表](../../README.md#組み合わせて使える版)による | REBR-01 |
+| 登録台帳のRecord（`records/<Record ID>.yaml`） | 登録台帳のリポジトリ | `loj-registry/` | loj-registry/v1alpha2 | REG-01 |
+
+- 「形式の要件」は、その種類の`schemaVersion`の値を定め、本要件・[CORE-03](#core-03-ファイルのバイトとyamlのデータモデル)の違反と処理不能の理由を報告する規則（[VAL-04](03-validation.md)、[VAL-07](03-validation.md)）である。
 
 - 各ファイルは、最上位の`schemaVersion`で自身の種類と版を宣言しなければならない（MUST）。ほかのファイルの版を、ファイルの中で指定してはならない（MUST NOT）。
+- `schemaVersion`の値は、その種類の形式の要件が定める値と厳密に一致しなければならない（MUST）。大文字・小文字の違い、前後の空白を許さない。一致しない値（知らない版を含む）のファイルは、処理不能とする（VAL-04）。
+- YAMLで書くファイルは、その`schemaVersion`のschemaに合わなければならない（MUST）。
 - 検査器は、知らないschemaVersionのファイルを、知っている版として読んではならない（MUST NOT）。処理不能として報告する（[VAL-04](03-validation.md)）。
 - 各ファイルのschemaは閉じている。未知のフィールドを黙って無視してはならない（MUST NOT）。新しいフィールド・構造・意味は、新しいschemaVersionでだけ定める。
 - 法的な時点は時点値（[TIME-01](06-time.md)）で表す。日付の文字列やnullを直接置いてはならない（MUST NOT）。

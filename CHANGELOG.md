@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## schemaVersionとschemaの規則の正（草案）
+
+各種類のファイルと形式の要件に、`schemaVersion`・schema・YAMLの定型文が写されており、[COLL-01](spec/loj-collation/v1alpha1/01-collation.md)だけ「厳密に」とschemaへの適合の要求の語がなかった（[law-of-japan/loj-spec#303](https://github.com/law-of-japan/loj-spec/issues/303)）。
+
+- common/v1alpha3の[CORE-02](spec/common/v1alpha3/01-overview.md)に、`schemaVersion`の値の厳密な一致（大文字・小文字、前後の空白を許さない）と、YAMLのファイルのschemaへの適合の要求の語を置いた。表に、種類ごとの形式の要件（違反と処理不能の理由を報告する規則）の列を加えた。
+- common/v1alpha3のVAL-04・VAL-07の、種類ごとの形式の要件の一覧を、CORE-02の表を引く形にした。
+- 草案の版のBASIC-01（v1alpha4）、HIST-01（loj-history/v1alpha2）、GLYPH-01（loj-glyphs/v1alpha3）、COLL-01の定型文を、値と、CORE-02・CORE-03・VAL-04・VAL-07への要約とリンクにした。COLL-01の`schemaVersion`も厳密な一致を求めることになった。
+- 公開したloj-registry/v1alpha2のREG-01と、common/v1alpha2とも組むloj-rebuild/v1alpha2のREBR-01は変えていない。
+
 ## law.idとRecord IDの一致の規則の正（草案）
 
 `law.yaml`の`law.id`とRecord IDの一致の要求の語が、v1alpha4の[MAN-01](spec/v1alpha4/02-manifest.md)と履歴マニフェストの[HIST-02](spec/loj-history/v1alpha2/01-history.md)の二か所にあった（[law-of-japan/loj-spec#302](https://github.com/law-of-japan/loj-spec/issues/302)）。
