@@ -8,7 +8,7 @@ loj-glyphs/v1alpha3で、〓を置く規則がGLYPH-03とGLYPH-05に要求の語
 
 - 〓の要求の語は、注記の`recorded`の規則として[GLYPH-05](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-05-注記の内容)に置いた（schemaの検査と同じ所）。[GLYPH-03](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-03-本文に置く字)は、`recorded`が本文と一致すること（GLYPH-04）による要約にした。`illegible`の`basis`の値は、GLYPH-05の表の欄を要約にし、箇条を正とした。
 - 公布された本文の別の複製で読めた字の扱いは[GLYPH-07](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-07-字体の根拠とする資料)を正とし、GLYPH-02とGLYPH-06の3a・6はリンクにした。
-- 実体の指定のない出典を`unfixed`とすることは、[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の照合記録の項目の箇条を正とし、同じ要件の文字の比較の箇条とGLYPH-05はそれを引くようにした。
+- 実体の指定のない出典を`unfixed`とすることは、[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の照合記録の項目の箇条を正とし、同じ要件の文字の比較の箇条とGLYPH-05はそれを引くようにした。文字の比較の箇条では、取得できない場合の理由（`unavailable`・`digestMismatch`）も、実体の確かめの箇条によることを明示した。
 - 期待結果は変わらない。
 
 ## 変更の種類の章の重複の整理（草案）
