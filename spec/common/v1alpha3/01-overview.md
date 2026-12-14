@@ -21,8 +21,8 @@
 |---|---|---|---|---|
 | 版パッケージ（`law.yaml`と本文） | 法令リポジトリの`versions/<revision_id>/` | `loj/` | v1alpha4 | BASIC-01（`schemaVersion`）。`law.yaml`のschemaはMAN-01 |
 | 履歴マニフェスト（`history.yaml`） | 法令リポジトリの最上位 | `loj-history/` | loj-history/v1alpha1・v1alpha2 | HIST-01 |
-| 字体注記（`glyphs.yaml`） | 版パッケージと同じディレクトリ | `loj-glyphs/` | loj-glyphs/v1alpha2・v1alpha3 | GLYPH-01 |
-| 照合記録（`collation.yaml`） | 版パッケージと同じディレクトリ | `loj-collation/` | loj-collation/v1alpha1 | COLL-01 |
+| 字体注記（`glyphs.yaml`） | 法令リポジトリの`versions/<revision_id>/`（版パッケージと同じディレクトリ） | `loj-glyphs/` | loj-glyphs/v1alpha2・v1alpha3 | GLYPH-01 |
+| 照合記録（`collation.yaml`） | 法令リポジトリの`versions/<revision_id>/`（版パッケージと同じディレクトリ） | `loj-collation/` | loj-collation/v1alpha1 | COLL-01 |
 | 再構築報告（`rebuild.yaml`） | 法令リポジトリの最上位 | `loj-rebuild/` | [対応表](../../README.md#組み合わせて使える版)による | REBR-01 |
 | 登録台帳のRecord（`records/<Record ID>.yaml`） | 登録台帳のリポジトリ | `loj-registry/` | loj-registry/v1alpha2 | REG-01 |
 
