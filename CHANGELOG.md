@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 字体注記の〓、別の複製、実体の指定のない出典の規則の正（草案）
+
+loj-glyphs/v1alpha3で、〓を置く規則がGLYPH-03とGLYPH-05に要求の語付きで二重にあり、公布された本文の別の複製で読めた字の扱いが四か所に、実体の指定のない出典を`unfixed`とすることがGLYPH-05とSRCM-01（二回）にあった（[law-of-japan/loj-spec#314](https://github.com/law-of-japan/loj-spec/issues/314)）。
+
+- 〓の要求の語は、注記の`recorded`の規則として[GLYPH-05](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-05-注記の内容)に置いた（schemaの検査と同じ所）。[GLYPH-03](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-03-本文に置く字)は、`recorded`が本文と一致すること（GLYPH-04）による要約にした。`illegible`の`basis`の値は、GLYPH-05の表の欄を要約にし、箇条を正とした。
+- 公布された本文の別の複製で読めた字の扱いは[GLYPH-07](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-07-字体の根拠とする資料)を正とし、GLYPH-02とGLYPH-06の3a・6はリンクにした。
+- 実体の指定のない出典を`unfixed`とすることは、[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の照合記録の項目の箇条を正とし、同じ要件の文字の比較の箇条とGLYPH-05はそれを引くようにした。文字の比較の箇条では、取得できない場合の理由（`unavailable`・`digestMismatch`）も、実体の確かめの箇条によることを明示した。
+- 期待結果は変わらない。
+
 ## 変更の種類の章の重複の整理（草案）
 
 common/v1alpha3の変更の種類の章で、最初のcommitの種類、正本のデータの外のファイルの扱い、変更検査で判定しない宣言の誤り、適合レベルとの分離が、それぞれ二〜六か所に書かれていた（[law-of-japan/loj-spec#313](https://github.com/law-of-japan/loj-spec/issues/313)）。
