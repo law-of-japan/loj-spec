@@ -25,6 +25,7 @@
 | 記録版 | — | 正本のあるcommitにおける記録の内容。同じRevisionでも、記録訂正や復元の進展で記録版は更新される。判定の結果には対象の記録版を記録する | [VAL-03](../spec/common/v1alpha1/03-validation.md#val-03-判定の入力と対象の記録版)、[FIXREF-01](../spec/common/v1alpha1/08-references.md#fixref-01-参照の種類と構造化形式) |
 | 版、Revision | Revision | 法令の一つの状態。単位は「一つの施行時点 × 一つの改正法令」 | [REV-04](../spec/loj-history/v1alpha1/02-revision-ids.md#rev-04-版の粒度)、[HIST-04](../spec/loj-history/v1alpha1/01-history.md#hist-04-起点と基礎状態) |
 | revision_id | `revision` | Revisionの識別子。Crockford Base32の小文字8文字の不透明な値で、一つのRecordの中で一意。施行日や順序を導かない | [REV-01](../spec/loj-history/v1alpha1/02-revision-ids.md#rev-01-revision_idの性質) |
+| 不透明な識別子 | — | 意味を持たず、対象の情報や発行の順序を表さない識別子（revision_id、行のkey、Record ID等）。新しい値はランダムに発行し、衝突を確かめる。書式と衝突の範囲は各識別子の要件が定める | [CORE-06](../spec/common/v1alpha3/01-overview.md#core-06-不透明な識別子の発行) |
 | 可読ラベル | `label` | 表示用の名前（例: `2007-01-01_H17-043`）。一意でなくてよく、訂正で変わる。参照の解決に使わない | [REV-02](../spec/loj-history/v1alpha1/02-revision-ids.md#rev-02-可読ラベル)、[REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル) |
 | 旧リポジトリ、旧形式 | `legacy` | 次期仕様より前の形式で法令を収めていたリポジトリ。凍結し、原典から再構築して移す | [REB-01](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)、[REB-08](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-08-既存の参照の維持と旧形式) |
 

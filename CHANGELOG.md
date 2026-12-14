@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 不透明な識別子の発行の規則の正（草案）
+
+ランダムな識別子の発行の規則（ランダム、計算する方式の禁止、衝突の確認）が、RID-01・REV-01・TABLE-02に三重に書かれ、TABLE-02だけ禁止の範囲が狭かった（[law-of-japan/loj-spec#308](https://github.com/law-of-japan/loj-spec/issues/308)）。
+
+- common/v1alpha3に[CORE-06](spec/common/v1alpha3/01-overview.md)（不透明な識別子の発行）を加えた。書式、衝突を確かめる範囲、値を変えないこと・再利用しないことは、各識別子の要件に残した。
+- loj-history/v1alpha2の[REV-01](spec/loj-history/v1alpha2/02-revision-ids.md)と、v1alpha4の[TABLE-02](spec/v1alpha4/09-structures.md)の発行の文を、CORE-06の要約と衝突の範囲にした。TABLE-02の行の`key`も、時刻を含む方式と、鍵付きのハッシュ・暗号化した連番等を使えないことになった（草案の意味の変更）。
+- 公開したloj-registry/v1alpha2のRID-01は変えていない。
+- 発行の方式は機械で確かめられないので、CORE-06のケースはない。理由を[要件との対応表](docs/coverage.md#ケースのない要件)に書いた。用語集に「不透明な識別子」を加えた。
+
 ## 時点値と共通の型の要求の語の重複（草案）
 
 同じ規則の要求の語が二つの要件にあった（[law-of-japan/loj-spec#307](https://github.com/law-of-japan/loj-spec/issues/307)）。いずれもcommon/v1alpha3の変更である。
