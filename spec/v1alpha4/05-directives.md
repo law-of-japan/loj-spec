@@ -58,7 +58,7 @@
 - 兄弟の同じ種類・同じlevelの`number`は一意とする。
 - 表示番号を持たない次のコンテナの`number`は、同じ親の中のその種類のコンテナの原典上の順序（1から始まる連番）で、入力者が明示しなければならない（MUST）。原典に番号がないので、本文に番号を補わず、順序を属性で示す。番号のない構造も、法令の引用では順序で数えるためである。
   - 対象は、`numbering=implicit`の項（[PARA-01](09-structures.md)）、列記（[LIST-01](09-structures.md)）、表（[TABLE-01](09-structures.md)）、改正規定（[AMEND-01](09-structures.md)）である。
-  - 違反は、対象の構造の要件（PARA-01、LIST-01、TABLE-01、AMEND-01）の規則で報告する。
+  - 違反は、対象の構造の要件（PARA-01、LIST-01、TABLE-01、AMEND-01）の規則で報告する。規則の正と報告する要件IDは分けてよく（[DDR-022](../../docs/design-decisions/022-spec-structure.md)）、診断の規則を構造ごとに保つことで、構造の要件だけを読んで違反を引けるためである。
 - Paragraph、Item、Subitem、List、Cell、Preamble、EnactStatement、Tocは、子を除く自身の本文に、空白以外の文字を持たなければならない（MUST）。空白の字は[MD-04](03-markdown.md)による。コメントだけでも空でない原文となるが、法的な内容の有無は判定しない。表のセルの空の欄の書き方は[TABLE-03](09-structures.md)による。
 - Tableは1つ以上のRowを、Rowは1つ以上のCellを持たなければならない（MUST）。TableとRowの直下に、空白だけの行以外の本文を置いてはならない（MUST NOT）。
 
