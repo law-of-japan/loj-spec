@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 正本のファイルの種類の正（草案）
+
+正本を構成するファイルの種類が五か所に列挙され、照合記録を加えたときに[VIEW-01](spec/common/v1alpha3/09-views.md)の表だけが直っていなかった（[law-of-japan/loj-spec#304](https://github.com/law-of-japan/loj-spec/issues/304)）。
+
+- common/v1alpha3の[CORE-02](spec/common/v1alpha3/01-overview.md)の表を正本のファイルの種類の正とし、CORE-01、CORE-05、文字の章の冒頭、変更の種類の章の冒頭、VIEW-01の表がこれを引く形にした。VIEW-01の正本に照合記録が含まれることになった。
+- CHG-01の正本のデータのファイル（パスの一覧）と、`metadata`の行の例示は、種類の列挙ではないので変えていない。
+- 用語集の「正本」に照合記録と、種類の正を書いた。
+
 ## schemaVersionとschemaの規則の正（草案）
 
 各種類のファイルと形式の要件に、`schemaVersion`・schema・YAMLの定型文が写されており、[COLL-01](spec/loj-collation/v1alpha1/01-collation.md)だけ「厳密に」とschemaへの適合の要求の語がなかった（[law-of-japan/loj-spec#303](https://github.com/law-of-japan/loj-spec/issues/303)）。
