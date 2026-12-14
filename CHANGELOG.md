@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 時点の区間の定義の正（草案）
+
+精度が月・年の`date`を区間として比べる手順が、loj-history/v1alpha2のHIST-06とcommon/v1alpha3のXREF-08で別々に定義されていた（[law-of-japan/loj-spec#306](https://github.com/law-of-japan/loj-spec/issues/306)）。
+
+- common/v1alpha3の[TIME-03](spec/common/v1alpha3/06-time.md)の確定日の定義の隣に、時点の区間と区間による順序の決め方を置いた。確定日の定義は変えない。
+- [HIST-06](spec/loj-history/v1alpha2/01-history.md)・HIST-12と[XREF-08](spec/common/v1alpha3/10-cross-record.md)の手順2を、その定義を引く形にした。HIST-06のXREF-08への断り書きを除いた。区間でどの検査を決めるかと、XREF-08の時点Tとの比べ方は、それぞれの要件に残した。
+- 用語集に「時点の区間」を加えた。
+
 ## 適合レベルとは別に報告する検査の結果の主張（草案）
 
 適合レベルとは別に報告する検査の結果を適合として主張しない要求が、REG-01・REBR-01・CHG-05に別々の文言であり、参照の解決にはなかった（[law-of-japan/loj-spec#305](https://github.com/law-of-japan/loj-spec/issues/305)）。
