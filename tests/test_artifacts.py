@@ -1197,15 +1197,17 @@ class ClauseFixtureTests(unittest.TestCase):
         import author_clause_cases as a
         import author_display_length_cases as d
         import author_heading_marker_cases as h
+        import author_byte_cases as b
 
         def files(root, folder):
             return {p.relative_to(root): p.read_bytes() for p in (root / folder).rglob("*") if p.is_file()}
 
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)), \
-                mock.patch.object(d, "ROOT", Path(tmp)), mock.patch.object(h, "ROOT", Path(tmp)):
+                mock.patch.object(d, "ROOT", Path(tmp)), mock.patch.object(h, "ROOT", Path(tmp)), mock.patch.object(b, "ROOT", Path(tmp)):
             a.packages()
             d.main()
             h.main()
+            b.main()
             a.clauses()
             for folder in (a.P, a.C):
                 generated = files(a.ROOT, folder)
