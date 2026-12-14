@@ -6,7 +6,7 @@
 
 v1alpha4の検査の章が、要件ごとのL1・L3の分担と文字の存在を違反にしない規則を、要件の本文とほぼ同じ文で再掲していた。L2の合格の限界は、REF-07、検査の章、VAL-01の三か所にあった（[law-of-japan/loj-spec#311](https://github.com/law-of-japan/loj-spec/issues/311)）。
 
-- [検査の章](spec/v1alpha4/10-validation.md)の、TABLE-02、PARA-02、PARA-03、AMEND-01、LIST-01、TABLE-01・TABLE-03のL1・L3の分担の再掲を、各要件の本文によることを示す一つの箇条にまとめた。文字の存在を違反にしない規則はBASIC-02へのリンクにした。
+- [検査の章](spec/v1alpha4/10-validation.md)の、TABLE-02、PARA-02、PARA-03、AMEND-01、LIST-01、TABLE-01・TABLE-03のL1・L3の分担の再掲を、各要件の本文によることを示す一つの箇条にまとめた。文字の存在を違反にしない規則と、字体注記を求める規則がL3根拠の要件に属するという文は、BASIC-02に同じ文があるので、BASIC-02へのリンクにした。
 - L2の合格が示す範囲は[REF-07](spec/v1alpha4/08-references.md)を正とし、検査の章と[VAL-01](spec/common/v1alpha3/03-validation.md)はリンクにした。
 - 期待結果は変わらない。
 
