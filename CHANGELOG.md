@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 表示番号を持たないコンテナのnumberとdisplayの規則の正（草案）
+
+v1alpha4で、表示番号を持たないコンテナの`number`の連番の規則と、`display`が空文字列のノードの一覧が、AST-01・DIR-02・DISP-01と各構造の要件に散らばっていた（[law-of-japan/loj-spec#309](https://github.com/law-of-japan/loj-spec/issues/309)）。
+
+- `numbering=implicit`の項、列記、表、改正規定の`number`を同じ親の中の順序（1から始まる連番）で明示する要求の語を、[DIR-02](spec/v1alpha4/05-directives.md)の一か所に置いた。違反は、これまでどおり各構造の要件（PARA-01、LIST-01、TABLE-01、AMEND-01）の規則で報告する。各構造の要件は要約とリンクにした。
+- `display`の値の正を[AST-01](spec/v1alpha4/06-semantic-model.md)の一覧とし、項・号・細分は表示番号の要件（DISP-01）によることを書いた。DISP-01、PARA-01、LIST-01、TOC-01、AMEND-01の空文字列の記述を、AST-01を引く形にした。
+- 期待結果は変わらない。
+
 ## 不透明な識別子の発行の規則の正（草案）
 
 ランダムな識別子の発行の規則（ランダム、計算する方式の禁止、衝突の確認）が、RID-01・REV-01・TABLE-02に三重に書かれ、TABLE-02だけ禁止の範囲が狭かった（[law-of-japan/loj-spec#308](https://github.com/law-of-japan/loj-spec/issues/308)）。
