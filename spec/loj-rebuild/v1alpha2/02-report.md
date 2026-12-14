@@ -28,16 +28,9 @@
 
 ## REBR-03 資料の確認結果
 
-- `sourceChecks`の各項目は、`source`（Sourceの`id`）、`glyphPreservation`、`evidence`、任意の`note`を持つ。`glyphPreservation`は次のいずれかとする。
-
-  | `glyphPreservation` | 意味 |
-  |---|---|
-  | `preserved` | 旧字体・異体字を保持している（例: 官報の画像） |
-  | `normalized` | 新字体等に置き換えている（例: e-Gov） |
-  | `unknown` | 確かめていない |
-
-- `glyphPreservation`が`preserved`でない資料から起こした本文を、原典どおりと主張してはならない（MUST NOT）。その版の`text.glyphCheck`を`verified`にするには、`preserved`の資料と照合する（[GLYPH-10](../../loj-glyphs/v1alpha1/01-glyphs.md)）。
-- `sourceChecks`は、旧リポジトリから移したときの資料の確認の記録である。GLYPH-10の条件は、Sourceの`glyphPreservation`（TYPE-02）で確かめる。両者が食い違っても、本版では違反としない。GLYPH-10の判定にはSourceの値を使う。
+- `sourceChecks`の各項目は、`source`（Sourceの`id`）、`glyphPreservation`、`evidence`、任意の`note`を持つ。`glyphPreservation`の値（`preserved`／`normalized`／`unknown`）と意味は、Sourceの`glyphPreservation`（[TYPE-02](../../common/v1alpha2/05-types.md)）と同じである。
+- Sourceの`glyphPreservation`が`preserved`でない資料から起こした本文を、原典どおりと主張してはならない（MUST NOT）。その版の`text.glyphCheck`を`verified`にするには、`preserved`の資料と照合する（[GLYPH-10](../../loj-glyphs/v1alpha1/01-glyphs.md)）。
+- `sourceChecks`は、旧リポジトリから移したときに、いつ・どの根拠で資料を確かめたかの記録である。資料の性質の値は、Sourceの`glyphPreservation`を正とし、上の主張の禁止とGLYPH-10の条件もSourceの値で確かめる。`sourceChecks`の`glyphPreservation`がSourceの値と食い違っても、本版では違反としない。
 
 ## REBR-04 旧commitとの対応と未再構築の改正
 
