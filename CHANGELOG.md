@@ -8,7 +8,7 @@
 
 - common/v1alpha3の[VAL-07](spec/common/v1alpha3/03-validation.md)に、表で適合レベルとは別に報告するとした四つの検査（登録台帳の検査、変更検査、参照の解決、再構築報告の検査）の結果を、適合レベル（L0〜L4とその区分）の結果として主張しないことを一つ置いた。参照の解決にも及ぶことになった。
 - [CHG-05](spec/common/v1alpha3/07-changes.md)の要求の語を除き、VAL-07への要約にした。
-- 公開したloj-registry/v1alpha2のREG-01と、common/v1alpha2（公開）とも組むloj-rebuild/v1alpha2のREBR-01は変えていない。
+- 公開したloj-registry/v1alpha2のREG-01（「L0〜L3の適合」）と、common/v1alpha2（公開）とも組むloj-rebuild/v1alpha2のREBR-01は変えていない。組11〜13でcommon/v1alpha3と組むとき、これらの要求の語はVAL-07と重なる。それぞれの種類の次の版で、要約とリンクに揃える。
 
 ## 正本のファイルの種類の正（草案）
 
