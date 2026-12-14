@@ -7,7 +7,7 @@
 ## BASIC-01 入力とschemaVersion
 
 - 入力は、一つの法令の一つの版の`law.yaml`と、そこに列挙したMarkdownのファイルでなければならない（MUST）。
-- `schemaVersion`は厳密に`loj/v1alpha4`でなければならない（MUST）。ほかの値（知らない版を含む）のファイルは、処理不能として未完了とし、不合格にしない（[VAL-04](../common/v1alpha3/03-validation.md)）。
+- `law.yaml`の`schemaVersion`の値は`loj/v1alpha4`とする。値の厳密な一致は[CORE-02](../common/v1alpha3/01-overview.md)、ほかの値（知らない版を含む）の処理不能は[VAL-04](../common/v1alpha3/03-validation.md)による。本要件は、その違反と処理不能の理由を報告する規則である。
 - 本版は`loj/v1alpha3`の後継であり、互換を保証しない。v1alpha3で合格するパッケージが本版で合格すること、同じ意味ASTになることを保証しない。
 - 法令本文はCommonMark 0.31.2を基礎とし、本ディレクトリの制約を加える。GFM全体への適合を求めない。
 - 版パッケージの正式な適合レベルはL0・L1・L2である（[VAL-01](../common/v1alpha3/03-validation.md)）。L2の規則は[REF-02〜REF-07](08-references.md)で定める。
