@@ -42,7 +42,7 @@
   | `{op: afterElapsed, unit: month, count: N}`、`unit: year` | 基準の日から起算してNか月（N年）を経過した日 | 公布の日から起算して六月を経過した日から施行する | 暦に従って計算し（民法第143条）、期間の末日の翌日 |
 
 - `calc`があり、`base`が確定日なら、`value`は`calc`による計算結果と一致しなければならない（MUST）。`calc`がない`derived`の`value`は、計算結果との一致を検査しない。実装は、検査しなかったことを警告（`class: warning`）として報告してよい（MAY）。この報告は判定不能（`undetermined`）ではなく、結果を未完了にしない（[VAL-04](03-validation.md)）。
-- 確定日でない時点値（精度が月・年の`date`、`pending`、`unknown`、`notApplicable`、`base`が確定日でない`derived`）を、確定日として順序の比較に使ってはならない（MUST NOT）。
+- 確定日でない時点値（上の定義による）を、確定日として順序の比較に使ってはならない（MUST NOT）。
 - `calc`は`rule`の代わりにしない。`calc`と`rule`の対応は入力者の判断であり、L3の原典照合で確かめる。
 - 期日が別に定まる規則（「…から起算して一年を超えない範囲内において政令で定める日」等）は、`derived`ではなく`pending`である。
 
