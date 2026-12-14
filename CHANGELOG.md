@@ -2,6 +2,12 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## law.idとRecord IDの一致の規則の正（草案）
+
+`law.yaml`の`law.id`とRecord IDの一致の要求の語が、v1alpha4の[MAN-01](spec/v1alpha4/02-manifest.md)と履歴マニフェストの[HIST-02](spec/loj-history/v1alpha2/01-history.md)の二か所にあった（[law-of-japan/loj-spec#302](https://github.com/law-of-japan/loj-spec/issues/302)）。
+
+- MAN-01の文から要求の語を除き、規則の正のHIST-02へのリンクと、組ごとに引く履歴マニフェストの版を書いた。検査する要件は変わらない。
+
 ## 入力のバイトの規則の正（草案）
 
 `law.yaml`のBOM・NUL・単独のCRの違反が、common/v1alpha3のCORE-03ではMAN-01、v1alpha4のBASIC-02ではBASIC-02の違反となり、期待結果に挙げる規則が決まらなかった（[law-of-japan/loj-spec#301](https://github.com/law-of-japan/loj-spec/issues/301)）。理由は[DDR-022](docs/design-decisions/022-spec-structure.md)にある。
