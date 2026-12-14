@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 再構築報告の資料の確認結果の値の正（草案）
+
+loj-rebuild/v1alpha2のREBR-03が、Sourceの`glyphPreservation`（TYPE-02）の値と意味の表を再掲し、原典どおりと主張しない規則がどちらの値によるかを書いていなかった（[law-of-japan/loj-spec#315](https://github.com/law-of-japan/loj-spec/issues/315)）。
+
+- [REBR-03](spec/loj-rebuild/v1alpha2/02-report.md)の`glyphPreservation`の値の表を、TYPE-02へのリンクにした。
+- 資料の性質の値はSourceの`glyphPreservation`を正とし、原典どおりと主張しない規則とGLYPH-10の条件はSourceの値で確かめると書いた。`sourceChecks`は、いつ・どの根拠で確かめたかの記録とした。食い違いを違反としないことは変えていない。
+- REB-03・REB-04は、すでに要求の語を持たずREBR-03を引く要約であることを確かめた。
+- `sourceChecks[].glyphPreservation`を除くか一致を求めるかは、[law-of-japan/loj-spec#335](https://github.com/law-of-japan/loj-spec/issues/335)で扱う。期待結果は変わらない。
+
 ## 字体注記の〓、別の複製、実体の指定のない出典の規則の正（草案）
 
 loj-glyphs/v1alpha3で、〓を置く規則がGLYPH-03とGLYPH-05に要求の語付きで二重にあり、公布された本文の別の複製で読めた字の扱いが四か所に、実体の指定のない出典を`unfixed`とすることがGLYPH-05とSRCM-01（二回）にあった（[law-of-japan/loj-spec#314](https://github.com/law-of-japan/loj-spec/issues/314)）。
