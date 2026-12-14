@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 前置部分の位置と番号のない見出しの規則の正（草案）
+
+v1alpha4で、制定文・目次・前文の位置と順をPRE-01・PRE-02・TOC-01がそれぞれ要求の語付きで書き、番号のない分類・条をHEAD-01の違反とする文がHEAD-03にもあった（[law-of-japan/loj-spec#310](https://github.com/law-of-japan/loj-spec/issues/310)）。
+
+- 前置部分（制定文・目次・前文）の位置と順の要求の語を[PRE-01](spec/v1alpha4/09-structures.md)の一か所に置き、違反を報告する規則（前文の位置はPRE-01、制定文の位置はPRE-02、目次の位置と順はTOC-01）を書いた。既存の期待結果の規則と同じである。PRE-02・TOC-01の位置の文は要約とリンクにした。目次の個数とscopeの制限はTOC-01に残した。
+- [HEAD-03](spec/v1alpha4/04-headings.md)の番号のない分類・条の文を、HEAD-01の未認識の見出しに当たることだけを示す形にした。
+- 期待結果は変わらない。
+
 ## 表示番号を持たないコンテナのnumberとdisplayの規則の正（草案）
 
 v1alpha4で、表示番号を持たないコンテナの`number`の連番の規則と、`display`が空文字列のノードの一覧が、AST-01・DIR-02・DISP-01と各構造の要件に散らばっていた（[law-of-japan/loj-spec#309](https://github.com/law-of-japan/loj-spec/issues/309)）。
