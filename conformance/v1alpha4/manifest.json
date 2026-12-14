@@ -508,6 +508,22 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-033.json",
       "success": false
+    },
+    {
+      "id": "pkg-034",
+      "title": "law.yamlのLFの中の一か所の単独のCR",
+      "requirements": [
+        "BASIC-02",
+        "CORE-03"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-034/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-034.json",
+      "success": false
     }
   ]
 }

@@ -35,6 +35,7 @@ CASES = [
     ("law.yamlのBOM", BOM + manifest_text().encode(), MAIN.encode(), "BASIC-02"),
     ("law.yamlのNUL", manifest_text().replace("架空の法令", "架空の\x00法令").encode(), MAIN.encode(), "BASIC-02"),
     ("law.yamlの単独のCR", manifest_text().replace("\n", "\r").encode(), MAIN.encode(), "BASIC-02"),
+    ("law.yamlのLFの中の一か所の単独のCR", manifest_text().replace("ja\n", "ja\r", 1).encode(), MAIN.encode(), "BASIC-02"),
 ]
 
 
