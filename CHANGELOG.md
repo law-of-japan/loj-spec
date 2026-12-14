@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 入力のバイトの規則の正（草案）
+
+`law.yaml`のBOM・NUL・単独のCRの違反が、common/v1alpha3のCORE-03ではMAN-01、v1alpha4のBASIC-02ではBASIC-02の違反となり、期待結果に挙げる規則が決まらなかった（[law-of-japan/loj-spec#301](https://github.com/law-of-japan/loj-spec/issues/301)）。理由は[DDR-022](docs/design-decisions/022-spec-structure.md)にある。
+
+- バイトの規則（BOMのない厳密なUTF-8、NULを含まないこと、単独のCRを使わないこと）の正を[CORE-03](spec/common/v1alpha3/01-overview.md)に置き、YAMLと版パッケージのMarkdownに適用することにした。見出しを「ファイルのバイトとYAMLのデータモデル」に改めた。
+- 版パッケージのファイル（`law.yaml`を含む）のバイトの違反はBASIC-02、`law.yaml`のYAMLのデータモデルの違反はMAN-01として報告することにした。
+- [BASIC-02](spec/v1alpha4/01-overview.md)のバイトの規則と文字の保持の文から要求の語を除き、CORE-03とCHAR-01〜05への要約とリンクにした。空のファイルの禁止はBASIC-02に残した。
+- [MAN-01](spec/v1alpha4/02-manifest.md)に、`law.yaml`のバイトの違反はBASIC-02で報告することを書いた。
+- `law.yaml`にBOM・NUL・単独のCR（すべての行末と、一か所だけ）を置いた負例（v1alpha4のpkg-031〜034）を`scripts/author_byte_cases.py`に加えた。
+
 ## 資料の実体の与え方と保存先の欠陥（草案）
 
 common/v1alpha3の[TYPE-02](spec/common/v1alpha3/05-types.md)が、手元の実体の与え方、外部取得の取得先、保存先の欠陥の報告の形を定めていなかった（[law-of-japan/loj-spec#288](https://github.com/law-of-japan/loj-spec/issues/288)）。理由は[DDR-040](docs/design-decisions/040-artifacts.md)にある。
