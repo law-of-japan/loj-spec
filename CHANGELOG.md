@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 適合レベルとは別に報告する検査の結果の主張（草案）
+
+適合レベルとは別に報告する検査の結果を適合として主張しない要求が、REG-01・REBR-01・CHG-05に別々の文言であり、参照の解決にはなかった（[law-of-japan/loj-spec#305](https://github.com/law-of-japan/loj-spec/issues/305)）。
+
+- common/v1alpha3の[VAL-07](spec/common/v1alpha3/03-validation.md)に、表で適合レベルとは別に報告するとした四つの検査（登録台帳の検査、変更検査、参照の解決、再構築報告の検査）の結果を、適合レベル（L0〜L4とその区分）の結果として主張しないことを一つ置いた。参照の解決にも及ぶことになった。
+- [CHG-05](spec/common/v1alpha3/07-changes.md)の要求の語を除き、VAL-07への要約にした。
+- 公開したloj-registry/v1alpha2のREG-01と、common/v1alpha2（公開）とも組むloj-rebuild/v1alpha2のREBR-01は変えていない。
+
 ## 正本のファイルの種類の正（草案）
 
 正本を構成するファイルの種類が五か所に列挙され、照合記録を加えたときに[VIEW-01](spec/common/v1alpha3/09-views.md)の表だけが直っていなかった（[law-of-japan/loj-spec#304](https://github.com/law-of-japan/loj-spec/issues/304)）。
