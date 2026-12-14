@@ -110,7 +110,7 @@ L4と変更検査には、名称を含む台帳を入力にしたケースを別
 | GLYPH-03、GLYPH-07、GLYPH-08 | 本文に置く字の選び方は原典と比べないと判定できない（原典照合） |
 | RID-03、REV-02 | リポジトリの名前と可読ラベルは参照の解決に使わない、という制約 |
 | TIME-05 | `reason`に書く理由の中身と、確認した範囲（SHOULD）は、レビューで確かめる。`reason`があることはTIME-01の必須のフィールドとして検査する（2026-11-12、[law-of-japan/loj-spec#32](https://github.com/law-of-japan/loj-spec/issues/32)） |
-| CHG-05 | 変更検査の結果を適合レベルとして主張しないことは、実装と適合の主張への要求であり、レビューで確かめる（同上） |
+| CHG-05 | 変更検査をL3に含めないことと、適合の主張の規則（common/v1alpha3ではVAL-07）の要約である。実装と適合の主張への要求であり、レビューで確かめる（同上） |
 | CHG-01の一部（正本のデータのファイルを変えないcommitを`auxiliary`と宣言する） | 変更検査は宣言した種類の検査だけで合否を決めるので、ほかの種類と宣言する誤りはレビューで確かめる（2026-11-17、[law-of-japan/loj-spec#138](https://github.com/law-of-japan/loj-spec/issues/138)） |
 | CHG-01の一部（`correction`・`officialCorrection`・`restoration`で、本文の内容を変えない版を宣言しない） | 変更検査は宣言した版のASTを生成・比較しない（CHG-02）ので、レビューで確かめる。変更検査で合格することはcommon-047が当たる（2026-11-16、[law-of-japan/loj-spec#122](https://github.com/law-of-japan/loj-spec/issues/122)） |
 | TABLE-02の一部（既存の行の`key`の維持、基礎の版の同じ行が同じ`key`を持つこと） | 行の同一性は法的な判断であり、機械では確かめられない。入力者への要件とする（2026-11-12、[law-of-japan/loj-spec#23](https://github.com/law-of-japan/loj-spec/issues/23)） |
@@ -279,6 +279,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | CHAR-05 | 全体 | 実装 | 実装の試験 |
 | VAL-01、VAL-06、VAL-08 | 定義 | 仕様の資料 | レビュー |
 | VAL-02、VAL-04、VAL-07 | 結果と診断の報告 | 実装 | 適合ケース |
+| VAL-07 | 適合レベルとは別に報告する検査の結果を、適合レベルの結果として主張しないこと | 実装 | レビュー |
 | VAL-03 | 対象の記録版の記録 | 実装 | 実装の試験 |
 | VAL-03 | 登録空間の入力によるRecordRefの解決（入力と異なる`space`） | データ | 適合ケース（L4、登録台帳の検査） |
 | VAL-03 | 登録空間の入力がない場合の判定不能 | 実装 | 実装の試験 |
