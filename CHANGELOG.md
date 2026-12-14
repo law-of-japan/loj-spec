@@ -9,7 +9,7 @@
 - common/v1alpha3の[CORE-02](spec/common/v1alpha3/01-overview.md)に、`schemaVersion`の値の厳密な一致（大文字・小文字、前後の空白を許さない）と、YAMLのファイルのschemaへの適合の要求の語を置いた。表に、種類ごとの形式の要件（違反と処理不能の理由を報告する規則）の列を加えた。
 - common/v1alpha3のVAL-04・VAL-07の、種類ごとの形式の要件の一覧を、CORE-02の表を引く形にした。
 - 草案の版のBASIC-01（v1alpha4）、HIST-01（loj-history/v1alpha2）、GLYPH-01（loj-glyphs/v1alpha3）、COLL-01の定型文を、値と、CORE-02・CORE-03・VAL-04・VAL-07への要約とリンクにした。COLL-01の`schemaVersion`も厳密な一致を求めることになった。
-- 公開したloj-registry/v1alpha2のREG-01と、common/v1alpha2とも組むloj-rebuild/v1alpha2のREBR-01は変えていない。
+- 公開した版（loj-registry/v1alpha2のREG-01、loj-history/v1alpha1のHIST-01、loj-glyphs/v1alpha2のGLYPH-01）と、組8〜10でcommon/v1alpha2とも組むloj-rebuild/v1alpha2のREBR-01は変えていない。これらの版は組11〜13（REBR-01は組12）でcommon/v1alpha3とも組むので、その組では定型文がCORE-02と同じ規則を重ねて述べる。
 
 ## law.idとRecord IDの一致の規則の正（草案）
 

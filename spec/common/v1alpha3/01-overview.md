@@ -28,9 +28,9 @@
 - 「形式の要件」は、その種類の`schemaVersion`の値を定め、本要件・[CORE-03](#core-03-ファイルのバイトとyamlのデータモデル)の違反と処理不能の理由を報告する規則（[VAL-04](03-validation.md)、[VAL-07](03-validation.md)）である。
 
 - 各ファイルは、最上位の`schemaVersion`で自身の種類と版を宣言しなければならない（MUST）。ほかのファイルの版を、ファイルの中で指定してはならない（MUST NOT）。
-- `schemaVersion`の値は、その種類の形式の要件が定める値と厳密に一致しなければならない（MUST）。大文字・小文字の違い、前後の空白を許さない。一致しない値（知らない版を含む）のファイルは、処理不能とする（VAL-04）。
+- `schemaVersion`の値は、その種類の形式の要件が定める値と厳密に一致しなければならない（MUST）。大文字・小文字の違い、前後の空白を許さない。
 - YAMLで書くファイルは、その`schemaVersion`のschemaに合わなければならない（MUST）。
-- 検査器は、知らないschemaVersionのファイルを、知っている版として読んではならない（MUST NOT）。処理不能として報告する（[VAL-04](03-validation.md)）。
+- 検査器は、一致しない値（知らないschemaVersionを含む）のファイルを、知っている版として読んではならない（MUST NOT）。そのファイルの扱い（処理不能）は[VAL-04](03-validation.md)による。
 - 各ファイルのschemaは閉じている。未知のフィールドを黙って無視してはならない（MUST NOT）。新しいフィールド・構造・意味は、新しいschemaVersionでだけ定める。
 - 法的な時点は時点値（[TIME-01](06-time.md)）で表す。日付の文字列やnullを直接置いてはならない（MUST NOT）。
 - 例外として、版パッケージ（`loj/v1alpha4`）の`law.number`と`law.promulgatedAt`は、版の本文に添える表示用の値であり、法的な時点・法令番号の記録ではない。これらを根拠・順序・同定に使ってはならない（MUST NOT）。法令番号の正は登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha2/01-registry.md)）、公布の時点の正は履歴マニフェストの関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）とする。
