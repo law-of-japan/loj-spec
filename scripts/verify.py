@@ -663,10 +663,11 @@ SUITES = {"loj-glyphs/v1alpha3": ("loj-glyphs/v1alpha3", "glyph"),
           "loj-history/v1alpha1": ("loj-history/v1alpha1", "hist"), "loj-glyphs/v1alpha1": ("loj-glyphs/v1alpha1", "glyph"),
           "loj-glyphs/v1alpha2": ("loj-glyphs/v1alpha2", "glyph"),
           "loj-registry/v1alpha1": ("loj-registry/v1alpha1", "reg"), "loj-registry/v1alpha2": ("loj-registry/v1alpha2", "reg"),
+          "loj-registry/v1alpha3": ("loj-registry/v1alpha3", "reg"),
           "loj-rebuild/v1alpha1": ("loj-rebuild/v1alpha1", "rebuild"),
           "loj-rebuild/v1alpha2": ("loj-rebuild/v1alpha2", "rebuild")}
 # The common types each suite is checked with (spec/README.md, the table of versions used together).
-SUITE_COMMON = {"loj-glyphs/v1alpha3": "common/v1alpha3",
+SUITE_COMMON = {"loj-glyphs/v1alpha3": "common/v1alpha3", "loj-registry/v1alpha3": "common/v1alpha3",
                 "loj-collation/v1alpha1": "common/v1alpha3",
                 "loj/v1alpha4": "common/v1alpha3", "common/v1alpha3": "common/v1alpha3",
                 "loj-rebuild/v1alpha2": "common/v1alpha2", "loj/v1alpha3": "common/v1alpha2"}
@@ -679,6 +680,7 @@ KIND_SCHEMAS = {"loj-glyphs/v1alpha3": "loj-glyphs/v1alpha3/glyphs.schema.json",
                 "loj-glyphs/v1alpha2": "loj-glyphs/v1alpha2/glyphs.schema.json",
                 "loj-registry/v1alpha1": "loj-registry/v1alpha1/record.schema.json",
                 "loj-registry/v1alpha2": "loj-registry/v1alpha2/record.schema.json",
+                "loj-registry/v1alpha3": "loj-registry/v1alpha3/record.schema.json",
                 "loj-rebuild/v1alpha1": "loj-rebuild/v1alpha1/rebuild.schema.json",
                 "loj-rebuild/v1alpha2": "loj-rebuild/v1alpha2/rebuild.schema.json"}
 
