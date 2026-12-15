@@ -3,7 +3,7 @@
 ## COLL-01 ファイルと項目
 
 - 本文を持つRevisionについて、正本の`versions/<revision_id>/collation.yaml`に照合記録を一つ置いてよい（MAY）。履歴の`text.sources`は版全体の出典であり、照合記録への参照を加えない。記録だけの変更は[CHG-01](../../common/v1alpha3/07-changes.md)の`metadata`に当たる。版を加える変更（`revisionAdd`）と、本文を直す変更（`correction`・`officialCorrection`・`restoration`）では、加えた版・宣言した版の照合記録を、従属するファイルとして同じcommitで加え・直せる（[CHG-02](../../common/v1alpha3/07-changes.md#chg-02-種類ごとの検査)）。
-- `schemaVersion`の値は`loj-collation/v1alpha1`とする。値の厳密な一致、[schema](../../../schemas/loj-collation/v1alpha1/collation.schema.json)への適合、YAMLのデータモデルは[CORE-02・CORE-03](../../common/v1alpha3/01-overview.md)、ほかの値（知らない版を含む）の処理不能は[VAL-04](../../common/v1alpha3/03-validation.md)、schemaに合わない箇所の診断の規則は[VAL-07](../../common/v1alpha3/03-validation.md)による。schemaは閉じており、未知のフィールドを拒否する。本要件は、これらの違反と処理不能の理由を報告する規則である。
+- `schemaVersion`の値は`loj-collation/v1alpha1`とする。値の厳密な一致、[schema](../../../schemas/loj-collation/v1alpha1/collation.schema.json)への適合、YAMLのデータモデルは[CORE-02・CORE-03](../../common/v1alpha3/01-overview.md)、ほかの値（知らない版を含む）の処理不能は[VAL-04](../../common/v1alpha3/03-validation.md)、schemaに合わない箇所の診断の規則は[VAL-07](../../common/v1alpha3/03-validation.md)による。schemaは閉じており、未知のフィールドを拒否する。本要件は、これらの違反と処理不能の理由を報告する規則である。処理不能の照合記録の版では、原典照合で項目を読まず、すべてのノードが判定不能（`unprocessableCollation`）になる（[SRCM-01](../../common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)）。
 - `entries`の各項目は、同じ版の完全なノードIDの一覧`nodes`、出典の一覧`evidence`と、その箇所で照合した主張の確認状態`verification`を持たなければならない（MUST）。
 - 一つのノードを、二つ以上の項目の`nodes`に挙げてはならない（MUST NOT）。挙げたノードは、どの項目にも対応させず、[原典照合](../../common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)で判定不能（`duplicateEntry`）とする。
 - `nodes`の各ノードは、同じ記録版にある当該版の意味ASTになければならない（MUST）。版がL1不合格で意味ASTを得られないときは、存在を判定しない（その版の原典照合は判定不能である）。

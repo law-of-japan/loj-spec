@@ -70,7 +70,7 @@
 | `scripts/author_collation_change_cases.py` | common/v1alpha3の照合記録を従属して変える変更検査（common-046〜048） | rebuild-001の二つの版を組13にした入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
-| `scripts/author_collation_cases.py` | 照合記録のcoll-001〜018と字体注記v1alpha3のglyph-001〜003 | 合成したバイト列と手書きの期待結果を展開する。末尾に追加し、生成後はハッシュと差分を確認する |
+| `scripts/author_collation_cases.py` | 照合記録のcoll-001〜023と字体注記v1alpha3のglyph-001〜003 | 合成したバイト列と手書きの期待結果を展開する。末尾に追加し、生成後はハッシュと差分を確認する |
 | `scripts/author_next_cases.py` | 共通・履歴・字体注記・登録台帳・再構築の索引 | 負例は正例の写しに一か所の変更を加えて作り、元と変更を索引の`derivedFrom`に書く。正例のファイルは手で書いて保守する。正例を直したら、このスクリプトを実行して写しを揃える |
 | `scripts/author_data.py` | v1alpha1の資料 | v1alpha1は凍結したので実行しない |
 
