@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## loj/v1alpha4の適合ケースに、law.yamlの形（MAN-01）の負例を加える（草案）
+
+`loj/v1alpha4`の適合ケースに、期待結果でMAN-01を挙げる負例がなかった。`law.yaml`の未知のフィールドをMAN-01で報告すると決めた（[law-of-japan/loj-spec#364](https://github.com/law-of-japan/loj-spec/issues/364)）が、それを確かめるケースもなかった（[law-of-japan/loj-spec#385](https://github.com/law-of-japan/loj-spec/issues/385)）。
+
+- 未知のフィールド（pkg-046）、存在しない日付（pkg-047）、YAMLの重複キー（pkg-048）、空の`unsupportedFeatures`（pkg-049）の負例を加えた。`loj/v1alpha3`のpkg-064・084・102・197の`schemaVersion`を`loj/v1alpha4`に替えた写しで、期待結果はMAN-01（`schemaVersion: loj/v1alpha4`）である（`scripts/author_manifest_cases.py`）。版パッケージのケースなので、`rejectedBy: schema`の印は付けない。
+- テスト、CONTRIBUTINGの表、[要件との対応表](docs/coverage.md)に加えた。要件の本文は変えていない。
+
 ## 再構築で使う資料の固定の手段を、組の共通の型のSourceによって書き分ける（草案）
 
 loj-rebuild/v1alpha2のREB-04は、使う資料を`fixed`で固定することを推奨していた。再構築報告は共通の型のv1alpha3の組（組11・13）にも付けられるが、その組では外部資料の固定に`fixed`の文字列を使えず（TYPE-02のMUST NOT）、`artifacts`で固定する。REB-04の推奨とTYPE-02が矛盾していた（[law-of-japan/loj-spec#373](https://github.com/law-of-japan/loj-spec/issues/373)）。

@@ -702,6 +702,124 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-045.json",
       "success": false
+    },
+    {
+      "id": "pkg-046",
+      "title": "Manifest未知フィールド",
+      "requirements": [
+        "MAN-01"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-046/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-046.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha4/invalid/pkg-046",
+          "from": "conformance/v1alpha3/invalid/pkg-064",
+          "edits": [
+            {
+              "file": "law.yaml",
+              "old": "loj/v1alpha3",
+              "new": "loj/v1alpha4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-047",
+      "title": "存在しない日付",
+      "requirements": [
+        "MAN-01"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-047/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-047.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha4/invalid/pkg-047",
+          "from": "conformance/v1alpha3/invalid/pkg-084",
+          "edits": [
+            {
+              "file": "law.yaml",
+              "old": "loj/v1alpha3",
+              "new": "loj/v1alpha4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-048",
+      "title": "YAML重複キー",
+      "requirements": [
+        "MAN-01"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-048/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-048.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha4/invalid/pkg-048",
+          "from": "conformance/v1alpha3/invalid/pkg-102",
+          "edits": [
+            {
+              "file": "law.yaml",
+              "old": "loj/v1alpha3",
+              "new": "loj/v1alpha4"
+            },
+            {
+              "file": "law.yaml",
+              "old": "loj/v1alpha3",
+              "new": "loj/v1alpha4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pkg-049",
+      "title": "L0: 空のunsupportedFeatures",
+      "requirements": [
+        "MAN-01",
+        "BASIC-03"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-049/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-049.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/v1alpha4/invalid/pkg-049",
+          "from": "conformance/v1alpha3/invalid/pkg-197",
+          "edits": [
+            {
+              "file": "law.yaml",
+              "old": "loj/v1alpha3",
+              "new": "loj/v1alpha4"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
