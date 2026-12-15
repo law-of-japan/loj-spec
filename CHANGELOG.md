@@ -4,9 +4,9 @@
 
 ## 意味ASTを使うL3・L4の判定で、L1が不合格の版を判定不能とする原則をVAL-02に置く（草案）
 
-版パッケージのL1が不合格で意味ASTを得られないとき、それを使うL3の判定を判定不能にし、不合格にしないことを、TYPE-07とGLYPH-11がほぼ同文で、SRCM-01とCOLL-01がそれぞれの言い方で書いていた。HIST-13のように飛ばして判定不能にしない例外との区別も読み取りにくかった（[law-of-japan/loj-spec#368](https://github.com/law-of-japan/loj-spec/issues/368)）。
+版パッケージのL1が不合格で意味ASTを得られないとき、それを使うL3・L4の判定を判定不能にし、不合格にしないことを、TYPE-07とGLYPH-11がほぼ同文で、SRCM-01とCOLL-01がそれぞれの言い方で書いていた。HIST-13のように飛ばして判定不能にしない例外との区別も読み取りにくかった（[law-of-japan/loj-spec#368](https://github.com/law-of-japan/loj-spec/issues/368)）。
 
-- common/v1alpha3の[VAL-02](spec/common/v1alpha3/03-validation.md#val-02-独立した判定)に、意味ASTを使うL3・L4の検査は、L1が不合格の版について判定不能とし（MUST）、L1の不合格を理由に不合格にしない（MUST NOT）原則を置いた。別の扱い（HIST-13の飛ばす版、XREF-09の`invalidAst`等）を定める要件はその要件による。
+- common/v1alpha3の[VAL-02](spec/common/v1alpha3/03-validation.md#val-02-独立した判定)に、意味ASTを使うL3・L4の検査は、L1が不合格の版について判定不能とし（MUST）、L1の不合格を理由に不合格にしない（MUST NOT）原則を置いた。別の扱い（HIST-13の飛ばす版、XREF-09の`invalidAst`等）を定める要件はその要件による。変更検査のCHG-04は、適合レベルの外の検査で、本文が一部しかない版も扱うので、その判定不能の要求を残した。
 - [TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)、loj-glyphs/v1alpha3の[GLYPH-11](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-11-互換漢字と異体字セレクタの注記)、[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)、loj-collation/v1alpha1の[COLL-01](spec/loj-collation/v1alpha1/01-collation.md#coll-01-ファイルと項目)は、意味ASTを使うことの明記と、VAL-02へのリンクにした。判定は変わらない。
 
 ## 構造の要件のIDとASTの値をID-01・AST-01へのリンクにし、一つのファイルで書く規則をMAN-03に置く（草案）
