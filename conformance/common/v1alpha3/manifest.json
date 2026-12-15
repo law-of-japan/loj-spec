@@ -1132,6 +1132,63 @@
       "expected": "conformance/common/v1alpha3/expected/common-058.json",
       "success": false,
       "rejectedBy": "schema"
+    },
+    {
+      "id": "common-059",
+      "title": "処理しない版へ移すmigrationのASTの比較が処理不能",
+      "requirements": [
+        "CHG-02",
+        "CHG-04",
+        "VAL-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-059/repo.bundle",
+        "base": "49c8ce5430bc19c2d9ecf953d7e7b8f07c13f098",
+        "head": "342d874f4a52701c03dbb3b6cda6acc104d0602a"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-059.json",
+      "success": false
+    },
+    {
+      "id": "common-060",
+      "title": "処理しない版へ移すmigrationで、範囲の外の履歴マニフェストを変える",
+      "requirements": [
+        "CHG-02",
+        "CHG-04",
+        "VAL-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-060/repo.bundle",
+        "base": "49c8ce5430bc19c2d9ecf953d7e7b8f07c13f098",
+        "head": "819e9eea98cc67b2d57006ff9f58addf0e32eceb"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-060.json",
+      "success": false
+    },
+    {
+      "id": "common-061",
+      "title": "処理しない版の版パッケージを持つリポジトリに、正本のデータの外のファイルを加える",
+      "requirements": [
+        "CHG-02",
+        "CHG-04",
+        "VAL-04"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/valid/common-061/repo.bundle",
+        "base": "f2ab015bbadde12ebd6e76d288eaacf656a4a023",
+        "head": "59c22513775f844fa5bec9f15144c492141db8eb"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-061.json",
+      "success": true
     }
   ]
 }

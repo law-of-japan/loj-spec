@@ -1,6 +1,6 @@
 # DDR-023 版の状態と公開
 
-採用日: 2026-11-11。対象: [CORE-04](../../spec/common/v1alpha1/01-overview.md)、[規範仕様の入口](../../spec/README.md#版の状態)。
+採用日: 2026-11-11。対象: [CORE-04](../../spec/common/v1alpha1/01-overview.md)、[規範仕様の入口](../../spec/README.md#版の状態)。2026-12-15に、凍結と変更検査（common/v1alpha3の[CORE-05](../../spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)・[CHG-04](../../spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)）を加えた。
 
 ## 公開の定義
 
@@ -47,6 +47,23 @@
 - 制約: (a)は人の作業であり、限られたケースだけを確かめる。schemaで落ちる負例について、schemaの誤りが期待する規則の違反と対応するかは、印を付けるときに人が確かめる（`verify.py`は、schemaに合わないファイルがあることだけを確かめる）。L3の意味の検査は、検査器ができるまで確かめられない。
 - 再検討: 検査器が規範のケースをすべて実行できるようになったとき。
 
+## 凍結と変更検査
+
+2026-12-15追記。
+
+- 問題: 凍結した版は検査器と適合データが対応し続けることを求めないが、変更検査は正本ブランチの各commitを単独で検査する（[CHG-03](../../spec/common/v1alpha3/07-changes.md#chg-03-種類の宣言)）。正本のcommitで使っている版（`loj/v1alpha2`等）を凍結し、検査器がその版の処理をやめると、移行より前のcommitと`migration`のcommitを検査し直せなくなる。そのときの結果の表し方と、凍結してよい時期が決まっていなかった。これまで凍結した`loj/v1alpha1`は再構築で移り、そのcommitは旧履歴の境界の向こうにあるので、この問題は起きなかった。
+- 選択肢: (a) 凍結した版でも、変更検査に要る部分（L1とASTの生成、`migration`の対応表の移行元の処理）への対応を検査器に求める／(b) 検査済みの起点を入力で受け取り、それより前のcommitを検査しない／(c) 処理しない版のcommitの判定を処理不能とし、結果を未完了とする／(d) 凍結した版を処理できる検査器を固定して使い続けることを運用に任せる。
+- 判断基準: 正本の履歴の全体が、今の検査器で検査できるか、できないことが結果に正しく表れること。凍結が検査器の保守の負担を実際に減らすこと。合格の主張が検査していないcommitに及ばないこと（[CHG-05](../../spec/common/v1alpha3/07-changes.md#chg-05-適合との関係)）。
+- 採用: (c)を仕様で定め、(d)を運用に任せる。凍結の条件を資料の管理の規則に加える。
+  - 凍結した版を、検査器は処理しなくてよい。処理しない版は知らないschemaVersionとして処理不能とする（[CORE-05](../../spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)）。対応表の行は除かない。
+  - 変更検査では、処理不能のファイルの内容を読む判定（ASTの比較、`migration`の版の値を読む範囲の検査等）を処理不能とし、パス・モード・バイト列だけで決まる判定（種類の宣言、ファイルのモード、`auxiliary`の一致、パスで決まる範囲）は続ける（[CHG-04](../../spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)）。内容を読む判定のないcommitでは処理不能にならない。
+  - 変更検査の入力の`base`と`head`を規範の本文で定め（CHG-03）、結果に記録する対象の記録版を、リポジトリ、`head`、与えた`base`と旧履歴の境界とした（[VAL-03](../../spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)）。変更検査の結果は、その範囲のcommitについてだけの結果である。
+  - 凍結の前に、後継の版へ移る道があることを確かめ、知られている法令リポジトリと登録台帳の移行の状況を凍結のPRに添える（[規範仕様の入口](../../spec/README.md#凍結した版)、[CONTRIBUTING](../../CONTRIBUTING.md#版の凍結)）。
+- 理由: 移行の後に加わるcommitは新しい版だけで書かれているので、凍結しても日々の検査は止まらない。止まるのは、移行のcommitとそれより前を含む範囲を後から検査し直すときだけであり、その結果を未完了として表せば、合格とも不合格とも言わずに済む。処理不能を知らないschemaVersionと同じに扱うと、理由の診断の版（[VAL-04](../../spec/common/v1alpha3/03-validation.md#val-04-結果の値)）と、組の決め方（CORE-05）をそのまま使える。対応表の行を除かないのは、行を除くと、凍結した版を処理し続ける検査器の結果が仕様に照らして誤りになり、その検査器を禁じる理由もないためである。
+- 採らない理由: (a)は、変更検査に要るL1とASTの生成が版の保守の大部分にあたり、凍結しないのとほぼ同じになる。凍結の意味も二つに分かれる。(b)は、範囲を選ぶ入力としては`base`がすでにあり、「検査済み」を入力で受け取ると、検査していないcommitに合格の主張が及ぶ。
+- 制約: 凍結の後に正本の履歴の全体を合格と言う手段は、仕様に設けない。当時の検査の結果を残すこと、旧い検査器で検査し直せるようにしておくかは運用（[リポジトリ管理ガイドライン](https://github.com/law-of-japan/loj-repository-management-guideline)）で扱う。すべてのリポジトリの移行は凍結の条件にしない。仕様のリポジトリからは確かめられず、移行しないリポジトリが凍結を止めることになるためである。公開した共通の型のv1alpha1・v1alpha2には加えない。
+- 再検討: `loj/v1alpha2`等、正本のcommitで使っている版を実際に凍結するとき。
+
 ## 経緯
 
-[law-of-japan/loj-spec#28](https://github.com/law-of-japan/loj-spec/issues/28)（2026-11-10の仕様全体の点検からの議論）、[law-of-japan/loj-spec#34](https://github.com/law-of-japan/loj-spec/issues/34)、[law-of-japan/loj-spec#32](https://github.com/law-of-japan/loj-spec/issues/32)（公開の条件と期待結果の確かめ方）。
+[law-of-japan/loj-spec#28](https://github.com/law-of-japan/loj-spec/issues/28)（2026-11-10の仕様全体の点検からの議論）、[law-of-japan/loj-spec#34](https://github.com/law-of-japan/loj-spec/issues/34)、[law-of-japan/loj-spec#32](https://github.com/law-of-japan/loj-spec/issues/32)（公開の条件と期待結果の確かめ方）、[law-of-japan/loj-spec#299](https://github.com/law-of-japan/loj-spec/issues/299)（凍結と変更検査）。

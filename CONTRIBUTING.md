@@ -37,6 +37,16 @@
 4. 一つのPRで、[規範仕様の入口](spec/README.md#規範とするもの)の表の状態を「公開」に変え、[CHANGELOG](CHANGELOG.md)に公開の日付を書く。組み合わせて使う版は、同時に公開する。
 5. PRを統合したcommitに、schemaVersionと同じ名前のタグを打つ（共通の型は`common/<版>`）。打ったタグは、動かさず、削除しない。
 
+### 版の凍結
+
+版を凍結するときは、次の順に行う。凍結の条件と理由は、[規範仕様の入口](spec/README.md#凍結した版)と[DDR-023](docs/design-decisions/023-version-states.md#凍結と変更検査)にある。
+
+1. 後継の版が公開されていること、凍結する版から後継の版へ移る道（版パッケージでは`migration`の対応表または再構築、ほかの種類では`metadata`による版の変更）があることを確かめる。
+2. 知られている法令リポジトリと登録台帳について、凍結する版を使っているか、移行を終えたか、移行のcommitを変更検査で検査したかを調べ、凍結のPRに添える。移行を終えていないリポジトリがあっても凍結できるが、PRに挙げる。
+3. 一つのPRで、版の行を「[規範とするもの](spec/README.md#規範とするもの)」の表から「[凍結した版](spec/README.md#凍結した版)」の表へ移し、[CHANGELOG](CHANGELOG.md)に凍結の日付を書く。[組み合わせて使える版](spec/README.md#組み合わせて使える版)の表の行は除かない。
+
+凍結した後は、その版の`spec/`、`schemas/`、`grammar/`、`conformance/`を変えない。
+
 ## 役目を終えた文書
 
 - 採用・却下が済んだ案、凍結した版を作ったときの報告などは、[docs/archive](docs/archive/README.md)に移す。冒頭（見出しの直後）に`状態:`の行を置き、規範ではないことと、採用の結果がどこにあるかを書く。
@@ -71,6 +81,7 @@
 | `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜003 | loj-registry/v1alpha2のreg-001の写しの正例と、その一か所を変えた負例を書き出す。索引を書き直す |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
+| `scripts/author_frozen_change_cases.py` | common/v1alpha3の検査器が処理しない版のcommitの変更検査（common-059〜061） | 知らない版（`loj/v9alpha9`）の版パッケージで処理しない版を表す。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_collation_cases.py` | 照合記録のcoll-001〜023と字体注記v1alpha3のglyph-001〜003 | 合成したバイト列と手書きの期待結果を展開する。末尾に追加し、生成後はハッシュと差分を確認する |
 | `scripts/author_next_cases.py` | 共通・履歴・字体注記・登録台帳・再構築の索引 | 負例は正例の写しに一か所の変更を加えて作り、元と変更を索引の`derivedFrom`に書く。正例のファイルは手で書いて保守する。正例を直したら、このスクリプトを実行して写しを揃える |
 | `scripts/author_data.py` | v1alpha1の資料 | v1alpha1は凍結したので実行しない |
