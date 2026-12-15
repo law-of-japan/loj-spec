@@ -39,7 +39,7 @@
 | `termination` | 任意 | 効力の終了（HIST-12） |
 
 - `record`のRecord IDは、各版パッケージの`law.yaml`の`law.id`と一致しなければならない（MUST）。
-- `sources`のSourceの`id`がファイルの中で一意であることは、[TYPE-02](../../common/v1alpha3/05-types.md#type-02-source)の表による。違反はTYPE-02の規則で報告する。
+- `sources`のSourceの`id`がファイルの中で一意であることは、[TYPE-02](../../common/v1alpha3/05-types.md#type-02-source)による。違反はTYPE-02の規則で報告する。
 
 ## HIST-03 関係と内訳
 
