@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 独自の内容を持たないCHG-05を、common/v1alpha3で欠番にする（草案）
+
+common/v1alpha3のCHG-05の三つの箇条は、どれも[VAL-07](spec/common/v1alpha3/03-validation.md#val-07-規則と診断)の要約であり、変更の種類の章の冒頭がCHG-05を、CHG-05がVAL-07を引く二段の参照になっていた（[law-of-japan/loj-spec#358](https://github.com/law-of-japan/loj-spec/issues/358)）。意味は変えていない。
+
+- common/v1alpha3の[変更の種類の章](spec/common/v1alpha3/07-changes.md)からCHG-05を除き、欠番とした。章の冒頭に、変更検査が適合レベルとは別に報告する検査でL3に含めないことと、適合の主張との関係がVAL-07によることを書いた。公開したv1alpha1・v1alpha2のCHG-05は変えていない。
+- [DDR-023](docs/design-decisions/023-version-states.md)の、合格の主張が検査していないcommitに及ばないことの根拠を、CHG-05から[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)に改めた。
+- 要件との対応表を合わせた。
+
 ## CONF-01の期待結果と報告の比べ方を、一つの箇条と表にまとめる（草案）
 
 common/v1alpha3のCONF-01は、期待結果の項目（診断、位置、`references`、`nodeReferences`、`clauseReferences`、`sourceMatch`、`results`）ごとに、「挙げたものが報告にあり、一致しなければならない。挙げていないものが加わってもよい」の定型文を写し、成功・失敗のケースを満たす条件でそれらを一部だけ挙げ直していた（[law-of-japan/loj-spec#357](https://github.com/law-of-japan/loj-spec/issues/357)）。
