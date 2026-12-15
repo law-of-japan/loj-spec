@@ -489,15 +489,15 @@ def fictional_files(body1, files_split=False, label="制定", locator="本則"):
     return out
 
 
-def build_bundle(path, steps=None, verbatim=False):
+def build_bundle(path, steps=None, verbatim=False, branches=()):
     """Build a git bundle of the branch main from steps; return the hash of each commit, in the order of the steps.
 
     A step is (subject, kind, with_revs, files, *trailers), or (BRANCH, name) and (CHECKOUT, name), which make no
     commit. files is the whole set of files to write (a value of None deletes that file), or Merge(branch) for a merge commit of that branch. The modes
     are set in the index, not read from the working tree, so the bundle is the same on every system (EXECUTABLE).
     The date of a commit is fixed by the number of its step, counting the steps that make no commit, so a step
-    put in before others changes the hashes of the commits after it. The bundle holds main only: a branch must
-    be merged into main, or its commits are left out.
+    put in before others changes the hashes of the commits after it. The bundle holds main, and the branches
+    named in branches: a branch that is neither merged into main nor named is left out.
     """
     steps = steps if steps is not None else [
         ("制定時の版を加える", "revisionAdd", True, fictional_files("架空の雲を保管すろ。\n")),
@@ -558,7 +558,7 @@ def build_bundle(path, steps=None, verbatim=False):
             git("commit", "-q", *(["--cleanup=verbatim"] if verbatim else []), "-F", "-", input=message.encode("utf-8"))
             hashes.append(git("rev-parse", "HEAD").stdout.decode().strip())
         path.parent.mkdir(parents=True, exist_ok=True)
-        git("bundle", "create", str(path), "main")
+        git("bundle", "create", str(path), "main", *branches)
     return hashes
 
 
