@@ -14,7 +14,7 @@ A, B, C = "4hq7m2x9pd", "5jr8n3y2qe", "6ks9p4z3rf"
 
 
 def registry_record(ident, status="active"):
-    return f"""schemaVersion: loj-registry/v1alpha2
+    return f"""schemaVersion: loj-registry/v1alpha3
 id: {ident}
 status: {status}
 identity:

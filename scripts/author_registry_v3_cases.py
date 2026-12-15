@@ -1,0 +1,71 @@
+"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327).
+
+The positive is the loj-registry/v1alpha2 positive (reg-001) with schemaVersion changed in every Record; each
+negative changes the positive once. The expected results are written here by hand; nothing is parsed or judged.
+The index is rewritten as a whole.
+"""
+import json
+import shutil
+
+from author_next_cases import ROOT, diag, rel, write_json
+
+SUITE = "loj-registry/v1alpha3"
+BASE = ROOT / "conformance" / SUITE
+SOURCE = "conformance/loj-registry/v1alpha2/valid/reg-001/registry"
+OLD, NEW = "schemaVersion: loj-registry/v1alpha2\n", "schemaVersion: loj-registry/v1alpha3\n"
+ACT = "records/19660625-act-86.yaml"
+LAW = "records/19480720-law-178.yaml"
+
+# (title, requirements, edits of the positive, rule of the expected diagnostic)
+NEGATIVES = [
+    ("ファイル名とIDの不一致", ["REG-01"], [(ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n")], "REG-01"),
+    # A case-only file-name collision cannot be stored on case-insensitive file systems, so the collision is made
+    # through an alias of another Record (RID-01 counts aliases among the issued IDs).
+    ("別名と大小文字だけが違うRecord ID", ["RID-01", "RID-02"],
+     [(LAW, "status: active\n", "status: active\naliases:\n  - id: 19660625-ACT-86\n"
+            "    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n")], "RID-01"),
+]
+
+
+def copy(dest, source, edits):
+    """Copy source to dest and replace the first old with new in order; return the derivedFrom entry."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(ROOT / source, dest)
+    record = []
+    for name, old, new in edits:
+        path = dest / name
+        text = path.read_bytes().decode("utf-8")
+        assert old in text, (dest, name, old)
+        path.write_bytes(text.replace(old, new, 1).encode("utf-8"))
+        record.append({"file": name, "old": old, "new": new})
+    return {"path": rel(dest), "from": source, "edits": record}
+
+
+def registry_v3_cases():
+    if BASE.exists():
+        shutil.rmtree(BASE)
+    cases = []
+    names = sorted(p.name for p in (ROOT / SOURCE / "records").iterdir())
+    positive = BASE / "valid" / "reg-001" / "registry"
+    derived = copy(positive, SOURCE, [("records/" + name, OLD, NEW) for name in names])
+    path = BASE / "expected" / "reg-001.json"
+    write_json(path, {"results": [{"check": "registry", "result": "pass"}]})
+    cases.append(dict(id="reg-001", title="名称を持つRecordと持たないRecord",
+                      requirements=["REG-01", "REG-02", "REG-06", "RID-02"], check="registry", normative=True,
+                      input=dict(kind="registry", path=rel(positive)), expected=rel(path), success=True,
+                      derivedFrom=[derived]))
+    for n, (title, requirements, edits, rule) in enumerate(NEGATIVES, 2):
+        ident = f"reg-{n:03}"
+        dest = BASE / "invalid" / ident / "registry"
+        derived = copy(dest, rel(positive), edits)
+        path = BASE / "expected" / (ident + ".json")
+        write_json(path, {"results": [{"check": "registry", "result": "fail"}], "diagnostics": [diag(rule, SUITE)]})
+        cases.append(dict(id=ident, title=title, requirements=requirements, check="registry", normative=True,
+                          input=dict(kind="registry", path=rel(dest)), expected=rel(path), success=False,
+                          derivedFrom=[derived]))
+    write_json(BASE / "manifest.json", {"suite": SUITE, "cases": cases})
+
+
+if __name__ == "__main__":
+    registry_v3_cases()

@@ -24,7 +24,7 @@
 | 字体注記（`glyphs.yaml`） | 法令リポジトリの`versions/<revision_id>/`（版パッケージと同じディレクトリ） | `loj-glyphs/` | loj-glyphs/v1alpha2・v1alpha3 | GLYPH-01 |
 | 照合記録（`collation.yaml`） | 法令リポジトリの`versions/<revision_id>/`（版パッケージと同じディレクトリ） | `loj-collation/` | loj-collation/v1alpha1 | COLL-01 |
 | 再構築報告（`rebuild.yaml`） | 法令リポジトリの最上位 | `loj-rebuild/` | [対応表](../../README.md#組み合わせて使える版)による | REBR-01 |
-| 登録台帳のRecord（`records/<Record ID>.yaml`） | 登録台帳のリポジトリ | `loj-registry/` | loj-registry/v1alpha2 | REG-01 |
+| 登録台帳のRecord（`records/<Record ID>.yaml`） | 登録台帳のリポジトリ | `loj-registry/` | loj-registry/v1alpha3 | REG-01 |
 
 - 本表のファイルと、それを置くリポジトリのGit履歴を、正本とする（[CORE-01](#core-01-データの構成)）。
 - 「形式の要件」は、その種類の`schemaVersion`の値を定め、本要件・[CORE-03](#core-03-ファイルのバイトとyamlのデータモデル)の違反と処理不能の理由を報告する規則（[VAL-04](03-validation.md)、[VAL-07](03-validation.md)）である。
@@ -35,7 +35,7 @@
 - 検査器は、一致しない値（知らないschemaVersionを含む）のファイルを、知っている版として読んではならない（MUST NOT）。そのファイルの扱い（処理不能）は[VAL-04](03-validation.md)による。
 - 各ファイルのschemaは閉じている。未知のフィールドを黙って無視してはならない（MUST NOT）。新しいフィールド・構造・意味は、新しいschemaVersionでだけ定める。
 - 法的な時点は時点値（[TIME-01](06-time.md)）で表す。日付の文字列やnullを直接置いてはならない（MUST NOT）。
-- 例外として、版パッケージ（`loj/v1alpha4`）の`law.number`と`law.promulgatedAt`は、版の本文に添える表示用の値であり、法的な時点・法令番号の記録ではない。これらを根拠・順序・同定に使ってはならない（MUST NOT）。法令番号の正は登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha2/01-registry.md)）、公布の時点の正は履歴マニフェストの関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）とする。
+- 例外として、版パッケージ（`loj/v1alpha4`）の`law.number`と`law.promulgatedAt`は、版の本文に添える表示用の値であり、法的な時点・法令番号の記録ではない。これらを根拠・順序・同定に使ってはならない（MUST NOT）。法令番号の正は登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha3/01-registry.md)）、公布の時点の正は履歴マニフェストの関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）とする。
 
 ## CORE-03 ファイルのバイトとYAMLのデータモデル
 
@@ -72,7 +72,7 @@
 
 ## CORE-06 不透明な識別子の発行
 
-- 本仕様が新しい値の発行を求める不透明な識別子（例: 履歴マニフェストのrevision_id、版パッケージの表の行の`key`）は、本要件に従って発行する。識別子の書式（文字種と長さ）、衝突を確かめる範囲、値を変えないこと・再利用しないことは、その識別子を定める要件が定める。登録台帳のRecord IDの発行の方式は、公開したloj-registry/v1alpha2の[RID-01](../../loj-registry/v1alpha2/02-record-ids.md)が、本要件と同じ内容を自身で定める。loj-registryの次の版で、本要件を引く形に揃える。
+- 本仕様が新しい値の発行を求める不透明な識別子（例: 履歴マニフェストのrevision_id、版パッケージの表の行の`key`）は、本要件に従って発行する。識別子の書式（文字種と長さ）、衝突を確かめる範囲、値を変えないこと・再利用しないことは、その識別子を定める要件が定める。登録台帳のRecord ID（[RID-01](../../loj-registry/v1alpha3/02-record-ids.md#rid-01-新しいrecord-idの発行)）も、本要件に従って発行する。公開したloj-registry/v1alpha2のRID-01は、本要件と同じ内容を自身で定める（その版は本版と組まない）。
 - 新しい値は、ランダムに発行しなければならない（MUST）。値とその並びが、対象の情報（日付・番号・種別・題名・内容等）や、発行の順序・時刻・位置を表さないようにするためである。
 - 連番、時刻を含む方式、対象の情報・位置や発行の順序から計算する方式（鍵付きのハッシュ、暗号化した連番等を含む）を使ってはならない（MUST NOT）。
 - 新しい値を発行するときは、その識別子を定める要件が示す範囲の既存の値（撤回・統合・分割・削除等で使わなくなった値を含む）と衝突しないことを確かめなければならない（MUST）。
