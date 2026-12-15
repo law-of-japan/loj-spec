@@ -34,3 +34,13 @@ OCRは旧字体を取り違えることがある。人の確認を基本に、�
 - 採用: COLL-01を書き直し、違反はL3の`sourceMatch`の区分でCOLL-01の`error`として報告することにした。意味ASTを得られない版では存在を判定しない。期待結果と報告のschemaの`reason`に`duplicateEntry`を加えた。
 - 適合ケース: coll-021・022（`scripts/author_collation_cases.py`）。二つ以上のノードを挙げた項目の`transcription`はschemaの`dependentSchemas`で拒否するので、ケースを加えていない。
 - 再検討: 照合記録の版を上げるとき。
+
+## 処理不能の照合記録（2026-12-15）
+
+[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)。
+
+- 問題: 照合記録のファイルが処理不能（知らない`schemaVersion`等。VAL-04）のとき、原典照合の各ノードの結果と判定不能の理由が決まっていなかった。`schemaVersion`の厳密な一致（CORE-02）のケースの期待結果を書けなかった。
+- 選択肢: 新しい理由`unprocessableCollation`を加え、その版の対象のすべてのノードに付ける（採用）／照合記録がない場合と同じく`missingEntry`とする。`missingEntry`にすると、記録を置いたのに版の取り違え等で読めないことを、記録がないことと見分けられない。処理不能の理由はCOLL-01の診断で示すが、ノードの報告だけを読む利用者にも区別を示す。
+- 判断基準: 判定不能の理由から、入力者が何を直せばよいかが分かること。処理不能のファイルの項目を推測して読まないこと。
+- 採用: SRCM-01に処理不能の照合記録の版の扱いを加え、理由の表の`unresolvedGap`の次に`unprocessableCollation`を置いた。期待結果と報告のschemaの`reason`に加えた。
+- 適合ケース: coll-023（`scripts/author_collation_cases.py`）。`schemaVersion`以外の理由（バイトの違反等）で処理不能になる場合も同じ扱いだが、ケースはない。
