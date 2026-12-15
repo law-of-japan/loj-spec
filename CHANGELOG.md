@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 再構築で使う資料の固定の手段を、組の共通の型のSourceによって書き分ける（草案）
+
+loj-rebuild/v1alpha2のREB-04は、使う資料を`fixed`で固定することを推奨していた。再構築報告は共通の型のv1alpha3の組（組11・13）にも付けられるが、その組では外部資料の固定に`fixed`の文字列を使えず（TYPE-02のMUST NOT）、`artifacts`で固定する。REB-04の推奨とTYPE-02が矛盾していた（[law-of-japan/loj-spec#373](https://github.com/law-of-japan/loj-spec/issues/373)）。
+
+- [REB-04](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-04-原典資料の事前の確認)の推奨（SHOULD）を、資料の内容を固定することとし、固定の手段は組の共通の型のSourceによるとした。共通の型のv1alpha2の組（組3・5・6）では`fixed`、v1alpha3の組（組11・13）では、LoJの外の資料は`artifacts`、LoJの中の資料は`fixed`である。
+- [REB-05](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-05-原典の入手経路と記録)の「URIを持たない資料に`fixed`を設定できなくてもよい」を、内容を固定できなくてもよい（REB-04の推奨によらない）とした。
+- 組3・5・6での判定は変わらない。組11・13では、推奨に従うと違反になる矛盾がなくなる。
+
 ## 版の本文の出どころをREB-03に一か所置き、改正後の全文から本文を起こさない規則を一つにまとめる（草案）
 
 loj-rebuild/v1alpha2で、本文を原典資料から作ることと旧本文を根拠にしないことが、REB-03とREB-06（記録する値に「本文」を含めていた）の二か所にあった。改正後の全文から本文を起こさないことは、旧本文をREB-03、e-GovをREB-05に分けて書き、REB-05の禁止は原典を入手できない場合の箇条の中にあった（[law-of-japan/loj-spec#372](https://github.com/law-of-japan/loj-spec/issues/372)）。
