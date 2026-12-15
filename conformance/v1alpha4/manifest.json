@@ -580,7 +580,8 @@
       "title": "law.yamlのschemaVersionの行より前の行のデコードできないバイトの列",
       "requirements": [
         "BASIC-02",
-        "CORE-03"
+        "CORE-03",
+        "VAL-04"
       ],
       "check": "L0",
       "normative": true,

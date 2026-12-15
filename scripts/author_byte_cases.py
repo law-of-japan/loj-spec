@@ -70,7 +70,8 @@ def main():
             requirements = [rule, "VAL-04", "CORE-03"]
         else:
             write(path, dict(diagnostics=[diagnostic]))
-            requirements = [rule, "CORE-03"]
+            # A byte violation outside the schemaVersion line does not hinder reading the version (VAL-04).
+            requirements = [rule, "CORE-03"] + (["VAL-04"] if "schemaVersion" in title else [])
         manifest["cases"].append(dict(id=ident, title=title, requirements=requirements, check="L0", normative=True,
                                       input=dict(kind="package", path=folder + "/law.yaml"), expected=path,
                                       success=False))
