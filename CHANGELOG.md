@@ -6,7 +6,7 @@
 
 Sourceの`id`の一意がTYPE-02の表とHIST-02の両方にあり、違反を報告する規則が決まらなかった。HIST-08では、版パッケージの存在、`absent`の版に置かないこと、ディレクトリとの一対一の対応が三つの要求に分かれ、三つ目が前の二つを含んでいた（[law-of-japan/loj-spec#369](https://github.com/law-of-japan/loj-spec/issues/369)）。
 
-- loj-history/v1alpha2の[HIST-02](spec/loj-history/v1alpha2/01-history.md#hist-02-トップレベル)の要求を、common/v1alpha3の[TYPE-02](spec/common/v1alpha3/05-types.md#type-02-source)へのリンクにした。重複した`id`はTYPE-02の規則で報告する。
+- loj-history/v1alpha2の[HIST-02](spec/loj-history/v1alpha2/01-history.md#hist-02-トップレベル)の要求を、common/v1alpha3の[TYPE-02](spec/common/v1alpha3/05-types.md#type-02-source)へのリンクにした。TYPE-02には、表の制約にあった一意の要求を、どの種類のファイルのSourceにも及ぶ箇条（MUST）として明示した。重複した`id`はTYPE-02の規則で報告する。
 - [HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)の三つの要求を、一対一の対応の一つの要求（MUST）にまとめ、違反の例（版パッケージがない、`absent`の版にディレクトリがある、どの版でもないディレクトリがある）をその下に挙げた。どれもHIST-08の違反で、判定は変わらない。
 
 ## 意味ASTを使うL3・L4の判定で、L1が不合格の版を判定不能とする原則をVAL-02に置く（草案）
