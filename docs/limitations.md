@@ -4,23 +4,19 @@
 
 [組み合わせて使える版](../spec/README.md#組み合わせて使える版)の組1〜7は、すべて公開した版からなる（組1は2026-11-26、組2〜6は2026-12-03に公開。組7はこれらの版の組み合わせ）。組8〜10・12は欠番である。組1・2・4・7を除く組に付ける再構築報告v1alpha2は草案である。組13は履歴v1alpha2、[字体注記v1alpha3](../spec/loj-glyphs/v1alpha3/01-glyphs.md)と照合記録v1alpha1を使う。組11・13は版パッケージv1alpha4と共通の型v1alpha3の草案を使う。版の状態は[版の状態](../spec/README.md#版の状態)による。
 
-| 組 | 版パッケージと共通の型 | 字体注記 | 登録台帳 | 再構築報告 |
-|---|---|---|---|---|
-| 1 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
-| 2 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
-| 3 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha1 | なし |
-| 4 | v1alpha2・common/v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 |
-| 5 | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha1 | なし |
-| 6 | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha2 | なし |
-| 7 | v1alpha2・common/v1alpha1 | v1alpha2 | v1alpha2 | v1alpha1 |
-| 8（草案） | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha1 | v1alpha2 |
-| 9（草案） | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha1 | v1alpha2 |
-| 10（草案） | v1alpha3・common/v1alpha2 | v1alpha2 | v1alpha2 | v1alpha2 |
-| 11（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha2 | なし |
-| 12（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha2 | v1alpha2 |
-| 13（草案） | v1alpha4・common/v1alpha3 | v1alpha3 | v1alpha2 | なし |
+| 組 | 版パッケージと共通の型 | 履歴 | 字体注記 | 登録台帳 | 付けられる再構築報告 |
+|---|---|---|---|---|---|
+| 1 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
+| 2 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
+| 3 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha1 | v1alpha1 | v1alpha2（草案） |
+| 4 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha1 |
+| 5 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha2 | v1alpha1 | v1alpha2（草案） |
+| 6 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha2 | v1alpha2 | v1alpha2（草案） |
+| 7 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha2 | v1alpha2 | v1alpha1 |
+| 11（草案） | v1alpha4・common/v1alpha3 | v1alpha1 | v1alpha2 | v1alpha3 | v1alpha2（草案） |
+| 13（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha3 | v1alpha3 | v1alpha2（草案） |
 
-履歴はすべて`loj-history/v1alpha1`である。
+再構築報告は組を区別する列ではなく、旧リポジトリから移したRecordだけが付ける（[再構築報告の版](../spec/README.md#再構築報告の版)）。組13は照合記録v1alpha1も使える。
 
 - 版パッケージ（`loj/v1alpha2`）のL0・L1: 編〜目、条、項、号、細分1〜10、枝番号、削除条、本則、keyを持つ附則、不透明な附属資料、無番号の項、項・号・細分の本文の中の表、前文と制定文、不透明な目次（[BASIC-03](../spec/v1alpha2/01-overview.md)）。
 - 組3・5・6・11・13では、L0・L1に加えて同じ版の本文に付けた印のL2を定める。ファイルをまたぐ参照、削除条と範囲の両端を扱い、印がなければ対象なしである（[REF-02〜07](../spec/v1alpha3/08-references.md)）。L1では号の順位表示、本文と別表の見出しの行、附属資料単位での表の構造を扱う（[DISP-01](../spec/v1alpha3/05-directives.md)、[TABLE-01〜04](../spec/v1alpha3/09-structures.md)）。
