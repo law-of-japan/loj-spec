@@ -7,7 +7,7 @@
 Revision参照にノードを付けない規則の要求の語がFIXREF-02とFIXREF-07に、文字列表記で登録空間を省かない要求が登録台帳のRID-04に、Sourceの`fixed`の型がTYPE-02・FIXREF-01・FIXREF-03にあった（[law-of-japan/loj-spec#360](https://github.com/law-of-japan/loj-spec/issues/360)）。
 
 - common/v1alpha3の[FIXREF-02](spec/common/v1alpha3/08-references.md#fixref-02-文字列表記)の「`@<commit>`のない`#<node>`を使ってはならない」から要求の語を除き、正の[FIXREF-07](spec/common/v1alpha3/08-references.md#fixref-07-ノードの指定)へのリンクにした。FIXREF-07の「Revision参照にノードを付けてはならない」を、固定参照でない参照（Record参照、Revision参照）にノードを付けてはならない、構造化形式でも文字列表記でも同じ、とした。FIXREF-02の旧文はRecord参照に付けた`#<node>`も禁じていたので、禁じる範囲は変わらない。
-- 文字列表記で登録空間を省略しない要求（MUST NOT）を、文字列表記を定めるFIXREF-02に移した。loj-registry/v1alpha3の[RID-04](spec/loj-registry/v1alpha3/02-record-ids.md#rid-04-登録空間の識別子)はFIXREF-02へのリンクにした。RID-04は固定参照の文字列表記とだけ書いていたが、FIXREF-02の表記はどの参照も`loj:<space>/`で始まるので、どの参照の文字列表記にも及ぶとした。
+- 文字列表記で登録空間を省略しない要求（MUST NOT）を、文字列表記を定めるFIXREF-02に移した。loj-registry/v1alpha3の[RID-04](spec/loj-registry/v1alpha3/02-record-ids.md#rid-04-登録空間の識別子)はFIXREF-02へのリンクにした。RID-04は固定参照の文字列表記とだけ書いていたが、FIXREF-02の表記はどの参照も`loj:<space>/`で始まるので、要求の範囲をRecord参照とRevision参照の文字列表記にも広げた（草案での拡張であり、FIXREF-02の構文とは合う）。
 - [FIXREF-03](spec/common/v1alpha3/08-references.md#fixref-03-固定参照の解決)の最後の「LoJの中の資料をSourceの`fixed`で指すときは、FixedRefを使う」を除いた。`fixed`の型の正は[TYPE-02](spec/common/v1alpha3/05-types.md#type-02-source)の表である。
 - 公開した版は変えていない。
 
