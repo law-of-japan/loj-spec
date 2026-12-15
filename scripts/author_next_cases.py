@@ -381,7 +381,10 @@ def rebuild_v2_cases():
     # Group 8 keeps the history and glyph versions. Copy only the input edits from the earlier cases.
     positive = next_dir("rebuild2", True) / "repo"
     packages = ["versions/" + rev + "/law.yaml" for rev in ("98mj5vgx", "zwgmz1rt")]
-    mutate(positive, HIST_POS, [("rebuild.yaml", SV["rebuild"], SV["rebuild2"])] +
+    # REBR-03 of loj-rebuild/v1alpha2 (#335): sourceChecks no longer copy the Source's glyphPreservation.
+    kept = [("rebuild.yaml", "    glyphPreservation: " + value + "\n", "")
+            for value in ("preserved", "preserved", "preserved", "normalized", "preserved")]
+    mutate(positive, HIST_POS, [("rebuild.yaml", SV["rebuild"], SV["rebuild2"])] + kept +
            [(path, "loj/v1alpha2", "loj/v1alpha3") for path in packages])
     add("rebuild2", "組8での祝日法の再構築", ["REB-01", *INDEX["rebuild"][0]["requirements"]], "rebuild",
         {"kind": "repository", "path": rel(positive)}, {"results": [{"check": "rebuild", "result": "pass"}]}, True)

@@ -60,7 +60,7 @@
 - 選択肢（字体の保持）: Source（共通の型）の`glyphPreservation`に置く（採用）／履歴マニフェストの`text`に置く／再構築報告の`sourceChecks`だけに置く（現状）。字体の保持は資料そのものの性質であり、共通の型に置けば、移行していないRecordでもGLYPH-10の条件を確かめられる。
 - 選択肢（12字）: 注記の対象から外す（採用）／対象に含めたまま`selected`とする。12字は正規化で変わらず、GLYPH-11の目的（正規化による変化の検出）に当たらない。対応する統合漢字がないので、GLYPH-06の2・3も当てはまらない。
 - 採用: 判定に使うUnicodeの版を15.1に固定した（VAL-08）。範囲の中の割り当てと正規分解の有無は、この版のデータで決める。U+F900〜U+FAFF・U+2F800〜U+2FA1Fで正規分解を持たない割り当て済みの字は、Unicode 13.0のデータでも12字であり、CJK互換漢字のブロックには、それ以降の版で字が加わっていない。
-- 制約: Sourceの`glyphPreservation`と再構築報告の`sourceChecks.glyphPreservation`は、同じ資料について二つの記録になる。食い違いの検査は本版では定めない。
+- 制約: Sourceの`glyphPreservation`と再構築報告の`sourceChecks.glyphPreservation`は、同じ資料について二つの記録になる。食い違いの検査は本版では定めない。loj-rebuild/v1alpha2で、`sourceChecks`から`glyphPreservation`を除き、Sourceだけに置いた（2026-12-15、[law-of-japan/loj-spec#335](https://github.com/law-of-japan/loj-spec/issues/335)）。違反の検査を加える案（一致を求める）は、同じ値を二度書かせ続けるので採らなかった。
 - 再検討: Unicodeの版を上げるとき。互換漢字のブロックに字が加わったとき。
 
 ## 検査にかける字体注記のファイル

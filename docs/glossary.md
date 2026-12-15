@@ -238,7 +238,7 @@
 |---|---|---|---|
 | 再構築 | — | 旧リポジトリのRecordを、原典から履歴マニフェスト・版パッケージ・字体注記へ作り直して移す作業。旧本文は本文の根拠にせず、下書きにだけ使える | [REB-01](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-01-対象と新しい版で書くこと)、[REB-03](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-03-本文の出どころ) |
 | 凍結 | `legacy.frozenAt` | 旧リポジトリの規定のブランチをその時点で止め、以後pushしないこと。旧commitは到達できるように保つ | [REB-02](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-02-idの維持)、[REB-08](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-08-既存の参照の維持と旧形式)、[REBR-02](../spec/loj-rebuild/v1alpha1/02-report.md#rebr-02-項目) |
-| 資料の確認結果 | `sourceChecks`、`glyphPreservation` | 旧リポジトリから移したときに、使った資料が旧字体・異体字を保持しているかを確かめた記録。`preserved`、`normalized`、`unknown` | [REBR-03](../spec/loj-rebuild/v1alpha1/02-report.md#rebr-03-資料の確認結果) |
+| 資料の確認結果 | `sourceChecks`、`glyphPreservation` | 旧リポジトリから移したときに、使った資料が旧字体・異体字を保持しているかを確かめた記録。loj-rebuild/v1alpha1では各項目が`glyphPreservation`（`preserved`、`normalized`、`unknown`）を持つ。v1alpha2では値をSourceの`glyphPreservation`にだけ置き、項目は確かめた根拠だけを持つ（[REBR-03](../spec/loj-rebuild/v1alpha2/02-report.md#rebr-03-資料の確認結果)） | [REBR-03](../spec/loj-rebuild/v1alpha1/02-report.md#rebr-03-資料の確認結果) |
 | 字体の保持 | `glyphPreservation`（Source） | 資料が旧字体・異体字を保持しているか。`preserved`、`normalized`、`unknown`。GLYPH-10の条件はこれで確かめる | [TYPE-02](../spec/common/v1alpha1/05-types.md#type-02-source)、[GLYPH-10](../spec/loj-glyphs/v1alpha1/01-glyphs.md#glyph-10-照合状態との関係) |
 | 旧commitとの対応 | `mappings` | 旧リポジトリの各commitと、対応するRevisionの一覧。対応しないcommitも省略しない | [REBR-04](../spec/loj-rebuild/v1alpha1/02-report.md#rebr-04-旧commitとの対応と未再構築の改正) |
 | 未再構築の改正 | `pending`（再構築報告） | 旧リポジトリにあるが、まだ再構築していない改正 | [REBR-04](../spec/loj-rebuild/v1alpha1/02-report.md#rebr-04-旧commitとの対応と未再構築の改正) |
@@ -281,7 +281,7 @@
 | 撤回 | 関係・Revision・番号主張・確認状態の`retracted`は撤回。登録台帳のRecordの撤回は`withdrawn` |
 | 登録台帳の状態と効力の終了 | 登録台帳の`status`は登録の状態。廃止・失効は履歴マニフェストの`termination`で表し、登録台帳には写さない |
 | `pending` | 時点値では「法令上まだ定まっていない」。番号主張の`decision`では「保留」。再構築報告では「未再構築の改正」。診断の`class`では「保留」 |
-| `unknown` | 時点値では「調査上不明」。番号主張の`state`、`basedOn`、資料の確認結果（`sourceChecks.glyphPreservation`）でもそれぞれ「不明」を表す。いずれも推測で値を補わない |
+| `unknown` | 時点値では「調査上不明」。番号主張の`state`、`basedOn`、資料の性質（Sourceの`glyphPreservation`、loj-rebuild/v1alpha1の`sourceChecks.glyphPreservation`）でもそれぞれ「不明」を表す。いずれも推測で値を補わない |
 | `glyphs`と`glyph`で始まる名前 | `glyphs.yaml`は字体注記のファイル、番号主張の`glyphs`は`raw`の字体注記（注記の配列）。履歴マニフェストの`text.glyphCheck`は字体の照合状態、`text.glyphNotes`は字体注記のファイルのパス。`glyphPreservation`は資料が字体を保持しているかで、Sourceと再構築報告の`sourceChecks`で同じ値を使う（GLYPH-10の条件はSourceの値で確かめる） |
 | `basis` | Revisionの`basis`は成立根拠（関係と内訳）。字体注記の`basis`は曖昧な字・判読困難な字の本文の字の決め方 |
 | `text` | 版パッケージのASTの`text`は本文。履歴マニフェストの`text`は本文の状態。Scopeの`text`は対象範囲の原文、適用条件の`text`は条件の原文。登録台帳の本文の取得状況は`collection`であり、字体注記の`ivd.collection`（IVDのコレクションの名前）とは別である |

@@ -31,6 +31,31 @@
               "new": "loj-rebuild/v1alpha2"
             },
             {
+              "file": "rebuild.yaml",
+              "old": "    glyphPreservation: preserved\n",
+              "new": ""
+            },
+            {
+              "file": "rebuild.yaml",
+              "old": "    glyphPreservation: preserved\n",
+              "new": ""
+            },
+            {
+              "file": "rebuild.yaml",
+              "old": "    glyphPreservation: preserved\n",
+              "new": ""
+            },
+            {
+              "file": "rebuild.yaml",
+              "old": "    glyphPreservation: normalized\n",
+              "new": ""
+            },
+            {
+              "file": "rebuild.yaml",
+              "old": "    glyphPreservation: preserved\n",
+              "new": ""
+            },
+            {
               "file": "versions/98mj5vgx/law.yaml",
               "old": "loj/v1alpha2",
               "new": "loj/v1alpha3"
