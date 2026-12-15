@@ -6,8 +6,8 @@
 
 正本のコードポイント列を変える操作（正規化、字体の変換、踊り字の展開）の禁止が、CHAR-01・CHAR-02と、派生処理の結果で書き換えない要求（CHAR-05）に二重にあり、踊り字はCHAR-02（MUST NOT）とGLYPH-08（MUST）の両方に要求の語があった（[law-of-japan/loj-spec#363](https://github.com/law-of-japan/loj-spec/issues/363)）。意味は変えていない。
 
-- common/v1alpha3の[CHAR-05](spec/common/v1alpha3/02-characters.md#char-05-派生処理の分離)の「派生処理の結果で、正本のデータのコードポイント列を書き換えてはならない」を、派生処理は正本と別の値を作り、書き戻さないことはCHAR-01（保持と正規化の禁止）とCHAR-02（字体の変換と踊り字の展開の禁止）による、という要約にした。CHAR-05は、派生処理の一覧と分離を定める。
-- loj-glyphs/v1alpha3の[GLYPH-08](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-08-踊り字)の一つ目の箇条で、展開と変換の禁止をCHAR-02へのリンクにした。原典の記号のまま転記する要求（MUST）は残し、使う文字を下の表の文字とした。
+- common/v1alpha3の[CHAR-05](spec/common/v1alpha3/02-characters.md#char-05-派生処理の分離)の「派生処理の結果で、正本のデータのコードポイント列を書き換えてはならない」を、派生処理は正本と別の値を作り、書き戻さないことはCHAR-01（保持と正規化の禁止）とCHAR-02（字体の変換と踊り字の展開の禁止）による、という要約にした。一覧の新字体への統一や検索用の異体字の統合、比較のための変換の結果を書き戻すことも、CHAR-01の選んだコードポイント列の保持（MUST）の違反に当たるので、禁じる範囲は変わらない。CHAR-05は、派生処理の一覧と分離を定める。
+- loj-glyphs/v1alpha3の[GLYPH-08](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-08-踊り字)の一つ目の箇条で、展開と変換の禁止をCHAR-02へのリンクにした。原典の記号のまま転記する要求（MUST）と、使う文字の表は変えていない。
 - [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の比較の文を、比較にはCHAR-05の派生処理のうちUnicode正規化、字体変換、踊り字の展開を使わない、という形にした。[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)の、変換した文字列を書き戻さない根拠をCHAR-01にした。
 
 ## 派生ビューが判定の対象外であることをVIEW-01に置き、固定参照の値と案内の規則を分ける（草案）

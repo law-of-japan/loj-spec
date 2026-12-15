@@ -127,7 +127,7 @@ GLYPH-10には、`text.glyphCheck: verified`の版が`kind: promulgation`のSour
 
 ## GLYPH-08 踊り字
 
-- 踊り字は、原典に印刷された記号のまま、下の表の文字で転記しなければならない（MUST）。展開と、繰り返しの字を踊り字にする変換の禁止は、[CHAR-02](../../common/v1alpha3/02-characters.md#char-02-字体の自動変換の禁止)による。
+- 踊り字は、原典に印刷された記号のまま転記しなければならない（MUST）。展開と、繰り返しの字を踊り字にする変換の禁止は、[CHAR-02](../../common/v1alpha3/02-characters.md#char-02-字体の自動変換の禁止)による。
 - 使う文字は次のとおりとする。
 
   | 踊り字 | 文字 |
