@@ -49,6 +49,11 @@ CASES = [
      "BASIC-01"),
     ("law.yamlのschemaVersionの行より前の行のデコードできないバイトの列",
      b"# \xff\n" + manifest_text().encode(), MAIN.encode(), "BASIC-02"),
+    # The value of the schemaVersion line includes a trailing comment, so the version is unreadable (VAL-04) though
+    # the line would be read as YAML. The undecodable bytes are in another line.
+    ("law.yamlのschemaVersionの行の行末のコメントとほかの行のデコードできないバイトの列",
+     b"# \xff\n" + manifest_text().replace(f"schemaVersion: {PKG}", f"schemaVersion: {PKG} # 注", 1).encode(),
+     MAIN.encode(), "BASIC-01"),
 ]
 
 
