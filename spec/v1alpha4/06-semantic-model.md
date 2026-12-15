@@ -17,7 +17,7 @@
   | Part/Chapter/Section/Subsection/Division | 自身より大きいrankの分類またはArticle、計1以上 | 本要件（子の数。下の箇条）、[HEAD-02](04-headings.md#head-02-分類と所属)（rankと所属） |
   | Article（active） | Paragraph 1以上 | [HEAD-04](04-headings.md#head-04-削除条) |
   | Article（deleted） | 子なし、本文なし | [HEAD-04](04-headings.md#head-04-削除条) |
-  | SupplementaryProvision | 分類・Articleの群、またはParagraphの群のどちらか、計1以上 | [HEAD-02](04-headings.md#head-02-分類と所属)、[HEAD-03](04-headings.md#head-03-附則と附属資料のscope) |
+  | SupplementaryProvision | 分類・Articleの群、またはParagraphの群のどちらか、計1以上 | 本要件（子の数。下の箇条）、[HEAD-02](04-headings.md#head-02-分類と所属)（所属）、[HEAD-03](04-headings.md#head-03-附則と附属資料のscope)（形式の混在） |
   | Paragraph | Item 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上。ItemとListの両方は持たない（[LIST-02](09-structures.md)） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-02](09-structures.md#list-02-列記の範囲) |
   | Item | level=1のSubitem 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上。SubitemとListの両方は持たない（LIST-02） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-02](09-structures.md#list-02-列記の範囲) |
   | Subitem | 次のlevelのSubitem 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上（level 10は子のSubitemを持たない）。SubitemとListの両方は持たない（LIST-02） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-02](09-structures.md#list-02-列記の範囲) |
@@ -30,7 +30,7 @@
   | EnactStatement、Toc、Preamble | text ちょうど1 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[PRE-01](09-structures.md#pre-01-前文)、[PRE-02](09-structures.md#pre-02-制定文)、[TOC-01](09-structures.md#toc-01-目次) |
   | AppendedMaterial | 不透明ならtext 1以上。構造を記録した場合はtext 0以上、Table 1以上。出現の順 | [HEAD-03](04-headings.md#head-03-附則と附属資料のscope)、[TABLE-01](09-structures.md#table-01-表の構造) |
 
-- 分類（Part、Chapter、Section、Subsection、Division）は、子（自身より大きいrankの分類またはArticle）を1つ以上持たなければならない（MUST）。改正内容の中の分類も同じである。分類の子の数の違反は、本要件の規則で報告する。
+- 分類（Part、Chapter、Section、Subsection、Division）は、子（自身より大きいrankの分類またはArticle）を1つ以上持たなければならない（MUST）。改正内容の中の分類も同じである。附則（SupplementaryProvision）は、子（分類・Article、またはParagraph）を1つ以上持たなければならない（MUST）。分類と附則の子の数の違反は、本要件の規則で報告する。
 - textを許すのは、Paragraph、Item、Subitem、List、Cell、Amendment、AmendmentContent、EnactStatement、Toc、Preamble、AppendedMaterialだけである。
 - 子の前後に本文を許し、出現の順を保持しなければならない（MUST）。連続するtextは結合して一つの要素とし、空文字列のtextを作らない。
 - AppendedMaterialの本文は最初の見出しの行末の直後からscopeの末尾までとし、子の表の区間を除く。
