@@ -62,7 +62,7 @@
 | `scripts/author_clause_cases.py` | v1alpha4のpkg-001〜014とcommon/v1alpha3のcommon-001〜013 | 条項参照の固定入力と手書きの期待結果を展開する |
 | `scripts/author_display_length_cases.py` | v1alpha4のpkg-015〜021 | 区切りのない表示番号の`display-length`のケースを展開する。`author_clause_cases.py`が索引を書き直すので、その後に実行する |
 | `scripts/author_heading_marker_cases.py` | v1alpha4のpkg-022〜030 | 底本の誤植の見出しの`heading`のマーカーのケースを展開する。`author_display_length_cases.py`の後に実行する |
-| `scripts/author_byte_cases.py` | v1alpha4のpkg-031〜034 | 入力のバイトのケース（`law.yaml`のBOM・NUL・単独のCR）を展開する。`author_heading_marker_cases.py`の後に実行する |
+| `scripts/author_byte_cases.py` | v1alpha4のpkg-031〜035 | 入力のバイトのケース（`law.yaml`のBOM・NUL・単独のCR・デコードできないバイトの列）を展開する。`author_heading_marker_cases.py`の後に実行する |
 | `scripts/author_migration_cases.py` | common/v1alpha3のcommon-014〜020 | 条項参照の後に実行する。移行前後のcommitをbundleにし、索引と期待結果を更新する。生成後は差分とbase・headを確かめる。以後のケースは末尾に加える |
 | `scripts/author_glyph_shift_cases.py` | common/v1alpha3の字体注記の位置のずれの変更検査（common-036〜039） | 訂正の前後のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |

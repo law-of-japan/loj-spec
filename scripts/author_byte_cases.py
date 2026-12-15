@@ -36,6 +36,10 @@ CASES = [
     ("law.yamlのNUL", manifest_text().replace("架空の法令", "架空の\x00法令").encode(), MAIN.encode(), "BASIC-02"),
     ("law.yamlの単独のCR", manifest_text().replace("\n", "\r").encode(), MAIN.encode(), "BASIC-02"),
     ("law.yamlのLFの中の一か所の単独のCR", manifest_text().replace("ja\n", "ja\r", 1).encode(), MAIN.encode(), "BASIC-02"),
+    # A byte sequence that cannot be decoded as UTF-8 is a violation, not an unreadable input (VAL-04).
+    ("law.yamlのUTF-8としてデコードできないバイトの列",
+     manifest_text().encode().replace("架空の法令".encode(), "架空の".encode() + b"\xff" + "法令".encode()), MAIN.encode(),
+     "BASIC-02"),
 ]
 
 
