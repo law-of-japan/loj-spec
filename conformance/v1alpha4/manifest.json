@@ -608,6 +608,40 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-039.json",
       "success": false
+    },
+    {
+      "id": "pkg-040",
+      "title": "law.yamlの知らない版のschemaVersion",
+      "requirements": [
+        "BASIC-01",
+        "VAL-04",
+        "CORE-02"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-040/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-040.json",
+      "success": false
+    },
+    {
+      "id": "pkg-041",
+      "title": "law.yamlのほかの種類のschemaVersion",
+      "requirements": [
+        "BASIC-01",
+        "VAL-04",
+        "CORE-02"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-041/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-041.json",
+      "success": false
     }
   ]
 }

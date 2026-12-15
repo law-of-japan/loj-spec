@@ -54,6 +54,12 @@ CASES = [
     ("law.yamlのschemaVersionの行の行末のコメントとほかの行のデコードできないバイトの列",
      b"# \xff\n" + manifest_text().replace(f"schemaVersion: {PKG}", f"schemaVersion: {PKG} # 注", 1).encode(),
      MAIN.encode(), "BASIC-01"),
+    # The reason for an unknown schemaVersion is shown by the format rule of the kind given by the placement, in the
+    # newest version of that kind paired with common/v1alpha3 (VAL-04).
+    ("law.yamlの知らない版のschemaVersion",
+     manifest_text().replace(PKG, "loj/v1alpha9", 1).encode(), MAIN.encode(), "BASIC-01"),
+    ("law.yamlのほかの種類のschemaVersion",
+     manifest_text().replace(PKG, "loj-history/v1alpha2", 1).encode(), MAIN.encode(), "BASIC-01"),
 ]
 
 
@@ -72,7 +78,9 @@ def main():
         if rule == "BASIC-01":
             # Unprocessable: L0 is incomplete and the reason does not make it fail (VAL-04).
             write(path, dict(results=[dict(check="L0", result="incomplete")], diagnostics=[diagnostic]))
-            requirements = [rule, "VAL-04", "CORE-03"]
+            # Without a byte violation the reason is an inexact value (CORE-02), not the byte rules (CORE-03).
+            bytes_bad = b"\xff" in law_yaml or b"\x00" in law_yaml
+            requirements = [rule, "VAL-04", "CORE-03" if bytes_bad else "CORE-02"]
         else:
             write(path, dict(diagnostics=[diagnostic]))
             # A byte violation outside the schemaVersion line does not hinder reading the version (VAL-04).
