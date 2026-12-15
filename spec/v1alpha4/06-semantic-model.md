@@ -7,7 +7,7 @@
 - `number`は正規の番号の文字列とする。範囲のラベルの削除条のArticleは、範囲の番号（[HEAD-04](04-headings.md)）とする。番号を持たないLaw、MainProvision、SupplementaryProvision、AppendedMaterial、AmendmentContent、EnactStatement、Toc、Preamble、Rowは`null`とする。Amendment・List・Tableの`number`と、`numbering=implicit`のParagraphの`number`は、同じ親の中の順序（[DIR-02](05-directives.md)）である。Cellの`number`は行の中での位置（1始まり）とする。
 - `display`は次のとおりとする。Lawは`law.title`、MainProvisionは空文字列、SupplementaryProvisionは附則の見出しの原文のラベル（HEAD-03）、AppendedMaterialは宣言した`title`。List、Table、Row、Cell、Amendment、AmendmentContent、EnactStatement、Toc、Preambleは空文字列。Paragraph・Item・Subitemは、表示番号の要件（[DISP-01](05-directives.md)）による（`numbering=implicit`の項と表示のない第1項は空文字列）。
 - `content`は、textのオブジェクトまたは子ノードの、順序のある配列でなければならない（MUST）。textは原文のMarkdownであり、HTMLにした結果ではない。
-- textでは、L2の参照の印と条項参照の印（[REF-02・09](08-references.md)）のうちインラインリンクのものを、そのリンクのテキスト（原文のMarkdownのまま）に置き換える。印のリンク先とtitleは、textに残さない。置き換えは、リンク先の形、印の位置、参照先の有無によらない。参照リンク・自動リンクの印と、印でないリンク（`loj:`、`http(s):`、`#`、相対パス等）は、置き換えずに残す。このため、インラインリンクの印を付けても外しても、意味ASTは変わらない。
+- textでは、L2の参照の印と条項参照の印（認識は[REF-02](08-references.md#ref-02-印の構文)）のうちインラインリンクのものを、そのリンクのテキスト（原文のMarkdownのまま）に置き換える。印のリンク先とtitleは、textに残さない。置き換えは、リンク先の形、印の位置、参照先の有無によらない。参照リンク・自動リンクの印と、印でないリンク（`loj:`、`http(s):`、`#`、相対パス等）は、置き換えずに残す。このため、インラインリンクの印を付けても外しても、意味ASTは変わらない。
 - 親と子は次のとおりとなる。この表は、入力の要件から導かれる意味ASTの親と子の要約である。各行の制約の正と、違反を報告する規則は、「正の要件」の列の要件による。列に本要件（AST-01）を挙げた制約だけを、AST-01の規則で報告する。
 
   | 親 | 許す子・回数 | 正の要件 |
@@ -47,7 +47,7 @@
 | `loj/v1alpha2` | リンク先が`lojref:`または`lojxref:`で始まるリンクを持たない | 最上位の`schemaVersion`だけを`loj/v1alpha4`に置き換える |
 | `loj/v1alpha3` | なし | 最上位の`schemaVersion`だけを`loj/v1alpha4`に置き換える |
 
-- 各MarkdownファイルのCommonMarkのインラインリンク、参照リンク、自動リンクについて、エスケープと文字参照を解いたリンク先の先頭をASCIIの大小文字を区別せずに調べる。コード内の字列、未使用の定義、画像のリンク先そのものは含めない。
+- 調べるリンクと、リンク先の先頭の調べ方（エスケープと文字参照を解き、ASCIIの大小文字を区別しない。コード内の字列、未使用の定義、画像のリンク先を含めない）は、印の認識（[REF-02](08-references.md#ref-02-印の構文)）と同じとする。ただし、各Markdownファイルの見出しの中のリンクも調べる。
 - `law`、全ノードの順序・種類・属性・ID、`text`、`display`を含む残りの値はすべて保存する。このため、字体注記（[組11](../loj-glyphs/v1alpha2/01-glyphs.md)・[組13](../loj-glyphs/v1alpha3/01-glyphs.md)）の`node`・`offset`と[Scope](../common/v1alpha3/05-types.md)の`nodes`はそのまま使える。
 - 前提を満たさない入力、表にない移行元、逆向きの変換には対応を定めない。比較できない版の扱いは[CHG-04](../common/v1alpha3/07-changes.md)による。
 
