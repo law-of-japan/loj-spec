@@ -9,6 +9,12 @@
 - [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)に、照合記録のファイルが処理不能の版では項目を読まず、その版の対象のすべてのノードを判定不能とし、新しい理由`unprocessableCollation`を付けることを書いた。照合記録がない（`missingEntry`）と区別するのは、記録が置かれているのに読めないことを利用者が見分けられるようにするためである。理由の表では`unresolvedGap`の次に置いた。
 - common/v1alpha3の報告と期待結果のschemaの`reason`に`unprocessableCollation`を加えた。
 - 大文字・小文字だけが違う`schemaVersion`の照合記録の負例（loj-collation/v1alpha1のcoll-023）を加えた。原典照合は未完了で、COLL-01の処理不能の理由の診断（結果を不合格にしない）とSRCM-01の判定不能の診断を報告する。既存の期待結果は変わらない。
+## 組の共通の型の版の要件を組のすべての種類に適用する（草案）
+
+組11〜13は、公開したloj-history/v1alpha1、loj-glyphs/v1alpha2、loj-registry/v1alpha2と、loj-rebuild/v1alpha2（組12）を、common/v1alpha3と組む。これらの版の本文は前の共通の型の版の要件を引くので、その要件の違反をどの版の規則で診断するか（診断の`schemaVersion`）が本文から決まらなかった（[law-of-japan/loj-spec#320](https://github.com/law-of-japan/loj-spec/issues/320)）。
+
+- [CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)に、組の共通の型の版の要件をその組のすべての種類のファイルに適用し、種類の版が前の共通の型の版の要件を引いていても、同じ要件IDの組の共通の型の版の要件で判定し、診断の`schemaVersion`を組の共通の型の版とすることを書いた。種類の版の要件の規則の診断は、従来どおりその種類の版とする。公開した版の本文は変えていない。
+- 組11・12の履歴マニフェストv1alpha1の時点値の正例と、TIME-01の違反を`common/v1alpha3`で報告する負例（common/v1alpha3のcommon-054・055）を加えた。既存の期待結果は変わらない。
 
 ## デコードできないバイトの列を読めない入力としない（草案）
 
