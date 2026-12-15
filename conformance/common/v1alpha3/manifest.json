@@ -1075,6 +1075,63 @@
       "expected": "conformance/common/v1alpha3/expected/common-055.json",
       "success": false,
       "rejectedBy": "schema"
+    },
+    {
+      "id": "common-056",
+      "title": "履歴だけの法令リポジトリの履歴マニフェストv1alpha1を組11の共通の型v1alpha3の規則で判定する",
+      "requirements": [
+        "CORE-05",
+        "TIME-01",
+        "VAL-07"
+      ],
+      "check": "L3",
+      "category": "historyStructure",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-056/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-056.json",
+      "success": true
+    },
+    {
+      "id": "common-057",
+      "title": "履歴だけの法令リポジトリの履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
+      "requirements": [
+        "CORE-05",
+        "TIME-01",
+        "VAL-07"
+      ],
+      "check": "L3",
+      "category": "historyStructure",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/invalid/common-057/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-057.json",
+      "success": false,
+      "rejectedBy": "schema"
+    },
+    {
+      "id": "common-058",
+      "title": "処理不能の字体注記を組の決定から除き、履歴マニフェストの時点値の違反を共通の型v1alpha3の規則で報告する",
+      "requirements": [
+        "CORE-05",
+        "TIME-01",
+        "VAL-07",
+        "VAL-04"
+      ],
+      "check": "L3",
+      "category": "historyStructure",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/invalid/common-058/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-058.json",
+      "success": false,
+      "rejectedBy": "schema"
     }
   ]
 }

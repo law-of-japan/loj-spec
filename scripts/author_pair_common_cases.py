@@ -14,8 +14,24 @@ BASE = ROOT / "conformance" / SUITE
 RECORD, REVISION = "5jr8n3y2qe", "d5g8j3m6"
 
 
-def repository(effective):
-    return {
+def repository(effective, shape="package"):
+    """shape: "package" (combination 11 only), "history" (no version package: combinations 1-7 and 11) or
+    "glyphs" (a glyphs.yaml of an unknown schemaVersion beside the package, left out of the combination)."""
+    if shape == "history":
+        return {"history.yaml": f"""schemaVersion: loj-history/v1alpha1
+record: {{id: {RECORD}}}
+sources: []
+relations: []
+revisions:
+  - id: {REVISION}
+    origin: enactment
+    effective: {effective}
+    applicability: {{state: unsurveyed}}
+    text: {{status: absent}}
+    status: active
+coverage: {{state: unconfirmed}}
+"""}
+    files = {
         "history.yaml": f"""schemaVersion: loj-history/v1alpha1
 record: {{id: {RECORD}}}
 sources:
@@ -46,15 +62,32 @@ documents:
 """,
         f"versions/{REVISION}/main.md": "# 第一条\n<!-- loj:paragraph number=1 -->\n架空の雲を保管する。\n<!-- loj:end-paragraph -->\n",
     }
+    if shape == "glyphs":
+        # glyphNotes names the file, so HIST-08 holds and the case fails only by TIME-01.
+        files[f"versions/{REVISION}/glyphs.yaml"] = "schemaVersion: loj-glyphs/v1alpha9\nnotes: []\n"
+        files["history.yaml"] = files["history.yaml"].replace(
+            "      glyphCheck: unverified\n",
+            f"      glyphCheck: unverified\n      glyphNotes: versions/{REVISION}/glyphs.yaml\n", 1)
+    return files
 
 
 # (title, the revision's effective, result, diagnostics). The unknown time value without reason breaks TIME-01, which
 # loj-history/v1alpha1 cites from common/v1alpha1; in combination 11 it is reported as common/v1alpha3 (CORE-05).
 CASES = [
     ("組11の履歴マニフェストv1alpha1の時点値を共通の型v1alpha3の規則で判定する",
-     "{state: unknown, reason: 架空の資料}", "pass", []),
+     "{state: unknown, reason: 架空の資料}", "pass", [], "package"),
     ("組11の履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
-     "{state: unknown}", "fail", [diag("TIME-01", SUITE)]),
+     "{state: unknown}", "fail", [diag("TIME-01", SUITE)], "package"),
+    # A history-only repository fits combinations 1-7 and 11; the one with the newest common version (11) is taken,
+    # also in a check that reads one Record (CORE-05, #341).
+    ("履歴だけの法令リポジトリの履歴マニフェストv1alpha1を組11の共通の型v1alpha3の規則で判定する",
+     "{state: unknown, reason: 架空の資料}", "pass", [], "history"),
+    ("履歴だけの法令リポジトリの履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
+     "{state: unknown}", "fail", [diag("TIME-01", SUITE)], "history"),
+    # The glyphs.yaml of an unknown schemaVersion is left out of the combination, so the Record is still in 11 and the
+    # history is judged; only the glyph checks (another category) are unprocessable (CORE-05, VAL-04, #341).
+    ("処理不能の字体注記を組の決定から除き、履歴マニフェストの時点値の違反を共通の型v1alpha3の規則で報告する",
+     "{state: unknown}", "fail", [diag("TIME-01", SUITE)], "glyphs"),
 ]
 
 
@@ -71,7 +104,7 @@ def pair_common_cases():
     cases = manifest["cases"]
     known = {case["title"]: case["id"] for case in cases}
     last = max(int(case["id"].split("-")[1]) for case in cases)
-    for title, effective, result, diagnostics in CASES:
+    for title, effective, result, diagnostics, shape in CASES:
         if title in known:
             ident = known[title]
         else:
@@ -79,13 +112,13 @@ def pair_common_cases():
             ident = f"common-{last:03}"
         ok = result == "pass"
         folder = BASE / ("valid" if ok else "invalid") / ident / "repo"
-        write_tree(folder, repository(effective))
+        write_tree(folder, repository(effective, shape))
         path = BASE / "expected" / (ident + ".json")
         expected = {"results": [{"check": "L3", "category": "historyStructure", "result": result}]}
         if diagnostics:
             expected["diagnostics"] = diagnostics
         write_json(path, expected)
-        entry = dict(id=ident, title=title, requirements=["CORE-05", "TIME-01", "VAL-07"], check="L3",
+        entry = dict(id=ident, title=title, requirements=["CORE-05", "TIME-01", "VAL-07"] + (["VAL-04"] if shape == "glyphs" else []), check="L3",
                      category="historyStructure", normative=True, input=dict(kind="repository", path=rel(folder)),
                      expected=rel(path), success=ok)
         if not ok:
