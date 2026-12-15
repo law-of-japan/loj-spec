@@ -6,7 +6,8 @@
 
 common/v1alpha3で、処理しきれなかった判定を合格にしない要求（MUST NOT）が、VAL-04の中に二つ（対象なし・未完了、不完全な処理）と、SRCM-01に一つあった（[law-of-japan/loj-spec#355](https://github.com/law-of-japan/loj-spec/issues/355)、[DDR-022](docs/design-decisions/022-spec-structure.md)）。意味は変えていない。
 
-- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)の「不完全な処理を、合格としてはならない」を除き、「対象なし・未完了を、合格とみなしてはならない」に、処理しきれなかった判定や入力のある検査の結果が表（と数えない判定不能の項）で決まることを加えた。
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)の「不完全な処理を、合格としてはならない」を除き、「対象なし・未完了を、合格とみなしてはならない」に、不完全な処理（判定不能または処理不能のある検査）が表で未完了となることを加えた（数えない判定不能の項は変えていない）。
+- [CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)の、ASTを比べられない版のAST検査を「判定不能と報告し、合格としてはならない（MUST NOT）」から、判定不能と報告すること（MUST）と、VAL-04により合格にならないことの要約にした。
 - [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の「一部だけ比較できたことを合格としてはならない」から要求の語を除き、VAL-04の表で未完了となることの要約にした。
 
 ## 条件に合わない境界とbaseを両方与えた検査の診断の件数を定めない（草案）
