@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## CHG-02〜CHG-04で二度ずつ書いていた定義と条件を、一か所にまとめる（草案）
+
+common/v1alpha3のCHG-02・CHG-03で、正本のデータのファイルを「変える」の中身、CHG-04の判定不能に当たらない場合、`base`と旧履歴の境界の条件が、それぞれ二か所以上に書かれていた（[law-of-japan/loj-spec#359](https://github.com/law-of-japan/loj-spec/issues/359)）。意味は変えていない。
+
+- [CHG-02](spec/common/v1alpha3/07-changes.md#chg-02-種類ごとの検査)の表の`auxiliary`の検査の欄を、「変える」の定義を引く形にした。定義の次の箇条の「モードだけを変えた場合も同じである」を除いた（定義がモードの変更を含む）。
+- CHG-04の判定不能に当たらない場合を、[CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)の一つの箇条（版のASTを比べるのは、CHG-02の表の検査がその版のASTの一致を求める種類だけである）にまとめた。CHG-02の`correction`等・登録台帳の`metadata`・`auxiliary`の三か所の記述は、除くかCHG-04へのリンクにした。
+- [CHG-03](spec/common/v1alpha3/07-changes.md#chg-03-種類の宣言)の、条件に合わない境界または`base`を与えた検査の項から、条件の再度の列挙を除き、「上の条件に合わない境界（登録台帳のリポジトリの検査に与えた境界を含む）または`base`」とした。`base`の項の扱いの先取りも、その項へのリンクにした。
+
 ## 独自の内容を持たないCHG-05を、common/v1alpha3で欠番にする（草案）
 
 common/v1alpha3のCHG-05の三つの箇条は、どれも[VAL-07](spec/common/v1alpha3/03-validation.md#val-07-規則と診断)の要約であり、変更の種類の章の冒頭がCHG-05を、CHG-05がVAL-07を引く二段の参照になっていた（[law-of-japan/loj-spec#358](https://github.com/law-of-japan/loj-spec/issues/358)）。意味は変えていない。
