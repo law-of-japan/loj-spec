@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 版の本文の出どころをREB-03に一か所置き、改正後の全文から本文を起こさない規則を一つにまとめる（草案）
+
+loj-rebuild/v1alpha2で、本文を原典資料から作ることと旧本文を根拠にしないことが、REB-03とREB-06（記録する値に「本文」を含めていた）の二か所にあった。改正後の全文から本文を起こさないことは、旧本文をREB-03、e-GovをREB-05に分けて書き、REB-05の禁止は原典を入手できない場合の箇条の中にあった（[law-of-japan/loj-spec#372](https://github.com/law-of-japan/loj-spec/issues/372)）。
+
+- [REB-03](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-03-本文の出どころ)の禁止（MUST NOT）を、旧本文・e-Govの法令データ等の改正後の全文に及ぶ一つの要求にし、原典資料を入手できるかどうかによらないことを明示した。
+- [REB-05](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-05-原典の入手経路と記録)は、入手できない場合に本文のない版として記録してよいこと（MAY）だけにし、e-Govの全文の禁止はREB-03へのリンクにした。
+- [REB-06](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-06-旧データの手がかりとしての利用)の記録する値の列挙から本文を除き、版の本文の出どころはREB-03へのリンクにした。
+
 ## Record IDのファイル名との一致をREG-01に、大小文字を区別しない比べ方をRID-01にまとめる（草案）
 
 loj-registry/v1alpha3で、ファイル名と`id`の一致がREG-01（MUST）とREG-02の表の制約の二か所にあり、大小文字だけが違うIDの扱いとその理由がRID-01・RID-02・RID-05に三度書かれていた（[law-of-japan/loj-spec#371](https://github.com/law-of-japan/loj-spec/issues/371)）。
