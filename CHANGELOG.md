@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## レベルの独立の正をVAL-02に置き、L3・L4の区分の表から「本版での扱い」の列を除く（草案）
+
+common/v1alpha3で、レベルの間に包含関係がないことがVAL-02とCONF-02の両方に書かれ、VAL-05・VAL-06の表の「本版での扱い」の列はすべて「正式」で情報を持たなかった（[law-of-japan/loj-spec#356](https://github.com/law-of-japan/loj-spec/issues/356)）。意味は変えていない。
+
+- [CONF-02](spec/common/v1alpha3/04-conformance.md#conf-02-レベルごとの適合の主張)の「レベルの数字の大小による包含関係はない」を、[VAL-02](spec/common/v1alpha3/03-validation.md#val-02-独立した判定)へのリンクにした。CONF-02は、ケースの成否を代用しない規則と集計だけを持つ。
+- [VAL-05](spec/common/v1alpha3/03-validation.md#val-05-l3の区分と主張)・[VAL-06](spec/common/v1alpha3/03-validation.md#val-06-l4の区分)の表から「本版での扱い」の列を除いた。予約の区分を再び設けるときに戻す。
+- CONF-02の「予約の区分と参考のケースの成否を、正式なレベルの結果に混ぜてはならない」を、参考のケースの成否をレベル（区分）の結果に混ぜない要求とし、本版に予約の区分がないことを書いた。
+- VAL-05の「L3の合格は、判断の正しさを保証しない」に、合格が示す範囲の正（CONF-02）へのリンクを付けた。
+- 用語集、実装ガイドを合わせた。
+
 ## 処理しきれなかった判定を合格にしない要求を、VAL-04の一か所にまとめる（草案）
 
 common/v1alpha3で、処理しきれなかった判定を合格にしない要求（MUST NOT）が、VAL-04の中に二つ（対象なし・未完了、不完全な処理）と、SRCM-01に一つあった（[law-of-japan/loj-spec#355](https://github.com/law-of-japan/loj-spec/issues/355)、[DDR-022](docs/design-decisions/022-spec-structure.md)）。意味は変えていない。
