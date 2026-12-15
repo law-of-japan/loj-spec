@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 処理しきれなかった判定を合格にしない要求を、VAL-04の一か所にまとめる（草案）
+
+common/v1alpha3で、処理しきれなかった判定を合格にしない要求（MUST NOT）が、VAL-04の中に二つ（対象なし・未完了、不完全な処理）と、SRCM-01に一つあった（[law-of-japan/loj-spec#355](https://github.com/law-of-japan/loj-spec/issues/355)、[DDR-022](docs/design-decisions/022-spec-structure.md)）。意味は変えていない。
+
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)の「不完全な処理を、合格としてはならない」を除き、「対象なし・未完了を、合格とみなしてはならない」に、判定不能・処理不能のある検査や一部の対象だけを比べられた検査は表で未完了となり、合格としないことを加えた。
+- [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の「一部だけ比較できたことを合格としてはならない」から要求の語を除き、VAL-04の表で未完了となることの要約にした。
+
 ## 条件に合わない境界とbaseを両方与えた検査の診断の件数を定めない（草案）
 
 common/v1alpha3のCHG-03は、条件に合わない旧履歴の境界や`base`を与えた検査を不合格とし、CHG-03で報告するが、両方が条件に合わない入力や、一つの入力が二つ以上の条件に反する入力の診断の件数を定めていなかった（[law-of-japan/loj-spec#354](https://github.com/law-of-japan/loj-spec/issues/354)）。
