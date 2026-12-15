@@ -43,4 +43,4 @@ OCRは旧字体を取り違えることがある。人の確認を基本に、�
 - 選択肢: 新しい理由`unprocessableCollation`を加え、その版の対象のすべてのノードに付ける（採用）／照合記録がない場合と同じく`missingEntry`とする。`missingEntry`にすると、記録を置いたのに版の取り違え等で読めないことを、記録がないことと見分けられない。処理不能の理由はCOLL-01の診断で示すが、ノードの報告だけを読む利用者にも区別を示す。
 - 判断基準: 判定不能の理由から、入力者が何を直せばよいかが分かること。処理不能のファイルの項目を推測して読まないこと。
 - 採用: SRCM-01に処理不能の照合記録の版の扱いを加え、理由の表の`unresolvedGap`の次に`unprocessableCollation`を置いた。期待結果と報告のschemaの`reason`に加えた。
-- 適合ケース: coll-023（`scripts/author_collation_cases.py`）。`schemaVersion`以外の理由（バイトの違反等）で処理不能になる場合も同じ扱いだが、ケースはない。
+- 適合ケース: coll-023（`scripts/author_collation_cases.py`）。`schemaVersion`以外の理由（IOの失敗による読めない入力）で処理不能になる場合も同じ扱いだが、ケースはない。バイトの違反（CORE-03）は処理不能ではなく違反である（VAL-04）。
