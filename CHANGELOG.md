@@ -8,7 +8,7 @@
 
 - [対応表](spec/README.md#組み合わせて使える版)から`loj-rebuild`列を外し、[再構築報告の版](spec/README.md#再構築報告の版)の表で、組1・2・4・7には`loj-rebuild/v1alpha1`、ほかのすべての組には`loj-rebuild/v1alpha2`を付けられるとした。公開した組1〜7の判定は変わらない。
 - 草案の組8〜10・12を欠番とした。これらは組3・5・6・11に報告v1alpha2を付けた組と同じであり、その入力は組3・5・6・11に報告を付けた入力として判定する。
-- 草案のloj-rebuild/v1alpha2の[REB-01](spec/loj-rebuild/v1alpha2/01-rebuild.md)を、版を名指しせず、本版を付けられる組のいずれかの版で書くことを求める形にした。[REBR-01](spec/loj-rebuild/v1alpha2/02-report.md)に、報告を付けた組の決め方を加え、処理不能とする場合（本版を付けられる組がない場合）と、適合として主張しない要求の対象の組を合わせた。
+- 草案のloj-rebuild/v1alpha2の[REB-01](spec/loj-rebuild/v1alpha2/01-rebuild.md)を、版を名指しせず、履歴マニフェスト・版パッケージ・字体注記を、本版を付けられる組のうち同じ一つの組の版で書くことを求める形にした。字体注記を指定の対象に加えた（従来も組に当たるには同じ組の版が要った）。[REBR-01](spec/loj-rebuild/v1alpha2/02-report.md)に、報告を付けた組の決め方を加え、処理不能とする場合（本版を付けられる組がない場合）と、適合として主張しない要求の対象の組を合わせた。
 - common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)とCORE-02の表で、再構築報告の版を再構築報告の版の表で読むことにした。草案の版（common/v1alpha3、v1alpha4、loj-glyphs/v1alpha3）の組12への言及を除いた。
 - loj-rebuild/v1alpha2の適合ケースに、組13の版に報告を付けた正例（rebuild-009）を加えた。rebuild-001と、common/v1alpha3のケース（common-014・015・040・054・055）の題から、欠番にした組の番号を除いた。期待結果は変わらない。
 - 要件との対応表、制限、DDR-021・037・039・045を合わせた。
