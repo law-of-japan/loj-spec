@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## CONF-01の期待結果と報告の比べ方を、一つの箇条と表にまとめる（草案）
+
+common/v1alpha3のCONF-01は、期待結果の項目（診断、位置、`references`、`nodeReferences`、`clauseReferences`、`sourceMatch`、`results`）ごとに、「挙げたものが報告にあり、一致しなければならない。挙げていないものが加わってもよい」の定型文を写し、成功・失敗のケースを満たす条件でそれらを一部だけ挙げ直していた（[law-of-japan/loj-spec#357](https://github.com/law-of-japan/loj-spec/issues/357)）。
+
+- [CONF-01](spec/common/v1alpha3/04-conformance.md#conf-01-適合ケース)の比べ方を、一つの箇条（要求の語はここだけ）と、項目ごとの比べ方（含む・一対一・全体）と一致させる値の表にまとめた。項目ごとの箇条には、挙げるケース、書き方、数え方等の固有の内容だけを残した。
+- 成功・失敗のケースを満たす条件は、表の比べ方を引く形にした。これまで条件の箇条に挙がっていなかった`references`、`clauseReferences`、`sourceMatch`も、それぞれの箇条で報告になければならない（MUST）としていたので、ケースを満たす条件に含まれることは変わらない。
+- 公開した共通の型のv1alpha1・v1alpha2は変えていない。
+
 ## レベルの独立の正をVAL-02に置き、L3・L4の区分の表から「本版での扱い」の列を除く（草案）
 
 common/v1alpha3で、レベルの間に包含関係がないことがVAL-02とCONF-02の両方に書かれ、VAL-05・VAL-06の表の「本版での扱い」の列はすべて「正式」で情報を持たなかった（[law-of-japan/loj-spec#356](https://github.com/law-of-japan/loj-spec/issues/356)）。意味は変えていない。
