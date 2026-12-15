@@ -31,8 +31,8 @@ def migrations():
     cases = manifest["cases"]
     additions = []
     for i, (title, version, result) in enumerate([
-        ("組7から組12へ報告と両版を同時に移す", 2, "pass"),
-        ("組10から組12へ両版を移す", 3, "pass"),
+        ("組7から組11へ報告と両版を同時に移す", 2, "pass"),
+        ("再構築報告を持つ組5・6から組11へ両版を移す", 3, "pass"),
         ("移す前の項の終了がなくL1不合格", 2, "incomplete"),
         ("移す前に大文字のlojrefリンクがある", 2, "fail"),
         ("報告だけを先に移し途中の組が表にない", 2, "fail"),

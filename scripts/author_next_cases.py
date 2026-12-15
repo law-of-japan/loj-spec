@@ -378,7 +378,7 @@ def registry_names():
 
 # --- loj-rebuild -------------------------------------------------------------
 def rebuild_v2_cases():
-    # Group 8 keeps the history and glyph versions. Copy only the input edits from the earlier cases.
+    # Combination 3 keeps the history and glyph versions. Copy only the input edits from the earlier cases.
     positive = next_dir("rebuild2", True) / "repo"
     packages = ["versions/" + rev + "/law.yaml" for rev in ("98mj5vgx", "zwgmz1rt")]
     # REBR-03 of loj-rebuild/v1alpha2 (#335): sourceChecks no longer copy the Source's glyphPreservation.
@@ -386,7 +386,7 @@ def rebuild_v2_cases():
             for value in ("preserved", "preserved", "preserved", "normalized", "preserved")]
     mutate(positive, HIST_POS, [("rebuild.yaml", SV["rebuild"], SV["rebuild2"])] + kept +
            [(path, "loj/v1alpha2", "loj/v1alpha3") for path in packages])
-    add("rebuild2", "組8での祝日法の再構築", ["REB-01", *INDEX["rebuild"][0]["requirements"]], "rebuild",
+    add("rebuild2", "組3の版での祝日法の再構築", ["REB-01", *INDEX["rebuild"][0]["requirements"]], "rebuild",
         {"kind": "repository", "path": rel(positive)}, {"results": [{"check": "rebuild", "result": "pass"}]}, True)
     rules = ["REBR-02", "REBR-02", "REBR-04", "REBR-05", "TYPE-04", "TYPE-05"]
     for case, rule in zip(INDEX["rebuild"][1:7], rules, strict=True):
@@ -401,6 +401,15 @@ def rebuild_v2_cases():
     add("rebuild2", "再構築報告v1alpha2に対して版パッケージがv1alpha2", ["REB-01", "REBR-01", "VAL-04"], "rebuild",
         {"kind": "repository", "path": rel(dest)},
         {"results": [{"check": "rebuild", "result": "incomplete"}], "diagnostics": [diag("REBR-01", SV["rebuild2"])]}, False)
+    # The report is not a column of the combinations (law-of-japan/loj-spec#300): the same report is attached to
+    # the files of combination 13, which has no row of its own with a rebuild report.
+    dest = next_dir("rebuild2", True) / "repo"
+    glyphs = ["versions/" + rev + "/glyphs.yaml" for rev in ("98mj5vgx", "zwgmz1rt")]
+    mutate(dest, positive, [("history.yaml", SV["hist"], "loj-history/v1alpha2")] +
+           [(path, "loj/v1alpha3", "loj/v1alpha4") for path in packages] +
+           [(path, SV["glyph"], "loj-glyphs/v1alpha3") for path in glyphs])
+    add("rebuild2", "組13の版に付けた再構築報告", ["REB-01", "REBR-01"], "rebuild",
+        {"kind": "repository", "path": rel(dest)}, {"results": [{"check": "rebuild", "result": "pass"}]}, True)
 
 
 def rebuild():

@@ -290,7 +290,7 @@
     },
     {
       "id": "common-014",
-      "title": "組7から組12へ報告と両版を同時に移す",
+      "title": "組7から組11へ報告と両版を同時に移す",
       "requirements": [
         "AST-01",
         "CHG-01",
@@ -309,7 +309,7 @@
     },
     {
       "id": "common-015",
-      "title": "組10から組12へ両版を移す",
+      "title": "再構築報告を持つ組5・6から組11へ両版を移す",
       "requirements": [
         "AST-01",
         "CHG-01",
@@ -751,7 +751,7 @@
     },
     {
       "id": "common-040",
-      "title": "組13のRecordが組11・12のRecordを起点とする関係を記録する",
+      "title": "組13のRecordが組11のRecordを起点とする関係を記録する",
       "requirements": [
         "CORE-05",
         "XREF-01",
@@ -1041,7 +1041,7 @@
     },
     {
       "id": "common-054",
-      "title": "組11・12の履歴マニフェストv1alpha1の時点値を共通の型v1alpha3の規則で判定する",
+      "title": "組11の履歴マニフェストv1alpha1の時点値を共通の型v1alpha3の規則で判定する",
       "requirements": [
         "CORE-05",
         "TIME-01",
@@ -1059,7 +1059,7 @@
     },
     {
       "id": "common-055",
-      "title": "組11・12の履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
+      "title": "組11の履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
       "requirements": [
         "CORE-05",
         "TIME-01",

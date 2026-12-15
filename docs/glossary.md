@@ -232,7 +232,7 @@
 
 ## 再構築
 
-再構築報告の項目は両版で共通である。[v1alpha1](../spec/loj-rebuild/v1alpha1/01-rebuild.md)は版パッケージを`loj/v1alpha2`に指定し、[v1alpha2](../spec/loj-rebuild/v1alpha2/01-rebuild.md)は[対応表](../spec/README.md#組み合わせて使える版)の同じ組の版を使う。
+再構築報告の項目は両版で共通である。[v1alpha1](../spec/loj-rebuild/v1alpha1/01-rebuild.md)は版パッケージを`loj/v1alpha2`に指定し、[v1alpha2](../spec/loj-rebuild/v1alpha2/01-rebuild.md)は、組1・2・4・7を除くどの組にも付けられ、その組の版を使う（[再構築報告の版](../spec/README.md#再構築報告の版)）。
 
 | 用語 | 表記 | 意味 | 定義 |
 |---|---|---|---|

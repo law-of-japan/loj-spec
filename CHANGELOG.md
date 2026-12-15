@@ -2,6 +2,17 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 再構築報告の版を対応表の列から外し、どの組にも付けられるようにする（草案）
+
+再構築報告の版が対応表の列であったため、`loj`や`loj-history`の版を上げるたびに、報告を持つ変種の行と報告の版を足す必要があった。組13には報告ありの行がなく、報告を持つ法令リポジトリは組13に移れなかった（[law-of-japan/loj-spec#300](https://github.com/law-of-japan/loj-spec/issues/300)、[DDR-038](docs/design-decisions/038-rebuild-versions.md#再構築報告の版を組の列から外す)）。
+
+- [対応表](spec/README.md#組み合わせて使える版)から`loj-rebuild`列を外し、[再構築報告の版](spec/README.md#再構築報告の版)の表で、組1・2・4・7には`loj-rebuild/v1alpha1`、ほかのすべての組には`loj-rebuild/v1alpha2`を付けられるとした。公開した組1〜7の判定は変わらない。
+- 草案の組8〜10・12を欠番とした。これらは組3・5・6・11に報告v1alpha2を付けた組と同じであり、その入力は組3・5・6・11に報告を付けた入力として判定する。
+- 草案のloj-rebuild/v1alpha2の[REB-01](spec/loj-rebuild/v1alpha2/01-rebuild.md)を、版を名指しせず、履歴マニフェスト・版パッケージ・字体注記を、本版を付けられる組のうち同じ一つの組の版で書くことを求める形にした。字体注記を指定の対象に加えた（従来も組に当たるには同じ組の版が要った）。[REBR-01](spec/loj-rebuild/v1alpha2/02-report.md)に、報告を付けた組の決め方を加え、処理不能とする場合（本版を付けられる組がない場合）と、適合として主張しない要求の対象の組を合わせた。
+- common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)とCORE-02の表で、再構築報告の版を再構築報告の版の表で読むことにした。草案の版（common/v1alpha3、v1alpha4、loj-glyphs/v1alpha3）の組12への言及を除いた。
+- loj-rebuild/v1alpha2の適合ケースに、組13の版に報告を付けた正例（rebuild-009）を加えた。rebuild-001と、common/v1alpha3のケース（common-014・015・040・054・055）の題から、欠番にした組の番号を除いた。期待結果は変わらない。
+- 要件との対応表、制限、DDR-021・037・039・045を合わせた。
+
 ## 再構築報告の資料の確認結果から資料の性質の値を除く（草案）
 
 loj-rebuild/v1alpha2の`sourceChecks`の各項目は、Sourceの`glyphPreservation`と同じ値を持ち、食い違いを許していた。どちらが正かは本文で決めたが、データだけでは値を突き合わせなければ食い違いに気づけなかった（[law-of-japan/loj-spec#335](https://github.com/law-of-japan/loj-spec/issues/335)）。

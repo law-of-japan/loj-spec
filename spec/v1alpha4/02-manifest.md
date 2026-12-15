@@ -12,7 +12,7 @@
   - `number`と登録台帳の採用中の番号主張との食い違いは、L4の表示の整合で警告とする（[XREF-05](../common/v1alpha3/10-cross-record.md)）。`promulgatedAt`と関係の`promulgated`の整合は検査しない。
   - `language`は`ja`とする。
   - `type`は`constitution`／`act`／`cabinetOrder`／`imperialOrder`／`ministerialOrdinance`／`rule`／`ordinance`／`other`のいずれかとする。
-  - `id`は、英数字で始まるASCIIの英数字とハイフンで、大小文字を区別し、永続的な登録キーとする。法令リポジトリの版パッケージの`id`とRecord IDの一致は、履歴マニフェストの[HIST-02](../loj-history/v1alpha2/01-history.md)の規則であり、そこで検査する（組11・12では`loj-history/v1alpha1`、組13では`loj-history/v1alpha2`のHIST-02）。`id`から種別・日付を導いてはならない（MUST NOT）。
+  - `id`は、英数字で始まるASCIIの英数字とハイフンで、大小文字を区別し、永続的な登録キーとする。法令リポジトリの版パッケージの`id`とRecord IDの一致は、履歴マニフェストの[HIST-02](../loj-history/v1alpha2/01-history.md)の規則であり、そこで検査する（組11では`loj-history/v1alpha1`、組13では`loj-history/v1alpha2`のHIST-02）。`id`から種別・日付を導いてはならない（MUST NOT）。
 - 任意のフィールドは、`sourceUris`（出典のURIの文字列の配列）、`unsupportedFeatures`（1つ以上の、空でない文字列の配列。空の配列は使えない）、`supplements`（`key`と`title`）、`appendices`（`key`と`title`）である。
   - `supplements[].title`は、附則を区別するための表示用の名前（例: 「制定附則」「平成十一年法律第百六十号附則」）である。附則の見出し（HEAD-03）とも意味ASTとも比べず、検査しない。意味ASTを変えないので、値の変更は変更の種類の`format`に当たる。
   - `appendices[].title`は、附属資料の最初の見出しと完全に一致する。一致はMarkdownを読んで確かめるので、L1の[HEAD-03](04-headings.md)の規則とする。

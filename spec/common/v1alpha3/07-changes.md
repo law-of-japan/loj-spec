@@ -31,7 +31,7 @@ ASTは、`schemaVersion`・`law`・`root`への投影を、位置情報を除い
 | 種類 | 変更してよい範囲 | 検査 |
 |---|---|---|
 | `format` | 版パッケージのファイル（表現。ファイルのモードを含む） | 変更前後で、すべての版のASTが一致する。履歴マニフェスト・登録台帳は変わらない |
-| `correction`／`officialCorrection` | 宣言した版の本文。従属して、その版の字体注記（GLYPH-04、[組11・12](../../loj-glyphs/v1alpha2/01-glyphs.md)・[組13](../../loj-glyphs/v1alpha3/01-glyphs.md)）、その版の照合記録（組13。[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）、その版を指すScopeの`nodes`（[TYPE-08](05-types.md)）、当該Revisionの`text.sources`・`text.glyphCheck`、根拠のSource・Evidence | 宣言していない版のASTが一致する。宣言した版ごとに根拠（原典の箇所、官報正誤）がある |
+| `correction`／`officialCorrection` | 宣言した版の本文。従属して、その版の字体注記（GLYPH-04、[組11](../../loj-glyphs/v1alpha2/01-glyphs.md)・[組13](../../loj-glyphs/v1alpha3/01-glyphs.md)）、その版の照合記録（組13。[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）、その版を指すScopeの`nodes`（[TYPE-08](05-types.md)）、当該Revisionの`text.sources`・`text.glyphCheck`、根拠のSource・Evidence | 宣言していない版のASTが一致する。宣言した版ごとに根拠（原典の箇所、官報正誤）がある |
 | `restoration` | 宣言した版の本文と本文の状態。従属して、`correction`と同じファイルと、当該Revisionの`text`の欠落範囲、再構築報告の対応 | 宣言していない版のASTが一致する。本文の状態・欠落範囲の宣言が更新されている |
 | `metadata` | 版パッケージ以外の正本のデータのファイル（登録台帳を含む） | すべての版のASTが一致する。登録台帳では、統合・分割・撤回したRecordのIDを再利用していない（違反は[RID-05](../../loj-registry/v1alpha3/02-record-ids.md)の規則で報告する） |
 | `revisionAdd` | 新しい版パッケージ（本文のない版（`text.status: absent`）では版パッケージを置かない）と、その履歴マニフェストの項目。従属して、新しい版の字体注記と照合記録（組13）、`history.yaml`の新しいRevision・関係（`relations`）・Source、再構築報告の`mappings` | 既存のすべての版のASTが一致する。新しい版が版の順序の要件を満たす |
@@ -51,7 +51,7 @@ ASTは、`schemaVersion`・`law`・`root`への投影を、位置情報を除い
   - 撤回・統合・分割したRevisionの項目そのものを`active`に戻す変更は、撤回・統合・分割の取り消し（[CHG-03](#chg-03-種類の宣言)）であり、再利用に当たらない。戻すときにその項目のほかのフィールドを変えても、宣言した版の訂正と区別できないので、変更検査では再利用と判定しない。
 - `correction`・`officialCorrection`・`restoration`の検査は、宣言した版の本文の内容が変わったことを確かめず（本文の内容を変えない版の宣言の禁止は[CHG-01](#chg-01-変更の種類)による）、宣言した版のASTを生成・比較しない。したがって、宣言した版がASTを生成できなくても、その版について[CHG-04](#chg-04-astを生成できない版)の判定不能に当たらない。本文の内容を変えない版を宣言したcommitも、表の検査を満たせば合格とする。一部しか本文がない版の訂正・復元を、ASTを生成できるかによらず検査できるようにするためである。
 - `correction`・`officialCorrection`・`restoration`では、宣言した版の字体注記の位置を次のとおり確かめる。字体注記を直し忘れて、注記が本文の偶然同じ字の別の位置を指すようになったことを見つけるためである（[GLYPH-04](../../loj-glyphs/v1alpha3/01-glyphs.md)）。
-  - この確かめは、宣言した版の字体注記のファイルの`schemaVersion`が、変更前と変更後の記録版の両方で`loj-glyphs/v1alpha3`であるときに限って行う（組13。[組み合わせて使える版](../../README.md#組み合わせて使える版)）。loj-glyphs/v1alpha2（組11・12）は、注記の位置のずれを変更検査で検出しないとしており（[GLYPH-04](../../loj-glyphs/v1alpha2/01-glyphs.md)）、その意味を変えないためである。
+  - この確かめは、宣言した版の字体注記のファイルの`schemaVersion`が、変更前と変更後の記録版の両方で`loj-glyphs/v1alpha3`であるときに限って行う（組13。[組み合わせて使える版](../../README.md#組み合わせて使える版)）。loj-glyphs/v1alpha2（組11）は、注記の位置のずれを変更検査で検出しないとしており（[GLYPH-04](../../loj-glyphs/v1alpha2/01-glyphs.md)）、その意味を変えないためである。
   - 対象は、変更前と変更後の記録版の両方で宣言した版の字体注記のファイルにある、同じ`id`の注記のうち、変更前と変更後で`node`と`field`が同じで、その`node`が変更前と変更後の両方の版にあるものとする。
   - その`node`と`field`の指す文字列（ノードの本文または`display`。位置の数え方はGLYPH-04による）を、変更前を`a`、変更後を`b`とする。`a`と`b`の共通の先頭部分の長さを`p`とし、`a`と`b`の`p`より後の部分の共通の末尾部分の長さを`s`とする。どちらもコードポイントの数で数える。
   - 変更前の注記の範囲（`offset`から`recorded`の長さだけの区間）の終わりが`p`以下なら、変更後の`offset`は変更前と同じであるはずである。範囲の始めが`a`の長さから`s`を引いた値以上なら、変更後の`offset`は、変更前の`offset`に`b`の長さから`a`の長さを引いた値を足したものであるはずである。両方に当たるのは、`p`が`a`の長さから`s`を引いた値に等しく（`a`の字を削らずに字を加えただけの変更）、`recorded`が空の注記（`kind: spacing`）の`offset`が`p`に等しいときに限る。そのときは前者による。
