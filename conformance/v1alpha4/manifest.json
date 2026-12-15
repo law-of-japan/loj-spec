@@ -642,6 +642,36 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-041.json",
       "success": false
+    },
+    {
+      "id": "pkg-042",
+      "title": "条のない章",
+      "requirements": [
+        "AST-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-042/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-042.json",
+      "success": false
+    },
+    {
+      "id": "pkg-043",
+      "title": "本文のない附則",
+      "requirements": [
+        "AST-01"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-043/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-043.json",
+      "success": false
     }
   ]
 }
