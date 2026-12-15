@@ -24,7 +24,7 @@
 - `schemaVersion`の値は`loj-history/v1alpha2`とする。値の厳密な一致、schemaへの適合、YAMLのデータモデルは[CORE-02・CORE-03](../../common/v1alpha3/01-overview.md)、ほかの値（知らない版を含む）の処理不能は[VAL-04](../../common/v1alpha3/03-validation.md)、schemaに合わない箇所の診断の規則は[VAL-07](../../common/v1alpha3/03-validation.md)による。schemaは閉じており、未知のフィールドを拒否する。本要件は、これらの違反と処理不能の理由を報告する規則である。
 - Record自体の属性（番号主張、外部識別子、同一性）は登録台帳に置き、履歴マニフェストに写してはならない（MUST NOT）。
 - 本文を収録していないRecordも、関係の終点になる場合や、Revisionを記録する場合は、法令リポジトリを持てる（MAY）。そのリポジトリには`history.yaml`だけを置き、`versions/`を置かなくてよい。その履歴マニフェストのRevisionは、本文のない起点（`origin: coverageStart`、`text.status: absent`）一つでよく、`coverage.state`は`unconfirmed`とする。
-- 履歴マニフェストの`label`は表示用の値である。その扱い（参照の解決・同一性の判断・順序の決定に使わない）は、[CORE-02](../../common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)による。
+- 履歴マニフェストの`label`（Revisionの可読ラベル。[REV-02](02-revision-ids.md#rev-02-可読ラベル)）と、関係等のRecordRefの`label`は、表示用の値である。その扱い（参照の解決・同一性の判断・順序の決定に使わない）は、[CORE-02](../../common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)による。
 
 ## HIST-02 トップレベル
 
