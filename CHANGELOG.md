@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 処理不能の照合記録の原典照合の各ノードの結果（草案）
+
+照合記録のファイルが処理不能（知らない`schemaVersion`等）のとき、原典照合の各ノードの結果と判定不能の理由が決まっておらず、`schemaVersion`の厳密な一致のケースの期待結果を書けなかった（[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)）。
+
+- [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)に、照合記録のファイルが処理不能の版では項目を読まず、その版の対象のすべてのノードを判定不能とし、新しい理由`unprocessableCollation`を付けることを書いた。照合記録がない（`missingEntry`）と区別するのは、記録が置かれているのに読めないことを利用者が見分けられるようにするためである。理由の表では`unresolvedGap`の次に置いた。
+- common/v1alpha3の報告と期待結果のschemaの`reason`に`unprocessableCollation`を加えた。
+- 大文字・小文字だけが違う`schemaVersion`の照合記録の負例（loj-collation/v1alpha1のcoll-023）を加えた。原典照合は未完了で、COLL-01の処理不能の理由の診断（結果を不合格にしない）とSRCM-01の判定不能の診断を報告する。既存の期待結果は変わらない。
+
 ## デコードできないバイトの列を読めない入力としない（草案）
 
 common/v1alpha3のVAL-04が処理不能とする「読めない入力」の範囲が決まっておらず、UTF-8としてデコードできないバイトの列が、未完了（処理不能）とBASIC-02の違反（不合格）のどちらに当たるかが本文から決まらなかった。v1alpha4の検査の章は、処理不能の理由をBASIC-02の診断でも示すと書き、VAL-04と食い違っていた（[law-of-japan/loj-spec#317](https://github.com/law-of-japan/loj-spec/issues/317)）。

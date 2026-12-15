@@ -107,7 +107,9 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
     if mode == "unknownNode":
         # COLL-01 (#287): an item for a node that is not in the semantic AST of the version.
         entries.append(dict(nodes=[SRC + "/main/article/2"], evidence=[ev], verification=CONFIRMED))
-    write(path + "/collation.yaml", dict(schemaVersion=SUITE, entries=entries))
+    # CORE-02 (#321): a value that differs only in case is an unknown schemaVersion; the file is unprocessable (VAL-04).
+    version = "loj-collation/V1alpha1" if mode == "unknownVersion" else SUITE
+    write(path + "/collation.yaml", dict(schemaVersion=version, entries=entries))
 
 
 def cases():
@@ -134,28 +136,33 @@ def cases():
         ("gapText", "字句だけの欠落範囲で対象を決められない", "神", "神", "undetermined", "unresolvedGap"),
         ("duplicate", "一つのノードを二つの項目に挙げる", "神", "神", "duplicate", "duplicateEntry"),
         ("unknownNode", "意味ASTにないノードを挙げる", "神", "神", "unknownNode", None),
+        ("unknownVersion", "大文字・小文字だけが違うschemaVersionの照合記録", "神", "神", "unprocessable",
+         "unprocessableCollation"),
     ]
     index = []
     for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):
         ident = f"coll-{i:03}"
-        ok = outcome not in ("mismatch", "duplicate", "unknownNode")
+        # The reason of an unprocessable file is an error diagnostic (VAL-04), which makes a negative case.
+        ok = outcome not in ("mismatch", "duplicate", "unknownNode", "unprocessable")
         folder = C + ("/valid/" if ok else "/invalid/") + ident + "/repo"
         inputs(folder, mode, text, reading)
         nodes = []
         for node in (SRC, ARTICLE) if mode == "gapNodes" else (SRC, ARTICLE, PARA):
-            result = outcome if node == PARA or mode in ("human", "uri", "legacy", "digest", "none", "gapText") else "match"
-            result = {"duplicate": "undetermined", "unknownNode": "match"}.get(result, result)
+            result = outcome if node == PARA or mode in ("human", "uri", "legacy", "digest", "none", "gapText",
+                                                         "unknownVersion") else "match"
+            result = {"duplicate": "undetermined", "unknownNode": "match", "unprocessable": "undetermined"}.get(result, result)
             row = dict(revision=S, node=node, result=result)
             if result == "undetermined":
                 row["reason"] = reason
             nodes.append(row)
-        status = {"mismatch": "fail", "undetermined": "incomplete", "duplicate": "fail", "unknownNode": "fail"}.get(outcome, "pass")
+        status = {"mismatch": "fail", "undetermined": "incomplete", "duplicate": "fail", "unknownNode": "fail",
+                  "unprocessable": "incomplete"}.get(outcome, "pass")
         expected = dict(results=[dict(check="L3", category="sourceMatch", result=status)],
                         sourceMatch=dict(nodes=nodes, matched=sum(n["result"] == "match" for n in nodes),
                                          confirmed=3 if mode == "human" else 0, networkUsed=False))
-        if mode in ("duplicate", "unknownNode"):
+        if mode in ("duplicate", "unknownNode", "unknownVersion"):
             expected["diagnostics"] = [{"rule": "COLL-01", "schemaVersion": SUITE, "class": "error"}]
-            if mode == "duplicate":
+            if mode in ("duplicate", "unknownVersion"):
                 expected["diagnostics"].append({"rule": "SRCM-01", "schemaVersion": COMMON, "class": "undetermined"})
         elif status != "pass":
             diag = {"rule": "SRCM-01", "schemaVersion": COMMON, "class": "error" if not ok else "undetermined"}
@@ -167,9 +174,13 @@ def cases():
             expected["diagnostics"] = [diag]
         path = f"{C}/expected/{ident}.json"
         write(path, expected)
-        index.append(dict(id=ident, title=title, requirements=["SRCM-01", "COLL-01", "TYPE-02", "TYPE-03"],
-                          check="L3", category="sourceMatch", normative=True, input=dict(kind="repository", path=folder),
-                          expected=path, success=ok))
+        entry = dict(id=ident, title=title, requirements=["SRCM-01", "COLL-01", "TYPE-02", "TYPE-03"],
+                     check="L3", category="sourceMatch", normative=True, input=dict(kind="repository", path=folder),
+                     expected=path, success=ok)
+        if mode == "unknownVersion":
+            entry["requirements"] += ["CORE-02", "VAL-04"]
+            entry["rejectedBy"] = "schema"
+        index.append(entry)
     write(C + "/manifest.json", dict(suite=SUITE, cases=index))
 
 
