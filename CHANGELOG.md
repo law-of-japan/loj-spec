@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## デコードできないバイトの列を読めない入力としない（草案）
+
+common/v1alpha3のVAL-04が処理不能とする「読めない入力」の範囲が決まっておらず、UTF-8としてデコードできないバイトの列が、未完了（処理不能）とBASIC-02の違反（不合格）のどちらに当たるかが本文から決まらなかった。v1alpha4の検査の章は、処理不能の理由をBASIC-02の診断でも示すと書き、VAL-04と食い違っていた（[law-of-japan/loj-spec#317](https://github.com/law-of-japan/loj-spec/issues/317)）。
+
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、読めない入力はファイルのバイトを得られない入力（IOの失敗）であり、CORE-03のバイトの規則に合わないこと（デコードできないバイトの列、BOM、NUL、単独のCR）は、解析できなくても違反とすることを書いた。
+- [v1alpha4の検査の章](spec/v1alpha4/10-validation.md)の、処理不能の理由をBASIC-02でも示すとする文を、VAL-04のとおりBASIC-01だけにし、読めないバイトをBASIC-02で扱うとする文を、デコードできない列を含めて違反とする書き方にした。
+- デコードできないバイトの列を含む`law.yaml`の負例（v1alpha4のpkg-035）を加えた。既存の期待結果は変わらない。
+
 ## 再構築報告の資料の確認結果の値の正（草案）
 
 loj-rebuild/v1alpha2のREBR-03が、Sourceの`glyphPreservation`（TYPE-02）の値と意味の表を再掲し、原典どおりと主張しない規則がどちらの値によるかを書いていなかった（[law-of-japan/loj-spec#315](https://github.com/law-of-japan/loj-spec/issues/315)）。

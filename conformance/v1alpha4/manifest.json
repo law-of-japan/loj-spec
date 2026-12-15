@@ -524,6 +524,22 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-034.json",
       "success": false
+    },
+    {
+      "id": "pkg-035",
+      "title": "law.yamlのUTF-8としてデコードできないバイトの列",
+      "requirements": [
+        "BASIC-02",
+        "CORE-03"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-035/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-035.json",
+      "success": false
     }
   ]
 }
