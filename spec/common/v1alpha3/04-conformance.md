@@ -19,7 +19,7 @@
   | 参照の解決（`references`） | 含む | `target`、`result`、`resolution`と、候補のRecord（`candidates`）の集合 |
   | L2の参照の結果（`nodeReferences`） | 含む | `target`と`result`。`from`を挙げたものは、`from`（ノードID、位置、長さ）も |
   | 条項参照（`clauseReferences`） | 一対一 | `from`、`target`、`result`。`records`、`revisions`、`snapshots`は集合として比べる |
-  | 原典照合（`sourceMatch`） | 全体 | 各値。`nodes`の列は、順序を問わず版とIDで対応させる |
+  | 原典照合（`sourceMatch`） | 全体 | 各値。`nodes`の列は、順序を問わず版とIDで対応させる。不一致の診断の`difference`は、診断の行で比べる |
   | 結果（`results`） | 含む | `check`と`category`の組と、`result` |
 
 - 参照の解決の`target`は、文字列表記（[FIXREF-02](08-references.md)）で書く。候補のRecordは、Recordの文字列表記（`loj:<space>/<record>`）で書く。候補のRecordは、分割したRecordへの参照の結果に付く（[XREF-01](10-cross-record.md)）。
