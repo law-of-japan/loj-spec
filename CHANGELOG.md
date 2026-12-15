@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 組の共通の型の版の要件を組のすべての種類に適用する（草案）
+
+組11〜13は、公開したloj-history/v1alpha1、loj-glyphs/v1alpha2、loj-registry/v1alpha2と、loj-rebuild/v1alpha2（組12）を、common/v1alpha3と組む。これらの版の本文は前の共通の型の版の要件を引くので、その要件の違反をどの版の規則で診断するか（診断の`schemaVersion`）が本文から決まらなかった（[law-of-japan/loj-spec#320](https://github.com/law-of-japan/loj-spec/issues/320)）。
+
+- [CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)に、組の共通の型の版の要件をその組のすべての種類のファイルに適用し、種類の版が前の共通の型の版の要件を引いていても、同じ要件IDの組の共通の型の版の要件で判定し、診断の`schemaVersion`を組の共通の型の版とすることを書いた。種類の版の要件の規則の診断は、従来どおりその種類の版とする。公開した版の本文は変えていない。
+- 組11・12の履歴マニフェストv1alpha1の時点値の正例と、TIME-01の違反を`common/v1alpha3`で報告する負例（common/v1alpha3のcommon-054・055）を加えた。既存の期待結果は変わらない。
+
 ## デコードできないバイトの列を読めない入力としない（草案）
 
 common/v1alpha3のVAL-04が処理不能とする「読めない入力」の範囲が決まっておらず、UTF-8としてデコードできないバイトの列が、未完了（処理不能）とBASIC-02の違反（不合格）のどちらに当たるかが本文から決まらなかった。v1alpha4の検査の章は、処理不能の理由をBASIC-02の診断でも示すと書き、VAL-04と食い違っていた（[law-of-japan/loj-spec#317](https://github.com/law-of-japan/loj-spec/issues/317)）。
