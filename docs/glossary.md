@@ -56,7 +56,7 @@
 | 草案の版 | 草案 | `main`にあるが、公開していない仕様の版。版番号を上げずに意味を変えてよく、予告なく変わる | [規範仕様の入口](../spec/README.md#版の状態) |
 | 公開した版 | 公開 | 規範仕様の入口の表の状態を「公開」とした変更が、`main`に入った仕様の版。意味を変えない。公開したcommitに、schemaVersionと同じ名前のタグを打つ | [規範仕様の入口](../spec/README.md#版の状態)、[CORE-04](../spec/common/v1alpha1/01-overview.md#core-04-版番号) |
 | 意味を変える | — | いずれかの入力について、適合の結果、診断の規則、ASTのいずれかが変わること。schemaの`description`や参考の文書の変更は、これらを変えない限り含まない | [規範仕様の入口](../spec/README.md#版の状態) |
-| 凍結した版 | `loj/v1alpha1` | 公開した版のうち、保守を止めた仕様の版。内容を変えない。検査器と適合データが対応し続けることを求めない | [規範仕様の入口](../spec/README.md#凍結した版) |
+| 凍結した版 | `loj/v1alpha1` | 公開した版のうち、保守を止めた仕様の版。内容を変えない。検査器と適合データが対応し続けることを求めない。検査器が処理しない凍結した版は処理不能とする（common/v1alpha3） | [規範仕様の入口](../spec/README.md#凍結した版) |
 | 共通の型 | `schemas/common/` | 各種類のschemaが参照する型（RecordRef、Source、Evidence、Verification、Scope、時点値等）。それを使う種類とは別に版を上げる | [共通の型](../spec/common/v1alpha1/05-types.md)、[CORE-04](../spec/common/v1alpha1/01-overview.md#core-04-版番号) |
 | 閉じたschema | — | 未知のフィールドを拒否するschema。新しいフィールドは新しいschemaVersionでだけ定める | [CORE-02](../spec/common/v1alpha1/01-overview.md#core-02-ファイルの種類とschemaversion) |
 
@@ -260,7 +260,7 @@
 | 正式、予約 | — | 正式は本版で合格を宣言できるもの。予約は将来の版で定めるもので、合格を主張できない（原典照合と条項参照の解決は`common/v1alpha3`で正式。L2は`common/v1alpha1`の組で予約、`common/v1alpha2`以降で正式） | [VAL-01](../spec/common/v1alpha1/03-validation.md#val-01-適合レベルの定義)、[VAL-05](../spec/common/v1alpha1/03-validation.md#val-05-l3の区分と主張)、[VAL-06](../spec/common/v1alpha1/03-validation.md#val-06-l4の区分) |
 | 原典照合 | `sourceMatch` | 版の本文と固定した原典資料の一致を確かめるL3の区分。翻字との一致と人の確認だけの件数を分けて示す | [SRCM-01](../spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合) |
 | 結果の値 | 合格、不合格、対象なし、未完了（`pass`、`fail`、`notApplicable`、`incomplete`） | 各レベル・区分の結果。対象なし・未完了を合格とみなさない | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値) |
-| 処理不能 | — | 読めない入力（ファイルのバイトを得られない入力。厳密なUTF-8でないバイトは違反であり、これに当たらない）、知らないschemaVersion（知っている種類の知らない版と、バイトの違反のために`schemaVersion`の行から版を読めないものを含む）、対応表にない組み合わせ。結果は未完了とし、不合格にしない。理由はschemaVersionの規則の診断で示す。ファイルから版を決められないときは、置き場所の種類の、共通の型の版と組む最も新しい版の規則とする | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値)、[CORE-05](../spec/common/v1alpha1/01-overview.md#core-05-種類ごとの版と対応表) |
+| 処理不能 | — | 読めない入力（ファイルのバイトを得られない入力。厳密なUTF-8でないバイトは違反であり、これに当たらない）、知らないschemaVersion（知っている種類の知らない版と、バイトの違反のために`schemaVersion`の行から版を読めないものを含む）、対応表にない組み合わせ。検査器が処理しない凍結した版は、知らないschemaVersionとして扱う（common/v1alpha3）。変更検査では、内容を読む判定だけを処理不能とする（common/v1alpha3のCHG-04）。結果は未完了とし、不合格にしない。理由はschemaVersionの規則の診断で示す。ファイルから版を決められないときは、置き場所の種類の、共通の型の版と組む最も新しい版の規則とする | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値)、[CORE-05](../spec/common/v1alpha1/01-overview.md#core-05-種類ごとの版と対応表)、[CHG-04](../spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版) |
 | 警告、判定不能、保留 | `warning`、`undetermined`、`pending` | 不合格の診断と区別して報告するもの。警告・保留だけなら合格。判定不能があれば未完了（警告しか出さない検査の判定不能を除く） | [VAL-04](../spec/common/v1alpha1/03-validation.md#val-04-結果の値)、[HIST-06](../spec/loj-history/v1alpha1/01-history.md#hist-06-版の時間の情報と順序) |
 | 適合ケース、適合データ | `conformance/` | 索引を入口とする固定の入力と期待結果。期待結果は規範から人が書き、検査器の出力を写さない | [CONF-01](../spec/common/v1alpha1/04-conformance.md#conf-01-適合ケース) |
 | 正例、負例 | `valid/`、`invalid/` | 成功するケースと失敗するケース。負例の期待結果は期待する規則の診断の集合で、位置の定まる診断は位置も持てる。版パッケージのL0の正例は意味ASTを持たず、L0の合格を挙げる | [CONF-01](../spec/common/v1alpha1/04-conformance.md#conf-01-適合ケース) |

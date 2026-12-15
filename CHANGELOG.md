@@ -2,6 +2,18 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 検査器が処理しない凍結した版のcommitの変更検査の結果と、凍結の条件を定める（草案）
+
+正本のcommitで使っている版を凍結し、検査器がその版の処理をやめると、移行より前のcommitと`migration`のcommitを変更検査で検査し直せなくなる。そのときの結果と、凍結してよい時期が決まっていなかった（[law-of-japan/loj-spec#299](https://github.com/law-of-japan/loj-spec/issues/299)）。
+
+- common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)に、凍結した版を、対応表の組にあっても検査器は処理しなくてよく、処理しない版は知らないschemaVersion（VAL-04）として処理不能とすることを加えた。対応表の行は除かない。
+- common/v1alpha3の[CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)に、記録版に処理不能のファイルがあるcommitの変更検査を加えた。そのファイルの内容を読む判定（ASTの比較、`migration`の版の値を読む範囲の検査）を処理不能とし、判定不能（`undetermined`）としない。パス・モード・バイト列だけで決まる判定（種類の宣言、ファイルのモード、`auxiliary`の一致、パスで決まる範囲）は続け、違反があれば不合格とする。内容を読む判定のないcommitでは処理不能にならない。VAL-04に要約を加えた。
+- common/v1alpha3の[CHG-03](spec/common/v1alpha3/07-changes.md#chg-03-種類の宣言)に、変更検査の入力の`head`と`base`と、検査するcommitの範囲を加えた。これまで実装ガイドにだけあった。条件に合わない`base`を与えた検査の結果は、まだ定めていない（[law-of-japan/loj-spec#351](https://github.com/law-of-japan/loj-spec/issues/351)）。[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)に、変更検査の結果に記録する対象の記録版（リポジトリ、`head`、与えた`base`と旧履歴の境界）と、結果が範囲の外のcommitに及ばないことを加えた。
+- [規範仕様の入口の「凍結した版」](spec/README.md#凍結した版)と[CONTRIBUTING](CONTRIBUTING.md#版の凍結)に、凍結の条件（後継の版へ移る道があること、法令リポジトリと登録台帳の移行の状況をPRに添えること）と手順を加えた。これらは資料の管理の規則である。
+- [DDR-023](docs/design-decisions/023-version-states.md#凍結と変更検査)に「凍結と変更検査」を加えた。
+- common/v1alpha3の適合ケースに、知らない版の版パッケージで処理しない版を表した変更検査のケース（common-059〜061）を加えた（`scripts/author_frozen_change_cases.py`）。公開した共通の型のv1alpha1・v1alpha2は変えていない。
+- 要件との対応表、用語集を合わせた。
+
 ## ファイル名とidが違うRecordのIDの衝突を両方で確かめる（草案）
 
 REG-01の違反でファイル名と`id`が違う登録台帳で、ファイル名だけ、または`id`だけがほかのRecordのIDや別名と衝突するとき、RID-01（またはRID-05）の違反として報告するかが本文から決まらなかった（[law-of-japan/loj-spec#345](https://github.com/law-of-japan/loj-spec/issues/345)）。
