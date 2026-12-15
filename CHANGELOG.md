@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 再構築報告の資料の確認結果から資料の性質の値を除く（草案）
+
+loj-rebuild/v1alpha2の`sourceChecks`の各項目は、Sourceの`glyphPreservation`と同じ値を持ち、食い違いを許していた。どちらが正かは本文で決めたが、データだけでは値を突き合わせなければ食い違いに気づけなかった（[law-of-japan/loj-spec#335](https://github.com/law-of-japan/loj-spec/issues/335)）。
+
+- [REBR-03](spec/loj-rebuild/v1alpha2/02-report.md#rebr-03-資料の確認結果)の`sourceChecks`の各項目から`glyphPreservation`を除き、`source`・`evidence`・`note`（どの根拠で確かめたか。時期は`note`に書ける）だけにした。資料の性質はSourceの`glyphPreservation`にだけ記録する。v1alpha1の報告を移すときは、項目の値を除き、Sourceと違っていれば資料を確かめ直してSourceを直すと書いた。食い違いを違反とする案は、同じ値を二度書かせ続けるので採らなかった。
+- 再構築報告v1alpha2のschemaから`sourceChecks[].glyphPreservation`を除いた。
+- loj-rebuild/v1alpha2の適合ケース（rebuild-001〜008）の入力から、その値を除いた。正例の写しの変更（`scripts/author_next_cases.py`）に加えたので、負例も揃う。期待結果は変わらない。公開したloj-rebuild/v1alpha1は変えていない。
+- REB-03、用語集、DDR-021、旧リポジトリからの移行の手引きを合わせた。
+
 ## 登録台帳の版v1alpha3を加え、組11〜13で使う（草案）
 
 公開したloj-registry/v1alpha2は、適合レベルとは別に報告する検査の結果を主張しない要求（REG-01）と、Record IDの発行の方式（RID-01）を、要求の語付きで自身に持つ。組11〜13では、common/v1alpha3のVAL-07・CORE-06と重なっていた（DDR-022。[law-of-japan/loj-spec#324](https://github.com/law-of-japan/loj-spec/issues/324)、[law-of-japan/loj-spec#327](https://github.com/law-of-japan/loj-spec/issues/327)）。
