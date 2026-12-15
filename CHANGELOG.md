@@ -6,7 +6,7 @@
 
 IOの失敗や知らないschemaVersionでは、ファイルから版を決められないので、処理不能の理由をどの種類の、どの版の形式の要件の診断で示すかが本文から決まらなかった（[law-of-japan/loj-spec#339](https://github.com/law-of-japan/loj-spec/issues/339)）。
 
-- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、種類はファイルの置き場所で決め、版はほかのファイルから決められなければ、共通の型の版が本版である組のその種類の最も新しい版とすることを加えた。既存の期待結果（coll-023、pkg-036・037・039等）は変わらず、pkg-036・037・039の暫定の値はこれで決まる。
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、種類はファイルの置き場所で決め、版はほかのファイルから決められなければ、共通の型の版が本版である組のその種類の最も新しい版とすることを加えた。既存の期待結果（coll-023、pkg-036・037・039等）は変わらない。pkg-036・037・039の診断の`schemaVersion`は、これまで前例に倣った暫定の値であったが、この規則で本文から決まる。
 - v1alpha4の検査の章の要約、用語集を合わせた。
 - v1alpha4の負例pkg-040（知らない版）・pkg-041（ほかの種類の`schemaVersion`）を加えた（`scripts/author_byte_cases.py`）。
 
