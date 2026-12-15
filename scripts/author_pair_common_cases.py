@@ -63,7 +63,11 @@ documents:
         f"versions/{REVISION}/main.md": "# 第一条\n<!-- loj:paragraph number=1 -->\n架空の雲を保管する。\n<!-- loj:end-paragraph -->\n",
     }
     if shape == "glyphs":
+        # glyphNotes names the file, so HIST-08 holds and the case fails only by TIME-01.
         files[f"versions/{REVISION}/glyphs.yaml"] = "schemaVersion: loj-glyphs/v1alpha9\nnotes: []\n"
+        files["history.yaml"] = files["history.yaml"].replace(
+            "      glyphCheck: unverified\n",
+            f"      glyphCheck: unverified\n      glyphNotes: versions/{REVISION}/glyphs.yaml\n", 1)
     return files
 
 

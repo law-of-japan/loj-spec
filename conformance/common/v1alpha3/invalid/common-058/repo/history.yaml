@@ -12,5 +12,6 @@ revisions:
       status: complete
       sources: [{source: sample, locator: 一頁}]
       glyphCheck: unverified
+      glyphNotes: versions/d5g8j3m6/glyphs.yaml
     status: active
 coverage: {state: unconfirmed}
