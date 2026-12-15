@@ -100,7 +100,7 @@ documents:
 
 # (title, B's history and package versions, register C as withdrawn and add a confirmed relation from it, result, diagnostics)
 CASES = [
-    ("組13のRecordが組11・12のRecordを起点とする関係を記録する",
+    ("組13のRecordが組11のRecordを起点とする関係を記録する",
      ("loj-history/v1alpha1", "loj/v1alpha4"), False, "pass", []),
     ("組に当たらないRecordを読まない判定を続ける",
      ("loj-history/v1alpha2", "loj/v1alpha3"), False, "incomplete", [diag("CORE-05", SUITE)]),

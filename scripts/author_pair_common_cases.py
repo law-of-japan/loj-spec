@@ -2,7 +2,7 @@
 
 The input and the expected result are written here by hand; nothing is parsed or judged. The repository has a
 loj-history/v1alpha1 manifest (whose text cites common/v1alpha1) and a loj/v1alpha4 version package, so it is in
-combination 11 or 12, whose common version is common/v1alpha3. Cases already in the index (matched by title) keep
+combination 11, whose common version is common/v1alpha3. Cases already in the index (matched by title) keep
 their IDs; new ones are appended.
 """
 import json
@@ -49,11 +49,11 @@ documents:
 
 
 # (title, the revision's effective, result, diagnostics). The unknown time value without reason breaks TIME-01, which
-# loj-history/v1alpha1 cites from common/v1alpha1; in combination 11 or 12 it is reported as common/v1alpha3 (CORE-05).
+# loj-history/v1alpha1 cites from common/v1alpha1; in combination 11 it is reported as common/v1alpha3 (CORE-05).
 CASES = [
-    ("組11・12の履歴マニフェストv1alpha1の時点値を共通の型v1alpha3の規則で判定する",
+    ("組11の履歴マニフェストv1alpha1の時点値を共通の型v1alpha3の規則で判定する",
      "{state: unknown, reason: 架空の資料}", "pass", []),
-    ("組11・12の履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
+    ("組11の履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
      "{state: unknown}", "fail", [diag("TIME-01", SUITE)]),
 ]
 
