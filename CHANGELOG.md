@@ -8,7 +8,7 @@
 
 - common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)に、凍結した版を、対応表の組にあっても検査器は処理しなくてよく、処理しない版は知らないschemaVersion（VAL-04）として処理不能とすることを加えた。対応表の行は除かない。
 - common/v1alpha3の[CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)に、記録版に処理不能のファイルがあるcommitの変更検査を加えた。そのファイルの内容を読む判定（ASTの比較、`migration`の版の値を読む範囲の検査）を処理不能とし、判定不能（`undetermined`）としない。パス・モード・バイト列だけで決まる判定（種類の宣言、ファイルのモード、`auxiliary`の一致、パスで決まる範囲）は続け、違反があれば不合格とする。内容を読む判定のないcommitでは処理不能にならない。VAL-04に要約を加えた。
-- common/v1alpha3の[CHG-03](spec/common/v1alpha3/07-changes.md#chg-03-種類の宣言)に、変更検査の入力の`head`と`base`と、検査するcommitの範囲を加えた。これまで実装ガイドにだけあった。[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)に、変更検査の結果に記録する対象の記録版（リポジトリ、`head`、与えた`base`と旧履歴の境界）と、結果が範囲の外のcommitに及ばないことを加えた。
+- common/v1alpha3の[CHG-03](spec/common/v1alpha3/07-changes.md#chg-03-種類の宣言)に、変更検査の入力の`head`と`base`と、検査するcommitの範囲を加えた。これまで実装ガイドにだけあった。条件に合わない`base`を与えた検査の結果は、まだ定めていない（[law-of-japan/loj-spec#351](https://github.com/law-of-japan/loj-spec/issues/351)）。[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)に、変更検査の結果に記録する対象の記録版（リポジトリ、`head`、与えた`base`と旧履歴の境界）と、結果が範囲の外のcommitに及ばないことを加えた。
 - [規範仕様の入口の「凍結した版」](spec/README.md#凍結した版)と[CONTRIBUTING](CONTRIBUTING.md#版の凍結)に、凍結の条件（後継の版へ移る道があること、法令リポジトリと登録台帳の移行の状況をPRに添えること）と手順を加えた。これらは資料の管理の規則である。
 - [DDR-023](docs/design-decisions/023-version-states.md#凍結と変更検査)に「凍結と変更検査」を加えた。
 - common/v1alpha3の適合ケースに、知らない版の版パッケージで処理しない版を表した変更検査のケース（common-059〜061）を加えた（`scripts/author_frozen_change_cases.py`）。公開した共通の型のv1alpha1・v1alpha2は変えていない。
