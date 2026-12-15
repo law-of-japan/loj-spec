@@ -7,6 +7,10 @@ cases (author_migration_cases.files(4)); the history would pass with a base on i
 branch side, which main does not reach, gives a commit outside the history of head. The inputs and the expected
 results are written here by hand; nothing is parsed or judged. Cases already in the index (matched by title) keep
 their IDs; new ones are appended, so run this after the cases before them are in the index.
+
+The last case gives head both as the legacy boundary and as base, so both inputs fail their conditions. CHG-03 leaves
+the number of its diagnostics open (one or more, law-of-japan/loj-spec#354), and cases compare diagnostics by rule
+(CONF-01), so the expected result names CHG-03 once.
 """
 import hashlib
 import json
@@ -36,11 +40,13 @@ STEPS = [
 ]
 
 
-# (title, base from the hashes (first, side, head))
+# (title, base from the hashes (first, side, head), legacy boundary from the hashes or None)
 CASES = [
-    ("headそのものをbaseとして与える", lambda first, side, head: head),
-    ("リポジトリにないcommitをbaseとして与える", lambda first, side, head: MISSING),
-    ("headから親を辿って到達できないcommitをbaseとして与える", lambda first, side, head: side),
+    ("headそのものをbaseとして与える", lambda first, side, head: head, None),
+    ("リポジトリにないcommitをbaseとして与える", lambda first, side, head: MISSING, None),
+    ("headから親を辿って到達できないcommitをbaseとして与える", lambda first, side, head: side, None),
+    ("headそのものを旧履歴の境界とbaseの両方として与える", lambda first, side, head: head,
+     lambda first, side, head: head),
 ]
 
 
@@ -50,7 +56,7 @@ def base_change_cases():
     cases = manifest["cases"]
     known_ids = {case["title"]: case["id"] for case in cases}
     last = max(int(case["id"].split("-")[1]) for case in cases)
-    for title, pick in CASES:
+    for title, pick, boundary in CASES:
         if title in known_ids:
             ident = known_ids[title]
         else:
@@ -61,9 +67,11 @@ def base_change_cases():
         assert MISSING not in hashes
         path = BASE / "expected" / (ident + ".json")
         write_json(path, {"results": [{"check": "change", "result": "fail"}], "diagnostics": [diag("CHG-03", SUITE)]})
+        source = dict(kind="change", bundle=rel(bundle), base=pick(*hashes), head=hashes[2])
+        if boundary is not None:
+            source["legacyBoundary"] = boundary(*hashes)
         entry = dict(id=ident, title=title, requirements=["CHG-03"], check="change", normative=True,
-                     input=dict(kind="change", bundle=rel(bundle), base=pick(*hashes), head=hashes[2]),
-                     expected=rel(path), success=False)
+                     input=source, expected=rel(path), success=False)
         found = [i for i, case in enumerate(cases) if case["id"] == ident]
         if found:
             cases[found[0]] = entry

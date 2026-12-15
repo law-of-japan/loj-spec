@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 条件に合わない境界とbaseを両方与えた検査の診断の件数を定めない（草案）
+
+common/v1alpha3のCHG-03は、条件に合わない旧履歴の境界や`base`を与えた検査を不合格とし、CHG-03で報告するが、両方が条件に合わない入力や、一つの入力が二つ以上の条件に反する入力の診断の件数を定めていなかった（[law-of-japan/loj-spec#354](https://github.com/law-of-japan/loj-spec/issues/354)）。
+
+- common/v1alpha3の[CHG-03](spec/common/v1alpha3/07-changes.md#chg-03-種類の宣言)の、条件に合わない境界または`base`を与えた検査の項に、両方が条件に合わない入力と、一つの入力が二つ以上の条件に反する入力も同じく不合格とし、CHG-03の診断を一件以上報告して件数は定めないことを加えた。適合ケースは同じ規則の診断の件数を比べない（CONF-01）ので、件数を定めても確かめられないためである。
+- [DDR-031](docs/design-decisions/031-legacy-boundary.md#条件に合わない入力の診断の件数)に「条件に合わない入力の診断の件数」を加えた。
+- common/v1alpha3の適合ケースに、`head`そのものを旧履歴の境界と`base`の両方として与える負例（common-065）を加えた（`scripts/author_base_change_cases.py`）。公開した共通の型のv1alpha1・v1alpha2は変えていない。
+- 要件との対応表、実装ガイドを合わせた。
+
 ## 変更検査の入力の条件に合わないbaseを与えた検査を不合格とする（草案）
 
 common/v1alpha3のCHG-03は、変更検査の入力の`base`を「`head`から親を辿って到達できるcommitで、`head`でないもの」と定めたが、この条件に合わない`base`を与えた検査の結果と、報告する規則を定めていなかった（[law-of-japan/loj-spec#351](https://github.com/law-of-japan/loj-spec/issues/351)）。

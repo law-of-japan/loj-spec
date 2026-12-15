@@ -1240,6 +1240,24 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-064.json",
       "success": false
+    },
+    {
+      "id": "common-065",
+      "title": "headそのものを旧履歴の境界とbaseの両方として与える",
+      "requirements": [
+        "CHG-03"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-065/repo.bundle",
+        "base": "92c4da24ecce6907f3d8f24709c4b98db7091826",
+        "head": "92c4da24ecce6907f3d8f24709c4b98db7091826",
+        "legacyBoundary": "92c4da24ecce6907f3d8f24709c4b98db7091826"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-065.json",
+      "success": false
     }
   ]
 }
