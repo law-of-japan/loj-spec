@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 表示用の値を参照の解決・同一性の判断・順序の決定に使わない規則を、CORE-02に一か所置く（草案）
+
+表示用の値（`label`、名称等）を参照の解決等に使わない規則が、HIST-01とREV-02（Revisionの`label`）、RID-03とREG-02の表（登録台帳の`label`と名称）、REG-06、TYPE-01に、禁じる範囲を少しずつ変えて書かれていた（[law-of-japan/loj-spec#370](https://github.com/law-of-japan/loj-spec/issues/370)）。
+
+- common/v1alpha3の[CORE-02](spec/common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)に、各種類の要件が表示用と定める値を、根拠・参照の解決・同一性の判断・順序の決定に使わない要求（MUST NOT）を置き、表示用の値の一覧を挙げた。版パッケージの`law.number`・`law.promulgatedAt`はその一つとした。
+- [TYPE-01](spec/common/v1alpha3/05-types.md#type-01-recordref)、loj-history/v1alpha2の[HIST-01](spec/loj-history/v1alpha2/01-history.md#hist-01-ファイルと形式)・[REV-02](spec/loj-history/v1alpha2/02-revision-ids.md#rev-02-可読ラベル)、loj-registry/v1alpha3の[RID-03](spec/loj-registry/v1alpha3/02-record-ids.md#rid-03-リポジトリの名前と参照の解決)・[REG-02](spec/loj-registry/v1alpha3/01-registry.md#reg-02-recordのファイル)・[REG-06](spec/loj-registry/v1alpha3/01-registry.md#reg-06-名称)は、表示用の値であることとCORE-02へのリンクにした。種類に固有の禁止（可読ラベルから意味を導かない、RecordRefの`label`を番号主張の代わりにしない、リポジトリの名前・説明文・READMEを参照の解決に使わない）は残した。
+- `loj/v1alpha4`の[MAN-01](spec/v1alpha4/02-manifest.md#man-01-lawyamlの形)の`number`・`promulgatedAt`の「根拠・順序・同定に使わない」も、CORE-02へのリンクにした。一覧は例示であり、附則の`supplements[].title`等、各種類の要件が表示用と定める値はすべて表示用の値である。
+- 登録台帳の`label`と名称にも、同一性の判断と順序の決定に使わないことが及ぶようになった。これらの値はもともと参照の解決に使わず、判定の入力でないので、適合の結果は変わらない。
+- [用語集](docs/glossary.md)の表示用の値と、[要件との対応表](docs/coverage.md)のCORE-02・RID-03・REV-02の行を合わせた。
+
 ## Sourceの`id`の一意をTYPE-02だけに置き、版パッケージの有無を一対一の対応の一つの要求にまとめる（草案）
 
 Sourceの`id`の一意がTYPE-02の表とHIST-02の両方にあり、違反を報告する規則が決まらなかった。HIST-08では、版パッケージの存在、`absent`の版に置かないこと、ディレクトリとの一対一の対応が三つの要求に分かれ、三つ目が前の二つを含んでいた（[law-of-japan/loj-spec#369](https://github.com/law-of-japan/loj-spec/issues/369)）。
