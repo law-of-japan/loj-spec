@@ -1189,6 +1189,57 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-061.json",
       "success": true
+    },
+    {
+      "id": "common-062",
+      "title": "headそのものをbaseとして与える",
+      "requirements": [
+        "CHG-03"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-062/repo.bundle",
+        "base": "92c4da24ecce6907f3d8f24709c4b98db7091826",
+        "head": "92c4da24ecce6907f3d8f24709c4b98db7091826"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-062.json",
+      "success": false
+    },
+    {
+      "id": "common-063",
+      "title": "リポジトリにないcommitをbaseとして与える",
+      "requirements": [
+        "CHG-03"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-063/repo.bundle",
+        "base": "a2ed8ceb395f9c145df709722967a79fdb8e7942",
+        "head": "92c4da24ecce6907f3d8f24709c4b98db7091826"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-063.json",
+      "success": false
+    },
+    {
+      "id": "common-064",
+      "title": "headから親を辿って到達できないcommitをbaseとして与える",
+      "requirements": [
+        "CHG-03"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-064/repo.bundle",
+        "base": "d4b1aed2048ee1c825dc13d89e168efb250b2401",
+        "head": "92c4da24ecce6907f3d8f24709c4b98db7091826"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-064.json",
+      "success": false
     }
   ]
 }
