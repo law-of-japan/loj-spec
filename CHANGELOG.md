@@ -8,6 +8,7 @@
 
 - common/v1alpha3の[CORE-02](spec/common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)に、各種類の要件が表示用と定める値を、根拠・参照の解決・同一性の判断・順序の決定に使わない要求（MUST NOT）を置き、表示用の値の一覧を挙げた。版パッケージの`law.number`・`law.promulgatedAt`はその一つとした。
 - [TYPE-01](spec/common/v1alpha3/05-types.md#type-01-recordref)、loj-history/v1alpha2の[HIST-01](spec/loj-history/v1alpha2/01-history.md#hist-01-ファイルと形式)・[REV-02](spec/loj-history/v1alpha2/02-revision-ids.md#rev-02-可読ラベル)、loj-registry/v1alpha3の[RID-03](spec/loj-registry/v1alpha3/02-record-ids.md#rid-03-リポジトリの名前と参照の解決)・[REG-02](spec/loj-registry/v1alpha3/01-registry.md#reg-02-recordのファイル)・[REG-06](spec/loj-registry/v1alpha3/01-registry.md#reg-06-名称)は、表示用の値であることとCORE-02へのリンクにした。種類に固有の禁止（可読ラベルから意味を導かない、RecordRefの`label`を番号主張の代わりにしない、リポジトリの名前・説明文・READMEを参照の解決に使わない）は残した。
+- `loj/v1alpha4`の[MAN-01](spec/v1alpha4/02-manifest.md#man-01-lawyamlの形)の`number`・`promulgatedAt`の「根拠・順序・同定に使わない」も、CORE-02へのリンクにした。一覧は例示であり、附則の`supplements[].title`等、各種類の要件が表示用と定める値はすべて表示用の値である。
 - 登録台帳の`label`と名称にも、同一性の判断と順序の決定に使わないことが及ぶようになった。これらの値はもともと参照の解決に使わず、判定の入力でないので、適合の結果は変わらない。
 - [用語集](docs/glossary.md)の表示用の値と、[要件との対応表](docs/coverage.md)のCORE-02・RID-03・REV-02の行を合わせた。
 
