@@ -39,7 +39,7 @@
 | `termination` | 任意 | 効力の終了（HIST-12） |
 
 - `record`のRecord IDは、各版パッケージの`law.yaml`の`law.id`と一致しなければならない（MUST）。
-- `sources`のSourceの`id`は、ファイルの中で一意でなければならない（MUST）。
+- `sources`のSourceの`id`がファイルの中で一意であることは、[TYPE-02](../../common/v1alpha3/05-types.md#type-02-source)による。違反はTYPE-02の規則で報告する。
 
 ## HIST-03 関係と内訳
 
@@ -139,9 +139,10 @@
 | `variances` | 任意 | 原典資料の間の文言の食い違い（loj-glyphsのGLYPH-07）。各項目は`scope`（Scope）、`readings`（資料ごとの文言。2件以上。各項目は`source`、`locator`、`raw`）、`verification`と、任意の`resolvedBy`（食い違いを解いた官報正誤のEvidence） |
 | `correctionsSurveyed` | 任意 | 官報正誤を確かめたか。`state`（`surveyed`／`unsurveyed`）と、`surveyed`では`evidence`（確かめた資料）、`unsurveyed`では`reason`。`surveyed`は`reason`を、`unsurveyed`は`evidence`を持たない |
 
-- `complete`・`partial`のRevisionの版パッケージは、存在しなければならない（MUST）。存在しなければ違反とする。版パッケージが存在するが読めない場合は、L3では判定せず、版パッケージのL0で扱う。
-- `absent`のRevisionに、版パッケージを置いてはならない（MUST NOT）。
-- 版パッケージのディレクトリ`versions/<revision_id>/`は、履歴マニフェストの`complete`・`partial`のRevisionと一対一に対応しなければならない（MUST）。`absent`のRevisionは、ディレクトリを持たない。
+- 版パッケージのディレクトリ`versions/<revision_id>/`は、履歴マニフェストの`complete`・`partial`のRevisionと一対一に対応しなければならない（MUST）。`absent`のRevisionは、ディレクトリを持たない。次は、どれも本要件の違反である。
+  - `complete`・`partial`のRevisionの版パッケージがない。版パッケージが存在するが読めない場合は、L3では判定せず、版パッケージのL0で扱う。
+  - `absent`のRevisionに、版パッケージのディレクトリがある。
+  - 履歴マニフェストのどのRevisionのrevision_idでもない名前のディレクトリが、`versions/`の下にある。
 - `glyphCheck: verified`の意味は、字体注記の要件（loj-glyphs）による。
 - 字体注記の検査（loj-glyphs。L3（根拠））にかけるファイルは、`complete`・`partial`のRevisionごとに、`versions/<自身のrevision_id>/glyphs.yaml`とする。`glyphNotes`の値では決めない。
   - 自身のパスに`glyphs.yaml`があるRevisionは、`glyphNotes`を持たなければならない（MUST）。値は、表のとおり自身のパスとする。

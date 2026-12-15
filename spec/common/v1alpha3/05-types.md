@@ -20,7 +20,7 @@
 
 | フィールド | 必須 | 内容 |
 |---|---|---|
-| `id` | 必須 | ファイルの中で一意な識別子 |
+| `id` | 必須 | 識別子（一意性は表の後の箇条） |
 | `kind` | 必須 | `promulgation`（公布の原典）／`officialCorrection`（官報正誤）／`index`（索引）／`egov`（e-Gov）／`other` |
 | `title` | 必須 | 資料の名前 |
 | `uri` | 任意 | 資料の所在 |
@@ -28,6 +28,7 @@
 | `fixed` | 任意 | LoJ内の資料を指すFixedRefのmapping（[FIXREF-01](08-references.md)） |
 | `artifacts` | 任意 | 資料の全部または一部の実体（Artifact）を一つ以上 |
 
+- Sourceの`id`は、そのSourceを持つファイルの中で一意でなければならない（MUST）。重複は、本要件の規則で報告する。どの種類のファイル（履歴マニフェスト、登録台帳のRecord等）のSourceにも同じく及ぶ。
 - `uri`だけでは、過去の内容の固定を保証しない。
 - 本版の型では、外部資料の固定に`fixed`の文字列を使ってはならない（MUST NOT）。外部資料の内容は`artifacts`で固定する。従来の型を使う種類の文字列をArtifactとみなさない。
 - Artifactは次のフィールドを持つ。
