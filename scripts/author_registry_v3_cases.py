@@ -24,6 +24,16 @@ NEGATIVES = [
     ("別名と大小文字だけが違うRecord ID", ["RID-01"],
      [(LAW, "status: active\n", "status: active\naliases:\n  - id: 19660625-ACT-86\n"
             "    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n")], "RID-01"),
+    # When the file name and id differ (REG-01), both are the Record's IDs and are compared with the others (RID-01,
+    # #345). Here only the id collides with another Record's ID.
+    ("ファイル名は一意だがidがほかのRecordのIDと衝突する", ["REG-01", "RID-01"],
+     [(ACT, "id: 19660625-act-86\n", "id: 19480720-law-178\n")], ["REG-01", "RID-01"]),
+    # Only the file name collides: the id is unique, and an alias of another Record differs from the file name in case.
+    ("idは一意だがファイル名がほかのRecordの別名と衝突する", ["REG-01", "RID-01"],
+     [(ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n"),
+      (LAW, "status: active\n", "status: active\naliases:\n  - id: 19660625-ACT-86\n"
+            "    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n")],
+     ["REG-01", "RID-01"]),
 ]
 
 
@@ -60,7 +70,9 @@ def registry_v3_cases():
         dest = BASE / "invalid" / ident / "registry"
         derived = copy(dest, rel(positive), edits)
         path = BASE / "expected" / (ident + ".json")
-        write_json(path, {"results": [{"check": "registry", "result": "fail"}], "diagnostics": [diag(rule, SUITE)]})
+        rules = rule if isinstance(rule, list) else [rule]
+        write_json(path, {"results": [{"check": "registry", "result": "fail"}],
+                          "diagnostics": [diag(r, SUITE) for r in rules]})
         cases.append(dict(id=ident, title=title, requirements=requirements, check="registry", normative=True,
                           input=dict(kind="registry", path=rel(dest)), expected=rel(path), success=False,
                           derivedFrom=[derived]))
