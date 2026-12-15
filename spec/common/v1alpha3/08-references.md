@@ -31,7 +31,8 @@ loj:<space>/<record>/<revision>@<commit>        # 固定参照
 loj:<space>/<record>/<revision>@<commit>#<node> # 固定参照とノード
 ```
 
-- `@<commit>`のない`#<node>`を使ってはならない（MUST NOT）。
+- 文字列表記では、登録空間（`<space>`）を省略してはならない（MUST NOT）。
+- `#<node>`は、固定参照（`@<commit>`のある表記）にだけ付く。Revision参照にノードを付けないことは[FIXREF-07](#fixref-07-ノードの指定)による。
 - 構造化形式と文字列表記は相互に変換でき、参照の同一性に含まれるフィールド（登録空間、Record ID、revision_id、commit、ノード）を落とさない。表示と解決の補助のフィールド（RecordRefの`label`、FixedRefの`path`と`repository`）は、文字列表記に書けず、変換で落ちる。
 - 構造化形式で`space`を省略した参照を文字列表記に変換するときは、参照する側の登録空間を補う。法令リポジトリの中の参照では、そのRecordを登録した登録台帳の登録空間とする。登録空間を宣言するファイル（`space.yaml`）の形を定めるまで、検査器はこの登録空間を入力として受け取る（[VAL-03](03-validation.md)）。入力がなければ、変換を判定不能とする。
 - 適合ケースの期待結果の参照（`references[].target`）は、この文字列表記で書く（[CONF-01](04-conformance.md)）。
@@ -44,7 +45,6 @@ loj:<space>/<record>/<revision>@<commit>#<node> # 固定参照とノード
 - 固定参照が固定するのは、そのcommitにおける版パッケージ、履歴マニフェストの当該Revisionの記述、`basis`が参照する関係とその内訳、それらが参照するSourceである。本文だけを固定するものではない。
 - `path`がある場合は、指定のcommitの`text.package`（省略時は既定の`versions/<revision_id>/law.yaml`、[HIST-08](../../loj-history/v1alpha1/01-history.md)）と一致しなければならない（MUST）。一致しなければ解決の誤りとし、`path`を優先して読んではならない（MUST NOT）。
 - 固定参照は、`revision`を持たなければならない（MUST）。commitだけでは対象の版が定まらないためである。
-- LoJの中の資料をSourceの`fixed`で指すときは、FixedRefを使う。
 
 ## FIXREF-04 commitの条件
 
