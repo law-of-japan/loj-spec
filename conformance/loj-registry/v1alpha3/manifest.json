@@ -112,6 +112,69 @@
           ]
         }
       ]
+    },
+    {
+      "id": "reg-004",
+      "title": "ファイル名は一意だがidがほかのRecordのIDと衝突する",
+      "requirements": [
+        "REG-01",
+        "RID-01"
+      ],
+      "check": "registry",
+      "normative": true,
+      "input": {
+        "kind": "registry",
+        "path": "conformance/loj-registry/v1alpha3/invalid/reg-004/registry"
+      },
+      "expected": "conformance/loj-registry/v1alpha3/expected/reg-004.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/loj-registry/v1alpha3/invalid/reg-004/registry",
+          "from": "conformance/loj-registry/v1alpha3/valid/reg-001/registry",
+          "edits": [
+            {
+              "file": "records/19660625-act-86.yaml",
+              "old": "id: 19660625-act-86\n",
+              "new": "id: 19480720-law-178\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg-005",
+      "title": "idは一意だがファイル名がほかのRecordの別名と衝突する",
+      "requirements": [
+        "REG-01",
+        "RID-01"
+      ],
+      "check": "registry",
+      "normative": true,
+      "input": {
+        "kind": "registry",
+        "path": "conformance/loj-registry/v1alpha3/invalid/reg-005/registry"
+      },
+      "expected": "conformance/loj-registry/v1alpha3/expected/reg-005.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/loj-registry/v1alpha3/invalid/reg-005/registry",
+          "from": "conformance/loj-registry/v1alpha3/valid/reg-001/registry",
+          "edits": [
+            {
+              "file": "records/19660625-act-86.yaml",
+              "old": "id: 19660625-act-86\n",
+              "new": "id: 19660625-act-87\n"
+            },
+            {
+              "file": "records/19480720-law-178.yaml",
+              "old": "status: active\n",
+              "new": "status: active\naliases:\n  - id: 19660625-ACT-86\n    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

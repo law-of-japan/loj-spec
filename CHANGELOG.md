@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## ファイル名とidが違うRecordのIDの衝突を両方で確かめる（草案）
+
+REG-01の違反でファイル名と`id`が違う登録台帳で、ファイル名だけ、または`id`だけがほかのRecordのIDや別名と衝突するとき、RID-01（またはRID-05）の違反として報告するかが本文から決まらなかった（[law-of-japan/loj-spec#345](https://github.com/law-of-japan/loj-spec/issues/345)）。
+
+- 草案のloj-registry/v1alpha3の[RID-01](spec/loj-registry/v1alpha3/02-record-ids.md#rid-01-新しいrecord-idの発行)に、Recordに現れるIDはファイル名（拡張子を除く）、`id`、別名の`id`のすべてであり、ファイル名と`id`が違うRecordでは両方をほかのRecordのIDと比べることを加えた。ファイル名は発行時の衝突の確認とパスでの解決に、`id`は宣言に使われ、どちらかだけの衝突でも同じIDが二つのRecordを指しうるためである。一つのRecordの中の重なりは衝突としない。公開したv1alpha2は変えていない。
+- loj-registry/v1alpha3の負例に、`id`だけが衝突するreg-004と、ファイル名だけが別名と衝突するreg-005（どちらもREG-01とRID-01）を加えた（`scripts/author_registry_v3_cases.py`）。
+- 要件との対応表を合わせた。
+
 ## 一つのRecordを読む検査でもRecordの組を決め、処理不能のファイルを組の決定から除く（草案）
 
 一つのRecordを読む検査（L3、再構築報告の検査等）で、Recordが共通の型の版の違う二つ以上の組に当たるときの組の選び方と、知らない`schemaVersion`のファイルがあるときにRecordの組をどう決めるかが、本文から決まらなかった。種類のschemaが埋め込む前の共通の型の版の制約と、組の共通の型の版の要件が食い違うときの扱いも決まっていなかった（[law-of-japan/loj-spec#341](https://github.com/law-of-japan/loj-spec/issues/341)）。
