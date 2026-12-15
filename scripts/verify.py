@@ -77,11 +77,30 @@ def path_ok(path):
                for part in path.split("/"))
 
 
-def inspect_manifest(path, validator, version="loj/v1alpha1"):
+def byte_violation_version(raw):
+    """VAL-04 (common/v1alpha3): read the version of a YAML file with a byte violation from its schemaVersion line.
+
+    Returns None when the line is missing, repeated, holds undecodable bytes or a NUL (unprocessable)."""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    lines = [line for line in re.split(rb"\r\n|\n|\r", raw) if line.startswith(b"schemaVersion:")]
+    if len(lines) != 1 or b"\x00" in lines[0]:
+        return None
     try:
-        text = check_bytes(path.read_bytes())
+        value = lines[0][len(b"schemaVersion:"):].decode("utf-8", errors="strict").strip(" \t")
+    except UnicodeError:
+        return None
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+        value = value[1:-1]
+    return value
+
+
+def inspect_manifest(path, validator, version="loj/v1alpha1"):
+    raw = path.read_bytes()
+    try:
+        text = check_bytes(raw)
     except (ValueError, UnicodeError):
-        return ["BASIC-02"], None
+        return ["BASIC-02" if byte_violation_version(raw) == version else "BASIC-01"], None
     try:
         man = load_yaml(text)
     except (ValueError, yaml.YAMLError):

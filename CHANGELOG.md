@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## バイトの違反のあるYAMLのファイルの版をschemaVersionの行から読む（草案）
+
+common/v1alpha3のVAL-04は、厳密なUTF-8でないバイトを読めない入力ではなく違反としたが、デコードできないバイトやNULのために`schemaVersion`の値を読めないとき、処理不能とバイトの違反のどちらとするかと、どの版の規則で報告するかが決まらなかった（[law-of-japan/loj-spec#338](https://github.com/law-of-japan/loj-spec/issues/338)）。
+
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、バイトの違反のあるYAMLのファイルでは、YAMLとして解析できるかによらず、版を`schemaVersion`の行（行頭が`schemaVersion:`の行。先頭のBOMは除き、単独のCRも行の区切りとする）から読むことを加えた。その行が一つだけあり、デコードできないバイトの列とNULがなく、値が知っている値と厳密に一致すれば、その版の要件の違反とする。そうでなければ、知らないschemaVersionとして処理不能とする。ほかの行のバイトの違反は版を読む妨げにならない。バイトの違反を優先する案は、版を決められないので、どの版の規則で報告するかが決まらず、知らない版の正しいファイルを違反と判定しうるので採らなかった。既存のpkg-031〜035の期待結果は変わらない。
+- v1alpha4の[検査の章](spec/v1alpha4/10-validation.md)の要約を合わせた。
+- v1alpha4の負例に、`schemaVersion`の値の中のデコードできないバイトの列（pkg-036）と、行の中のNUL（pkg-037）の処理不能（L0未完了、BASIC-01）と、それより前の行のデコードできないバイトの列の違反（pkg-038、BASIC-02）を加えた（`scripts/author_byte_cases.py`）。
+- 用語集、要件との対応表、CONTRIBUTINGを合わせた。
+
 ## 再構築報告の版を対応表の列から外し、どの組にも付けられるようにする（草案）
 
 再構築報告の版が対応表の列であったため、`loj`や`loj-history`の版を上げるたびに、報告を持つ変種の行と報告の版を足す必要があった。組13には報告ありの行がなく、報告を持つ法令リポジトリは組13に移れなかった（[law-of-japan/loj-spec#300](https://github.com/law-of-japan/loj-spec/issues/300)、[DDR-038](docs/design-decisions/038-rebuild-versions.md#再構築報告の版を組の列から外す)）。
