@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 構造の要件のIDとASTの値をID-01・AST-01へのリンクにし、一つのファイルで書く規則をMAN-03に置く（草案）
+
+`loj/v1alpha4`の構造の要件が、ID-01のIDの導出とAST-01の`number`・`display`を書き直していた（TABLE-03は「とする」で定義していた）。`numbering=implicit`の項と列記に表示番号の検査をしないことはDISP-01・PARA-01・LIST-01の三か所にあった。項の形式の本則と直接の項の形式の附則を一つのファイルで書く規則は、MAN-03・PARA-03（MUST）・HEAD-03にあり、附則の違反を報告する規則が決まらなかった（[law-of-japan/loj-spec#367](https://github.com/law-of-japan/loj-spec/issues/367)）。
+
+- [PRE-01](spec/v1alpha4/09-structures.md#pre-01-前文)、[PRE-02](spec/v1alpha4/09-structures.md#pre-02-制定文)、[TOC-01](spec/v1alpha4/09-structures.md#toc-01-目次)、[LIST-01](spec/v1alpha4/09-structures.md#list-01-列記)、[AMEND-01](spec/v1alpha4/09-structures.md#amend-01-改正規定と改正内容)、[PARA-03](spec/v1alpha4/09-structures.md#para-03-項の形式の本則)、[TABLE-02](spec/v1alpha4/09-structures.md#table-02-行のkey)、[TABLE-03](spec/v1alpha4/09-structures.md#table-03-セル)のIDと`number`・`display`の値を、ID-01・AST-01へのリンクにした。値は変わらない。
+- 表示番号を持たないもの（`numbering=implicit`の項と列記）に表示番号の検査をしないこと（MUST NOT）と、本文の先頭の数字や「一」を本文に残すことを[DISP-01](spec/v1alpha4/05-directives.md#disp-01-表示番号)に置き、PARA-01・LIST-01はリンクにした。判定は変わらない。
+- 項の形式の本則と直接の項の形式の附則を一つのファイルで書く規則（MUST）を[MAN-03](spec/v1alpha4/02-manifest.md#man-03-読み込みの順序とファイルの分割)に置き、違反をMAN-03の規則で報告するとした。PARA-03とHEAD-03はリンクにした。項の形式の本則を二つのファイルに分けた違反は、これまでのPARA-03ではなくMAN-03で報告する。既存の期待結果は変わらない。
+- `loj/v1alpha4`の適合ケースに、二つのファイルに分けた項の形式の本則（pkg-044）と直接の項の形式の附則（pkg-045）の負例（MAN-03）を加えた（`scripts/author_single_file_cases.py`）。
+- [検査の章](spec/v1alpha4/10-validation.md)のMAN-03の行と、[要件との対応表](docs/coverage.md)のPARA-03の行を合わせた。
+
 ## L2の参照の印と条項参照の印に共通の認識・構文・配置の規則を、REF-02とREF-03にまとめる（草案）
 
 `loj/v1alpha4`で、L2の参照の印（REF-02・REF-03）と条項参照の印（REF-09・REF-10）が、印の認識・構文・配置の規則を並行して書き、除くもの（画像のリンク先、コード内の字列、未使用の定義）がREF-09にしかなかった（[law-of-japan/loj-spec#366](https://github.com/law-of-japan/loj-spec/issues/366)）。

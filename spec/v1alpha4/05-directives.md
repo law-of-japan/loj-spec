@@ -94,5 +94,5 @@
 - 番号を含む全文を`text`に残し、検出したtokenを`display`に保存する。表示のない第1項の`display`は空文字列とする。
 - 第1項でも、認識できる数字のtokenで始まれば検査する。番号を意図しない数字で紛らわしい場合は、原典の確認を要し、自動で修正しない。
 - 原典で番号のない第1項の本文が、数字のtoken（例: 「２　…」）で始まる場合は、本版では表せない。`numbering=implicit`は項が一つの親や、ほかの項に番号がある親では使えない（PARA-01）。未対応の構造として`unsupportedFeatures`に申告する（BASIC-03）。
-- `numbering=implicit`の項と列記は表示番号を持たず、表示番号の検査を行わない（[PARA-01](09-structures.md)、[LIST-01](09-structures.md)）。
+- `numbering=implicit`の項（[PARA-01](09-structures.md#para-01-無番号の項)）と列記（[LIST-01](09-structures.md#list-01-列記)）は、表示番号を持たない。これらには表示番号の検査を行ってはならない（MUST NOT）。本文の先頭が数字や漢数字（例: 列記の各行の頭に置いた「一」（ひとつ））で始まっても、表示番号とみなさず、本文に残す。
 - 表示番号を持たないノードの`display`は、[AST-01](06-semantic-model.md)による（空文字列）。
