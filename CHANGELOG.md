@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 派生ビューが判定の対象外であることをVIEW-01に置き、固定参照の値と案内の規則を分ける（草案）
+
+common/v1alpha3で、派生ビューが適合の判定の対象でないことがCORE-01・VIEW-01・VIEW-07の三か所に、派生ビューのcommitを固定参照にしない要求（MUST NOT）がFIXREF-04とVIEW-04の二か所にあった（[law-of-japan/loj-spec#362](https://github.com/law-of-japan/loj-spec/issues/362)）。意味は変えていない。
+
+- 派生ビューの規範性の正を[VIEW-01](spec/common/v1alpha3/09-views.md#view-01-定義と一方向性)の表とし、[CORE-01](spec/common/v1alpha3/01-overview.md#core-01-データの構成)と[VIEW-07](spec/common/v1alpha3/09-views.md#view-07-適合との関係)の文はそこへのリンクにした。VIEW-07には、生成できたことを適合の証明にしない要求と、生成の条件の箇条を残した。
+- [FIXREF-04](spec/common/v1alpha3/08-references.md#fixref-04-commitの条件)は固定参照の値（構造化形式の`commit`、文字列表記の`@<commit>`）の規則、[VIEW-04](spec/common/v1alpha3/09-views.md#view-04-参照の区別)はビューの表示や説明での案内の規則であることを、文面で分けた。VIEW-04は値の規則をFIXREF-04へのリンクで引く。
+
 ## 未取得の扱いをVAL-04に、二つの時点の一致の比べ方をTIME-03にまとめる（草案）
 
 common/v1alpha3で、未取得の扱い（不存在とみなさない、違反にしない、判定不能として数える）がVAL-03・VAL-04・VAL-06・XREF-01・FIXREF-06・TYPE-01に書かれ、要求の語は固定参照のFIXREF-06にしかなかった。XREF-03とXREF-06は、二つの時点の一致の同じ比べ方をそれぞれ書いていた（[law-of-japan/loj-spec#361](https://github.com/law-of-japan/loj-spec/issues/361)）。
