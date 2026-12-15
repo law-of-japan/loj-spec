@@ -35,7 +35,10 @@
 - 検査器は、一致しない値（知らないschemaVersionを含む）のファイルを、知っている版として読んではならない（MUST NOT）。そのファイルの扱い（処理不能）は[VAL-04](03-validation.md)による。
 - 各ファイルのschemaは閉じている。未知のフィールドを黙って無視してはならない（MUST NOT）。新しいフィールド・構造・意味は、新しいschemaVersionでだけ定める。
 - 法的な時点は時点値（[TIME-01](06-time.md)）で表す。日付の文字列やnullを直接置いてはならない（MUST NOT）。
-- 例外として、版パッケージ（`loj/v1alpha4`）の`law.number`と`law.promulgatedAt`は、版の本文に添える表示用の値であり、法的な時点・法令番号の記録ではない。これらを根拠・順序・同定に使ってはならない（MUST NOT）。法令番号の正は登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha3/01-registry.md)）、公布の時点の正は履歴マニフェストの関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）とする。
+- 例外として、版パッケージ（`loj/v1alpha4`）の`law.number`と`law.promulgatedAt`は、版の本文に添える表示用の値であり、法的な時点・法令番号の記録ではない。法令番号の正は登録台帳の採用中の番号主張（[REG-03](../../loj-registry/v1alpha3/01-registry.md)）、公布の時点の正は履歴マニフェストの関係の`promulgated`（[HIST-03](../../loj-history/v1alpha1/01-history.md)）とする。
+- 各種類の要件が表示用と定める値（以下、表示用の値）を、根拠、参照の解決、同一性の判断（同定）、順序の決定に使ってはならない（MUST NOT）。
+  - 表示用の値には、RecordRefの`label`（[TYPE-01](05-types.md#type-01-recordref)）、Revisionの可読ラベル`label`と、履歴マニフェストのそのほかの`label`（[HIST-01](../../loj-history/v1alpha2/01-history.md#hist-01-ファイルと形式)、[REV-02](../../loj-history/v1alpha2/02-revision-ids.md#rev-02-可読ラベル)）、登録台帳のRecordの`label`と名称`names`（[REG-02](../../loj-registry/v1alpha3/01-registry.md#reg-02-recordのファイル)、[REG-06](../../loj-registry/v1alpha3/01-registry.md#reg-06-名称)）、上の箇条の版パッケージの値がある。
+  - 種類に固有の禁止（可読ラベルから意味を導かない、RecordRefの`label`を番号主張の代わりにしない等）は、各種類の要件による。
 
 ## CORE-03 ファイルのバイトとYAMLのデータモデル
 

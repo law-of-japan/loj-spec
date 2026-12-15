@@ -26,7 +26,7 @@
 |---|---|---|
 | `schemaVersion` | 必須 | `loj-registry/v1alpha3` |
 | `id` | 必須 | Record ID。ファイル名と一致する |
-| `label` | 任意 | 表示用のラベル。参照の解決・同一性の判断に使わない |
+| `label` | 任意 | 表示用のラベル。表示用の値であり、扱いは[CORE-02](../../common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)による |
 | `aliases` | 任意 | 旧リポジトリの以前の名前の一覧。各項目は`id`、`evidence`、`verification` |
 | `status` | 必須 | `provisional`（仮登録）／`active`／`merged`／`split`／`withdrawn` |
 | `identity` | 必須 | 同一性の確認。対象を指す資料・調査の記録（`evidence`）と`verification` |
@@ -101,7 +101,7 @@
 - 一つのRecordの`names`に、同じ`kind`と`value`の組を持つ項目を、二つ以上置いてはならない（MUST NOT）。`value`は、コードポイントの列として比べる。別のRecordの名称と同じであることは妨げない。
 - `value`を、正規化した値で置き換えてはならない（MUST NOT）。表記の違う名前（例: 「国民祝日法」と「祝日法」）は、別の項目とする。
 - `evidence`は、確認状態によらず一つ以上とする（表の「必須（一つ以上）」）。確認済みの名称がEvidenceを持たないことは、[TYPE-05](../../common/v1alpha3/05-types.md)の違反でもある。根拠を示せない名前は、名称として記録しない。
-- 名称は、表示と検索のための値である。参照の解決に使わない（[RID-03](02-record-ids.md#rid-03-リポジトリの名前と参照の解決)）。
+- 名称は、表示と検索のための値（表示用の値）である。参照の解決等に使わないことは、[CORE-02](../../common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)による。
 - 名称の一致から、二つのRecordを同一と判断してはならない（MUST NOT）。別の法令が同じ名前で呼ばれることがある。
 - 一覧の順序は、意味を持たない。表示に使う名前の選び方は、表示する実装が決める。
 - 名称が使われた期間と、名称の字体注記は、本版では記録しない。
