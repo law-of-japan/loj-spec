@@ -13,7 +13,7 @@
       <Record ID>.yaml          # Recordごとに一つ
   ```
 
-- Recordごとに一つのファイルとし、ファイル名はRecord IDとしなければならない（MUST）。ファイルの`id`は、ファイル名と一致しなければならない。
+- Recordごとに一つのファイルとし、ファイル名はRecord IDとしなければならない（MUST）。ファイルの`id`は、ファイル名と一致しなければならない（MUST）。
 - `schemaVersion`の値は`loj-registry/v1alpha3`とする。値の厳密な一致、schemaへの適合、YAMLのデータモデルは[CORE-02・CORE-03](../../common/v1alpha3/01-overview.md)、ほかの値（知らない版を含む）の処理不能は[VAL-04](../../common/v1alpha3/03-validation.md)、schemaに合わない箇所の診断の規則は[VAL-07](../../common/v1alpha3/03-validation.md)による。schemaは閉じており、未知のフィールドを拒否する。本要件は、これらの違反と処理不能の理由を報告する規則である。
 - 正本ブランチのGit履歴を、登録台帳の記録版の履歴とする（[CORE-01](../../common/v1alpha3/01-overview.md)）。
 - 撤回・統合・分割したRecordのファイルを削除してはならない（MUST NOT）。

@@ -9,7 +9,8 @@
 - 草案の[loj-registry/v1alpha3](spec/loj-registry/v1alpha3/01-registry.md)と、そのschemaを加えた。v1alpha2の要件を写し、共通の型の要件へのリンクをcommon/v1alpha3にした。schemaは共通の型v1alpha3のschemaを引くので、Sourceは資料の実体`artifacts`を任意で持てる。
   - REG-01の`schemaVersion`の定型文を、ほかの草案の版と同じく、値と、CORE-02・CORE-03・VAL-04・VAL-07への要約とリンクにした。
   - REG-01の、登録台帳の検査の結果を適合として主張しない要求を、VAL-07への要約にした。v1alpha2はL0〜L3だけを挙げていたが、VAL-07によりL4も含む。
-  - [RID-01](spec/loj-registry/v1alpha3/02-record-ids.md#rid-01-新しいrecord-idの発行)の発行の方式を、CORE-06への要約にし、衝突を確かめる範囲（発行したすべてのID、別名、大小文字を区別しない比較）と、仮登録・既存のIDの扱いを残した。
+  - [RID-01](spec/loj-registry/v1alpha3/02-record-ids.md#rid-01-新しいrecord-idの発行)の発行の方式を、CORE-06への要約にし、衝突を確かめる範囲（発行したすべてのID、別名、大小文字を区別しない比較）と、仮登録・既存のIDの扱いを残した。同じIDの二つのRecordが両方とも統合・分割・撤回したRecordである場合も、RID-05として報告することを明示した（「少なくとも一方」）。
+  - REG-01の、ファイルの`id`とファイル名の一致の文に要求の語を付けた（v1alpha2でも同じ文の要求であり、意味は変わらない）。
 - [対応表](spec/README.md#組み合わせて使える版)の組11〜13の`loj-registry`を、v1alpha2からv1alpha3にした。CORE-02の表、CORE-06の断り書き、共通の型v1alpha3とv1alpha4からloj-registryへのリンクを、v1alpha3に替えた。
 - common/v1alpha3の適合ケースの登録台帳のRecord（45ファイル）の`schemaVersion`をv1alpha3にした。期待結果は変わらない。生成スクリプト（`author_clause_cases.py`、`author_l4_combination_cases.py`）も合わせた。
 - loj-registry/v1alpha3の適合ケース（reg-001〜003）を加えた。

@@ -21,7 +21,7 @@ NEGATIVES = [
     ("ファイル名とIDの不一致", ["REG-01"], [(ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n")], "REG-01"),
     # A case-only file-name collision cannot be stored on case-insensitive file systems, so the collision is made
     # through an alias of another Record (RID-01 counts aliases among the issued IDs).
-    ("別名と大小文字だけが違うRecord ID", ["RID-01", "RID-02"],
+    ("別名と大小文字だけが違うRecord ID", ["RID-01"],
      [(LAW, "status: active\n", "status: active\naliases:\n  - id: 19660625-ACT-86\n"
             "    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n")], "RID-01"),
 ]

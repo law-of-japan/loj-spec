@@ -89,8 +89,7 @@
       "id": "reg-003",
       "title": "別名と大小文字だけが違うRecord ID",
       "requirements": [
-        "RID-01",
-        "RID-02"
+        "RID-01"
       ],
       "check": "registry",
       "normative": true,
