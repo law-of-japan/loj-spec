@@ -615,7 +615,7 @@
       "requirements": [
         "BASIC-01",
         "VAL-04",
-        "CORE-03"
+        "CORE-02"
       ],
       "check": "L0",
       "normative": true,
@@ -632,7 +632,7 @@
       "requirements": [
         "BASIC-01",
         "VAL-04",
-        "CORE-03"
+        "CORE-02"
       ],
       "check": "L0",
       "normative": true,

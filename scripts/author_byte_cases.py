@@ -78,7 +78,9 @@ def main():
         if rule == "BASIC-01":
             # Unprocessable: L0 is incomplete and the reason does not make it fail (VAL-04).
             write(path, dict(results=[dict(check="L0", result="incomplete")], diagnostics=[diagnostic]))
-            requirements = [rule, "VAL-04", "CORE-03"]
+            # Without a byte violation the reason is an inexact value (CORE-02), not the byte rules (CORE-03).
+            bytes_bad = b"\xff" in law_yaml or b"\x00" in law_yaml
+            requirements = [rule, "VAL-04", "CORE-03" if bytes_bad else "CORE-02"]
         else:
             write(path, dict(diagnostics=[diagnostic]))
             # A byte violation outside the schemaVersion line does not hinder reading the version (VAL-04).
