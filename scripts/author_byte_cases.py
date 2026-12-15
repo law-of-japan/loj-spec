@@ -54,6 +54,12 @@ CASES = [
     ("law.yamlのschemaVersionの行の行末のコメントとほかの行のデコードできないバイトの列",
      b"# \xff\n" + manifest_text().replace(f"schemaVersion: {PKG}", f"schemaVersion: {PKG} # 注", 1).encode(),
      MAIN.encode(), "BASIC-01"),
+    # The reason for an unknown schemaVersion is shown by the format rule of the kind given by the placement, in the
+    # newest version of that kind paired with common/v1alpha3 (VAL-04).
+    ("law.yamlの知らない版のschemaVersion",
+     manifest_text().replace(PKG, "loj/v1alpha9", 1).encode(), MAIN.encode(), "BASIC-01"),
+    ("law.yamlのほかの種類のschemaVersion",
+     manifest_text().replace(PKG, "loj-history/v1alpha2", 1).encode(), MAIN.encode(), "BASIC-01"),
 ]
 
 
