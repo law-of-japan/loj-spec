@@ -32,7 +32,7 @@
 
 - `sourceChecks`の各項目は、`source`（Sourceの`id`）、`evidence`、任意の`note`を持つ。資料の性質（文字情報の保持）は、項目に写さず、Sourceの`glyphPreservation`（[TYPE-02](../../common/v1alpha2/05-types.md)）にだけ記録する。同じ性質を二か所に記録すると、食い違いを値の突き合わせでしか見つけられないためである。loj-rebuild/v1alpha1の再構築報告を本版に移すときは、`sourceChecks`の各項目の`glyphPreservation`を除き、その値がSourceの値と違っていれば、資料を確かめ直してSourceの値を直す。
 - Sourceの`glyphPreservation`が`preserved`でない資料から起こした本文を、原典どおりと主張してはならない（MUST NOT）。その版の`text.glyphCheck`を`verified`にするには、`preserved`の資料と照合する（[GLYPH-10](../../loj-glyphs/v1alpha1/01-glyphs.md)）。
-- `sourceChecks`は、旧リポジトリから移したときに、いつ・どの根拠で資料を確かめたかの記録である。上の主張の禁止とGLYPH-10の条件は、Sourceの`glyphPreservation`の値で確かめる。
+- `sourceChecks`は、旧リポジトリから移したときに、どの根拠で資料を確かめたかの記録である。確かめた時期は、必要なら`note`に書く。上の主張の禁止とGLYPH-10の条件は、Sourceの`glyphPreservation`の値で確かめる。
 
 ## REBR-04 旧commitとの対応と未再構築の改正
 

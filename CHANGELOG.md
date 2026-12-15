@@ -6,7 +6,7 @@
 
 loj-rebuild/v1alpha2の`sourceChecks`の各項目は、Sourceの`glyphPreservation`と同じ値を持ち、食い違いを許していた。どちらが正かは本文で決めたが、データだけでは値を突き合わせなければ食い違いに気づけなかった（[law-of-japan/loj-spec#335](https://github.com/law-of-japan/loj-spec/issues/335)）。
 
-- [REBR-03](spec/loj-rebuild/v1alpha2/02-report.md#rebr-03-資料の確認結果)の`sourceChecks`の各項目から`glyphPreservation`を除き、`source`・`evidence`・`note`（いつ・どの根拠で確かめたか）だけにした。資料の性質はSourceの`glyphPreservation`にだけ記録する。v1alpha1の報告を移すときは、項目の値を除き、Sourceと違っていれば資料を確かめ直してSourceを直すと書いた。食い違いを違反とする案は、同じ値を二度書かせ続けるので採らなかった。
+- [REBR-03](spec/loj-rebuild/v1alpha2/02-report.md#rebr-03-資料の確認結果)の`sourceChecks`の各項目から`glyphPreservation`を除き、`source`・`evidence`・`note`（どの根拠で確かめたか。時期は`note`に書ける）だけにした。資料の性質はSourceの`glyphPreservation`にだけ記録する。v1alpha1の報告を移すときは、項目の値を除き、Sourceと違っていれば資料を確かめ直してSourceを直すと書いた。食い違いを違反とする案は、同じ値を二度書かせ続けるので採らなかった。
 - 再構築報告v1alpha2のschemaから`sourceChecks[].glyphPreservation`を除いた。
 - loj-rebuild/v1alpha2の適合ケース（rebuild-001〜008）の入力から、その値を除いた。正例の写しの変更（`scripts/author_next_cases.py`）に加えたので、負例も揃う。期待結果は変わらない。公開したloj-rebuild/v1alpha1は変えていない。
 - REB-03、用語集、DDR-021、旧リポジトリからの移行の手引きを合わせた。
