@@ -25,7 +25,7 @@
 | フィールド | 必須 | 内容 |
 |---|---|---|
 | `schemaVersion` | 必須 | `loj-registry/v1alpha3` |
-| `id` | 必須 | Record ID。ファイル名と一致する |
+| `id` | 必須 | Record ID（ファイル名との一致は[REG-01](#reg-01-置き場所と形式)による） |
 | `label` | 任意 | 表示用のラベル。表示用の値であり、扱いは[CORE-02](../../common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)による |
 | `aliases` | 任意 | 旧リポジトリの以前の名前の一覧。各項目は`id`、`evidence`、`verification` |
 | `status` | 必須 | `provisional`（仮登録）／`active`／`merged`／`split`／`withdrawn` |

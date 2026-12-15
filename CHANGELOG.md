@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## Record IDのファイル名との一致をREG-01に、大小文字を区別しない比べ方をRID-01にまとめる（草案）
+
+loj-registry/v1alpha3で、ファイル名と`id`の一致がREG-01（MUST）とREG-02の表の制約の二か所にあり、大小文字だけが違うIDの扱いとその理由がRID-01・RID-02・RID-05に三度書かれていた（[law-of-japan/loj-spec#371](https://github.com/law-of-japan/loj-spec/issues/371)）。
+
+- [REG-02](spec/loj-registry/v1alpha3/01-registry.md#reg-02-recordのファイル)の表の`id`の欄から一致の制約を除き、[REG-01](spec/loj-registry/v1alpha3/01-registry.md#reg-01-置き場所と形式)へのリンクにした。違反はこれまでどおりREG-01で報告する。
+- [RID-02](spec/loj-registry/v1alpha3/02-record-ids.md#rid-02-idの文字種と長さ)の、大小文字だけが違うIDの箇条を除いた。比べ方と理由は[RID-01](spec/loj-registry/v1alpha3/02-record-ids.md#rid-01-新しいrecord-idの発行)にある。
+- [RID-05](spec/loj-registry/v1alpha3/02-record-ids.md#rid-05-統合分割撤回)は、大小文字だけが違うIDを同じIDとすることをRID-01の比べ方へのリンクにした。判定は変わらない。
+
 ## 表示用の値を参照の解決・同一性の判断・順序の決定に使わない規則を、CORE-02に一か所置く（草案）
 
 表示用の値（`label`、名称等）を参照の解決等に使わない規則が、HIST-01とREV-02（Revisionの`label`）、RID-03とREG-02の表（登録台帳の`label`と名称）、REG-06、TYPE-01に、禁じる範囲を少しずつ変えて書かれていた（[law-of-japan/loj-spec#370](https://github.com/law-of-japan/loj-spec/issues/370)）。
