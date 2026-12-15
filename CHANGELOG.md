@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## law.yamlの未知のフィールドの要求をCORE-02に置き、報告する規則をMAN-01に決める（草案）
+
+`law.yaml`の未知のフィールドを黙って無視しない要求（MUST NOT）が、共通の型のCORE-02と版パッケージのBASIC-04の二か所にあり、違反をBASIC-04・MAN-01・BASIC-01のどれで報告するかが読み分けられなかった（[law-of-japan/loj-spec#364](https://github.com/law-of-japan/loj-spec/issues/364)）。
+
+- `loj/v1alpha4`の[BASIC-04](spec/v1alpha4/01-overview.md#basic-04-拡張の禁止)の要求の語を、予約したマーカーと構造の見出し（L1）だけにした。未知のManifestのフィールドは、common/v1alpha3の[CORE-02](spec/common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)（schemaは閉じている）により拒否し、[MAN-01](spec/v1alpha4/02-manifest.md#man-01-lawyamlの形)の規則で報告するとした。CORE-02の表は`law.yaml`のschemaをMAN-01としており、VAL-07も未知のフィールドをその種類の形式の要件の規則で報告するので、それに合わせた。
+- [検査の章](spec/v1alpha4/10-validation.md)の表で、BASIC-04をL1（マーカー・見出し）だけにし、MAN-01の対象に未知のフィールドを加えた。
+- 各種類の01の「schemaは閉じており、未知のフィールドを拒否する」は、要求の語のない要約なので残した。
+
 ## 字体の変換・正規化・踊り字の展開をしない規則を、CHAR-01・CHAR-02にまとめる（草案）
 
 正本のコードポイント列を変える操作（正規化、字体の変換、踊り字の展開）の禁止が、CHAR-01・CHAR-02と、派生処理の結果で書き換えない要求（CHAR-05）に二重にあり、踊り字はCHAR-02（MUST NOT）とGLYPH-08（MUST）の両方に要求の語があった（[law-of-japan/loj-spec#363](https://github.com/law-of-japan/loj-spec/issues/363)）。意味は変えていない。
