@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 未取得の扱いをVAL-04に、二つの時点の一致の比べ方をTIME-03にまとめる（草案）
+
+common/v1alpha3で、未取得の扱い（不存在とみなさない、違反にしない、判定不能として数える）がVAL-03・VAL-04・VAL-06・XREF-01・FIXREF-06・TYPE-01に書かれ、要求の語は固定参照のFIXREF-06にしかなかった。XREF-03とXREF-06は、二つの時点の一致の同じ比べ方をそれぞれ書いていた（[law-of-japan/loj-spec#361](https://github.com/law-of-japan/loj-spec/issues/361)）。
+
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、未取得の定義と扱いの箇条を置いた。未取得を不存在とみなさず、違反としない（MUST NOT）。判定不能の一つとして数えて結果を未完了にし（数えない判定不能の項は及ぶ）、件数と参照ごとの対象を報告する。件数と対象の報告は、これまでVAL-06（L4）にだけあったものを、未取得の全体に及ぼした。これまで要求の語はFIXREF-06（固定参照）にだけあり、L4の関係の解決等では要求の語のない文で決まっていた。
+- [VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)、[VAL-06](spec/common/v1alpha3/03-validation.md#val-06-l4の区分)、[XREF-01](spec/common/v1alpha3/10-cross-record.md#xref-01-関係の解決)、[FIXREF-06](spec/common/v1alpha3/08-references.md#fixref-06-解決できない場合)、[TYPE-01](spec/common/v1alpha3/05-types.md#type-01-recordref)の未取得の扱いの文を、VAL-04へのリンクにした。未取得になる条件は、それぞれの要件に残した。
+- [TIME-03](spec/common/v1alpha3/06-time.md#time-03-derivedとcalc)に、二つの時点の一致を比べる検査の比べ方（両方が確定日のときだけ比べ、食い違えば違反、一方が確定日でなければ判定不能。どちらもその検査の規則で報告する）を置き、[XREF-03](spec/common/v1alpha3/10-cross-record.md#xref-03-時点の整合)と[XREF-06](spec/common/v1alpha3/10-cross-record.md#xref-06-公布の時点の整合)はそれを引く形にした。
+
 ## 固定参照の章で二か所にあった、ノードと登録空間とSourceのfixedの規則を一か所にまとめる（草案）
 
 Revision参照にノードを付けない規則の要求の語がFIXREF-02とFIXREF-07に、文字列表記で登録空間を省かない要求が登録台帳のRID-04に、Sourceの`fixed`の型がTYPE-02・FIXREF-01・FIXREF-03にあった（[law-of-japan/loj-spec#360](https://github.com/law-of-japan/loj-spec/issues/360)）。
