@@ -12,7 +12,7 @@
 
   | 親 | 許す子・回数 | 正の要件 |
   |---|---|---|
-  | Law | EnactStatement 0〜1、Toc 0〜1、Preamble 0〜1、MainProvision ちょうど1、SupplementaryProvision 0以上、AppendedMaterial 0以上。この順 | [PRE-01](09-structures.md#pre-01-前文)、[PRE-02](09-structures.md#pre-02-制定文)、[TOC-01](09-structures.md#toc-01-目次)（前置部分）、[MAN-03](02-manifest.md#man-03-読み込みの順序とファイルの分割)、[HEAD-03](04-headings.md#head-03-附則と附属資料のscope)（本則・附則・附属資料） |
+  | Law | EnactStatement 0〜1、Toc 0〜1、Preamble 0〜1、MainProvision ちょうど1、SupplementaryProvision 0以上、AppendedMaterial 0以上。この順 | [PRE-01](09-structures.md#pre-01-前文)、[PRE-02](09-structures.md#pre-02-制定文)、[TOC-01](09-structures.md#toc-01-目次)（前置部分）、[MAN-03](02-manifest.md#man-03-読み込みの順序とファイルの分割)（区間の順と、`main`のscopeに1つ以上のファイルが要ること。本則はちょうど1になる）、[HEAD-03](04-headings.md#head-03-附則と附属資料のscope)（附則・附属資料） |
   | MainProvision | rank 1〜5の分類・Articleの群、またはParagraphの群のどちらか、計1以上（[PARA-03](09-structures.md)） | [HEAD-02](04-headings.md#head-02-分類と所属)、[PARA-03](09-structures.md#para-03-項の形式の本則) |
   | Part/Chapter/Section/Subsection/Division | 自身より大きいrankの分類またはArticle、計1以上 | [HEAD-02](04-headings.md#head-02-分類と所属) |
   | Article（active） | Paragraph 1以上 | [HEAD-04](04-headings.md#head-04-削除条) |
@@ -27,7 +27,7 @@
   | Row | Cell 1以上 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止) |
   | List | text ちょうど1（[LIST-01](09-structures.md)） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-01](09-structures.md#list-01-列記) |
   | Cell | text ちょうど1 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[TABLE-03](09-structures.md#table-03-セル) |
-  | EnactStatement、Toc、Preamble | text ちょうど1 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止) |
+  | EnactStatement、Toc、Preamble | text ちょうど1 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[PRE-01](09-structures.md#pre-01-前文)、[PRE-02](09-structures.md#pre-02-制定文)、[TOC-01](09-structures.md#toc-01-目次) |
   | AppendedMaterial | 不透明ならtext 1以上。構造を記録した場合はtext 0以上、Table 1以上。出現の順 | [HEAD-03](04-headings.md#head-03-附則と附属資料のscope)、[TABLE-01](09-structures.md#table-01-表の構造) |
 
 - textを許すのは、Paragraph、Item、Subitem、List、Cell、Amendment、AmendmentContent、EnactStatement、Toc、Preamble、AppendedMaterialだけである。
