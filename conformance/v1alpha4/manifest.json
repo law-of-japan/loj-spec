@@ -540,6 +540,74 @@
       },
       "expected": "conformance/v1alpha4/expected/pkg-035.json",
       "success": false
+    },
+    {
+      "id": "pkg-036",
+      "title": "law.yamlのschemaVersionの値の中のデコードできないバイトの列",
+      "requirements": [
+        "BASIC-01",
+        "VAL-04",
+        "CORE-03"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-036/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-036.json",
+      "success": false
+    },
+    {
+      "id": "pkg-037",
+      "title": "law.yamlのschemaVersionの行の中のNUL",
+      "requirements": [
+        "BASIC-01",
+        "VAL-04",
+        "CORE-03"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-037/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-037.json",
+      "success": false
+    },
+    {
+      "id": "pkg-038",
+      "title": "law.yamlのschemaVersionの行より前の行のデコードできないバイトの列",
+      "requirements": [
+        "BASIC-02",
+        "CORE-03",
+        "VAL-04"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-038/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-038.json",
+      "success": false
+    },
+    {
+      "id": "pkg-039",
+      "title": "law.yamlのschemaVersionの行の行末のコメントとほかの行のデコードできないバイトの列",
+      "requirements": [
+        "BASIC-01",
+        "VAL-04",
+        "CORE-03"
+      ],
+      "check": "L0",
+      "normative": true,
+      "input": {
+        "kind": "package",
+        "path": "conformance/v1alpha4/invalid/pkg-039/law.yaml"
+      },
+      "expected": "conformance/v1alpha4/expected/pkg-039.json",
+      "success": false
     }
   ]
 }

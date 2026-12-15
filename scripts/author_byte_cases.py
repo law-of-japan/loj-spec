@@ -40,6 +40,20 @@ CASES = [
     ("law.yamlのUTF-8としてデコードできないバイトの列",
      manifest_text().encode().replace("架空の法令".encode(), "架空の".encode() + b"\xff" + "法令".encode()), MAIN.encode(),
      "BASIC-02"),
+    # The version is read from the schemaVersion line (VAL-04). Bytes that cannot be decoded, or a NUL, in that line
+    # make the value unreadable: the input is unprocessable, not a violation. Bytes elsewhere do not hinder reading it.
+    ("law.yamlのschemaVersionの値の中のデコードできないバイトの列",
+     manifest_text().encode().replace(b"loj/v1alpha4", b"loj/v1alpha4\xff", 1), MAIN.encode(), "BASIC-01"),
+    ("law.yamlのschemaVersionの行の中のNUL",
+     manifest_text().replace(f"schemaVersion: {PKG}", f"schemaVersion: {PKG} \x00", 1).encode(), MAIN.encode(),
+     "BASIC-01"),
+    ("law.yamlのschemaVersionの行より前の行のデコードできないバイトの列",
+     b"# \xff\n" + manifest_text().encode(), MAIN.encode(), "BASIC-02"),
+    # The value of the schemaVersion line includes a trailing comment, so the version is unreadable (VAL-04) though
+    # the line would be read as YAML. The undecodable bytes are in another line.
+    ("law.yamlのschemaVersionの行の行末のコメントとほかの行のデコードできないバイトの列",
+     b"# \xff\n" + manifest_text().replace(f"schemaVersion: {PKG}", f"schemaVersion: {PKG} # 注", 1).encode(),
+     MAIN.encode(), "BASIC-01"),
 ]
 
 
@@ -54,8 +68,16 @@ def main():
         write(folder + "/law.yaml", law_yaml)
         write(folder + "/main.md", main_md)
         path = f"{P}/expected/{ident}.json"
-        write(path, dict(diagnostics=[{"rule": rule, "class": "error", "schemaVersion": PKG}]))
-        manifest["cases"].append(dict(id=ident, title=title, requirements=[rule, "CORE-03"], check="L0", normative=True,
+        diagnostic = {"rule": rule, "class": "error", "schemaVersion": PKG}
+        if rule == "BASIC-01":
+            # Unprocessable: L0 is incomplete and the reason does not make it fail (VAL-04).
+            write(path, dict(results=[dict(check="L0", result="incomplete")], diagnostics=[diagnostic]))
+            requirements = [rule, "VAL-04", "CORE-03"]
+        else:
+            write(path, dict(diagnostics=[diagnostic]))
+            # A byte violation outside the schemaVersion line does not hinder reading the version (VAL-04).
+            requirements = [rule, "CORE-03"] + (["VAL-04"] if "schemaVersion" in title else [])
+        manifest["cases"].append(dict(id=ident, title=title, requirements=requirements, check="L0", normative=True,
                                       input=dict(kind="package", path=folder + "/law.yaml"), expected=path,
                                       success=False))
     write(P + "/manifest.json", manifest)
