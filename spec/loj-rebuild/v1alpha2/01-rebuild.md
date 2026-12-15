@@ -31,7 +31,7 @@
 ## REB-04 原典資料の事前の確認
 
 - 再構築に使う原典資料（e-Govのデータ、官報等）について、旧字体・異体字・異体字セレクタをどこまで保持しているかを、再構築を始める前に確かめる。
-- 使う資料はSourceとして記録し、`fixed`で内容を固定することを推奨する（SHOULD）。
+- 使う資料はSourceとして記録し、その内容を固定することを推奨する（SHOULD）。固定の手段は、Recordのファイルの組（[規範仕様の入口](../../README.md#組み合わせて使える版)）の共通の型のSourceによる。共通の型のv1alpha2（組3・5・6）では`fixed`（[TYPE-02](../../common/v1alpha2/05-types.md#type-02-source)）、v1alpha3（組11・13）では、LoJの外の資料は`artifacts`、LoJの中の資料は`fixed`（[TYPE-02](../../common/v1alpha3/05-types.md#type-02-source)）である。
 - 文字情報の保持を確かめていない資料から起こした本文は、その資料の性質をSourceの`glyphPreservation`に記録し、資料を確かめた根拠を再構築報告の`sourceChecks`に記録する。原典どおりと主張しないことは、[REBR-03](02-report.md)による。
 
 ## REB-05 原典の入手経路と記録
@@ -42,7 +42,7 @@
   - `text.glyphCheck`を`unverified`とする。官報の字体と照合していないためである。
   - 官報正誤を確かめていないことを、`text.correctionsSurveyed`（`state: unsurveyed`と`reason`）に書く。再構築報告の`sourceChecks`の`note`にも書いてよい（MAY）。
   - 官報を入手した時点で照合し、差があれば記録訂正（`correction`）または官報正誤（`officialCorrection`）として直す。
-- 有料のサービスや図書館で確かめた官報も、Sourceとして記録してよい（MAY）。その場合は、号・日付・頁を`locator`に書く。URIを持たない資料に`fixed`を設定できなくてもよい。照合した人と日時は、commitで追えるようにする。
+- 有料のサービスや図書館で確かめた官報も、Sourceとして記録してよい（MAY）。その場合は、号・日付・頁を`locator`に書く。URIを持たない資料は、内容を固定できなくてもよい（[REB-04](#reb-04-原典資料の事前の確認)の推奨によらない）。照合した人と日時は、commitで追えるようにする。
 - 官報も御署名原本も入手できない改正の版は、本文のない版（`text.status: absent`）として記録してよい（MAY）。
 - この場合も、e-Govの改正後の全文から本文を起こさないことは、[REB-03](#reb-03-本文の出どころ)による。
 
