@@ -8,27 +8,27 @@
 - `display`は次のとおりとする。Lawは`law.title`、MainProvisionは空文字列、SupplementaryProvisionは附則の見出しの原文のラベル（HEAD-03）、AppendedMaterialは宣言した`title`。List、Table、Row、Cell、Amendment、AmendmentContent、EnactStatement、Toc、Preambleは空文字列。Paragraph・Item・Subitemは、表示番号の要件（[DISP-01](05-directives.md)）による（`numbering=implicit`の項と表示のない第1項は空文字列）。
 - `content`は、textのオブジェクトまたは子ノードの、順序のある配列でなければならない（MUST）。textは原文のMarkdownであり、HTMLにした結果ではない。
 - textでは、L2の参照の印と条項参照の印（[REF-02・09](08-references.md)）のうちインラインリンクのものを、そのリンクのテキスト（原文のMarkdownのまま）に置き換える。印のリンク先とtitleは、textに残さない。置き換えは、リンク先の形、印の位置、参照先の有無によらない。参照リンク・自動リンクの印と、印でないリンク（`loj:`、`http(s):`、`#`、相対パス等）は、置き換えずに残す。このため、インラインリンクの印を付けても外しても、意味ASTは変わらない。
-- 親と子は次のとおりとする。
+- 親と子は次のとおりとなる。この表は、入力の要件から導かれる意味ASTの親と子の要約である。各行の制約の正と、違反を報告する規則は、「正の要件」の列の要件による。本表を理由に、AST-01の違反を報告しない。
 
-  | 親 | 許す子・回数 |
-  |---|---|
-  | Law | EnactStatement 0〜1、Toc 0〜1、Preamble 0〜1、MainProvision ちょうど1、SupplementaryProvision 0以上、AppendedMaterial 0以上。この順 |
-  | MainProvision | rank 1〜5の分類・Articleの群、またはParagraphの群のどちらか、計1以上（[PARA-03](09-structures.md)） |
-  | Part/Chapter/Section/Subsection/Division | 自身より大きいrankの分類またはArticle、計1以上 |
-  | Article（active） | Paragraph 1以上 |
-  | Article（deleted） | 子なし、本文なし |
-  | SupplementaryProvision | 分類・Articleの群、またはParagraphの群のどちらか、計1以上 |
-  | Paragraph | Item 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上。ItemとListの両方は持たない（[LIST-02](09-structures.md)） |
-  | Item | level=1のSubitem 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上。SubitemとListの両方は持たない（LIST-02） |
-  | Subitem | 次のlevelのSubitem 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上（level 10は子のSubitemを持たない）。SubitemとListの両方は持たない（LIST-02） |
-  | Amendment | text 1以上、その後にAmendmentContent ちょうど1。この順。`instruction`が`implicit`のものは、AmendmentContent ちょうど1だけ（[AMEND-01](09-structures.md)） |
-  | AmendmentContent | rank 1〜5の分類・Articleの群、Paragraphの群、Itemの群、同じlevelのSubitemの群、Listの群、Tableの群のどれか一つ（計1以上）、またはtext ちょうど1（[AMEND-02](09-structures.md)）。改正内容の中のParagraph・Item・SubitemはAmendmentを子に持たない |
-  | Table | Row 1以上 |
-  | Row | Cell 1以上 |
-  | List | text ちょうど1（[LIST-01](09-structures.md)） |
-  | Cell | text ちょうど1 |
-  | EnactStatement、Toc、Preamble | text ちょうど1 |
-  | AppendedMaterial | 不透明ならtext 1以上。構造を記録した場合はtext 0以上、Table 1以上。出現の順 |
+  | 親 | 許す子・回数 | 正の要件 |
+  |---|---|---|
+  | Law | EnactStatement 0〜1、Toc 0〜1、Preamble 0〜1、MainProvision ちょうど1、SupplementaryProvision 0以上、AppendedMaterial 0以上。この順 | [PRE-01](09-structures.md#pre-01-前文)、[PRE-02](09-structures.md#pre-02-制定文)、[TOC-01](09-structures.md#toc-01-目次)（前置部分）、[MAN-03](02-manifest.md#man-03-読み込みの順序とファイルの分割)、[HEAD-03](04-headings.md#head-03-附則と附属資料のscope)（本則・附則・附属資料） |
+  | MainProvision | rank 1〜5の分類・Articleの群、またはParagraphの群のどちらか、計1以上（[PARA-03](09-structures.md)） | [HEAD-02](04-headings.md#head-02-分類と所属)、[PARA-03](09-structures.md#para-03-項の形式の本則) |
+  | Part/Chapter/Section/Subsection/Division | 自身より大きいrankの分類またはArticle、計1以上 | [HEAD-02](04-headings.md#head-02-分類と所属) |
+  | Article（active） | Paragraph 1以上 | [HEAD-04](04-headings.md#head-04-削除条) |
+  | Article（deleted） | 子なし、本文なし | [HEAD-04](04-headings.md#head-04-削除条) |
+  | SupplementaryProvision | 分類・Articleの群、またはParagraphの群のどちらか、計1以上 | [HEAD-02](04-headings.md#head-02-分類と所属)、[HEAD-03](04-headings.md#head-03-附則と附属資料のscope) |
+  | Paragraph | Item 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上。ItemとListの両方は持たない（[LIST-02](09-structures.md)） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-02](09-structures.md#list-02-列記の範囲) |
+  | Item | level=1のSubitem 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上。SubitemとListの両方は持たない（LIST-02） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-02](09-structures.md#list-02-列記の範囲) |
+  | Subitem | 次のlevelのSubitem 0以上、List 0以上、Table 0以上、Amendment 0以上、text 1以上（level 10は子のSubitemを持たない）。SubitemとListの両方は持たない（LIST-02） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-02](09-structures.md#list-02-列記の範囲) |
+  | Amendment | text 1以上、その後にAmendmentContent ちょうど1。この順。`instruction`が`implicit`のものは、AmendmentContent ちょうど1だけ（[AMEND-01](09-structures.md)） | [AMEND-01](09-structures.md#amend-01-改正規定と改正内容) |
+  | AmendmentContent | rank 1〜5の分類・Articleの群、Paragraphの群、Itemの群、同じlevelのSubitemの群、Listの群、Tableの群のどれか一つ（計1以上）、またはtext ちょうど1（[AMEND-02](09-structures.md)）。改正内容の中のParagraph・Item・SubitemはAmendmentを子に持たない | [AMEND-02](09-structures.md#amend-02-改正内容の中身) |
+  | Table | Row 1以上 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止) |
+  | Row | Cell 1以上 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止) |
+  | List | text ちょうど1（[LIST-01](09-structures.md)） | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[LIST-01](09-structures.md#list-01-列記) |
+  | Cell | text ちょうど1 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止)、[TABLE-03](09-structures.md#table-03-セル) |
+  | EnactStatement、Toc、Preamble | text ちょうど1 | [DIR-02](05-directives.md#dir-02-対応入れ子空の禁止) |
+  | AppendedMaterial | 不透明ならtext 1以上。構造を記録した場合はtext 0以上、Table 1以上。出現の順 | [HEAD-03](04-headings.md#head-03-附則と附属資料のscope)、[TABLE-01](09-structures.md#table-01-表の構造) |
 
 - textを許すのは、Paragraph、Item、Subitem、List、Cell、Amendment、AmendmentContent、EnactStatement、Toc、Preamble、AppendedMaterialだけである。
 - 子の前後に本文を許し、出現の順を保持しなければならない（MUST）。連続するtextは結合して一つの要素とし、空文字列のtextを作らない。
