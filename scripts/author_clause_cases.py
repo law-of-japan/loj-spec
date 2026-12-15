@@ -89,7 +89,7 @@ def date(year):
 
 def registry(folder, split):
     for record in ([SRC, DST, "k5wczjdb28", "6p7zsd5qtg"] if split else [SRC, DST]):
-        data = dict(schemaVersion="loj-registry/v1alpha2", id=record, status="active",
+        data = dict(schemaVersion="loj-registry/v1alpha3", id=record, status="active",
                     identity=dict(evidence=EVIDENCE, verification=CONFIRMED), collection=dict(state="collected"),
                     repository=dict(location="https://example.org/" + record, canonicalBranch="main"),
                     sources=SOURCES, numbers=[], externalIds=[], names=[])

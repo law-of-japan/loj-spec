@@ -74,7 +74,7 @@ REF-08（v1alpha3のスキームの予約）は欠番とする。
 
 - 本文のCommonMarkのリンクのうち、エスケープと文字参照を解いたリンク先が`lojxref:`で始まるものを条項参照の印とする。認識ではASCIIの大小文字を区別しない。インラインリンク、参照リンク（省略形を含む）、自動リンクを含み、画像のリンク先、コード内の字列、未使用の定義を除く。見出しのリンクには[HEAD-01](04-headings.md)を適用し、印として扱わない。
 - 印を付けるかは任意である。印は空でない表示語句を持ち、titleのないインラインリンクで、リンク先は[参照の文法](../../grammar/v1alpha4/references.ebnf)の`clause_destination`に従わなければならない（MUST）。正しい綴りは小文字の`lojxref:`である。構文は意味ASTを使わずL1で調べる。参照先はL1で調べない。
-- Record IDは[RID-02](../loj-registry/v1alpha2/02-record-ids.md)の大小文字を保つ。登録空間は参照元と同じであり、書かない。版を指定するときだけ`/`に続けてrevision_idを書く。`#`以下を省けばRecord全体、版を指定したときはその版全体を指す。例は`[旧法](lojxref:8ab2m4d9cd)`、`[改正前の第四条](lojxref:7qx2m4d9ab/6w3k9q2p#main/article/4)`である。
+- Record IDは[RID-02](../loj-registry/v1alpha3/02-record-ids.md)の大小文字を保つ。登録空間は参照元と同じであり、書かない。版を指定するときだけ`/`に続けてrevision_idを書く。`#`以下を省けばRecord全体、版を指定したときはその版全体を指す。例は`[旧法](lojxref:8ab2m4d9cd)`、`[改正前の第四条](lojxref:7qx2m4d9ab/6w3k9q2p#main/article/4)`である。
 - ノードは相対形で書く。範囲の両端はRecordと版の指定を共有する。列挙には語句ごとに印を付ける。条項参照の印をL2の印に数えない。解決と結果は[XREF-04](../common/v1alpha3/10-cross-record.md)による。
 
 ## REF-10 条項参照の印の配置

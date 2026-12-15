@@ -21,7 +21,7 @@
 - 官報正誤（公布された本文の訂正）と記録訂正（LoJの記録の誤り）を区別しなければならない（MUST）。官報正誤は、官報正誤を根拠として記録する。
 - 種類を一つに決められない変更は、種類ごとに別のcommitに分けなければならない（MUST）。
 - `correction`・`officialCorrection`・`restoration`で宣言する版は、そのcommitで本文の内容を変える版に限る。本文の内容とは、版パッケージの本文が表す内容をいい、ASTを生成できる版ではそのASTである。本文の内容を変えない版を宣言してはならない（MUST NOT）。宣言する版の本文の内容を変えず、根拠・出典・確認状態等だけを更新する変更は、`metadata`とする。この宣言の誤りを変更検査で判定しないことは、[CHG-03](#chg-03-種類の宣言)の判定しない宣言の誤りの一覧による。
-- 正本のデータのファイルは、法令リポジトリでは`history.yaml`、`rebuild.yaml`と、`versions/`の下のすべてのファイル、登録台帳のリポジトリでは`space.yaml`と、`records/`の下のすべてのファイルとする（[HIST-01](../../loj-history/v1alpha1/01-history.md)、[REG-01](../../loj-registry/v1alpha2/01-registry.md)の構成）。正本ブランチのそれ以外のファイル（CIの設定、生成器、文書等）を、正本のデータの外のファイルとする。
+- 正本のデータのファイルは、法令リポジトリでは`history.yaml`、`rebuild.yaml`と、`versions/`の下のすべてのファイル、登録台帳のリポジトリでは`space.yaml`と、`records/`の下のすべてのファイルとする（[HIST-01](../../loj-history/v1alpha1/01-history.md)、[REG-01](../../loj-registry/v1alpha3/01-registry.md)の構成）。正本ブランチのそれ以外のファイル（CIの設定、生成器、文書等）を、正本のデータの外のファイルとする。
 - 正本のデータのファイルを変えないcommitは、`auxiliary`とする。ただし、正本ブランチの最初のcommit（旧履歴の境界を親とするcommitを含む）は、正本のデータのファイルを持たなくても、最初のcommitの種類の規定（[CHG-03](#chg-03-種類の宣言)）による。そのようなcommit（最初のcommitを除く）をほかの種類と宣言する誤りを変更検査で判定しないことは、[CHG-03](#chg-03-種類の宣言)の判定しない宣言の誤りの一覧による。正本のデータの外のファイルの変更は、どの種類の検査の対象にもならない。ほかの種類の変更と同じcommitに含めてもよく（MAY）、検査の結果を変えない。上の「種類ごとに別のcommitに分ける」には当たらない。
 
 ## CHG-02 種類ごとの検査
@@ -33,7 +33,7 @@ ASTは、`schemaVersion`・`law`・`root`への投影を、位置情報を除い
 | `format` | 版パッケージのファイル（表現。ファイルのモードを含む） | 変更前後で、すべての版のASTが一致する。履歴マニフェスト・登録台帳は変わらない |
 | `correction`／`officialCorrection` | 宣言した版の本文。従属して、その版の字体注記（GLYPH-04、[組11・12](../../loj-glyphs/v1alpha2/01-glyphs.md)・[組13](../../loj-glyphs/v1alpha3/01-glyphs.md)）、その版の照合記録（組13。[COLL-01](../../loj-collation/v1alpha1/01-collation.md)）、その版を指すScopeの`nodes`（[TYPE-08](05-types.md)）、当該Revisionの`text.sources`・`text.glyphCheck`、根拠のSource・Evidence | 宣言していない版のASTが一致する。宣言した版ごとに根拠（原典の箇所、官報正誤）がある |
 | `restoration` | 宣言した版の本文と本文の状態。従属して、`correction`と同じファイルと、当該Revisionの`text`の欠落範囲、再構築報告の対応 | 宣言していない版のASTが一致する。本文の状態・欠落範囲の宣言が更新されている |
-| `metadata` | 版パッケージ以外の正本のデータのファイル（登録台帳を含む） | すべての版のASTが一致する。登録台帳では、統合・分割・撤回したRecordのIDを再利用していない（違反は[RID-05](../../loj-registry/v1alpha2/02-record-ids.md)の規則で報告する） |
+| `metadata` | 版パッケージ以外の正本のデータのファイル（登録台帳を含む） | すべての版のASTが一致する。登録台帳では、統合・分割・撤回したRecordのIDを再利用していない（違反は[RID-05](../../loj-registry/v1alpha3/02-record-ids.md)の規則で報告する） |
 | `revisionAdd` | 新しい版パッケージ（本文のない版（`text.status: absent`）では版パッケージを置かない）と、その履歴マニフェストの項目。従属して、新しい版の字体注記と照合記録（組13）、`history.yaml`の新しいRevision・関係（`relations`）・Source、再構築報告の`mappings` | 既存のすべての版のASTが一致する。新しい版が版の順序の要件を満たす |
 | `revisionFix` | 宣言した版と、Revisionの撤回・統合・分割の対応の記録（関係の撤回は含まない。`metadata`による） | 宣言していない版のASTが一致する。撤回・統合・分割した旧IDを再利用していない（違反は[REV-01](../../loj-history/v1alpha1/02-revision-ids.md)の規則で報告する） |
 | `migration` | すべての版パッケージと、移行先の組に合わせた再構築報告の`schemaVersion` | 新しい仕様の版が規範として提供するASTの対応表で変換した旧ASTが、新ASTと一致する |

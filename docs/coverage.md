@@ -60,6 +60,7 @@ T076〜T105は承認されたMAN-03 B案の独立ケース。附属資料の通�
 | [conformance/loj-glyphs/v1alpha3](../conformance/loj-glyphs/v1alpha3/manifest.json) | glyph-001〜009 | 別資料で補った字の出典に実体を指定した例、digestの書式違反、別のSourceにだけある実体の参照。字体を照合済みにした版が公布の原典を指す例と、底本だけ・官報正誤と底本だけを指す違反。別資料で補った字の箇所の役割（`role`）の欠落と取り違え、読めない箇所のない役割 |
 | [conformance/loj-registry/v1alpha1](../conformance/loj-registry/v1alpha1/manifest.json) | reg-001〜016 | 六つのRecordの登録台帳、統合したRecordを残した登録台帳と、その違反。IDの再利用（reg-011）、統合先の解決（reg-012・013）、共通の型の違反（reg-014〜016） |
 | [conformance/loj-registry/v1alpha2](../conformance/loj-registry/v1alpha2/manifest.json) | reg-001〜030 | 名称（REG-06）を持つRecordと持たないRecordの登録台帳と、名称の重複・idの重複・定めのない種別・根拠のない未確認の名称・撤回とした名称、名称の一覧のないRecord（REG-02）。従来の登録台帳の規則、通称と表記の境界、確認済みの名称の根拠、L4と変更検査（下表） |
+| [conformance/loj-registry/v1alpha3](../conformance/loj-registry/v1alpha3/manifest.json) | reg-001〜003 | loj-registry/v1alpha2のreg-001の`schemaVersion`を替えた登録台帳の正例と、ファイル名とIDの不一致（REG-01）、別名と大小文字だけが違うRecord ID（RID-01）の負例。要件の意味はv1alpha2と同じ（共通の型のSourceが資料の実体`artifacts`を持てることを除く）なので、v1alpha2のほかのケースは移していない（`scripts/author_registry_v3_cases.py`） |
 | [conformance/loj-rebuild/v1alpha1](../conformance/loj-rebuild/v1alpha1/manifest.json) | rebuild-001〜007 | 祝日法の再構築報告と、その違反（構造の差の件数はrebuild-005）。共通の型の違反（rebuild-006・007） |
 | [conformance/loj-rebuild/v1alpha2](../conformance/loj-rebuild/v1alpha2/manifest.json) | rebuild-001〜008 | 組8の正例と、v1alpha1から写した違反（002〜007）。008はREB-01の指定と異なる版パッケージを使った組で、VAL-04により処理不能（未完了） |
 | [conformance/common/v1alpha1](../conformance/common/v1alpha1/manifest.json) | common-001〜106 | L4の時点の整合（T-04）・番号・公布の時点・全部改正・撤回したRecord・他の登録空間、変更検査、固定参照（`git bundle`の架空の履歴）。変更検査は、ASTを生成できない版と人のレビューの記録（common-025〜027、029〜031、036・037、039、048、053）、種類の宣言の書き方（common-032〜035、038、040、043〜045）、官報正誤（common-041・042）、mergeのcommit（common-046）、正本のデータの外の変更（common-050〜055）、ファイルのモード（common-056〜058）、最初のcommit（common-059〜064）、旧履歴の境界（common-065〜069）。L4の統合・分割・未取得・終点の撤回（common-070〜073、081・082）、番号主張の状態（common-074〜077）、公布の時点を判定しない場合（common-078〜080）。変更検査の一部しか本文がない版（common-083・084）、従属するファイル（common-085〜088）、登録台帳だけの属性の更新（common-089・090）、状態の追加の取り消し（common-091・092）。分割したRecordへの参照の結果の候補（common-093）、関係の撤回の種類（common-094〜096）、Revisionのidの再利用（common-097）、本文のない版の宣言（common-098〜101）、XREF-05・XREF-06の残りの場合（common-102〜106） |
@@ -401,7 +402,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | REG-06 | 形、`kind`と`value`の組の重複、`id`の重複 | データ | 機械検査（登録台帳の検査） |
 | REG-06 | `value`を資料の表記のまま書く。根拠とする資料の選び方 | 入力者 | 原典照合、レビュー |
 | REG-06 | 名称の一致で同一と判断しない | 実装 | 実装の試験 |
-| RID-01 | 発行の方法（ランダム。連番、時刻を含む方式、情報や登録の順序から計算する方式を使わない。仮登録でIDを変えない） | 入力者 | レビュー（形はRID-02で機械検査） |
+| RID-01 | 発行の方法（ランダム。連番、時刻を含む方式、情報や登録の順序から計算する方式を使わない。loj-registry/v1alpha3ではCORE-06による）、衝突を確かめる範囲、仮登録でIDを変えない | 入力者 | レビュー（形はRID-02で機械検査） |
 | RID-01 | 登録台帳の中のIDの衝突（別名と大小文字の違いを含む） | データ | 機械検査（登録台帳の検査） |
 | RID-03 | 全体 | 実装 | 実装の試験 |
 | RID-05 | 凍結したリポジトリを削除しない | 入力者 | レビュー |
@@ -477,6 +478,7 @@ TIME-03は、hist-004、hist-015〜018のほか、`pending`を基準とする`de
 | `loj-rebuild/v1alpha2/rebuild.schema.json` | `/properties/differences/items/allOf/4/else` | `class`が`glyph`でない | `count`、`examples` | REBR-05 | — |
 | `loj-registry/v1alpha1/record.schema.json` | `/allOf/1/else` | `status`が`merged`・`split`でない | `replacedBy` | REG-02 | — |
 | `loj-registry/v1alpha2/record.schema.json` | `/allOf/1/else` | `status`が`merged`・`split`でない | `replacedBy` | REG-02 | — |
+| `loj-registry/v1alpha3/record.schema.json` | `/allOf/1/else` | `status`が`merged`・`split`でない | `replacedBy` | REG-02 | — |
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/0/else` | `kind`が`Article`でない | `status` | AST-01 | — |
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/1/else` | `kind`が`Subitem`でない | `level` | AST-01 | — |
 | `v1alpha2/ast.schema.json` | `/$defs/node/allOf/3/else` | `kind`が`Paragraph`でない | `numbering` | AST-01 | — |
