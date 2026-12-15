@@ -6,7 +6,7 @@
 
 loj-rebuild/v1alpha2で、本文を原典資料から作ることと旧本文を根拠にしないことが、REB-03とREB-06（記録する値に「本文」を含めていた）の二か所にあった。改正後の全文から本文を起こさないことは、旧本文をREB-03、e-GovをREB-05に分けて書き、REB-05の禁止は原典を入手できない場合の箇条の中にあった（[law-of-japan/loj-spec#372](https://github.com/law-of-japan/loj-spec/issues/372)）。
 
-- [REB-03](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-03-本文の出どころ)の禁止（MUST NOT）を、旧本文・e-Govの法令データ等の改正後の全文に及ぶ一つの要求にし、原典資料を入手できるかどうかによらないことを明示した。
+- [REB-03](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-03-本文の出どころ)の禁止（MUST NOT）を、旧本文・e-Govの法令データ等の改正後の全文に及ぶ一つの要求にした。全文を下書きにして原典資料と照合して直すこと（REB-03のMAY）はこの禁止に当たらず、原典資料を入手できない場合は照合できないので全文から本文を作れないことを書いた。判定は変わらない。
 - [REB-05](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-05-原典の入手経路と記録)は、入手できない場合に本文のない版として記録してよいこと（MAY）だけにし、e-Govの全文の禁止はREB-03へのリンクにした。
 - [REB-06](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-06-旧データの手がかりとしての利用)の記録する値の列挙から本文を除き、版の本文の出どころはREB-03へのリンクにした。
 
