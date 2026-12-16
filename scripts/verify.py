@@ -1059,13 +1059,14 @@ def check_codepoints():
     return len(files)
 
 
-def table_rows(text, heading, source="spec/README.md"):
-    """Rows of the first Markdown table in the `## heading` section, as dicts keyed by header cell.
+def table_rows(text, heading, source="spec/README.md", level="##"):
+    """Rows of the first Markdown table in the `## heading` section (or the `level` given), as dicts keyed by header cell.
 
     Cells are split on every `|`, so a cell must not contain one (not even escaped as `\\|`).
     A row broken that way fails check_states() instead of passing silently.
     """
-    section = re.search(r"^## " + re.escape(heading) + r"\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    section = re.search(r"^" + level + " " + re.escape(heading) + r"\n(.*?)(?=^#{2," + str(len(level)) + r"} |\Z)",
+                        text, re.M | re.S)
     require(bool(section), source + " has no section: " + heading)
     lines = []
     for line in section[1].splitlines():
@@ -1104,6 +1105,45 @@ def check_states():
     require(folders == set(states), "Version tables and spec/ directories differ: "
             + ", ".join(sorted(folders ^ set(states))))
     return states
+
+
+def group_numbers(cell, source):
+    """Group numbers of a cell such as `1・2・4・7` or `11（草案）`."""
+    numbers = re.findall(r"\d+", cell.split("（")[0])
+    require(bool(numbers) and "・".join(numbers) == cell.split("（")[0], source + " bad group cell: " + cell)
+    return [int(n) for n in numbers]
+
+
+def check_suite_groups():
+    """The groups each conformance suite assumes (spec/README.md) cover every suite once and contain its version."""
+    text = (ROOT / "spec/README.md").read_text(encoding="utf-8")
+    columns = {}
+    for row in table_rows(text, "組み合わせて使える版"):
+        number = group_numbers(row["組"], "Version combinations")[0]
+        require(number not in columns, "Version combinations list group twice: " + str(number))
+        columns[number] = {key.strip("`"): value for key, value in row.items() if key != "組"}
+    rebuild = {}
+    for row in table_rows(text, "再構築報告の版", level="###"):
+        version = re.fullmatch(r"`loj-rebuild/(v[0-9a-z]+)`(?:（草案）)?", row["再構築報告の版"])
+        require(bool(version), "Rebuild report versions: bad version: " + row["再構築報告の版"])
+        numbers = (set(columns) - set(rebuild) if row["組"] == "そのほかのすべての組"
+                   else group_numbers(row["組"], "Rebuild report versions"))
+        for number in numbers:
+            rebuild[number] = version[1]
+    listed = {}
+    for row in table_rows(text, "適合ケースが前提とする組"):
+        suite = row["スイート"]
+        require(suite in SUITES and suite not in listed, "Suite groups: unknown or repeated suite: " + suite)
+        numbers = group_numbers(row["前提とする組"], "Suite groups")
+        kind, version = suite.split("/")
+        column = {"common": "共通の型"}.get(kind, kind)
+        for number in numbers:
+            require(number in columns, "Suite groups: " + suite + " lists an unknown group: " + str(number))
+            value = rebuild.get(number) if kind == "loj-rebuild" else columns[number].get(column)
+            require(value == version, "Suite groups: group " + str(number) + " does not hold " + suite)
+        listed[suite] = numbers
+    require(set(listed) == set(SUITES), "Suite groups do not list: " + ", ".join(sorted(set(SUITES) - set(listed))))
+    return listed
 
 
 REQUIREMENT_HEADING = re.compile(r"^## ([A-Z]+-\d+) ", re.M)
@@ -1563,6 +1603,7 @@ def main():
     archived = check_archive()
     noted = check_codepoints()
     states = check_states()
+    suite_groups = check_suite_groups()
     addressed = check_addressees()
     ranged = check_case_ranges()
     prohibited, unwritten = check_prohibitions()
@@ -1570,6 +1611,7 @@ def main():
     labels = {"草案": "draft", "公開": "published", "凍結": "frozen"}  # ASCII: stdout may not encode Japanese
     print("Version states: " + "; ".join(name + "=" + labels[state] for name, state in sorted(states.items()))
           + " (tables only; publication tags are not checked).")
+    print(f"Suite groups list all {len(suite_groups)} suites, each group holding the suite's version.")
     print(f"Code point notations match their characters in {noted} documents (docs/archive excluded).")
     print(f"Addressee table lists all {addressed} requirement IDs (the classification itself is not checked).")
     print(f"Case table ranges match {ranged} manifests (the contents column is not checked).")

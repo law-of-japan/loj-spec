@@ -482,6 +482,45 @@ class VersionStateTests(unittest.TestCase):
                 self.run_check(**change)
 
 
+class SuiteGroupTests(unittest.TestCase):
+    """spec/README.md lists, for every conformance suite, the groups its expected results assume."""
+
+    def run_check(self, text):
+        readme = (v.ROOT / "spec/README.md").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "spec").mkdir()
+            (root / "spec/README.md").write_text(text(readme), encoding="utf-8")
+            saved = v.ROOT
+            v.ROOT = root.resolve()
+            try:
+                return v.check_suite_groups()
+            finally:
+                v.ROOT = saved
+
+    def test_repository_table(self):
+        groups = v.check_suite_groups()
+        self.assertEqual(set(groups), set(v.SUITES))
+        self.assertEqual(groups["loj-history/v1alpha1"], [1, 2, 4, 7])
+        self.assertEqual(groups["loj-rebuild/v1alpha2"], [3, 5, 6, 11, 13])
+
+    def test_rejections(self):
+        cases = {
+            "group without the suite's version": lambda t: t.replace("| loj-history/v1alpha1 | 1・2・4・7 |",
+                                                                      "| loj-history/v1alpha1 | 1・2・4・7・13 |"),
+            "common column": lambda t: t.replace("| common/v1alpha1 | 1・2・4・7 |", "| common/v1alpha1 | 1・3 |"),
+            "rebuild table": lambda t: t.replace("| loj-rebuild/v1alpha1 | 1・2・4・7 |",
+                                                 "| loj-rebuild/v1alpha1 | 1・2・3 |"),
+            "unknown group": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |", "| loj-glyphs/v1alpha3 | 12 |"),
+            "missing suite": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |\n", ""),
+            "repeated suite": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |", "| loj-collation/v1alpha1 | 13 |"),
+            "bad cell": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |", "| loj-glyphs/v1alpha3 | 13、11 |"),
+        }
+        for name, edit in cases.items():
+            with self.subTest(name), self.assertRaises(ValueError):
+                self.run_check(edit)
+
+
 class OwnResultTests(unittest.TestCase):
     """CONF-01: the expected result lists the case's own check (and category) once."""
 
