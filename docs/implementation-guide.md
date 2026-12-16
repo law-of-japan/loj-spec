@@ -36,7 +36,7 @@
 4. 種類ごとの意味の検査を行う。版パッケージは、v1alpha1と同じく、CommonMarkの領域、予約コメント、見出しのrankスタック、明示マーカーのスタックから意味ASTを作り、ID・番号・構造を検査する。
 5. 履歴マニフェストは、revision_id、時点値、版の順序、成立根拠が参照する関係、版パッケージの配置、本文の状態、効力の終了を検査する（HIST、REV、TIME）。
 6. L4では、登録台帳でRecordを解決し、関係・時点の整合を確かめる。解決の結果は、解決済み・未取得・不存在確認済みの三つで報告する。未取得は不合格にしない。
-7. 結果を[検査の報告](../schemas/common/v1alpha1/report.schema.json)の形で出す。
+7. 結果を検査の報告の形で出す。報告のschemaは、組の共通の型の版のものを使う（例: [common/v1alpha1](../schemas/common/v1alpha1/report.schema.json)、[common/v1alpha3](../schemas/common/v1alpha3/report.schema.json)。common/v1alpha3では、変更検査の`base`と旧履歴の境界も`target`に記録できる）。
 
 ## 検査の報告
 
