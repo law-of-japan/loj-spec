@@ -482,6 +482,21 @@ class VersionStateTests(unittest.TestCase):
                 self.run_check(**change)
 
 
+class ReportTargetTests(unittest.TestCase):
+    """VAL-03 (common/v1alpha3): a change check report records its head, base and legacy boundary in target."""
+
+    def test_change_target(self):
+        validator = v.all_schemas()["common/v1alpha3/report.schema.json"]
+        target = {"repository": "law", "commit": "b" * 40, "base": "a" * 40, "legacyBoundary": "c" * 40}
+        report = {"target": target, "results": [{"check": "change", "result": "pass"}], "diagnostics": []}
+        validator.validate(report)
+        for key in ("base", "legacyBoundary"):
+            with self.subTest(key), self.assertRaises(Exception):
+                validator.validate({**report, "target": {**target, key: ""}})
+        with self.assertRaises(Exception):
+            validator.validate({**report, "target": {**target, "head": "b" * 40}})
+
+
 class SuiteGroupTests(unittest.TestCase):
     """spec/README.md lists, for every conformance suite, the groups its expected results assume."""
 

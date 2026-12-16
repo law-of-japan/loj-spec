@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 変更検査の報告に、与えたbaseと旧履歴の境界を記録する場所を加える（草案）
+
+common/v1alpha3の[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)は、変更検査の結果に、リポジトリ、`head`、与えた`base`と旧履歴の境界を記録することを求めるが、[報告のschema](schemas/common/v1alpha3/report.schema.json)の`target`は`repository`・`commit`・`path`だけを持ち、閉じていた。schemaに合う報告では、この要求を満たせなかった（[law-of-japan/loj-spec#397](https://github.com/law-of-japan/loj-spec/issues/397)）。
+
+- 報告のschemaの`target`に、任意の`base`と`legacyBoundary`を加えた。変更検査では、`commit`を`head`とする。
+- VAL-03に、報告のschemaのどの項目に記録するかを書いた。要求は変えていない。
+- テストと[実装ガイド](docs/implementation-guide.md#適合ケースの使い方)に加えた。
+
 ## 適合ケースのスイートごとに、期待結果が前提とする組を定める（草案）
 
 版パッケージを持たない履歴だけの法令リポジトリは組1〜7と組11に当たり、CORE-05（common/v1alpha3）でその組は組11になる。loj-history/v1alpha1のスイートのhist-015等は同じ種類の入力に`common/v1alpha1`の診断を、common/v1alpha3のcommon-057は`common/v1alpha3`の診断を期待しており、対応表のすべての組を処理する検査器は両方には合格できなかった（[law-of-japan/loj-spec#396](https://github.com/law-of-japan/loj-spec/issues/396)）。
