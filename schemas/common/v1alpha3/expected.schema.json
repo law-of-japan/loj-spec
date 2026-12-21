@@ -452,7 +452,8 @@
               "noText",
               "invalidAst",
               "uncertainTime",
-              "candidates"
+              "candidates",
+              "unprocessable"
             ]
           },
           "records": {

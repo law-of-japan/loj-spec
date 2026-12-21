@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 参照先のファイルを読めない条項参照の印の結果を`unprocessable`とする（草案）
+
+common/v1alpha3のCORE-05は、条項参照の参照先の版パッケージの版が参照元の組の`loj`の列の版と違うときに、その参照を処理不能とするが、XREF-04の印の`result`に処理不能に当たる値がなく、診断の規則、版を比べる時点、参照先の履歴マニフェストを読めないときの扱いも決まっていなかった（[law-of-japan/loj-spec#401](https://github.com/law-of-japan/loj-spec/issues/401)）。
+
+- 印の`result`に`unprocessable`を加えた（[XREF-04](spec/common/v1alpha3/10-cross-record.md#xref-04-条項参照の解決)、報告と期待結果のschema）。違反とも判定不能ともせず、処理不能として区分を未完了にする。
+- [CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)に、参照先のファイルを読む判定（XREF-07の履歴マニフェスト、XREF-09の候補の版パッケージ）を、参照先のRecordが組に当たらないとき、読むファイルが処理不能のとき、候補の版パッケージの版が参照元の組の`loj`の列の版と違うときに行わず、`unprocessable`とすることを書いた。関係の相手のRecordの履歴マニフェストを読む判定と同じ扱いである。版を比べるのは、意味ASTを得る候補の版パッケージだけとし、参照先のファイルを読まずに止まる印は処理不能にしない。
+- [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、組に当たる参照先の版パッケージの版が違うための処理不能の理由を、CORE-05の診断で版パッケージごとに一件示すことを書いた。組に当たらないRecordと処理不能のファイルの理由の診断は、従来の規則による。
+- XREF-07・XREF-09に、`unavailable`（未取得）と`unprocessable`の分け方を書いた。
+- 適合ケースcommon-067〜069を加えた。
+
 ## 組11の入力の原典照合のケースを、common/v1alpha3のスイートに移す（草案）
 
 loj-collation/v1alpha1のスイートが前提とする組は13だけだが、coll-010（組11の文字列の`fixed`だけでは対応なし）の入力は`loj-history/v1alpha1`と`loj/v1alpha4`で、組11にだけ当たる。組13だけを処理する検査器ではCORE-05で処理不能となり、組11で処理した期待結果を満たせなかった（[law-of-japan/loj-spec#400](https://github.com/law-of-japan/loj-spec/issues/400)）。
