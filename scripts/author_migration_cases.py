@@ -65,7 +65,7 @@ def migrations():
         if result == "incomplete":
             expected["diagnostics"] = [diag("CHG-04", SUITE, "undetermined")]
         write_json(path, expected)
-        additions.append(dict(id=ident, title=title, requirements=["AST-01", "CHG-01", "CHG-02", "CHG-09"] +
+        additions.append(dict(id=ident, title=title, requirements=["AST-03", "CHG-01", "CHG-02", "CHG-09"] +
                               (["CHG-04"] if i == 16 else []), check="change", normative=True,
                               input=dict(kind="change", bundle=rel(bundle), base=hashes[0], head=hashes[-1]),
                               expected=rel(path), success=ok))

@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 旧版からのASTの対応表を、AST-01からAST-03に分ける（草案）
+
+`loj/v1alpha4`のAST-01（意味ASTの形）の中に、変更検査で版を移すときだけに使う「旧版からのASTの対応表」があった（[law-of-japan/loj-spec#409](https://github.com/law-of-japan/loj-spec/issues/409)）。
+
+- 対応表を[AST-03](spec/v1alpha4/06-semantic-model.md#ast-03-旧版からのastの対応表)として分けた。本文は変えていない。[規則とレベルの表](spec/v1alpha4/10-validation.md#規則とレベル)にAST-03の行を加えた。
+- common/v1alpha3のCHG-09、参考の文書、このファイルの以前の項目のリンクを、AST-03に向けた。
+- `migration`のケース（common-014〜020）の索引の`requirements`をAST-01からAST-03に変えた。期待結果と入力は変えていない。要件との対応表とDDR-039を更新した。
+
 ## SRCM-01を原典照合の章に移し、SRCM-01〜SRCM-04に分ける（草案）
 
 common/v1alpha3のSRCM-01は、原典照合の全体を一つの要件に持ち、適合レベルの枠組みのVALの章の中にあった（[law-of-japan/loj-spec#408](https://github.com/law-of-japan/loj-spec/issues/408)）。
@@ -731,7 +739,7 @@ common/v1alpha3の[VIEW-02](spec/common/v1alpha3/09-views.md#view-02-選択規�
 
 ## 版パッケージの移行（草案）
 
-`loj/v1alpha2`・`loj/v1alpha3`から`loj/v1alpha4`への[ASTの対応表](spec/v1alpha4/06-semantic-model.md#旧版からのastの対応表)と変更検査を定めた。組12では再構築報告を保持する。変更検査の7件と[再構築済み7件の調査](docs/design-decisions/039-migration.md)を加えた。
+`loj/v1alpha2`・`loj/v1alpha3`から`loj/v1alpha4`への[ASTの対応表](spec/v1alpha4/06-semantic-model.md#ast-03-旧版からのastの対応表)と変更検査を定めた。組12では再構築報告を保持する。変更検査の7件と[再構築済み7件の調査](docs/design-decisions/039-migration.md)を加えた。
 
 ## 条項参照の印と解決（草案）
 

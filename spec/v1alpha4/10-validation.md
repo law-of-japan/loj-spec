@@ -15,6 +15,7 @@
 | HEAD-01〜HEAD-04、NUM-01 | L1 | 見出し、分類、scope、削除、番号 |
 | DIR-01、DIR-02、DISP-01 | L1 | マーカーの字句、対応・入れ子・空の禁止、表示番号 |
 | AST-01、AST-02 | L1 | ASTの形と整合 |
+| AST-03 | 変更検査 | 旧版からのASTの対応表（`migration`の検査は[CHG-09](../common/v1alpha3/07-changes.md#chg-09-migrationの検査)） |
 | SRC-01 | L1 | 位置 |
 | ID-01、ID-02 | L1 | IDの導出と安定性 |
 | REF-01 | L1 | L0・L1で参照の解決を合格の条件にしない |
