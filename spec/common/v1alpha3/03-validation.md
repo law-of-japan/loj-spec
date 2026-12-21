@@ -42,7 +42,7 @@
   - 登録台帳でRecord IDを解決するときは、値をRecordの`id`とコードポイントの列として比べ、一致するRecordだけをそのRecordとしなければならない（MUST）。Recordの別名（`aliases`）とは比べない。大小文字だけが違う値も一致としない。別名や、大小文字だけが違う`id`に当たる値は、登録台帳にないRecord IDとして扱う（未取得）。別名は旧リポジトリの以前の名前を含む値をRecord IDに読み替えるためのものであり、本仕様のデータの参照の値ではない（[RID-03](../../loj-registry/v1alpha3/02-record-ids.md#rid-03-リポジトリの名前と参照の解決)）。
   - 前項の比べ方は、すべてのRecordRef（関係の起点・終点、固定参照の`record`、`determinedBy`の`record`、登録台帳の`replacedBy`の`record`を含む）の解決と、条項参照の印のRecord IDの解決（[XREF-07](10-cross-record.md#xref-07-条項参照のrecordと指定した版)）に当てる。
 - 登録空間の識別子が入力に与えられない場合は、その識別子を要する判定を判定不能として報告しなければならない（MUST）。その判定を不合格にしてはならない（MUST NOT）。識別子を要する判定は、`space`を書いたRecordRefの解決と、文字列表記（[FIXREF-02](08-references.md)）への変換である。登録台帳の検査でも同じく、`space`を書いた`replacedBy`の`record`が同じ登録空間かを判定不能とし、同じ登録台帳での解決の要求（[REG-02](../../loj-registry/v1alpha3/01-registry.md)）の違反にしない。
-- 判定の結果には、対象とした記録版（リポジトリ、正本のcommit等）を記録しなければならない（MUST）。変更検査では、リポジトリ、`head`、与えた`base`と旧履歴の境界（[CHG-03](07-changes.md#chg-03-種類の宣言)）を記録する。[報告のschema](../../../schemas/common/v1alpha3/report.schema.json)では、`target`の`repository`と`commit`に記録版のリポジトリとcommit（変更検査では`head`）を、変更検査で与えた`base`と旧履歴の境界を`target`の`base`と`legacyBoundary`に記録する。変更検査の結果は、これらで決まる範囲のcommitについての結果であり、範囲の外のcommitの合格を示さない。
+- 判定の結果には、対象とした記録版（リポジトリ、正本のcommit等）を記録しなければならない（MUST）。変更検査では、リポジトリ、`head`、与えた`base`と旧履歴の境界（[CHG-07](07-changes.md#chg-07-変更検査の入力と範囲)）を記録する。[報告のschema](../../../schemas/common/v1alpha3/report.schema.json)では、`target`の`repository`と`commit`に記録版のリポジトリとcommit（変更検査では`head`）を、変更検査で与えた`base`と旧履歴の境界を`target`の`base`と`legacyBoundary`に記録する。変更検査の結果は、これらで決まる範囲のcommitについての結果であり、範囲の外のcommitの合格を示さない。
 - どの記録版についての判定かを特定できない結果を、適合の主張に使ってはならない（MUST NOT）。
 
 ## VAL-04 結果の値

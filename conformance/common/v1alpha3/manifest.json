@@ -294,7 +294,8 @@
       "requirements": [
         "AST-01",
         "CHG-01",
-        "CHG-02"
+        "CHG-02",
+        "CHG-09"
       ],
       "check": "change",
       "normative": true,
@@ -313,7 +314,8 @@
       "requirements": [
         "AST-01",
         "CHG-01",
-        "CHG-02"
+        "CHG-02",
+        "CHG-09"
       ],
       "check": "change",
       "normative": true,
@@ -333,6 +335,7 @@
         "AST-01",
         "CHG-01",
         "CHG-02",
+        "CHG-09",
         "CHG-04"
       ],
       "check": "change",
@@ -352,7 +355,8 @@
       "requirements": [
         "AST-01",
         "CHG-01",
-        "CHG-02"
+        "CHG-02",
+        "CHG-09"
       ],
       "check": "change",
       "normative": true,
@@ -371,7 +375,8 @@
       "requirements": [
         "AST-01",
         "CHG-01",
-        "CHG-02"
+        "CHG-02",
+        "CHG-09"
       ],
       "check": "change",
       "normative": true,
@@ -390,7 +395,8 @@
       "requirements": [
         "AST-01",
         "CHG-01",
-        "CHG-02"
+        "CHG-02",
+        "CHG-09"
       ],
       "check": "change",
       "normative": true,
@@ -409,7 +415,8 @@
       "requirements": [
         "AST-01",
         "CHG-01",
-        "CHG-02"
+        "CHG-02",
+        "CHG-09"
       ],
       "check": "change",
       "normative": true,
@@ -1139,6 +1146,7 @@
       "requirements": [
         "CHG-02",
         "CHG-04",
+        "CHG-09",
         "VAL-04"
       ],
       "check": "change",
@@ -1158,6 +1166,7 @@
       "requirements": [
         "CHG-02",
         "CHG-04",
+        "CHG-09",
         "VAL-04"
       ],
       "check": "change",
@@ -1194,7 +1203,7 @@
       "id": "common-062",
       "title": "headそのものをbaseとして与える",
       "requirements": [
-        "CHG-03"
+        "CHG-07"
       ],
       "check": "change",
       "normative": true,
@@ -1211,7 +1220,7 @@
       "id": "common-063",
       "title": "リポジトリにないcommitをbaseとして与える",
       "requirements": [
-        "CHG-03"
+        "CHG-07"
       ],
       "check": "change",
       "normative": true,
@@ -1228,7 +1237,7 @@
       "id": "common-064",
       "title": "headから親を辿って到達できないcommitをbaseとして与える",
       "requirements": [
-        "CHG-03"
+        "CHG-07"
       ],
       "check": "change",
       "normative": true,
@@ -1245,7 +1254,7 @@
       "id": "common-065",
       "title": "headそのものを旧履歴の境界とbaseの両方として与える",
       "requirements": [
-        "CHG-03"
+        "CHG-07"
       ],
       "check": "change",
       "normative": true,
@@ -1529,6 +1538,40 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-077.json",
       "success": true
+    },
+    {
+      "id": "common-078",
+      "title": "正本ブランチにmergeのcommitを置く",
+      "requirements": [
+        "CHG-06"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-078/repo.bundle",
+        "base": "82a832cadc028802cf7e91ed2b0473c938cdb59a",
+        "head": "67b26516d0ace3610672f34e2996e993ed92ff75"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-078.json",
+      "success": false
+    },
+    {
+      "id": "common-079",
+      "title": "書式変更と宣言して、版パッケージのファイルを実行可能にする",
+      "requirements": [
+        "CHG-08"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-079/repo.bundle",
+        "base": "82a832cadc028802cf7e91ed2b0473c938cdb59a",
+        "head": "ad4bf3e0341f14b5a9bbbe0dd09f7251f99f64b6"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-079.json",
+      "success": false
     }
   ]
 }

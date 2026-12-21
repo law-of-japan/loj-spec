@@ -1,6 +1,6 @@
 # DDR-031 旧リポジトリのcommitの上に始めた正本ブランチの変更検査
 
-採用日: 2026-11-24。対象: [CHG-01・CHG-02・CHG-03](../../spec/common/v1alpha1/07-changes.md)、[CORE-01](../../spec/common/v1alpha1/01-overview.md)、[REB-08](../../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-08-既存の参照の維持と旧形式)。[law-of-japan/loj-spec#163](https://github.com/law-of-japan/loj-spec/issues/163)による。DDR-015（変更の種類と変更検査）とDDR-020（原典からの再構築）を補う。
+採用日: 2026-11-24。対象: [CHG-01・CHG-02・CHG-03](../../spec/common/v1alpha1/07-changes.md)、[CORE-01](../../spec/common/v1alpha1/01-overview.md)、[REB-08](../../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-08-既存の参照の維持と旧形式)。[law-of-japan/loj-spec#163](https://github.com/law-of-japan/loj-spec/issues/163)による。DDR-015（変更の種類と変更検査）とDDR-020（原典からの再構築）を補う。common/v1alpha3では、変更検査の入力（旧履歴の境界と`base`）とその条件に合わない入力の報告をCHG-03から[CHG-07](../../spec/common/v1alpha3/07-changes.md#chg-07-変更検査の入力と範囲)に移した（[law-of-japan/loj-spec#406](https://github.com/law-of-japan/loj-spec/issues/406)）。以下の「CHG-03で報告する」は、common/v1alpha3ではCHG-07で報告すると読む。
 
 ## 旧履歴の境界
 

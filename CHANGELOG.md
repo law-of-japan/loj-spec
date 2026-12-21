@@ -2,6 +2,20 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## CHG-02とCHG-03の主題を、CHG-06〜CHG-09に分ける（草案）
+
+common/v1alpha3のCHG-02とCHG-03は、仕様で最も大きい二つの要件で、複数の主題を一つの要件IDにまとめていた。mergeのcommit、trailerの構文の誤り、条件に合わない`base`がどれもCHG-03の診断になる等、診断の規則が粗かった（[law-of-japan/loj-spec#406](https://github.com/law-of-japan/loj-spec/issues/406)）。
+
+- [common/v1alpha3の変更の章](spec/common/v1alpha3/07-changes.md)で、次の部分を新しい要件に分けた。本文はそのまま移し、要件の間の参照と、報告する規則だけを直した。CHG-05は欠番のままとする。
+  - CHG-06 正本ブランチの形: mergeのcommitの禁止、正本ブランチの始め方、最初のcommitの種類（CHG-03から）。
+  - CHG-07 変更検査の入力と範囲: リポジトリの別、`head`・`base`、旧履歴の境界、条件に合わない入力（CHG-03から）。
+  - CHG-08 正本のデータのファイルとモード: 「ファイルを変える」の定義と、モード`100644`（CHG-02から）。
+  - CHG-09 migrationの検査: 一括移行の規則と、`loj/v1alpha2`へ`migration`しないこと（CHG-02から）。CHG-02の表の`migration`の検査の違反も、CHG-09の規則で報告する。範囲の外の正本のデータのファイル（履歴マニフェスト等）の変更は、従来どおりCHG-02で報告する。
+- CHG-02には種類ごとの検査の表と範囲の外の変更を、CHG-03には種類の宣言と種類ごとの検査をせずに不合格とするcommitの扱いを残した。mergeのcommitと最初のcommitの種類の誤りは、種類ごとの検査をせずに不合格とすることは変えず、CHG-06の規則で報告する。モードの違反と範囲の外の変更の両方に当たる変更は、CHG-08とCHG-02の両方で報告する。
+- 適合ケースの期待結果の規則を直した: common-017・018・020はCHG-09、common-062〜065はCHG-07。common-019（範囲の外の履歴マニフェスト）とcommon-060はCHG-02のままである。入力と結果は変えていない。
+- common/v1alpha3に、CHG-06とCHG-08の負例を加えた: 正本ブランチにmergeのcommitを置く（common-078）、`format`と宣言して版パッケージのファイルを実行可能にする（common-079）。生成は`scripts/author_chg_shape_cases.py`。
+- 公開した版（common/v1alpha1・v1alpha2）は変えていない。
+
 ## AST-01の`display`の列挙に、分類と条を加える
 
 AST-01は「`display`は次のとおりとする」としてkindごとの`display`を挙げていたが、分類（Part、Chapter、Section、Subsection、Division）とArticleがなく、列挙だけを読むと定まっていないように見えた。条の`（見出し）`を`display`に含めるかを誤ると、原典照合（SRCM-01）の結果も変わる（[law-of-japan/loj-spec#405](https://github.com/law-of-japan/loj-spec/issues/405)）。
