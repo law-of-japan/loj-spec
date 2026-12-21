@@ -2,6 +2,17 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## CONF-01の主題を、CONF-03〜CONF-05に分ける（草案）
+
+common/v1alpha3のCONF-01は、ケースの形、期待結果の形、期待結果と報告の比べ方、スイートの組を一つの要件にまとめていた（[law-of-japan/loj-spec#410](https://github.com/law-of-japan/loj-spec/issues/410)）。
+
+- [common/v1alpha3の適合データの章](spec/common/v1alpha3/04-conformance.md)で、CONF-01を次に分けた。本文はそのまま移し、要件の間の参照だけを加えた。
+  - CONF-01 適合ケース: 索引のケースの形、入力、資料の管理の情報、`category`の禁止、登録空間、期待結果を規範から定めること。
+  - CONF-03 期待結果の形: 成功・失敗するケースの期待結果、診断の位置、L2・L4・原典照合のケースの項目、結果を一つだけ挙げること。
+  - CONF-04 期待結果と報告の比べ方: 比べ方の表と、ケースを満たす条件。
+  - CONF-05 適合ケースが前提とする組。
+- 規範仕様の入口の組の表、`loj/v1alpha4`の検査の章、FIXREF-02、common/v1alpha3のschemaの注記、参考の文書の参照を、分けた先の要件に向けた。要件との対応表とDDR-022を更新した。期待結果は変えていない。
+
 ## 旧版からのASTの対応表を、AST-01からAST-03に分ける（草案）
 
 `loj/v1alpha4`のAST-01（意味ASTの形）の中に、変更検査で版を移すときだけに使う「旧版からのASTの対応表」があった（[law-of-japan/loj-spec#409](https://github.com/law-of-japan/loj-spec/issues/409)）。
