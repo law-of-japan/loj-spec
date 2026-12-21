@@ -1260,6 +1260,7 @@ class ChangeBundleFixtureTests(unittest.TestCase):
         """
         import author_base_change_cases as base
         import author_chg_shape_cases as shape
+        import author_collation_change_cases as collation
         import author_frozen_change_cases as frozen
         import author_migration_cases as migration
         import author_next_cases as n
@@ -1271,11 +1272,12 @@ class ChangeBundleFixtureTests(unittest.TestCase):
             (Path(tmp) / index).write_bytes((v.ROOT / index).read_bytes())
             with mock.patch.object(n, "ROOT", Path(tmp)), mock.patch.object(migration, "BASE", target), \
                     mock.patch.object(base, "BASE", target), mock.patch.object(shape, "BASE", target), \
-                    mock.patch.object(frozen, "BASE", target):
+                    mock.patch.object(frozen, "BASE", target), mock.patch.object(collation, "BASE", target):
                 migration.migrations()
                 frozen.frozen_change_cases()
                 base.base_change_cases()
                 shape.chg_shape_cases()
+                collation.collation_change_cases()
             built = sorted(path for path in Path(tmp).rglob("*") if path.is_file())
             self.assertGreater(len(built), 20)
             # The bytes of a bundle depend on how Git packs it; its commits (and so their trees) do not.

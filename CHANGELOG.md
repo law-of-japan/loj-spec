@@ -7,7 +7,7 @@
 common/v1alpha3のmigrationのケース（common-014〜020）の`git bundle`は、元にするloj-rebuild/v1alpha2のrebuild-001の正例から、再構築報告の`sourceChecks`の`glyphPreservation`を除く前（e5ffe9f）に作られていた。bundleの再構築報告は、いまのschemaに合わない値を持っていた（[law-of-japan/loj-spec#421](https://github.com/law-of-japan/loj-spec/issues/421)）。
 
 - `scripts/author_migration_cases.py`を実行し直し、bundleと索引の`base`・`head`を更新した。期待結果は変わらない（commitのハッシュを含まない）。
-- rebuild-001の記録から作るほかの変更のケース（common-059〜065、078・079）は、作り直しても同じcommitになることを確かめた。
+- rebuild-001の記録から作るほかの変更のケース（common-046〜048、059〜065、078・079）は、作り直しても同じcommitになることを確かめた。
 - 単体テストに、これらのケースを一時ディレクトリに作り直し、bundleの先頭のcommitとほかのファイルが一致することを確かめる検査を加えた。bundleのバイト列はGitの圧縮によるので比べない。
 
 ## ファイル名と`id`が違うRecordへの参照を、`id`だけで解決すると明記する（草案）
