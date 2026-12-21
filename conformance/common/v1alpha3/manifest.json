@@ -302,8 +302,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/valid/common-014/repo.bundle",
-        "base": "422860d47a636ca5a511f4f787ddbcbcdff5f1a1",
-        "head": "5c2d2fa809365fcb24165805ee90ee0d5feb5530"
+        "base": "fd288d2c9460e8f5f3367e2b7fbccd8b50f2824e",
+        "head": "106e250d97c61ca21c9305efbfe5c061401e557d"
       },
       "expected": "conformance/common/v1alpha3/expected/common-014.json",
       "success": true
@@ -322,8 +322,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/valid/common-015/repo.bundle",
-        "base": "c02d6e2b58c2b58dc30fe7eb09aeebb2534c35cc",
-        "head": "b8fcc6a3cb7f3c54328c74050f550aef04dd3f14"
+        "base": "11a69842a84105cbfcd7d4aba59964a9d2bbd170",
+        "head": "d0a497f3d1cbb8ef8e9ae675bf5ead281b6ae420"
       },
       "expected": "conformance/common/v1alpha3/expected/common-015.json",
       "success": true
@@ -343,8 +343,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/valid/common-016/repo.bundle",
-        "base": "3f5f6293d696b6d954c50f56559a490b7a31f60f",
-        "head": "2f60ffbc35f47edf804a3d862f5dc5c39db9ea14"
+        "base": "dbdcc1d833955f1865efa4d0086360b968e05c90",
+        "head": "f187c8dccc32c40f4e2325c7cd68fde7f2914c71"
       },
       "expected": "conformance/common/v1alpha3/expected/common-016.json",
       "success": true
@@ -363,8 +363,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/invalid/common-017/repo.bundle",
-        "base": "52908ec6b20624712526805abe3dc586f37a1bc7",
-        "head": "f610cbf37fdbfb3b2aaf11579e41edd6a4ce02a8"
+        "base": "cbcedbe7a2fe13b7d0cae017577aebb2d1114a1c",
+        "head": "20c870638f98da53fb3ff2dea8a8269d6f91ea71"
       },
       "expected": "conformance/common/v1alpha3/expected/common-017.json",
       "success": false
@@ -383,8 +383,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/invalid/common-018/repo.bundle",
-        "base": "422860d47a636ca5a511f4f787ddbcbcdff5f1a1",
-        "head": "f90375227c688dd1b76660c7cdd5ca57d35f5943"
+        "base": "fd288d2c9460e8f5f3367e2b7fbccd8b50f2824e",
+        "head": "e17dc7b28be339dc4346598850d6b99149622c1a"
       },
       "expected": "conformance/common/v1alpha3/expected/common-018.json",
       "success": false
@@ -403,8 +403,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/invalid/common-019/repo.bundle",
-        "base": "c02d6e2b58c2b58dc30fe7eb09aeebb2534c35cc",
-        "head": "39035e22fbc5e3218062a39df22653d1c2e0ab1c"
+        "base": "11a69842a84105cbfcd7d4aba59964a9d2bbd170",
+        "head": "7e5d1dd306826b0a72a91f5ea257a939cee8c63a"
       },
       "expected": "conformance/common/v1alpha3/expected/common-019.json",
       "success": false
@@ -423,8 +423,8 @@
       "input": {
         "kind": "change",
         "bundle": "conformance/common/v1alpha3/invalid/common-020/repo.bundle",
-        "base": "422860d47a636ca5a511f4f787ddbcbcdff5f1a1",
-        "head": "81bb892163019944aff310e9d87d05c25b6bfa09"
+        "base": "fd288d2c9460e8f5f3367e2b7fbccd8b50f2824e",
+        "head": "ae8bb6075d6b109e5c8e26b57a8156e0292f370c"
       },
       "expected": "conformance/common/v1alpha3/expected/common-020.json",
       "success": false

@@ -2,6 +2,7 @@
 import copy
 import json
 import re
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -1248,6 +1249,46 @@ class CollationFixtureTests(unittest.TestCase):
             for path in (Path(tmp) / "conformance").rglob("*"):
                 if path.is_file():
                     self.assertEqual(path.read_bytes(), (v.ROOT / path.relative_to(tmp)).read_bytes(), path)
+
+
+class ChangeBundleFixtureTests(unittest.TestCase):
+    def test_bundles_follow_their_sources(self):
+        """The change cases built from the rebuild-001 record are its current copy (law-of-japan/loj-spec#421).
+
+        The bundles hold a copy of conformance/loj-rebuild/v1alpha2/valid/rebuild-001, so a change to that record
+        leaves them stale unless they are built again; build them in a temporary folder and compare the bytes.
+        """
+        import author_base_change_cases as base
+        import author_chg_shape_cases as shape
+        import author_collation_change_cases as collation
+        import author_frozen_change_cases as frozen
+        import author_migration_cases as migration
+        import author_next_cases as n
+
+        index = Path("conformance") / migration.SUITE / "manifest.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "conformance" / migration.SUITE
+            (Path(tmp) / index).parent.mkdir(parents=True)
+            (Path(tmp) / index).write_bytes((v.ROOT / index).read_bytes())
+            with mock.patch.object(n, "ROOT", Path(tmp)), mock.patch.object(migration, "BASE", target), \
+                    mock.patch.object(base, "BASE", target), mock.patch.object(shape, "BASE", target), \
+                    mock.patch.object(frozen, "BASE", target), mock.patch.object(collation, "BASE", target):
+                migration.migrations()
+                frozen.frozen_change_cases()
+                base.base_change_cases()
+                shape.chg_shape_cases()
+                collation.collation_change_cases()
+            built = sorted(path for path in Path(tmp).rglob("*") if path.is_file())
+            self.assertGreater(len(built), 20)
+            # The bytes of a bundle depend on how Git packs it; its commits (and so their trees) do not.
+            heads = lambda path: subprocess.run(["git", "bundle", "list-heads", str(path)], check=True,
+                                                capture_output=True).stdout
+            for path in built:
+                checked_in = v.ROOT / path.relative_to(tmp)
+                if path.suffix == ".bundle":
+                    self.assertEqual(heads(path), heads(checked_in), path)
+                else:
+                    self.assertEqual(path.read_bytes(), checked_in.read_bytes(), path)
 
 
 class ClauseFixtureTests(unittest.TestCase):
