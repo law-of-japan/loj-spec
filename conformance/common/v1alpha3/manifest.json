@@ -292,7 +292,7 @@
       "id": "common-014",
       "title": "組7から組11へ報告と両版を同時に移す",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09"
@@ -312,7 +312,7 @@
       "id": "common-015",
       "title": "再構築報告を持つ組5・6から組11へ両版を移す",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09"
@@ -332,7 +332,7 @@
       "id": "common-016",
       "title": "移す前の項の終了がなくL1不合格",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09",
@@ -353,7 +353,7 @@
       "id": "common-017",
       "title": "移す前に大文字のlojrefリンクがある",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09"
@@ -373,7 +373,7 @@
       "id": "common-018",
       "title": "報告だけを先に移し途中の組が表にない",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09"
@@ -393,7 +393,7 @@
       "id": "common-019",
       "title": "範囲外の履歴マニフェストを変更",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09"
@@ -413,7 +413,7 @@
       "id": "common-020",
       "title": "再構築報告の版以外の値を変更",
       "requirements": [
-        "AST-01",
+        "AST-03",
         "CHG-01",
         "CHG-02",
         "CHG-09"
