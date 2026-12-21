@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## migrationのケースのbundleを、再構築報告の正例の変更に合わせて作り直す
+
+common/v1alpha3のmigrationのケース（common-014〜020）の`git bundle`は、元にするloj-rebuild/v1alpha2のrebuild-001の正例から、再構築報告の`sourceChecks`の`glyphPreservation`を除く前（e5ffe9f）に作られていた。bundleの再構築報告は、いまのschemaに合わない値を持っていた（[law-of-japan/loj-spec#421](https://github.com/law-of-japan/loj-spec/issues/421)）。
+
+- `scripts/author_migration_cases.py`を実行し直し、bundleと索引の`base`・`head`を更新した。期待結果は変わらない（commitのハッシュを含まない）。
+- rebuild-001の記録から作るほかの変更のケース（common-059〜065、078・079）は、作り直しても同じcommitになることを確かめた。
+- 単体テストに、これらのケースを一時ディレクトリに作り直し、bundleの先頭のcommitとほかのファイルが一致することを確かめる検査を加えた。bundleのバイト列はGitの圧縮によるので比べない。
+
 ## ファイル名と`id`が違うRecordへの参照を、`id`だけで解決すると明記する（草案）
 
 登録台帳のRecordのファイル名と`id`が違う（REG-01の違反）とき、参照の値をどちらで解決するかが読み取れなかった。RID-01はファイル名を「パスでの解決」に使うと書いていた（[law-of-japan/loj-spec#418](https://github.com/law-of-japan/loj-spec/issues/418)）。
