@@ -80,7 +80,7 @@ def frozen_change_cases():
         if diagnostics:
             expected["diagnostics"] = diagnostics
         write_json(path, expected)
-        entry = dict(id=ident, title=title, requirements=["CHG-02", "CHG-04", "VAL-04"], check="change",
+        entry = dict(id=ident, title=title, requirements=["CHG-02", "CHG-04", "CHG-09", "VAL-04"] if "migration" in title else ["CHG-02", "CHG-04", "VAL-04"], check="change",
                      normative=True,
                      input=dict(kind="change", bundle=rel(bundle), base=hashes[0], head=hashes[1]),
                      expected=rel(path), success=ok)
