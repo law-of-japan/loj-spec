@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## AST-01の`display`の列挙に、分類と条を加える
+
+AST-01は「`display`は次のとおりとする」としてkindごとの`display`を挙げていたが、分類（Part、Chapter、Section、Subsection、Division）とArticleがなく、列挙だけを読むと定まっていないように見えた。条の`（見出し）`を`display`に含めるかを誤ると、原典照合（SRCM-01）の結果も変わる（[law-of-japan/loj-spec#405](https://github.com/law-of-japan/loj-spec/issues/405)）。
+
+- [v1alpha4](spec/v1alpha4/06-semantic-model.md)、[v1alpha3](spec/v1alpha3/06-semantic-model.md)、[v1alpha2](spec/v1alpha2/06-semantic-model.md)のAST-01の列挙に、分類と条は見出し全体のラベルの原文（HEAD-01。条の`（見出し）`を含む。範囲の削除条はHEAD-04、v1alpha4のマーカーを付けた見出しはHEAD-05）とする要約を、要求の語を使わずに加えた。
+- 各版のHEAD-01・HEAD-04（v1alpha4はHEAD-05も）がすでに定めていることの要約であり、どの版の意味も変えていない。公開した版（v1alpha2・v1alpha3）への変更は、説明の補足である。
+
 ## Recordの別名を参照の解決に使わないことを定める（草案）
 
 登録台帳のRecordの別名（`aliases`）は「参照の解決にだけ使う」（loj-registry/v1alpha3のRID-03、loj-rebuild/v1alpha2のREB-02）とされていたが、RecordRef・固定参照・条項参照の解決の要件はどれも別名の使い方を定めておらず、別名で書いた参照を別名で解決するか未取得とするかが決まらなかった（[law-of-japan/loj-spec#404](https://github.com/law-of-japan/loj-spec/issues/404)）。
