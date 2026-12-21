@@ -6,9 +6,9 @@
       "title": "改正の前後で存在",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -29,9 +29,9 @@
       "title": "期間中に消失",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -52,9 +52,9 @@
       "title": "期間中に削除条",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -75,9 +75,9 @@
       "title": "施行時に不存在",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -98,7 +98,7 @@
       "title": "参照先を未取得",
       "requirements": [
         "XREF-04",
-        "XREF-07"
+        "CLREF-01"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -118,9 +118,9 @@
       "title": "本文なし",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -141,9 +141,9 @@
       "title": "系列の先端で結果が分かれる",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -164,7 +164,7 @@
       "title": "撤回した版を指定",
       "requirements": [
         "XREF-04",
-        "XREF-07"
+        "CLREF-01"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -185,7 +185,7 @@
       "title": "失効した法令全体",
       "requirements": [
         "XREF-04",
-        "XREF-07"
+        "CLREF-01"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -206,7 +206,7 @@
       "title": "Recordの分割",
       "requirements": [
         "XREF-04",
-        "XREF-07"
+        "CLREF-01"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -226,9 +226,9 @@
       "title": "施行時の削除条",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -249,7 +249,7 @@
       "title": "自Recordの版を省略",
       "requirements": [
         "XREF-04",
-        "XREF-07"
+        "CLREF-01"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -270,9 +270,9 @@
       "title": "範囲の削除条の一条",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -938,9 +938,9 @@
       "title": "施行時点が不明な収録開始の起点の後の版が施行済み",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -961,9 +961,9 @@
       "title": "施行日が未定の改正の版がある",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -984,9 +984,9 @@
       "title": "精度が月の施行時点の版がTより後",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1007,8 +1007,8 @@
       "title": "精度が月の施行時点の版の区間がTを含む",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08"
+        "CLREF-01",
+        "CLREF-02"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1029,8 +1029,8 @@
       "title": "施行時点が不明な改正の版がある",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08"
+        "CLREF-01",
+        "CLREF-02"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1292,9 +1292,9 @@
       "requirements": [
         "CORE-05",
         "XREF-04",
-        "XREF-07",
+        "CLREF-01",
         "VAL-04",
-        "XREF-08"
+        "CLREF-02"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1316,7 +1316,7 @@
       "requirements": [
         "CORE-05",
         "XREF-04",
-        "XREF-07",
+        "CLREF-01",
         "VAL-04"
       ],
       "check": "L4",
@@ -1339,9 +1339,9 @@
       "requirements": [
         "CORE-05",
         "XREF-04",
-        "XREF-07",
+        "CLREF-01",
         "VAL-04",
-        "XREF-08"
+        "CLREF-02"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1363,9 +1363,9 @@
       "title": "期間中の後続版の本文なし",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09",
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03",
         "VAL-04"
       ],
       "check": "L4",
@@ -1387,9 +1387,9 @@
       "title": "partialの欠落のノードの子孫を指す印",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1410,9 +1410,9 @@
       "title": "partialの欠落のノードの祖先を指す印",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1433,9 +1433,9 @@
       "title": "partialの欠落のノードを範囲の途中に含む印",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1456,9 +1456,9 @@
       "title": "partialの欠落のノードを範囲の端とする印",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1479,9 +1479,9 @@
       "title": "nodesのないpartialの欠落で重なりを決められない印",
       "requirements": [
         "XREF-04",
-        "XREF-07",
-        "XREF-08",
-        "XREF-09"
+        "CLREF-01",
+        "CLREF-02",
+        "CLREF-03"
       ],
       "check": "L4",
       "category": "clauseReference",
@@ -1504,7 +1504,7 @@
         "VAL-03",
         "XREF-01",
         "XREF-04",
-        "XREF-07"
+        "CLREF-01"
       ],
       "check": "L4",
       "category": "clauseReference",

@@ -1,4 +1,4 @@
-"""Append the common/v1alpha3 cases of the re-check of later versions within the period of a mark (XREF-09,
+"""Append the common/v1alpha3 cases of the re-check of later versions within the period of a mark (CLREF-03,
 law-of-japan/loj-spec#402).
 
 The inputs and the expected results are written here by hand; nothing is parsed or judged. The source Record and
@@ -17,7 +17,7 @@ LIVE, GONE = paragraph("対象。", "四"), paragraph("別の条。")
 
 # (title, body of B, check result, diagnostic)
 CASES = [
-    ("期間中の後続版の本文なし", None, "pass", ("XREF-09", "undetermined")),
+    ("期間中の後続版の本文なし", None, "pass", ("CLREF-03", "undetermined")),
 ]
 
 
@@ -46,7 +46,7 @@ def xref_successor_cases():
         expected = dict(results=[dict(check="L4", category="clauseReference", result=outcome)], clauseReferences=[mark],
                         diagnostics=[{"rule": diagnostic[0], "class": diagnostic[1], "schemaVersion": COMMON}])
         write(path, expected)
-        entry = dict(id=ident, title=title, requirements=["XREF-04", "XREF-07", "XREF-08", "XREF-09", "VAL-04"],
+        entry = dict(id=ident, title=title, requirements=["XREF-04", "CLREF-01", "CLREF-02", "CLREF-03", "VAL-04"],
                      check="L4", category="clauseReference", normative=True,
                      input=dict(kind="records", registry=reg, repositories=[src, dst]), expected=path, success=True)
         found = [i for i, case in enumerate(cases) if case["id"] == ident]

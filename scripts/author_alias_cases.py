@@ -41,7 +41,7 @@ CASES = [
      dict(clauseReferences=[{"from": dict(space="loj", record=SRC, revision=S, node=SRC + PATH, offset=0, length=3),
                              "target": ALIAS + "#main/article/4", "result": "unavailable", "records": [],
                              "revisions": []}],
-          diagnostics=[{"rule": "XREF-07", "class": "undetermined", "schemaVersion": COMMON}])),
+          diagnostics=[{"rule": "CLREF-01", "class": "undetermined", "schemaVersion": COMMON}])),
     ("別名で書いた関係の起点", True, "relationResolution",
      dict(diagnostics=[{"rule": "XREF-01", "class": "undetermined", "schemaVersion": COMMON}])),
 ]
@@ -65,7 +65,7 @@ def alias_cases():
         source(src, relation)
         path = f"{C}/expected/{ident}.json"
         write(path, dict(results=[dict(check="L4", category=category, result="incomplete")], **rest))
-        rules = ["VAL-03", "XREF-01"] + (["XREF-04", "XREF-07"] if not relation else [])
+        rules = ["VAL-03", "XREF-01"] + (["XREF-04", "CLREF-01"] if not relation else [])
         entry = dict(id=ident, title=title, requirements=rules, check="L4", category=category, normative=True,
                      input=dict(kind="records", registry=reg, repositories=[src]), expected=path, success=True)
         found = [i for i, case in enumerate(cases) if case["id"] == ident]

@@ -73,7 +73,7 @@ def xref_unprocessable_cases():
         expected = dict(results=[dict(check="L4", category="clauseReference", result="incomplete")],
                         clauseReferences=[mark], diagnostics=[diagnostic])
         write(path, expected)
-        rules = ["CORE-05", "XREF-04", "XREF-07", "VAL-04"] + (["XREF-08"] if text == MARK_NODE else [])
+        rules = ["CORE-05", "XREF-04", "CLREF-01", "VAL-04"] + (["CLREF-02"] if text == MARK_NODE else [])
         entry = dict(id=ident, title=title, requirements=rules, check="L4", category="clauseReference", normative=True,
                      input=dict(kind="records", registry=reg, repositories=[src, dst]), expected=path, success=False)
         if shape == "unknownHistory":

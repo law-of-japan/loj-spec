@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 条項参照の解決の段階を、CLREF-01〜CLREF-03に移す（草案）
+
+common/v1alpha3の条項参照の解決は、区分の入口のXREF-04と段階のXREF-07〜XREF-09の間に主題の違うXREF-05・XREF-06があり、続けて読めなかった（[law-of-japan/loj-spec#407](https://github.com/law-of-japan/loj-spec/issues/407)）。
+
+- common/v1alpha3に系列CLREFと章[条項参照の解決の段階](spec/common/v1alpha3/11-clause-references.md)を設け、XREF-07をCLREF-01、XREF-08をCLREF-02、XREF-09をCLREF-03として本文をそのまま移した。要件の間のリンクだけを直した。XREF-07〜XREF-09は欠番とする。XREF-04は区分の入口としてXREFに残す。
+- [系列の表](spec/README.md#要件id)のcommon/v1alpha3の行にCLREFを加えた。
+- 適合ケースの索引の`requirements`と期待結果の規則、生成スクリプト、要件との対応表、用語集、DDR-037・041・045の要件IDを書き換えた。入力と結果は変えていない。このファイルの以前の項目の要件IDは当時のまま残し、リンク先だけを新しい章に向けた。
+- 理由はDDR-037に記録した。
+
 ## CHG-02とCHG-03の主題を、CHG-06〜CHG-09に分ける（草案）
 
 common/v1alpha3のCHG-02とCHG-03は、仕様で最も大きい二つの要件で、複数の主題を一つの要件IDにまとめていた。mergeのcommit、trailerの構文の誤り、条件に合わない`base`がどれもCHG-03の診断になる等、診断の規則が粗かった（[law-of-japan/loj-spec#406](https://github.com/law-of-japan/loj-spec/issues/406)）。
@@ -36,7 +45,7 @@ AST-01は「`display`は次のとおりとする」としてkindごとの`displa
 
 common/v1alpha3のXREF-09は、`partial`の`gaps`でScopeの`nodes`が示す欠落に対象が「重なる」場合を`noText`とするが、対象が欠落のノードの祖先のとき、範囲の途中のノードが欠落に当たるとき、範囲の端の一方だけが当たるときの扱いが読み分けられなかった（[law-of-japan/loj-spec#403](https://github.com/law-of-japan/loj-spec/issues/403)）。
 
-- [XREF-09](spec/common/v1alpha3/10-cross-record.md#xref-09-条項参照のノードと期間中の変化)で、欠落範囲に当たるノードを、SRCM-01と同じく`nodes`に挙げたノードとその子孫とした。対象が当たれば`noText`、範囲の印では両端のどちらかが当たれば`noText`とする。
+- [XREF-09](spec/common/v1alpha3/11-clause-references.md#clref-03-条項参照のノードと期間中の変化)で、欠落範囲に当たるノードを、SRCM-01と同じく`nodes`に挙げたノードとその子孫とした。対象が当たれば`noText`、範囲の印では両端のどちらかが当たれば`noText`とする。
 - 対象が欠落のノードの祖先であるだけのときと、範囲の両端の間のノードだけが当たるときは、当たらないものとして存在等を調べることを書いた。
 - 従来の「`text`だけで重なりを決められない場合」は、`nodes`を持たない（`text`だけの）Scopeの場合と言い換えた。Scopeは`text`を必ず持ち、`nodes`は任意なので、同じ場合である。
 - 適合ケースcommon-071〜075を加えた。
@@ -45,7 +54,7 @@ common/v1alpha3のXREF-09は、`partial`の`gaps`でScopeの`nodes`が示す欠�
 
 common/v1alpha3のXREF-09の期間中の後続版の再検査は、後続版の本文が`absent`のとき、取得できないとき、L1に不合格のときの扱いを定めず、VAL-02の既定どおり判定不能を報告すると、VAL-04の「警告しか出さない検査」の列挙にないので区分が未完了になり、「区分の結果を変えず」と合わなかった。「候補に由来し」の範囲と、上限の版の施行の時点が精度が月・年のときの扱いも決まっていなかった（[law-of-japan/loj-spec#402](https://github.com/law-of-japan/loj-spec/issues/402)）。
 
-- [XREF-09](spec/common/v1alpha3/10-cross-record.md#xref-09-条項参照のノードと期間中の変化)に、後続版が候補なら`noText`・`unavailable`・`unprocessable`・`invalidAst`となるものであるときは、その後続版について判定不能を報告し、ほかの後続版の再検査を続けることを書いた。
+- [XREF-09](spec/common/v1alpha3/11-clause-references.md#clref-03-条項参照のノードと期間中の変化)に、後続版が候補なら`noText`・`unavailable`・`unprocessable`・`invalidAst`となるものであるときは、その後続版について判定不能を報告し、ほかの後続版の再検査を続けることを書いた。
 - この判定不能を、[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)の警告しか出さない検査の判定不能に加え、区分の結果を決めるときに数えないとした。後続版の版パッケージを参照元として判定することは別で、その結果は数える。
 - 後続版を、候補を基礎状態（HIST-04を推移的にたどったもの）とするactiveの版のうち施行の時点が確定日のものと定めた。
 - 上限を決める版の施行の時点に一つでも確定日でないもの（精度が月・年の`date`、`pending`等）があれば、上限が確定しないものとし、再検査をしないことを書いた。
@@ -466,7 +475,7 @@ v1alpha4で、表示番号を持たないコンテナの`number`の連番の規�
 精度が月・年の`date`を区間として比べる手順が、loj-history/v1alpha2のHIST-06とcommon/v1alpha3のXREF-08で別々に定義されていた（[law-of-japan/loj-spec#306](https://github.com/law-of-japan/loj-spec/issues/306)）。
 
 - common/v1alpha3の[TIME-03](spec/common/v1alpha3/06-time.md)の確定日の定義の隣に、時点の区間と区間による順序の決め方を置いた。確定日の定義は変えない。
-- [HIST-06](spec/loj-history/v1alpha2/01-history.md)・HIST-12と[XREF-08](spec/common/v1alpha3/10-cross-record.md)の手順2を、その定義を引く形にした。HIST-06のXREF-08への断り書きを除いた。区間でどの検査を決めるかと、XREF-08の時点Tとの比べ方は、それぞれの要件に残した。
+- [HIST-06](spec/loj-history/v1alpha2/01-history.md)・HIST-12と[XREF-08](spec/common/v1alpha3/11-clause-references.md)の手順2を、その定義を引く形にした。HIST-06のXREF-08への断り書きを除いた。区間でどの検査を決めるかと、XREF-08の時点Tとの比べ方は、それぞれの要件に残した。
 - 用語集に「時点の区間」を加えた。
 
 ## 適合レベルとは別に報告する検査の結果の主張（草案）
@@ -537,7 +546,7 @@ common/v1alpha3の[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の�
 
 ## 版を省いた条項参照の確定日でない施行時点（草案）
 
-common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)が参照先のすべてのactiveの版に確定日を求め、施行時点が不明な収録開始の起点、施行日が未定の改正、精度が月・年の施行時点を持つ法令への版を省いた印が、常に`uncertainTime`になっていた（[law-of-japan/loj-spec#285](https://github.com/law-of-japan/loj-spec/issues/285)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
+common/v1alpha3の[XREF-08](spec/common/v1alpha3/11-clause-references.md)が参照先のすべてのactiveの版に確定日を求め、施行時点が不明な収録開始の起点、施行日が未定の改正、精度が月・年の施行時点を持つ法令への版を省いた印が、常に`uncertainTime`になっていた（[law-of-japan/loj-spec#285](https://github.com/law-of-japan/loj-spec/issues/285)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
 
 - 参照先の各版がT以前かTより後かを、確定日の比較、精度が月・年の`date`の区間の比較、基礎状態の関係、`pending`の扱いの順に決め、決まらない版が残るときだけ`uncertainTime`とした。Tが確定日でなければ従来どおり`uncertainTime`とする。
 - [履歴v1alpha2のHIST-06](spec/loj-history/v1alpha2/01-history.md)の区間の比較の使い道に、XREF-08が同じ比べ方を定めることを書き添えた。
@@ -545,7 +554,7 @@ common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)が参照先
 
 ## 版を省いた条項参照の候補から除く版（草案）
 
-common/v1alpha3の[XREF-08](spec/common/v1alpha3/10-cross-record.md)で、候補から除く「他の版の基礎状態になっている版」の「他の版」が、T以前に施行された版に限るかが読み分けられなかった（[law-of-japan/loj-spec#284](https://github.com/law-of-japan/loj-spec/issues/284)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
+common/v1alpha3の[XREF-08](spec/common/v1alpha3/11-clause-references.md)で、候補から除く「他の版の基礎状態になっている版」の「他の版」が、T以前に施行された版に限るかが読み分けられなかった（[law-of-japan/loj-spec#284](https://github.com/law-of-japan/loj-spec/issues/284)）。理由は[DDR-037](docs/design-decisions/037-cross-record-marks.md)にある。
 
 - 「他の版」を「集めた版のうちの他の版」と明記し、Tより後に施行された版の基礎状態であることでは除かないと書いた。
 - この読み方は既存のcommon-001の期待結果（候補は改正前の版）と同じであり、期待結果は変わらない。
