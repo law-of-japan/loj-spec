@@ -2,8 +2,8 @@
 import copy
 import json
 import re
-import sys
 import subprocess
+import sys
 import tempfile
 import unicodedata
 import unittest
