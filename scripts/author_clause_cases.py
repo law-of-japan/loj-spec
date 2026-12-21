@@ -132,18 +132,18 @@ def clauses():
     # title, later text or special setup, spelling, result, candidates, check, diagnostic
     rows = [
         ("改正の前後で存在", live, DST + NODE, "resolved", [A], "pass", None),
-        ("期間中に消失", missing, DST + NODE, "resolved", [A], "pass", ("XREF-09", "warning")),
-        ("期間中に削除条", deleted, DST + NODE, "resolved", [A], "pass", ("XREF-09", "warning")),
-        ("施行時に不存在", "missing", DST + NODE, "missing", [A], "fail", ("XREF-09", "error")),
-        ("参照先を未取得", "unavailable", DST + NODE, "unavailable", [], "incomplete", ("XREF-07", "undetermined")),
-        ("本文なし", "absent", DST + NODE, "noText", [A], "incomplete", ("XREF-09", "undetermined")),
-        ("系列の先端で結果が分かれる", "branch", DST + NODE, "candidates", [A, B], "incomplete", ("XREF-08", "undetermined")),
-        ("撤回した版を指定", "withdrawn", DST + "/" + B + NODE, "withdrawn", [], "fail", ("XREF-07", "error")),
+        ("期間中に消失", missing, DST + NODE, "resolved", [A], "pass", ("CLREF-03", "warning")),
+        ("期間中に削除条", deleted, DST + NODE, "resolved", [A], "pass", ("CLREF-03", "warning")),
+        ("施行時に不存在", "missing", DST + NODE, "missing", [A], "fail", ("CLREF-03", "error")),
+        ("参照先を未取得", "unavailable", DST + NODE, "unavailable", [], "incomplete", ("CLREF-01", "undetermined")),
+        ("本文なし", "absent", DST + NODE, "noText", [A], "incomplete", ("CLREF-03", "undetermined")),
+        ("系列の先端で結果が分かれる", "branch", DST + NODE, "candidates", [A, B], "incomplete", ("CLREF-02", "undetermined")),
+        ("撤回した版を指定", "withdrawn", DST + "/" + B + NODE, "withdrawn", [], "fail", ("CLREF-01", "error")),
         ("失効した法令全体", "whole", DST, "resolved", [], "pass", None),
-        ("Recordの分割", "split", DST + NODE, "candidates", [], "incomplete", ("XREF-07", "undetermined")),
-        ("施行時の削除条", "deleted", DST + NODE, "resolved", [A], "pass", ("XREF-09", "warning")),
-        ("自Recordの版を省略", "self", SRC + NODE, "self", [], "fail", ("XREF-07", "error")),
-        ("範囲の削除条の一条", "range", DST + NODE, "missing", [A], "fail", ("XREF-09", "error")),
+        ("Recordの分割", "split", DST + NODE, "candidates", [], "incomplete", ("CLREF-01", "undetermined")),
+        ("施行時の削除条", "deleted", DST + NODE, "resolved", [A], "pass", ("CLREF-03", "warning")),
+        ("自Recordの版を省略", "self", SRC + NODE, "self", [], "fail", ("CLREF-01", "error")),
+        ("範囲の削除条の一条", "range", DST + NODE, "missing", [A], "fail", ("CLREF-03", "error")),
     ]
     for i, (title, mode, target, result, revisions, outcome, diagnostic) in enumerate(rows, 1):
         ident = f"common-{i:03}"
@@ -178,9 +178,9 @@ def clauses():
         if diagnostic:
             expected["diagnostics"] = [{"rule": diagnostic[0], "class": diagnostic[1], "schemaVersion": COMMON}]
         write(path, expected)
-        rules = ["XREF-04", "XREF-07"]
+        rules = ["XREF-04", "CLREF-01"]
         if revisions:
-            rules += ["XREF-08", "XREF-09"]
+            rules += ["CLREF-02", "CLREF-03"]
         cases.append(dict(id=ident, title=title, requirements=rules, check="L4", category="clauseReference",
                           normative=True, input=dict(kind="records", registry=reg, repositories=repos),
                           expected=path, success=ok))

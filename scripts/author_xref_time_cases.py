@@ -1,4 +1,4 @@
-"""Append the common/v1alpha3 cases of the time comparison of clause reference marks without a version (XREF-08,
+"""Append the common/v1alpha3 cases of the time comparison of clause reference marks without a version (CLREF-02,
 law-of-japan/loj-spec#285).
 
 The inputs and the expected results are written here by hand; nothing is parsed or judged. The source Record and
@@ -59,10 +59,10 @@ CASES = [
      [(A, date(1948), "enactment", LIVE), (B, month("1950-02"), A, GONE)], "resolved", [A], "pass", None),
     ("精度が月の施行時点の版の区間がTを含む",
      [(A, date(1948), "enactment", LIVE), (B, month("1950-01"), A, GONE)], "uncertainTime", [], "incomplete",
-     ("XREF-08", "undetermined")),
+     ("CLREF-02", "undetermined")),
     ("施行時点が不明な改正の版がある",
      [(A, date(1948), "enactment", LIVE), (B, unknown(), A, GONE)], "uncertainTime", [], "incomplete",
-     ("XREF-08", "undetermined")),
+     ("CLREF-02", "undetermined")),
 ]
 
 
@@ -91,7 +91,7 @@ def xref_time_cases():
         if diagnostic:
             expected["diagnostics"] = [{"rule": diagnostic[0], "class": diagnostic[1], "schemaVersion": COMMON}]
         write(path, expected)
-        rules = ["XREF-04", "XREF-07", "XREF-08"] + (["XREF-09"] if revisions else [])
+        rules = ["XREF-04", "CLREF-01", "CLREF-02"] + (["CLREF-03"] if revisions else [])
         entry = dict(id=ident, title=title, requirements=rules, check="L4", category="clauseReference", normative=True,
                      input=dict(kind="records", registry=reg, repositories=[src, dst]), expected=path, success=True)
         found = [i for i, case in enumerate(cases) if case["id"] == ident]

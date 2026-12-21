@@ -1,4 +1,4 @@
-"""Append the common/v1alpha3 cases of clause reference marks to a partial version whose gaps list nodes (XREF-09,
+"""Append the common/v1alpha3 cases of clause reference marks to a partial version whose gaps list nodes (CLREF-03,
 law-of-japan/loj-spec#403).
 
 The inputs and the expected results are written here by hand; nothing is parsed or judged. The source Record and
@@ -65,9 +65,9 @@ def xref_gap_cases():
         path = f"{C}/expected/{ident}.json"
         expected = dict(results=[dict(check="L4", category="clauseReference", result=outcome)], clauseReferences=[mark])
         if result == "noText":
-            expected["diagnostics"] = [{"rule": "XREF-09", "class": "undetermined", "schemaVersion": COMMON}]
+            expected["diagnostics"] = [{"rule": "CLREF-03", "class": "undetermined", "schemaVersion": COMMON}]
         write(path, expected)
-        entry = dict(id=ident, title=title, requirements=["XREF-04", "XREF-07", "XREF-08", "XREF-09"], check="L4",
+        entry = dict(id=ident, title=title, requirements=["XREF-04", "CLREF-01", "CLREF-02", "CLREF-03"], check="L4",
                      category="clauseReference", normative=True,
                      input=dict(kind="records", registry=reg, repositories=[src, dst]), expected=path, success=True)
         found = [i for i, case in enumerate(cases) if case["id"] == ident]
