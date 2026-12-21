@@ -1372,6 +1372,121 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-070.json",
       "success": true
+    },
+    {
+      "id": "common-071",
+      "title": "partialの欠落のノードの子孫を指す印",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-071/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-071/source",
+          "conformance/common/v1alpha3/valid/common-071/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-071.json",
+      "success": true
+    },
+    {
+      "id": "common-072",
+      "title": "partialの欠落のノードの祖先を指す印",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-072/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-072/source",
+          "conformance/common/v1alpha3/valid/common-072/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-072.json",
+      "success": true
+    },
+    {
+      "id": "common-073",
+      "title": "partialの欠落のノードを範囲の途中に含む印",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-073/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-073/source",
+          "conformance/common/v1alpha3/valid/common-073/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-073.json",
+      "success": true
+    },
+    {
+      "id": "common-074",
+      "title": "partialの欠落のノードを範囲の端とする印",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-074/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-074/source",
+          "conformance/common/v1alpha3/valid/common-074/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-074.json",
+      "success": true
+    },
+    {
+      "id": "common-075",
+      "title": "nodesのないpartialの欠落で重なりを決められない印",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-075/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-075/source",
+          "conformance/common/v1alpha3/valid/common-075/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-075.json",
+      "success": true
     }
   ]
 }
