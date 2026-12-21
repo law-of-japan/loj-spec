@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 規範仕様の入口に、仕様の目的と、EBNF・実装・形式的な検証の資料の扱いを書く
+
+規範仕様の入口は、規範とするものにJSON Schemaと適合データを挙げていたが、各版の構成の章とDDR-043で規範としているEBNF（`grammar/`）を挙げていなかった。仕様の目的と、形式的なモデル・証明を規範とするかも書いていなかった（[law-of-japan/loj-spec#411](https://github.com/law-of-japan/loj-spec/issues/411)）。
+
+- [規範仕様の入口](spec/README.md)の冒頭に、仕様が定めるもの（構文、データモデル、意味、適合）と目的（独立に実装でき、適合を一つの実装の挙動によらずに決められること）を書いた。
+- [規範とするもの](spec/README.md#規範とするもの)に`grammar/`のEBNFを加えた。検査器等の実装と、形式的なモデル・証明は規範ではなく、規範と食い違う場合は規範に従うことを書いた。
+- [要求レベル](spec/README.md#要求レベル)に、EBNFは引く要件が合うことを求める構文を定め、違反はその要件の規則で報告し、本文と食い違う場合は仕様の欠陥とすることを書いた。各版の構成の章と要件の扱いを書いたもので、どの版の意味も変えていない。
+- 形式的な記述を規範にしない理由を[DDR-043](docs/design-decisions/043-source-of-truth.md#形式的な記述と検証の資料)に追記した。
+
 ## 変更検査の報告に、与えたbaseと旧履歴の境界を記録する場所を加える（草案）
 
 common/v1alpha3の[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)は、変更検査の結果に、リポジトリ、`head`、与えた`base`と旧履歴の境界を記録することを求めるが、[報告のschema](schemas/common/v1alpha3/report.schema.json)の`target`は`repository`・`commit`・`path`だけを持ち、閉じていた。schemaに合う報告では、この要求を満たせなかった（[law-of-japan/loj-spec#397](https://github.com/law-of-japan/loj-spec/issues/397)）。
