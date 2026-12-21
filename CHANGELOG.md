@@ -13,6 +13,7 @@ common/v1alpha3のCHG-02とCHG-03は、仕様で最も大きい二つの要件�
   - CHG-09 migrationの検査: 一括移行の規則と、`loj/v1alpha2`へ`migration`しないこと（CHG-02から）。CHG-02の表の`migration`の検査の違反も、CHG-09の規則で報告する。範囲の外の正本のデータのファイル（履歴マニフェスト等）の変更は、従来どおりCHG-02で報告する。
 - CHG-02には種類ごとの検査の表と範囲の外の変更を、CHG-03には種類の宣言と種類ごとの検査をせずに不合格とするcommitの扱いを残した。mergeのcommitと最初のcommitの種類の誤りは、種類ごとの検査をせずに不合格とすることは変えず、CHG-06の規則で報告する。モードの違反と範囲の外の変更の両方に当たる変更は、CHG-08とCHG-02の両方で報告する。
 - 適合ケースの期待結果の規則を直した: common-017・018・020はCHG-09、common-062〜065はCHG-07。common-019（範囲の外の履歴マニフェスト）とcommon-060はCHG-02のままである。入力と結果は変えていない。
+- common/v1alpha3に、CHG-06とCHG-08の負例を加えた: 正本ブランチにmergeのcommitを置く（common-078）、`format`と宣言して版パッケージのファイルを実行可能にする（common-079）。生成は`scripts/author_chg_shape_cases.py`。
 - 公開した版（common/v1alpha1・v1alpha2）は変えていない。
 
 ## AST-01の`display`の列挙に、分類と条を加える
