@@ -41,4 +41,4 @@ L3の区分`sourceMatch`（[VAL-05](03-validation.md#val-05-l3の区分と主張
 | `unverified` | 翻字がなく、人の確認も確定していない |
 
 - `sourceMatch.nodes`に各対象の`revision`、`node`、`result`と、判定不能のときは`reason`を一度ずつ記録する。実際に外部取得を行ったかを`networkUsed`で示す。合格を主張するときは、翻字との一致数`matched`と人の確認だけの数`confirmed`を併記しなければならない（MUST）。この二つの数はRecord全体で数える。
-- 不一致の診断の`difference`には、`revision`、`node`、`field`（`display`または`text`）、比較した本文の先頭から0始まりのコードポイント位置`offset`と本文側の長さ`length`、両側の文字列`recorded`・`transcription`、資料・箇所・digestを含む`evidence`を挙げる。各フィールドで最長の共通接頭部を除き、残りから最長の共通接尾部を除いた区間を一件として報告する。`kind`は、差に異体字セレクタを含めば`variationSelector`、次に互換漢字を含めば`compatibility`、本文側が空なら`insertion`、翻字側が空なら`deletion`、ほかは`replacement`とする。
+- 不一致の診断（[SRCM-01](#srcm-01-l3の原典照合)の規則の`error`）の`difference`には、`revision`、`node`、`field`（`display`または`text`）、比較した本文の先頭から0始まりのコードポイント位置`offset`と本文側の長さ`length`、両側の文字列`recorded`・`transcription`、資料・箇所・digestを含む`evidence`を挙げる。各フィールドで最長の共通接頭部を除き、残りから最長の共通接尾部を除いた区間を一件として報告する。`kind`は、差に異体字セレクタを含めば`variationSelector`、次に互換漢字を含めば`compatibility`、本文側が空なら`insertion`、翻字側が空なら`deletion`、ほかは`replacement`とする。
