@@ -166,7 +166,7 @@
 | 仮登録 | `status: provisional` | 同一性が未確定の登録。IDはこの段階で発行し、確定しても変えない | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル)、[RID-01](../spec/loj-registry/v1alpha1/02-record-ids.md#rid-01-新しいrecord-idの発行) |
 | Recordの状態 | `status` | `provisional`、`active`、`merged`（統合）、`split`（分割）、`withdrawn`（撤回）。登録の状態であり、効力の終了ではない | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル)、[RID-05](../spec/loj-registry/v1alpha1/02-record-ids.md#rid-05-統合分割撤回) |
 | 本文の取得状況 | `collection.state`（登録台帳） | `collected`（法令リポジトリに本文がある）、`notCollected`（取得していない）、`nonexistentConfirmed`（本文が存在しないことを確認した） | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル) |
-| 別名 | `aliases` | 旧リポジトリの以前の名前。参照の解決にだけ使う | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル)、[REB-02](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-02-idの維持) |
+| 別名 | `aliases` | 旧リポジトリの以前の名前。旧リポジトリの名前を含む値（旧本文のリンク等）をRecord IDに読み替えることにだけ使う。共通の型のv1alpha3では、本仕様のデータの参照の値（RecordRef、固定参照、条項参照の印）の解決に使わない（VAL-03） | [REG-02](../spec/loj-registry/v1alpha1/01-registry.md#reg-02-recordのファイル)、[REB-02](../spec/loj-rebuild/v1alpha1/01-rebuild.md#reb-02-idの維持) |
 
 ## 文字
 

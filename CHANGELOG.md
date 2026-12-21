@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## Recordの別名を参照の解決に使わないことを定める（草案）
+
+登録台帳のRecordの別名（`aliases`）は「参照の解決にだけ使う」（loj-registry/v1alpha3のRID-03、loj-rebuild/v1alpha2のREB-02）とされていたが、RecordRef・固定参照・条項参照の解決の要件はどれも別名の使い方を定めておらず、別名で書いた参照を別名で解決するか未取得とするかが決まらなかった（[law-of-japan/loj-spec#404](https://github.com/law-of-japan/loj-spec/issues/404)）。
+
+- common/v1alpha3の[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)に、登録台帳でRecord IDを解決するときは、値をRecordの`id`とコードポイントの列として比べ、別名とは比べず、大小文字だけが違う値も一致としないことを書いた。別名だけに当たる値は、登録台帳にないRecord ID（未取得）とする。RecordRef（関係、固定参照、`determinedBy`等）と条項参照の印に当てる。
+- [RID-03](spec/loj-registry/v1alpha3/02-record-ids.md#rid-03-リポジトリの名前と参照の解決)（loj-registry/v1alpha3）と[REB-02](spec/loj-rebuild/v1alpha2/01-rebuild.md#reb-02-idの維持)（loj-rebuild/v1alpha2）の別名の用途を、旧リポジトリの名前を含む値（旧本文のリンク等）をRecord IDに読み替えることに限って書き直した。[用語集](docs/glossary.md)も合わせた。
+- 公開した版（loj-registry/v1alpha1・v1alpha2、loj-rebuild/v1alpha1、共通の型のv1alpha1・v1alpha2）は変えていない。
+- 適合ケースcommon-076・077を加えた。
+
 ## 条項参照の対象が`partial`の欠落に「重なる」範囲を定める（草案）
 
 common/v1alpha3のXREF-09は、`partial`の`gaps`でScopeの`nodes`が示す欠落に対象が「重なる」場合を`noText`とするが、対象が欠落のノードの祖先のとき、範囲の途中のノードが欠落に当たるとき、範囲の端の一方だけが当たるときの扱いが読み分けられなかった（[law-of-japan/loj-spec#403](https://github.com/law-of-japan/loj-spec/issues/403)）。
