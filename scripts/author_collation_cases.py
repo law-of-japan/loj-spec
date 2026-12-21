@@ -15,6 +15,9 @@ PAGE = b"synthetic page one"
 OTHER = b"synthetic second page"
 
 
+# The modes in which no node is compared: no entry, no fixed artifact, or no readable collation record (SRCM-02).
+NOT_COMPARED = ("uri", "legacy", "digest", "none", "gapText", "unknownVersion")
+
 def digest(data):
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
@@ -186,11 +189,14 @@ def cases():
             expected["diagnostics"] = [diag]
         path = f"{base}/expected/{ident}.json"
         write(path, expected)
-        entry = dict(id=ident, title=title, requirements=["SRCM-01", "COLL-01", "TYPE-02", "TYPE-03"],
+        # SRCM-02 (entries and artifacts) and SRCM-04 (the record) apply to every case; SRCM-03 (the comparison) to
+        # the cases where a node is compared or confirmed by a person (#408).
+        srcm = ["SRCM-01", "SRCM-02"] + ([] if mode in NOT_COMPARED else ["SRCM-03"]) + ["SRCM-04"]
+        entry = dict(id=ident, title=title, requirements=srcm + ["COLL-01", "TYPE-02", "TYPE-03"],
                      check="L3", category="sourceMatch", normative=True, input=dict(kind="repository", path=folder),
                      expected=path, success=ok)
         if mode == "legacy":
-            entry["requirements"] = ["SRCM-01", "TYPE-02", "TYPE-03"]
+            entry["requirements"] = srcm + ["TYPE-02", "TYPE-03"]
             found = [k for k, case in enumerate(common["cases"]) if case["id"] == ident]
             if found:
                 common["cases"][found[0]] = entry

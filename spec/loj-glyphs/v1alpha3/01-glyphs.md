@@ -84,7 +84,7 @@ GLYPH-10には、`text.glyphCheck: verified`の版が`kind: promulgation`のSour
 | `verification` | 必須 | 確認状態 |
 
 - 各出典には[TYPE-03](../../common/v1alpha3/05-types.md)の`artifacts`で、同じ記録版の履歴マニフェストの当該Sourceにある実体のdigestを列挙できる。書式と参照先は取得せずにL3の根拠で確かめる。
-- 別資料で補った字の[原典照合](../../common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)では、読めない箇所と読めた箇所の両方の実体を使う。実体の指定がない出典の扱いはSRCM-01による。注記の形式は指定の省略だけでは違反にならない。
+- 別資料で補った字の[原典照合](../../common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)では、読めない箇所と読めた箇所の両方の実体を使う。実体の指定がない出典の扱いはSRCM-01による。注記の形式は指定の省略だけでは違反にならない。
 
 - `unencodable`・`literal`の`recorded`は〓でなければならない（MUST）。`illegible`の`recorded`も、`basis: otherSource`の場合を除き（`basis`を省略した場合を含む）〓でなければならない（MUST）。本文に置く字の要約は、GLYPH-03にある。
 - `illegible`の`basis`は、`otherSource`または`undetermined`でなければならない（MUST）。

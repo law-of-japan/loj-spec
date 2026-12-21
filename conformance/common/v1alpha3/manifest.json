@@ -1273,6 +1273,8 @@
       "title": "組11の文字列のfixedだけでは対応なし",
       "requirements": [
         "SRCM-01",
+        "SRCM-02",
+        "SRCM-04",
         "TYPE-02",
         "TYPE-03"
       ],

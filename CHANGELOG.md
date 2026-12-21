@@ -2,6 +2,19 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## SRCM-01を原典照合の章に移し、SRCM-01〜SRCM-04に分ける（草案）
+
+common/v1alpha3のSRCM-01は、原典照合の全体を一つの要件に持ち、適合レベルの枠組みのVALの章の中にあった（[law-of-japan/loj-spec#408](https://github.com/law-of-japan/loj-spec/issues/408)）。
+
+- 新しい章[L3の原典照合](spec/common/v1alpha3/12-source-match.md)を設け、SRCM-01を03-validation.mdから移した。本文はそのまま移し、要件の間の参照だけを直した。
+  - SRCM-01 L3の原典照合: 対象のノード、欠落範囲、区分の結果と診断。
+  - SRCM-02 照合記録の項目と資料の実体。
+  - SRCM-03 文字の比較。
+  - SRCM-04 原典照合の記録: 判定不能の理由の表、`sourceMatch.nodes`、`difference`。
+- 診断は、従来どおりすべてSRCM-01の規則で報告する。期待結果とschemaは変えていない。
+- SRCM-01へのリンク（VAL-05、CLREF-03、TYPE-02、loj-collation/v1alpha1、loj-glyphs/v1alpha3、参考の文書）を新しい章に向けた。このファイルの以前の項目も、リンク先だけを直した。
+- 照合のケース（loj-collation/v1alpha1のcoll-001〜023、common/v1alpha3のcommon-066）の索引の`requirements`に、SRCM-02〜SRCM-04を加えた（`scripts/author_collation_cases.py`）。要件との対応表とDDR-041を更新した。
+
 ## 条項参照の解決の段階を、CLREF-01〜CLREF-03に移す（草案）
 
 common/v1alpha3の条項参照の解決は、区分の入口のXREF-04と段階のXREF-07〜XREF-09の間に主題の違うXREF-05・XREF-06があり、続けて読めなかった（[law-of-japan/loj-spec#407](https://github.com/law-of-japan/loj-spec/issues/407)）。
@@ -156,7 +169,7 @@ Sourceの`id`の一意がTYPE-02の表とHIST-02の両方にあり、違反を�
 版パッケージのL1が不合格で意味ASTを得られないとき、それを使うL3・L4の判定を判定不能にし、不合格にしないことを、TYPE-07とGLYPH-11がほぼ同文で、SRCM-01とCOLL-01がそれぞれの言い方で書いていた。HIST-13のように飛ばして判定不能にしない例外との区別も読み取りにくかった（[law-of-japan/loj-spec#368](https://github.com/law-of-japan/loj-spec/issues/368)）。
 
 - common/v1alpha3の[VAL-02](spec/common/v1alpha3/03-validation.md#val-02-独立した判定)に、意味ASTを使うL3・L4の検査は、L1が不合格の版について判定不能とし（MUST）、L1の不合格を理由に不合格にしない（MUST NOT）原則を置いた。別の扱い（HIST-13の飛ばす版、XREF-09の`invalidAst`等）を定める要件はその要件による。変更検査のCHG-04は、適合レベルの外の検査で、本文が一部しかない版も扱うので、その判定不能の要求を残した。
-- [TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)、loj-glyphs/v1alpha3の[GLYPH-11](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-11-互換漢字と異体字セレクタの注記)、[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)、loj-collation/v1alpha1の[COLL-01](spec/loj-collation/v1alpha1/01-collation.md#coll-01-ファイルと項目)は、意味ASTを使うことの明記と、VAL-02へのリンクにした。判定は変わらない。
+- [TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)、loj-glyphs/v1alpha3の[GLYPH-11](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-11-互換漢字と異体字セレクタの注記)、[SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)、loj-collation/v1alpha1の[COLL-01](spec/loj-collation/v1alpha1/01-collation.md#coll-01-ファイルと項目)は、意味ASTを使うことの明記と、VAL-02へのリンクにした。判定は変わらない。
 
 ## 構造の要件のIDとASTの値をID-01・AST-01へのリンクにし、一つのファイルで書く規則をMAN-03に置く（草案）
 
@@ -201,7 +214,7 @@ Sourceの`id`の一意がTYPE-02の表とHIST-02の両方にあり、違反を�
 
 - common/v1alpha3の[CHAR-05](spec/common/v1alpha3/02-characters.md#char-05-派生処理の分離)の「派生処理の結果で、正本のデータのコードポイント列を書き換えてはならない」を、派生処理は正本と別の値を作り、書き戻さないことはCHAR-01（保持と正規化の禁止）とCHAR-02（字体の変換と踊り字の展開の禁止）による、という要約にした。一覧の新字体への統一や検索用の異体字の統合、比較のための変換の結果を書き戻すことも、CHAR-01の選んだコードポイント列の保持（MUST）の違反に当たるので、禁じる範囲は変わらない。CHAR-05は、派生処理の一覧と分離を定める。
 - loj-glyphs/v1alpha3の[GLYPH-08](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-08-踊り字)の一つ目の箇条で、展開と変換の禁止をCHAR-02へのリンクにした。原典の記号のまま転記する要求（MUST）と、使う文字の表は変えていない。
-- [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の比較の文を、比較にはCHAR-05の派生処理のうちUnicode正規化、字体変換、踊り字の展開を使わない、という形にした。[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)の、変換した文字列を書き戻さない根拠をCHAR-01にした。
+- [SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)の比較の文を、比較にはCHAR-05の派生処理のうちUnicode正規化、字体変換、踊り字の展開を使わない、という形にした。[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)の、変換した文字列を書き戻さない根拠をCHAR-01にした。
 
 ## 派生ビューが判定の対象外であることをVIEW-01に置き、固定参照の値と案内の規則を分ける（草案）
 
@@ -267,7 +280,7 @@ common/v1alpha3で、処理しきれなかった判定を合格にしない要�
 
 - [VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)の「不完全な処理を、合格としてはならない」を除き、「対象なし・未完了を、合格とみなしてはならない」に、不完全な処理（判定不能または処理不能のある検査）が表で未完了となることを加えた（数えない判定不能の項は変えていない）。
 - [CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)の、ASTを比べられない版のAST検査を「判定不能と報告し、合格としてはならない（MUST NOT）」から、判定不能と報告すること（MUST）と、VAL-04により合格にならないことの要約にした。
-- [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の「一部だけ比較できたことを合格としてはならない」から要求の語を除き、VAL-04の表で未完了となることの要約にした。
+- [SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)の「一部だけ比較できたことを合格としてはならない」から要求の語を除き、VAL-04の表で未完了となることの要約にした。
 
 ## 条件に合わない境界とbaseを両方与えた検査の診断の件数を定めない（草案）
 
@@ -373,7 +386,7 @@ loj-rebuild/v1alpha2の`sourceChecks`の各項目は、Sourceの`glyphPreservati
 
 照合記録のファイルが処理不能（知らない`schemaVersion`等）のとき、原典照合の各ノードの結果と判定不能の理由が決まっておらず、`schemaVersion`の厳密な一致のケースの期待結果を書けなかった（[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)）。
 
-- [SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)に、照合記録のファイルが処理不能の版では項目を読まず、その版の対象のすべてのノードを判定不能とし、新しい理由`unprocessableCollation`を付けることを書いた。照合記録がない（`missingEntry`）と区別するのは、記録が置かれているのに読めないことを利用者が見分けられるようにするためである。理由の表では`unresolvedGap`の次に置いた。
+- [SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)に、照合記録のファイルが処理不能の版では項目を読まず、その版の対象のすべてのノードを判定不能とし、新しい理由`unprocessableCollation`を付けることを書いた。照合記録がない（`missingEntry`）と区別するのは、記録が置かれているのに読めないことを利用者が見分けられるようにするためである。理由の表では`unresolvedGap`の次に置いた。
 - common/v1alpha3の報告と期待結果のschemaの`reason`に`unprocessableCollation`を加えた。
 - 大文字・小文字だけが違う`schemaVersion`の照合記録の負例（loj-collation/v1alpha1のcoll-023）を加えた。原典照合は未完了で、COLL-01の処理不能の理由の診断（結果を不合格にしない）とSRCM-01の判定不能の診断を報告する。既存の期待結果は変わらない。
 
@@ -407,7 +420,7 @@ loj-glyphs/v1alpha3で、〓を置く規則がGLYPH-03とGLYPH-05に要求の語
 
 - 〓の要求の語は、注記の`recorded`の規則として[GLYPH-05](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-05-注記の内容)に置いた（schemaの検査と同じ所）。[GLYPH-03](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-03-本文に置く字)は、`recorded`が本文と一致すること（GLYPH-04）による要約にした。`illegible`の`basis`の値は、GLYPH-05の表の欄を要約にし、箇条を正とした。
 - 公布された本文の別の複製で読めた字の扱いは[GLYPH-07](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-07-字体の根拠とする資料)を正とし、GLYPH-02とGLYPH-06の3a・6はリンクにした。
-- 実体の指定のない出典を`unfixed`とすることは、[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の照合記録の項目の箇条を正とし、同じ要件の文字の比較の箇条とGLYPH-05はそれを引くようにした。文字の比較の箇条では、取得できない場合の理由（`unavailable`・`digestMismatch`）も、実体の確かめの箇条によることを明示した。
+- 実体の指定のない出典を`unfixed`とすることは、[SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)の照合記録の項目の箇条を正とし、同じ要件の文字の比較の箇条とGLYPH-05はそれを引くようにした。文字の比較の箇条では、取得できない場合の理由（`unavailable`・`digestMismatch`）も、実体の確かめの箇条によることを明示した。
 - 期待結果は変わらない。
 
 ## 変更の種類の章の重複の整理（草案）
@@ -533,12 +546,12 @@ common/v1alpha3の[TYPE-02](spec/common/v1alpha3/05-types.md)が、手元の実�
 
 - 一つのノードを二つ以上の項目に挙げることをMUST NOT、`nodes`のノードが意味ASTにあることをMUSTとし、違反をL3の`sourceMatch`の区分でCOLL-01の`error`として報告することにした。重複したノードは判定不能（新しい理由`duplicateEntry`）とする。意味ASTを得られない版では存在を判定しない。
 - 頁をまたぐ箇所と官報正誤の出典の挙げ方、翻字の書き方を、入力者へのMUST（原典照合で人が確認）とした。
-- common/v1alpha3の[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)の理由の表と、期待結果と報告のschemaの`reason`に`duplicateEntry`を加えた。
+- common/v1alpha3の[SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)の理由の表と、期待結果と報告のschemaの`reason`に`duplicateEntry`を加えた。
 - 負例2件（coll-021・022）を`scripts/author_collation_cases.py`に加えた。
 
 ## 原典照合で欠落範囲に当たるノード（草案）
 
-common/v1alpha3の[SRCM-01](spec/common/v1alpha3/03-validation.md#srcm-01-l3の原典照合)が、`partial`の版でどのノードが欠落範囲に当たるかを定めていなかった（[law-of-japan/loj-spec#286](https://github.com/law-of-japan/loj-spec/issues/286)）。理由は[DDR-041](docs/design-decisions/041-source-match.md)にある。
+common/v1alpha3の[SRCM-01](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)が、`partial`の版でどのノードが欠落範囲に当たるかを定めていなかった（[law-of-japan/loj-spec#286](https://github.com/law-of-japan/loj-spec/issues/286)）。理由は[DDR-041](docs/design-decisions/041-source-match.md)にある。
 
 - 欠落範囲に当たるノードを、`text.gaps`のScopeの`nodes`に挙げたノードとその子孫とし、祖先は対象に残すことにした。欠落範囲に当たるノードは`sourceMatch.nodes`に記録しない。
 - `nodes`を持たないScopeが`gaps`にある版は、対象のすべてのノードを判定不能（新しい理由`unresolvedGap`）とした。期待結果と報告のschemaの`reason`に`unresolvedGap`を加えた。
