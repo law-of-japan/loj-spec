@@ -315,7 +315,7 @@
       }
     },
     "nodeReferences": {
-      "$comment": "CONF-01: the per-reference results of L2 (REF-07 of loj/v1alpha4), apart from references (FIXREF-06), whose target is the loj: notation.",
+      "$comment": "CONF-03: the per-reference results of L2 (REF-07 of loj/v1alpha4), apart from references (FIXREF-06), whose target is the loj: notation.",
       "type": "array",
       "items": {
         "type": "object",
