@@ -1574,6 +1574,48 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-079.json",
       "success": false
+    },
+    {
+      "id": "common-080",
+      "title": "ファイル名と違うRecordのファイル名で書いた関係の起点",
+      "requirements": [
+        "VAL-03",
+        "XREF-01",
+        "REG-01"
+      ],
+      "check": "L4",
+      "category": "relationResolution",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-080/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-080/source"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-080.json",
+      "success": true
+    },
+    {
+      "id": "common-081",
+      "title": "ファイル名と違うRecordのidで書いた関係の起点",
+      "requirements": [
+        "VAL-03",
+        "XREF-01",
+        "REG-01"
+      ],
+      "check": "L4",
+      "category": "relationResolution",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-081/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-081/source"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-081.json",
+      "success": true
     }
   ]
 }

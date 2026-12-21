@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## ファイル名と`id`が違うRecordへの参照を、`id`だけで解決すると明記する（草案）
+
+登録台帳のRecordのファイル名と`id`が違う（REG-01の違反）とき、参照の値をどちらで解決するかが読み取れなかった。RID-01はファイル名を「パスでの解決」に使うと書いていた（[law-of-japan/loj-spec#418](https://github.com/law-of-japan/loj-spec/issues/418)）。
+
+- common/v1alpha3の[VAL-03](spec/common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)に、Record IDをファイル名とは比べず、ファイル名と`id`が違うRecordでも`id`に一致する値だけをそのRecordとし、ファイル名にだけ一致する値を未取得とすることを書いた。
+- loj-registry/v1alpha3の[RID-01](spec/loj-registry/v1alpha3/02-record-ids.md#rid-01-新しいrecord-idの発行)の「パスでの解決」を、ファイルの置き場所と、`id`によるRecord IDの解決（VAL-03）に書き分けた。衝突の確かめ方は変えていない。
+- 正例を加えた: 関係の起点をファイル名で書いた未取得（common-080）と、`id`で書いた解決（common-081）。生成は`scripts/author_record_file_cases.py`。
+
 ## CONF-01の主題を、CONF-03〜CONF-05に分ける（草案）
 
 common/v1alpha3のCONF-01は、ケースの形、期待結果の形、期待結果と報告の比べ方、スイートの組を一つの要件にまとめていた（[law-of-japan/loj-spec#410](https://github.com/law-of-japan/loj-spec/issues/410)）。
