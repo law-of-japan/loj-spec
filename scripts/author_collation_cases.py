@@ -1,11 +1,13 @@
 """Hand-written sourceMatch cases with synthetic offline bytes. No validator is used."""
 import hashlib
+import json
 
 from author_clause_cases import COMMON, CONFIRMED, ROOT, S, SRC, PATH, date, package, paragraph, write
 
 GLYPH = "loj-glyphs/v1alpha3"
 SUITE = "loj-collation/v1alpha1"
 C = "conformance/" + SUITE
+COMMON_INDEX = "conformance/" + COMMON + "/manifest.json"
 TITLE = "架空の法令"
 ARTICLE = SRC + "/main/article/1"
 PARA = SRC + PATH
@@ -140,11 +142,21 @@ def cases():
          "unprocessableCollation"),
     ]
     index = []
+    common = json.loads((ROOT / COMMON_INDEX).read_bytes())
     for i, (mode, title, text, reading, outcome, reason) in enumerate(rows, 1):
         ident = f"coll-{i:03}"
+        base = C
+        if mode == "legacy":
+            # The input (loj-history/v1alpha1 and loj/v1alpha4) is in combination 11 only, which has no collation
+            # record; its expected result follows SRCM-01 of common/v1alpha3, so the case is in that suite (#400).
+            # coll-010 is left unused.
+            base = "conformance/" + COMMON
+            known = {case["title"]: case["id"] for case in common["cases"]}
+            last = max(int(case["id"].split("-")[1]) for case in common["cases"])
+            ident = known.get(title, f"common-{last + 1:03}")
         # The reason of an unprocessable file is an error diagnostic (VAL-04), which makes a negative case.
         ok = outcome not in ("mismatch", "duplicate", "unknownNode", "unprocessable")
-        folder = C + ("/valid/" if ok else "/invalid/") + ident + "/repo"
+        folder = base + ("/valid/" if ok else "/invalid/") + ident + "/repo"
         inputs(folder, mode, text, reading)
         nodes = []
         for node in (SRC, ARTICLE) if mode == "gapNodes" else (SRC, ARTICLE, PARA):
@@ -172,16 +184,25 @@ def cases():
                                           length=len(text) - start, recorded=text[start:], transcription=reading[start:],
                                           kind=mode, evidence=[evidence("primary", PAGE)])
             expected["diagnostics"] = [diag]
-        path = f"{C}/expected/{ident}.json"
+        path = f"{base}/expected/{ident}.json"
         write(path, expected)
         entry = dict(id=ident, title=title, requirements=["SRCM-01", "COLL-01", "TYPE-02", "TYPE-03"],
                      check="L3", category="sourceMatch", normative=True, input=dict(kind="repository", path=folder),
                      expected=path, success=ok)
+        if mode == "legacy":
+            entry["requirements"] = ["SRCM-01", "TYPE-02", "TYPE-03"]
+            found = [k for k, case in enumerate(common["cases"]) if case["id"] == ident]
+            if found:
+                common["cases"][found[0]] = entry
+            else:
+                common["cases"].append(entry)
+            continue
         if mode == "unknownVersion":
             entry["requirements"] += ["CORE-02", "VAL-04"]
             entry["rejectedBy"] = "schema"
         index.append(entry)
     write(C + "/manifest.json", dict(suite=SUITE, cases=index))
+    write(COMMON_INDEX, common)
 
 
 def glyph_cases():

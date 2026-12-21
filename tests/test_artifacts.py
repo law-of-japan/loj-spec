@@ -1239,6 +1239,10 @@ class CollationFixtureTests(unittest.TestCase):
         self.assertEqual(mismatches, ["coll-011"])
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)), \
                 mock.patch("author_clause_cases.ROOT", Path(tmp)):
+            # common-066 is written into the common/v1alpha3 index, which other scripts also write (#400).
+            index = Path(tmp) / a.COMMON_INDEX
+            index.parent.mkdir(parents=True)
+            index.write_bytes((v.ROOT / a.COMMON_INDEX).read_bytes())
             a.cases()
             a.glyph_cases()
             for path in (Path(tmp) / "conformance").rglob("*"):
