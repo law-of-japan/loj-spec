@@ -1348,6 +1348,30 @@
       "expected": "conformance/common/v1alpha3/expected/common-069.json",
       "success": false,
       "rejectedBy": "schema"
+    },
+    {
+      "id": "common-070",
+      "title": "期間中の後続版の本文なし",
+      "requirements": [
+        "XREF-04",
+        "XREF-07",
+        "XREF-08",
+        "XREF-09",
+        "VAL-04"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-070/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-070/source",
+          "conformance/common/v1alpha3/valid/common-070/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-070.json",
+      "success": true
     }
   ]
 }
