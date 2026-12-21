@@ -1258,6 +1258,24 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-065.json",
       "success": false
+    },
+    {
+      "id": "common-066",
+      "title": "組11の文字列のfixedだけでは対応なし",
+      "requirements": [
+        "SRCM-01",
+        "TYPE-02",
+        "TYPE-03"
+      ],
+      "check": "L3",
+      "category": "sourceMatch",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-066/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-066.json",
+      "success": true
     }
   ]
 }

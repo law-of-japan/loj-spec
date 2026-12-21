@@ -173,25 +173,6 @@
       "success": true
     },
     {
-      "id": "coll-010",
-      "title": "組11の文字列のfixedだけでは対応なし",
-      "requirements": [
-        "SRCM-01",
-        "COLL-01",
-        "TYPE-02",
-        "TYPE-03"
-      ],
-      "check": "L3",
-      "category": "sourceMatch",
-      "normative": true,
-      "input": {
-        "kind": "repository",
-        "path": "conformance/loj-collation/v1alpha1/valid/coll-010/repo"
-      },
-      "expected": "conformance/loj-collation/v1alpha1/expected/coll-010.json",
-      "success": true
-    },
-    {
       "id": "coll-011",
       "title": "保存先のバイト列が違う",
       "requirements": [
