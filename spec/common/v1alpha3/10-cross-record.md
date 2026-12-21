@@ -32,7 +32,7 @@ L4「他法令との参照整合性」の検査を、Record間の参照につい
 
 - L4の区分`clauseReference`は、入力の登録台帳の各Recordについて、参照元として入力した履歴に属する全版パッケージにある[条項参照の印](../../v1alpha4/08-references.md)を対象とする。各印を次の順に判定し、印ごとの結果を報告しなければならない（MUST）。印がなければ対象なしとする。本文が`absent`の版には版パッケージがなく、印を探す対象には含めない。収録済みの参照元の本文を取得できず印の有無を確認できないときは、対象なしとせず判定不能とする。
 - 参照元のL1の意味ASTで、語句を持つノードと位置を得る。構文・配置違反はL1に属する。参照元のL1が合格せず位置を得られない場合（表示語句が空の場合を含む）は、区分に判定不能を報告し、その印の結果は列挙しない。
-- 印の`result`が`resolved`なら解決済みである。`nonexistent`（不存在確認済みのRecord）、`withdrawn`（撤回した版）、`self`（自身への誤った指定）、`missing`（ノードの不存在）、`invalidTarget`（種類・範囲の違反）は違反（`error`）とする。`unavailable`（未取得）、`noText`（本文なし）、`invalidAst`（参照先のL1不合格）、`uncertainTime`（時点または候補を確定できない）、`candidates`（分割または候補の結果が異なる）は判定不能（`undetermined`）とする。診断の規則は各段階の要件とし、区分の結果は[VAL-04](03-validation.md)による。
+- 印の`result`が`resolved`なら解決済みである。`nonexistent`（不存在確認済みのRecord）、`withdrawn`（撤回した版）、`self`（自身への誤った指定）、`missing`（ノードの不存在）、`invalidTarget`（種類・範囲の違反）は違反（`error`）とする。`unavailable`（未取得）、`noText`（本文なし）、`invalidAst`（参照先のL1不合格）、`uncertainTime`（時点または候補を確定できない）、`candidates`（分割または候補の結果が異なる）は判定不能（`undetermined`）とする。`unprocessable`（参照先のRecordが組に当たらない、読むファイルが処理不能、または候補の版パッケージの版が参照元の組と異なる。[CORE-05](01-overview.md#core-05-種類ごとの版と対応表)）は、違反とも判定不能ともせず、処理不能として区分を未完了にする。診断の規則は各段階の要件とし（処理不能の理由の診断は[VAL-04](03-validation.md#val-04-結果の値)による）、区分の結果は[VAL-04](03-validation.md)による。
 - 報告の`clauseReferences`には印ごとに次を記録する。上記の位置を得られない場合を除き、印を落としたり、同じリンク先をまとめたりしてはならない（MUST NOT）。
   - `from`は参照元の`space`、`record`（ID）、`revision`と、[REF-07](../../v1alpha4/08-references.md)と同じ`node`、`offset`、`length`である。両方の種類の印を表示語句に置き換えた後、子を除いた自身の本文の先頭から数える。登録空間の識別子が入力にないときだけ`space`を省く。
   - `target`はCommonMarkが解いたリンク先の`lojxref:`より後の文字列である。`result`に加え、解決に使ったRecord ID（統合先を含む）を`records`、候補のrevision_idを`revisions`に重複なく列挙する。該当がなければ空配列とする。Recordの分割では分割元と分割先を`records`に、版の分割では分割先を`revisions`に列挙する。
@@ -57,7 +57,7 @@ L4「他法令との参照整合性」の検査を、Record間の参照につい
 
 - 印のRecord IDを同じ登録空間で[XREF-01](#xref-01-関係の解決)の手順で解決する。台帳または登録がなければ`unavailable`、登録の撤回は`nonexistent`、分割は`candidates`として止める。統合は統合先をたどる。
 - 統合先を含めて自身のRecordを指すときは、別の版を明記しなければならない（MUST）。版の省略と同じ版の指定は`self`とする。版もノードもない他Recordへの印はこの段階で`resolved`とする。廃止によって登録は失われない。
-- 必要な履歴が得られなければ`unavailable`とする。版を指定したときは施行の時点を問わず、指定した版を調べる。履歴にないIDは`unavailable`、撤回は`withdrawn`、分割は`candidates`である。統合は統合先をたどり、元の指定を`target`に残す。統合先が自身の同じ版なら`self`とする。有効な版を一つ得たときはその版を候補とし、ノードの指定がなければ`resolved`とする。
+- 必要な履歴が得られなければ`unavailable`とする。得た履歴マニフェストが処理不能のときと、参照先のRecordが組に当たらないときは、`unavailable`ではなく`unprocessable`とする（[CORE-05](01-overview.md#core-05-種類ごとの版と対応表)）。版を指定したときは施行の時点を問わず、指定した版を調べる。履歴にないIDは`unavailable`、撤回は`withdrawn`、分割は`candidates`である。統合は統合先をたどり、元の指定を`target`に残す。統合先が自身の同じ版なら`self`とする。有効な版を一つ得たときはその版を候補とし、ノードの指定がなければ`resolved`とする。
 
 ## XREF-08 版を省いた条項参照の候補
 
@@ -74,6 +74,6 @@ L4「他法令との参照整合性」の検査を、Record間の参照につい
 
 ## XREF-09 条項参照のノードと期間中の変化
 
-- 各候補の版パッケージのL1を本検査の中で判定し、その意味ASTを使う。本文が`absent`なら`noText`、取得できなければ`unavailable`、L1が不合格なら`invalidAst`とする。`partial`の`gaps`でScopeの`nodes`が示す欠落に対象が重なる場合と、`text`だけで重なりを決められない場合は`noText`とする。欠落と不存在を区別する。
+- 各候補の版パッケージのL1を本検査の中で判定し、その意味ASTを使う。本文が`absent`なら`noText`、取得できなければ`unavailable`、版パッケージが処理不能（参照元の組の`loj`の列の版と異なる版を含む。[CORE-05](01-overview.md#core-05-種類ごとの版と対応表)）なら`unprocessable`、L1が不合格なら`invalidAst`とする。`partial`の`gaps`でScopeの`nodes`が示す欠落に対象が重なる場合と、`text`だけで重なりを決められない場合は`noText`とする。欠落と不存在を区別する。
 - 参照先の`law.id`で完全なIDを作り、[REF-04〜06](../../v1alpha4/08-references.md)と同じく、両端の存在、対象にできる種類、範囲の親・種類・順を調べる。不在は`missing`、種類または範囲の誤りは`invalidTarget`、ほかは`resolved`である。範囲の削除条の中の一条を補わない。解決した対象が削除条（`status: deleted`）なら警告（`warning`）を付ける。
 - 版を省いた印がTで解決したときは、参照元の版を直接の基礎状態とするactiveの版の施行日のうち最初の日を上限とする。後続がなければ上限はない。上限が確定しないときは後の変化を推定しない。Tより後、上限より前に施行された参照先のactiveの後続版（候補に由来し施行日が確定した版）ごとに、対象がなくなるか削除条になった場合は警告を報告しなければならない（MUST）。この再検査で印や区分の結果を変えず、後続版をTの候補に加えない。

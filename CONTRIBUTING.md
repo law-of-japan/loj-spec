@@ -84,6 +84,7 @@
 | `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜003 | loj-registry/v1alpha2のreg-001の写しの正例と、その一か所を変えた負例を書き出す。索引を書き直す |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
+| `scripts/author_xref_unprocessable_cases.py` | common/v1alpha3の参照先のファイルを読めない条項参照の印（common-067〜069） | `author_xref_time_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_frozen_change_cases.py` | common/v1alpha3の検査器が処理しない版のcommitの変更検査（common-059〜061） | 知らない版（`loj/v9alpha9`）の版パッケージで処理しない版を表す。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_base_change_cases.py` | common/v1alpha3の条件に合わない`base`を与えた変更検査（common-062〜064） | 入力のcommitと`head`から到達できない枝`side`をbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_collation_cases.py` | 照合記録のcoll-001〜023（010は欠番）、組11の`fixed`の文字列だけの原典照合（common/v1alpha3のcommon-066）と字体注記v1alpha3のglyph-001〜003 | 合成したバイト列と手書きの期待結果を展開する。common-066は、common/v1alpha3の索引にあれば題で見つけて同じ番号のまま書き直し、なければ末尾に加える。末尾に追加し、生成後はハッシュと差分を確認する |

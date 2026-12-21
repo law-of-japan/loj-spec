@@ -1276,6 +1276,78 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-066.json",
       "success": true
+    },
+    {
+      "id": "common-067",
+      "title": "組に当たらない参照先のノードを指す印",
+      "requirements": [
+        "CORE-05",
+        "XREF-04",
+        "XREF-07",
+        "VAL-04",
+        "XREF-08"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-067/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-067/source",
+          "conformance/common/v1alpha3/invalid/common-067/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-067.json",
+      "success": false
+    },
+    {
+      "id": "common-068",
+      "title": "組に当たらない参照先のRecordだけを指す印",
+      "requirements": [
+        "CORE-05",
+        "XREF-04",
+        "XREF-07",
+        "VAL-04"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-068/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-068/source",
+          "conformance/common/v1alpha3/invalid/common-068/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-068.json",
+      "success": false
+    },
+    {
+      "id": "common-069",
+      "title": "処理不能の履歴マニフェストを持つ参照先のノードを指す印",
+      "requirements": [
+        "CORE-05",
+        "XREF-04",
+        "XREF-07",
+        "VAL-04",
+        "XREF-08"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/invalid/common-069/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/invalid/common-069/source",
+          "conformance/common/v1alpha3/invalid/common-069/target"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-069.json",
+      "success": false,
+      "rejectedBy": "schema"
     }
   ]
 }
