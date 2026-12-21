@@ -18,6 +18,7 @@ OTHER = b"synthetic second page"
 # The modes in which no node is compared: no entry, no fixed artifact, or no readable collation record (SRCM-02).
 NOT_COMPARED = ("uri", "legacy", "digest", "none", "gapText", "unknownVersion")
 
+
 def digest(data):
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
