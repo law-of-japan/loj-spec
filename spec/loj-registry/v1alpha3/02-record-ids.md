@@ -16,7 +16,7 @@
 
 ## RID-03 リポジトリの名前と参照の解決
 
-- 法令リポジトリの所在は、登録台帳のRecordの`repository`で解決する（[REG-02](01-registry.md#reg-02-recordのファイル)）。リポジトリの名前を、Recordの同定と参照の解決に使ってはならない（MUST NOT）。旧リポジトリの以前の名前は、登録台帳のRecordの別名（`aliases`）として記録したものに限り、参照の解決に使う。
+- 法令リポジトリの所在は、登録台帳のRecordの`repository`で解決する（[REG-02](01-registry.md#reg-02-recordのファイル)）。リポジトリの名前を、Recordの同定と参照の解決に使ってはならない（MUST NOT）。旧リポジトリの以前の名前は、登録台帳のRecordの別名（`aliases`）として記録したものに限り、旧リポジトリの名前を含む値（旧本文のリンク、GitHubの転送先等）をRecord IDに読み替えることに使う。本仕様のデータの参照の値（RecordRef、固定参照、条項参照の印）には別名を書かず、それらの解決は別名を使わない（[VAL-03](../../common/v1alpha3/03-validation.md#val-03-判定の入力と対象の記録版)）。
 - リポジトリの説明文・READMEも、参照の解決に使ってはならない（MUST NOT）。これらは表示のための値である。
 - 登録台帳のRecordの`label`と`names`（名称）は表示用の値であり、その扱いは[CORE-02](../../common/v1alpha3/01-overview.md#core-02-ファイルの種類とschemaversion)による。
 - リポジトリの命名と改名の方針、題名・法令番号・名称をどこに表示するかは、運用で定める（[要件の適用対象](../../README.md#要件の適用対象)）。

@@ -1487,6 +1487,48 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-075.json",
       "success": true
+    },
+    {
+      "id": "common-076",
+      "title": "別名で書いた条項参照の印",
+      "requirements": [
+        "VAL-03",
+        "XREF-01",
+        "XREF-04",
+        "XREF-07"
+      ],
+      "check": "L4",
+      "category": "clauseReference",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-076/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-076/source"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-076.json",
+      "success": true
+    },
+    {
+      "id": "common-077",
+      "title": "別名で書いた関係の起点",
+      "requirements": [
+        "VAL-03",
+        "XREF-01"
+      ],
+      "check": "L4",
+      "category": "relationResolution",
+      "normative": true,
+      "input": {
+        "kind": "records",
+        "registry": "conformance/common/v1alpha3/valid/common-077/registry",
+        "repositories": [
+          "conformance/common/v1alpha3/valid/common-077/source"
+        ]
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-077.json",
+      "success": true
     }
   ]
 }
