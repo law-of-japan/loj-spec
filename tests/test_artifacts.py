@@ -498,6 +498,23 @@ class ReportTargetTests(unittest.TestCase):
             validator.validate({**report, "target": {**target, "head": "b" * 40}})
 
 
+class LineVersionTests(unittest.TestCase):
+    """VAL-04 (common/v1alpha3): the version of a file that breaks CORE-03 is read from its schemaVersion lines."""
+
+    def test_values(self):
+        line = b"schemaVersion: loj/v1alpha4\n"
+        for raw, version in [(line, "loj/v1alpha4"), (b"\xef\xbb\xbf" + line, "loj/v1alpha4"),
+                             (line + line, "loj/v1alpha4"),
+                             (line + b"schemaVersion: 'loj/v1alpha4'\n", "loj/v1alpha4"),
+                             (line + b"schemaVersion: loj/v1alpha3\n", None),
+                             (line + b"schemaVersion: loj/v1alpha4\xff\n", None),
+                             (line + b"schemaVersion: loj/v1alpha4\x00\n", None),
+                             (b"schemaVersion: loj/v1alpha4 # x\n", "loj/v1alpha4 # x"),
+                             (b'{"schemaVersion": "loj/v1alpha4"}\n', None), (b"", None)]:
+            with self.subTest(raw):
+                self.assertEqual(v.line_version(raw), version)
+
+
 class SuiteGroupTests(unittest.TestCase):
     """spec/README.md lists, for every conformance suite, the groups its expected results assume."""
 
@@ -1309,6 +1326,7 @@ class ClauseFixtureTests(unittest.TestCase):
         import author_child_count_cases as c
         import author_single_file_cases as s
         import author_manifest_cases as m
+        import author_yaml_model_cases as y
 
         def files(root, folder):
             return {p.relative_to(root): p.read_bytes() for p in (root / folder).rglob("*") if p.is_file()}
@@ -1316,7 +1334,7 @@ class ClauseFixtureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)), \
                 mock.patch.object(d, "ROOT", Path(tmp)), mock.patch.object(h, "ROOT", Path(tmp)), mock.patch.object(b, "ROOT", Path(tmp)), \
                 mock.patch.object(c, "ROOT", Path(tmp)), mock.patch.object(s, "ROOT", Path(tmp)), \
-                mock.patch.object(m, "ROOT", Path(tmp)):
+                mock.patch.object(m, "ROOT", Path(tmp)), mock.patch.object(y, "ROOT", Path(tmp)):
             a.packages()
             d.main()
             h.main()
@@ -1324,6 +1342,7 @@ class ClauseFixtureTests(unittest.TestCase):
             c.main()
             s.main()
             m.main()
+            y.yaml_model_cases()
             a.clauses()
             for folder in (a.P, a.C):
                 generated = files(a.ROOT, folder)
