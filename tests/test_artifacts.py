@@ -517,22 +517,31 @@ class SuiteGroupTests(unittest.TestCase):
     def test_repository_table(self):
         groups = v.check_suite_groups()
         self.assertEqual(set(groups), set(v.SUITES))
-        self.assertEqual(groups["loj-history/v1alpha1"], [1, 2, 4, 7])
-        self.assertEqual(groups["loj-rebuild/v1alpha2"], [3, 5, 6, 11, 13])
+        self.assertEqual(groups["loj-history/v1alpha1"], [1, 4])
+        self.assertEqual(groups["loj-rebuild/v1alpha2"], [3, 5, 11, 13])
+        self.assertEqual(groups["loj-registry/v1alpha2"], [1, 4])
 
     def test_rejections(self):
         cases = {
-            "group without the suite's version": lambda t: t.replace("| loj-history/v1alpha1 | 1・2・4・7 |",
-                                                                      "| loj-history/v1alpha1 | 1・2・4・7・13 |"),
-            "common column": lambda t: t.replace("| common/v1alpha1 | 1・2・4・7 |", "| common/v1alpha1 | 1・3 |"),
-            "rebuild table": lambda t: t.replace("| loj-rebuild/v1alpha1 | 1・2・4・7 |",
-                                                 "| loj-rebuild/v1alpha1 | 1・2・3 |"),
+            "group without the suite's version": lambda t: t.replace("| loj-history/v1alpha1 | 1・4 |",
+                                                                      "| loj-history/v1alpha1 | 1・4・13 |"),
+            "common column": lambda t: t.replace("| common/v1alpha1 | 1・4 |", "| common/v1alpha1 | 1・3 |"),
+            "rebuild table": lambda t: t.replace("| loj-rebuild/v1alpha1 | 1・4 |",
+                                                 "| loj-rebuild/v1alpha1 | 1・3 |"),
+            "registry table": lambda t: t.replace("| v1alpha1 | `loj-registry/v1alpha1`、`loj-registry/v1alpha2`、",
+                                                  "| v1alpha1 | `loj-registry/v1alpha1`、"),
+            "registry common version": lambda t: t.replace("| v1alpha2 | `loj-registry/v1alpha1`、",
+                                                           "| v1alpha9 | `loj-registry/v1alpha1`、"),
+            "registry cell": lambda t: t.replace("| v1alpha2 | `loj-registry/v1alpha1`、",
+                                                 "| v1alpha2 | `loj-registry/v1alpha1`・"),
             "unknown group": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |", "| loj-glyphs/v1alpha3 | 12 |"),
             "missing suite": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |\n", ""),
             "repeated suite": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |", "| loj-collation/v1alpha1 | 13 |"),
             "bad cell": lambda t: t.replace("| loj-glyphs/v1alpha3 | 13 |", "| loj-glyphs/v1alpha3 | 13、11 |"),
         }
         for name, edit in cases.items():
+            readme = (v.ROOT / "spec/README.md").read_text(encoding="utf-8")
+            self.assertNotEqual(edit(readme), readme, name)
             with self.subTest(name), self.assertRaises(ValueError):
                 self.run_check(edit)
 
