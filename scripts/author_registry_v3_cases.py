@@ -1,4 +1,4 @@
-"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327, #430).
+"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327, #430, #432).
 
 The positive is the loj-registry/v1alpha2 positive (reg-001) with schemaVersion changed in every Record; each
 negative changes the positive. The expected results are written here by hand; nothing is parsed or judged.
@@ -40,7 +40,15 @@ NEGATIVES = [
     # The violation of REG-01 (the file name is not the id) is not reported, so the result is not a failure.
     ("版の違うRecordのファイルが混ざり、ファイル名とIDも一致しない", ["CORE-05", "VAL-04"],
      [(ACT, NEW, OLD), (ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n")], "CORE-05"),
+    # The version of a file outside the YAML data model is read from its schemaVersion line (VAL-04).
+    ("YAMLの構文エラーのあるRecordのファイル", ["REG-01", "CORE-03", "VAL-04"],
+     [(ACT, "status: active\n", "status: [active\n")], "REG-01"),
+    # The version so read also decides whether the registry mixes versions; the duplicate key is then not reported.
+    ("版の違うRecordのファイルが混ざり、そのファイルに重複キーがある", ["CORE-05", "CORE-03", "VAL-04"],
+     [(ACT, NEW, OLD), (ACT, "status: active\n", "status: active\nstatus: active\n")], "CORE-05"),
 ]
+# Titles of the cases whose input YAML is outside the data model, and so fits no schema (CONTRIBUTING, rejectedBy).
+UNPARSABLE = {"YAMLの構文エラーのあるRecordのファイル", "版の違うRecordのファイルが混ざり、そのファイルに重複キーがある"}
 COMMON = "common/v1alpha3"
 
 
@@ -83,7 +91,7 @@ def registry_v3_cases():
                           "diagnostics": [diag(r, COMMON if mixed else SUITE) for r in rules]})
         cases.append(dict(id=ident, title=title, requirements=requirements, check="registry", normative=True,
                           input=dict(kind="registry", path=rel(dest)), expected=rel(path), success=False,
-                          derivedFrom=[derived]))
+                          **({"rejectedBy": "schema"} if title in UNPARSABLE else {}), derivedFrom=[derived]))
     write_json(BASE / "manifest.json", {"suite": SUITE, "cases": cases})
 
 

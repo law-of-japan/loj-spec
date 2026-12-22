@@ -77,22 +77,26 @@ def path_ok(path):
                for part in path.split("/"))
 
 
-def byte_violation_version(raw):
-    """VAL-04 (common/v1alpha3): read the version of a YAML file with a byte violation from its schemaVersion line.
+def line_version(raw):
+    """VAL-04 (common/v1alpha3): read the version of a YAML file that breaks CORE-03 from its schemaVersion lines.
 
-    Returns None when the line is missing, repeated, holds undecodable bytes or a NUL (unprocessable)."""
+    Returns None when there is no such line, the lines have different values, or one holds undecodable bytes or a
+    NUL (unprocessable)."""
     if raw.startswith(b"\xef\xbb\xbf"):
         raw = raw[3:]
     lines = [line for line in re.split(rb"\r\n|\n|\r", raw) if line.startswith(b"schemaVersion:")]
-    if len(lines) != 1 or b"\x00" in lines[0]:
-        return None
-    try:
-        value = lines[0][len(b"schemaVersion:"):].decode("utf-8", errors="strict").strip(" \t")
-    except UnicodeError:
-        return None
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
-        value = value[1:-1]
-    return value
+    values = set()
+    for line in lines:
+        if b"\x00" in line:
+            return None
+        try:
+            value = line[len(b"schemaVersion:"):].decode("utf-8", errors="strict").strip(" \t")
+        except UnicodeError:
+            return None
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        values.add(value)
+    return values.pop() if len(values) == 1 else None
 
 
 def inspect_manifest(path, validator, version="loj/v1alpha1"):
@@ -100,11 +104,13 @@ def inspect_manifest(path, validator, version="loj/v1alpha1"):
     try:
         text = check_bytes(raw)
     except (ValueError, UnicodeError):
-        return ["BASIC-02" if byte_violation_version(raw) == version else "BASIC-01"], None
+        return ["BASIC-02" if line_version(raw) == version else "BASIC-01"], None
     try:
         man = load_yaml(text)
     except (ValueError, yaml.YAMLError):
-        return ["MAN-01"], None
+        # The published common versions do not say how the version of such a file is read.
+        unread = version == "loj/v1alpha4" and line_version(raw) != version
+        return ["BASIC-01" if unread else "MAN-01"], None
     if isinstance(man, dict) and man.get("schemaVersion") != version:
         return ["BASIC-01"], man
     if list(validator.iter_errors(man)):
@@ -738,9 +744,15 @@ def schema_failures(folder, validators):
     count, failures = 0, []
     # CORE-03: LoJ YAML files use the .yaml extension (load_yaml rejects other YAML forms).
     for path in sorted(folder.rglob("*.yaml")):
-        data = load_yaml(check_bytes(path.read_bytes()))
-        version = data.get("schemaVersion") if isinstance(data, dict) else None
+        raw = check_bytes(path.read_bytes())
         count += 1
+        try:
+            data = load_yaml(raw)
+        except (ValueError, yaml.YAMLError) as error:
+            # A file outside the YAML data model (CORE-03) fits no schema.
+            failures.append((path, "not in the YAML data model: " + str(error).splitlines()[0]))
+            continue
+        version = data.get("schemaVersion") if isinstance(data, dict) else None
         if version not in KIND_SCHEMAS:
             # A missing or unknown schemaVersion has no schema to fit, so it counts as a schema failure.
             failures.append((path, "unknown schemaVersion: " + repr(version)))

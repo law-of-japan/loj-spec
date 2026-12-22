@@ -2,6 +2,17 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## YAMLのデータモデルの違反のあるファイルの版をschemaVersionの行から読む（草案）
+
+バイトは正しいがYAMLとして解析できないファイルや重複キーのあるファイルを、違反と処理不能のどちらとし、どの版で報告するかが決まっていなかった（[law-of-japan/loj-spec#432](https://github.com/law-of-japan/loj-spec/issues/432)）。
+
+- common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)の、版を`schemaVersion`の行から読む規則を、バイトの違反だけでなく、CORE-03のすべての違反（構文エラー、重複キー等）のあるYAMLのファイルに及ぼした。版を読めればその版の要件の違反とし、読めなければ処理不能とする。読んだ版は、Recordの組と、登録台帳の版が混ざるかを決めるのにも使う。
+- `schemaVersion`の行が二つ以上あっても、値がすべて同じならその版で読むことにした。値が違えば、これまでと同じく読めない。
+- CORE-03と、`loj/v1alpha4`のMAN-01・検査の章の要約を合わせた。
+- 負例を加えた: v1alpha4のpkg-050〜052（`scripts/author_yaml_model_cases.py`）と、loj-registry/v1alpha3のreg-008・009（`scripts/author_registry_v3_cases.py`）。既存の期待結果は変えていない。
+- `verify.py`は、版パッケージのケースを除く入力のYAMLがデータモデルに合わないとき、schemaに合わないものとして数える（`rejectedBy: schema`の印を求める）。
+- 理由は[DDR-016](docs/design-decisions/016-l3-l4.md#yamlのデータモデルの違反のあるファイルの版2026-12-23)にある。
+
 ## 登録台帳の検査で、版の混ざる登録台帳の処理不能の理由を定める（草案）
 
 登録台帳だけを対象とする検査で、版の違うRecordのファイルが混ざる登録台帳の処理不能の理由をどの診断で示すかが決まっていなかった（[law-of-japan/loj-spec#430](https://github.com/law-of-japan/loj-spec/issues/430)）。

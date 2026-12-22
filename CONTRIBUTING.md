@@ -76,12 +76,13 @@
 | `scripts/author_child_count_cases.py` | v1alpha4のpkg-042〜043 | 分類と附則の子の数（AST-01）の負例を展開する。`author_byte_cases.py`の後に実行する |
 | `scripts/author_single_file_cases.py` | v1alpha4のpkg-044〜045 | 一つのファイルで書く本則・附則（MAN-03）の負例を展開する。`author_child_count_cases.py`の後に実行する |
 | `scripts/author_manifest_cases.py` | v1alpha4のpkg-046〜049 | `law.yaml`の形（MAN-01）の負例を、v1alpha3の負例の写しとして展開する。`author_single_file_cases.py`の後に実行する |
+| `scripts/author_yaml_model_cases.py` | v1alpha4のpkg-050〜052 | YAMLのデータモデルの違反のある`law.yaml`の版の読み方（VAL-04）の負例を展開する。`author_manifest_cases.py`の後に実行する |
 | `scripts/author_migration_cases.py` | common/v1alpha3のcommon-014〜020 | 条項参照の後に実行する。移行前後のcommitをbundleにし、索引と期待結果を更新する。生成後は差分とbase・headを確かめる。以後のケースは末尾に加える |
 | `scripts/author_glyph_shift_cases.py` | common/v1alpha3の字体注記の位置のずれの変更検査（common-036〜039） | 訂正の前後のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_interval_order_cases.py` | common/v1alpha3の月の精度の時点の順序（common-043〜045） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_collation_change_cases.py` | common/v1alpha3の照合記録を従属して変える変更検査（common-046〜048） | rebuild-001の二つの版を組13にした入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
-| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜007 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
+| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜009 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_successor_cases.py` | common/v1alpha3の期間中の後続版の再検査（common-070） | `author_xref_unprocessable_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
@@ -98,7 +99,7 @@
 | `scripts/author_data.py` | v1alpha1の資料 | v1alpha1は凍結したので実行しない |
 
 - 索引の`rejectedBy`と`derivedFrom`は、資料の管理の情報であり、ケースを満たすかの判定を変えない（[CONF-01](spec/common/v1alpha1/04-conformance.md)）。次のとおりに付け、`verify.py`が検査する。
-  - `rejectedBy: schema`: 版パッケージのケースを除くケースで、入力のYAMLのファイルのいずれかがその`schemaVersion`のschemaに合わないとき、そのときに限り付ける。`schemaVersion`がない、または未知のYAMLのファイルは、schemaに合わないものとして扱う。正例の入力のYAMLはすべてschemaに合うので、印を付けるのは負例だけである。`git bundle`の中のYAMLは対象にしない。版パッケージのケースのschemaの違反は、L0の検査で扱う。
+  - `rejectedBy: schema`: 版パッケージのケースを除くケースで、入力のYAMLのファイルのいずれかがその`schemaVersion`のschemaに合わないとき、そのときに限り付ける。`schemaVersion`がない、または未知のYAMLのファイルと、YAMLのデータモデル（CORE-03）に合わないファイルは、schemaに合わないものとして扱う。正例の入力のYAMLはすべてschemaに合うので、印を付けるのは負例だけである。`git bundle`の中のYAMLは対象にしない。版パッケージのケースのschemaの違反は、L0の検査で扱う。
   - `derivedFrom`: 入力（ディレクトリまたはファイル）を、このリポジトリにある別の入力の写しに変更を加えて作ったときに、その入力のパス（`path`）、写しの元（`from`）、変更の列（`edits`）を挙げる。挙げる入力は、そのケースのディレクトリの中にあるものに限る。`edits`は順に適用する。`{file, old, new}`は、ファイルの中の`old`の最初の出現を`new`に置き換え、`{file, content}`は、ファイルの内容全体を`content`とする。`file`は、元のディレクトリからの相対パスである。`path`・`from`・`file`は、`.`と`..`の区間を持たない。元がファイルのときは、`edits`は空である。元の写しに`edits`を順に適用した結果は、入力とファイルの集合も各ファイルのバイト列も一致する。
 - 写しで作った入力は、`verify.py`が、索引の`derivedFrom`の元に変更を適用し直して比べる。正例だけを直してスクリプトの実行を忘れると、検査が失敗する。レビューでは、写しのファイルの差分ではなく、索引の`edits`を読めばよい。
 - ケースの入力は、そのケースのディレクトリ（`<索引のディレクトリ>/<valid|invalid>/<ケースID>/`）に置くか、ほかのケースの正例の入力を共有して読む。ほかのケースの負例の入力は読まない。共有の正例の入力だけを読むケースは正例に限り、共有の正例だけの組で負例を作るときは、自身のディレクトリに写しを置く。`verify.py`は、自身の入力が索引の`success`の側のディレクトリにあることと、これらを確かめる。
