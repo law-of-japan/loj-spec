@@ -51,7 +51,7 @@
 |---|---|---|---|
 | schemaVersion | `schemaVersion` | 各ファイルが最上位で宣言する、自身の種類と仕様の版。接頭辞は種類ごとに`loj/`（版パッケージ）、`loj-history/`、`loj-glyphs/`、`loj-rebuild/`、`loj-registry/`。知らない値のファイルは処理不能とする | [CORE-02](../spec/common/v1alpha1/01-overview.md#core-02-ファイルの種類とschemaversion)、[CORE-04](../spec/common/v1alpha1/01-overview.md#core-04-版番号) |
 | 仕様の版、版番号 | `v1alpha2`、`v1alpha1`等 | 種類ごとに独立して上げる仕様の版。新しい種類は`v1alpha1`から始める。alphaの版は版の間の互換を保証しないが、一度公開した版の意味は変えない | [CORE-04](../spec/common/v1alpha1/01-overview.md#core-04-版番号)、[CORE-05](../spec/common/v1alpha1/01-overview.md#core-05-種類ごとの版と対応表) |
-| 対応表 | — | 組み合わせて使える仕様の版の一覧。表にない組み合わせは処理不能として報告してよい | [CORE-05](../spec/common/v1alpha1/01-overview.md#core-05-種類ごとの版と対応表)、[規範仕様の入口](../spec/README.md#組み合わせて使える版) |
+| 対応表 | — | 組み合わせて使える仕様の版の一覧。再構築報告と登録台帳の版は組の列にせず、組ごとに付けられる版、組の共通の型の版ごとに一緒に読める版として別の表で定める。表にない組み合わせは処理不能として報告してよい | [CORE-05](../spec/common/v1alpha1/01-overview.md#core-05-種類ごとの版と対応表)、[規範仕様の入口](../spec/README.md#組み合わせて使える版) |
 | 版の状態 | 草案、公開、凍結 | 仕様の版が、変えてよい段階にあるかどうか。規範仕様の入口の表を正とする | [規範仕様の入口](../spec/README.md#版の状態) |
 | 草案の版 | 草案 | `main`にあるが、公開していない仕様の版。版番号を上げずに意味を変えてよく、予告なく変わる | [規範仕様の入口](../spec/README.md#版の状態) |
 | 公開した版 | 公開 | 規範仕様の入口の表の状態を「公開」とした変更が、`main`に入った仕様の版。意味を変えない。公開したcommitに、schemaVersionと同じ名前のタグを打つ | [規範仕様の入口](../spec/README.md#版の状態)、[CORE-04](../spec/common/v1alpha1/01-overview.md#core-04-版番号) |
@@ -232,7 +232,7 @@
 
 ## 再構築
 
-再構築報告の項目は両版で共通である。[v1alpha1](../spec/loj-rebuild/v1alpha1/01-rebuild.md)は版パッケージを`loj/v1alpha2`に指定し、[v1alpha2](../spec/loj-rebuild/v1alpha2/01-rebuild.md)は、組1・2・4・7を除くどの組にも付けられ、その組の版を使う（[再構築報告の版](../spec/README.md#再構築報告の版)）。
+再構築報告の項目は両版で共通である。[v1alpha1](../spec/loj-rebuild/v1alpha1/01-rebuild.md)は版パッケージを`loj/v1alpha2`に指定し、[v1alpha2](../spec/loj-rebuild/v1alpha2/01-rebuild.md)は、組1・4を除くどの組にも付けられ、その組の版を使う（[再構築報告の版](../spec/README.md#再構築報告の版)）。
 
 | 用語 | 表記 | 意味 | 定義 |
 |---|---|---|---|

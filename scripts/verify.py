@@ -1130,6 +1130,18 @@ def check_suite_groups():
                    else group_numbers(row["組"], "Rebuild report versions"))
         for number in numbers:
             rebuild[number] = version[1]
+    # The registry is not a column: the versions read together with each common version have their own table.
+    registries = {}
+    for row in table_rows(text, "登録台帳の版", level="###"):
+        common = row["共通の型"].split("（")[0]
+        require(common not in registries, "Registry versions list common version twice: " + common)
+        items = [re.fullmatch(r"`loj-registry/(v[0-9a-z]+)`(?:（草案）)?", item)
+                 for item in row["読める登録台帳の版"].split("、")]
+        require(all(items), "Registry versions: bad version: " + row["読める登録台帳の版"])
+        registries[common] = {item[1] for item in items}
+    commons = {values["共通の型"] for values in columns.values()}
+    require(set(registries) == commons, "Registry versions and version combinations differ in common versions: "
+            + ", ".join(sorted(set(registries) ^ commons)))
     listed = {}
     for row in table_rows(text, "適合ケースが前提とする組"):
         suite = row["スイート"]
@@ -1139,8 +1151,11 @@ def check_suite_groups():
         column = {"common": "共通の型"}.get(kind, kind)
         for number in numbers:
             require(number in columns, "Suite groups: " + suite + " lists an unknown group: " + str(number))
-            value = rebuild.get(number) if kind == "loj-rebuild" else columns[number].get(column)
-            require(value == version, "Suite groups: group " + str(number) + " does not hold " + suite)
+            if kind == "loj-registry":
+                held = registries[columns[number]["共通の型"]]
+            else:
+                held = {rebuild.get(number) if kind == "loj-rebuild" else columns[number].get(column)}
+            require(version in held, "Suite groups: group " + str(number) + " does not hold " + suite)
         listed[suite] = numbers
     require(set(listed) == set(SUITES), "Suite groups do not list: " + ", ".join(sorted(set(SUITES) - set(listed))))
     return listed

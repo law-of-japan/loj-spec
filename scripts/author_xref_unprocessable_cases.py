@@ -3,11 +3,11 @@ law-of-japan/loj-spec#401).
 
 The inputs and the expected results are written here by hand; nothing is parsed or judged. The source Record and
 the registry (loj-registry/v1alpha3) are those of author_clause_cases.py: the mark is in the version S of the source
-Record (combination 11). The target Record either holds a loj/v1alpha3 version package, so that with the
-loj-registry/v1alpha3 registry it is in no combination, or holds a history manifest of an unknown schemaVersion, so
+Record (combination 11). The target Record either holds a loj/v1alpha3 version package, so that it is
+in no combination among those the suite assumes (11 and 13, CONF-05), or holds a history manifest of an unknown schemaVersion, so
 that its combination is decided from the other files. A target in a combination whose version package differs from
-the loj column of the source's combination cannot be written with the combinations of now (combinations 11 and 13
-both have loj/v1alpha4); docs/coverage.md says so. Cases already in the index (matched by title) keep their IDs; new
+the loj column of the source's combination cannot be written with the combinations of the suite (combinations 11
+and 13 both have loj/v1alpha4); docs/coverage.md says so. Cases already in the index (matched by title) keep their IDs; new
 ones are appended, so run this after the cases before them are in the index.
 """
 import json
@@ -32,14 +32,14 @@ CASES = [
 def target(folder, shape):
     repo(folder, DST, [(A, date(1948), "enactment", LIVE)])
     if shape == "oldPackage":
-        # loj/v1alpha3 is in combinations 3, 5 and 6 only, none of which has loj-registry/v1alpha3 (CORE-05).
+        # loj/v1alpha3 is in combinations 3 and 5 only, which this suite does not process (CONF-05).
         law = ROOT / folder / "versions" / A / "law.yaml"
         data = json.loads(law.read_bytes())
         data["schemaVersion"] = "loj/v1alpha3"
         write(f"{folder}/versions/{A}/law.yaml", data)
     else:
         # An unknown schemaVersion (VAL-04): the file is left out of the combination, which is decided from the
-        # version package (loj/v1alpha4) and the registry (combinations 11 and 13; the smaller number, 11).
+        # version package (loj/v1alpha4; combinations 11 and 13, the smaller number, 11).
         history = ROOT / folder / "history.yaml"
         data = json.loads(history.read_bytes())
         data["schemaVersion"] = "loj-history/v9alpha9"

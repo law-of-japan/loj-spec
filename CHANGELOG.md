@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 登録台帳の版を、対応表の組の列から外す（草案）
+
+登録台帳は法令リポジトリと別のリポジトリで、版も別に上がるのに、その版を対応表の列にしていた。登録台帳の版だけが違う組が増え、登録台帳と法令を別々に移せなかった（[law-of-japan/loj-spec#428](https://github.com/law-of-japan/loj-spec/issues/428)）。
+
+- [規範仕様の入口](spec/README.md#組み合わせて使える版)の対応表から`loj-registry`列を外し、共通の型の版ごとに一緒に読める登録台帳の版を[登録台帳の版](spec/README.md#登録台帳の版)の表で定めた。いまは、どの共通の型の版でも`loj-registry/v1alpha1`・`v1alpha2`・`v1alpha3`を読める。
+- 登録台帳の版だけが違った組2・6・7を欠番とし、それぞれ組1・5・4にまとめた。当たっていた入力は、共通の型の版の同じ組に当たり続ける。公開した版の意味は変えていない。適合ケースが前提とする組の表と、草案の版の本文の番号も改めた。
+- common/v1alpha3の[CORE-05](spec/common/v1alpha3/01-overview.md#core-05-種類ごとの版と対応表)と[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)を、登録台帳の版を別の表で読む形に改めた。登録台帳の版の要件と組の共通の型の版の要件が違うとき（別名での解決）は、組の共通の型の版による。版の違うRecordのファイルが混ざる登録台帳は、これまでと同じく処理不能である。
+- ケースを加えた: 組11のRecordと`loj-registry/v1alpha1`の登録台帳での関係の解決（common-082）、同じ登録台帳で別名で書いた起点の未取得（common-083）、版の混ざる登録台帳の処理不能（common-084）。生成は`scripts/author_registry_version_cases.py`。既存の期待結果は変えていない。
+- `verify.py`が、登録台帳のスイートの組を新しい表と比べる。理由は[DDR-038](docs/design-decisions/038-rebuild-versions.md#登録台帳の版を組の列から外す)にある。
+
 ## migrationのケースのbundleを、再構築報告の正例の変更に合わせて作り直す
 
 common/v1alpha3のmigrationのケース（common-014〜020）の`git bundle`は、元にするloj-rebuild/v1alpha2のrebuild-001の正例から、再構築報告の`sourceChecks`の`glyphPreservation`を除く前（e5ffe9f）に作られていた。bundleの再構築報告は、いまのschemaに合わない値を持っていた（[law-of-japan/loj-spec#421](https://github.com/law-of-japan/loj-spec/issues/421)）。

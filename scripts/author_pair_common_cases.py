@@ -15,7 +15,7 @@ RECORD, REVISION = "5jr8n3y2qe", "d5g8j3m6"
 
 
 def repository(effective, shape="package"):
-    """shape: "package" (combination 11 only), "history" (no version package: combinations 1-7 and 11) or
+    """shape: "package" (combination 11 only), "history" (no version package: combinations 1, 3, 4, 5 and 11) or
     "glyphs" (a glyphs.yaml of an unknown schemaVersion beside the package, left out of the combination)."""
     if shape == "history":
         return {"history.yaml": f"""schemaVersion: loj-history/v1alpha1
@@ -78,7 +78,7 @@ CASES = [
      "{state: unknown, reason: 架空の資料}", "pass", [], "package"),
     ("組11の履歴マニフェストv1alpha1の時点値の違反を共通の型v1alpha3の規則で報告する",
      "{state: unknown}", "fail", [diag("TIME-01", SUITE)], "package"),
-    # A history-only repository fits combinations 1-7 and 11; the one with the newest common version (11) is taken,
+    # A history-only repository fits combinations 1, 3, 4, 5 and 11; the one with the newest common version (11) is taken,
     # also in a check that reads one Record (CORE-05, #341).
     ("履歴だけの法令リポジトリの履歴マニフェストv1alpha1を組11の共通の型v1alpha3の規則で判定する",
      "{state: unknown, reason: 架空の資料}", "pass", [], "history"),
