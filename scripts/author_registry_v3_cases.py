@@ -1,7 +1,7 @@
-"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327).
+"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327, #430).
 
 The positive is the loj-registry/v1alpha2 positive (reg-001) with schemaVersion changed in every Record; each
-negative changes the positive once. The expected results are written here by hand; nothing is parsed or judged.
+negative changes the positive. The expected results are written here by hand; nothing is parsed or judged.
 The index is rewritten as a whole.
 """
 import json
@@ -16,7 +16,8 @@ OLD, NEW = "schemaVersion: loj-registry/v1alpha2\n", "schemaVersion: loj-registr
 ACT = "records/19660625-act-86.yaml"
 LAW = "records/19480720-law-178.yaml"
 
-# (title, requirements, edits of the positive, rule of the expected diagnostic)
+# (title, requirements, edits of the positive, rules of the expected diagnostics); a common rule makes the reason of
+# an unprocessable registry (VAL-04), whose result is incomplete.
 NEGATIVES = [
     ("ファイル名とIDの不一致", ["REG-01"], [(ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n")], "REG-01"),
     # A case-only file-name collision cannot be stored on case-insensitive file systems, so the collision is made
@@ -34,7 +35,13 @@ NEGATIVES = [
       (LAW, "status: active\n", "status: active\naliases:\n  - id: 19660625-ACT-86\n"
             "    evidence: [{source: src-egov, locator: 法令ID}]\n    verification: {state: unverified}\n")],
      ["REG-01", "RID-01"]),
+    # Records of two versions: no version's rules can read the registry as one, so it is unprocessable as a whole.
+    ("版の違うRecordのファイルが混ざる", ["CORE-05", "VAL-04"], [(ACT, NEW, OLD)], "CORE-05"),
+    # The violation of REG-01 (the file name is not the id) is not reported, so the result is not a failure.
+    ("版の違うRecordのファイルが混ざり、ファイル名とIDも一致しない", ["CORE-05", "VAL-04"],
+     [(ACT, NEW, OLD), (ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n")], "CORE-05"),
 ]
+COMMON = "common/v1alpha3"
 
 
 def copy(dest, source, edits):
@@ -71,8 +78,9 @@ def registry_v3_cases():
         derived = copy(dest, rel(positive), edits)
         path = BASE / "expected" / (ident + ".json")
         rules = rule if isinstance(rule, list) else [rule]
-        write_json(path, {"results": [{"check": "registry", "result": "fail"}],
-                          "diagnostics": [diag(r, SUITE) for r in rules]})
+        mixed = rules == ["CORE-05"]
+        write_json(path, {"results": [{"check": "registry", "result": "incomplete" if mixed else "fail"}],
+                          "diagnostics": [diag(r, COMMON if mixed else SUITE) for r in rules]})
         cases.append(dict(id=ident, title=title, requirements=requirements, check="registry", normative=True,
                           input=dict(kind="registry", path=rel(dest)), expected=rel(path), success=False,
                           derivedFrom=[derived]))

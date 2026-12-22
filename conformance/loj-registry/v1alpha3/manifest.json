@@ -175,6 +175,69 @@
           ]
         }
       ]
+    },
+    {
+      "id": "reg-006",
+      "title": "版の違うRecordのファイルが混ざる",
+      "requirements": [
+        "CORE-05",
+        "VAL-04"
+      ],
+      "check": "registry",
+      "normative": true,
+      "input": {
+        "kind": "registry",
+        "path": "conformance/loj-registry/v1alpha3/invalid/reg-006/registry"
+      },
+      "expected": "conformance/loj-registry/v1alpha3/expected/reg-006.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/loj-registry/v1alpha3/invalid/reg-006/registry",
+          "from": "conformance/loj-registry/v1alpha3/valid/reg-001/registry",
+          "edits": [
+            {
+              "file": "records/19660625-act-86.yaml",
+              "old": "schemaVersion: loj-registry/v1alpha3\n",
+              "new": "schemaVersion: loj-registry/v1alpha2\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reg-007",
+      "title": "版の違うRecordのファイルが混ざり、ファイル名とIDも一致しない",
+      "requirements": [
+        "CORE-05",
+        "VAL-04"
+      ],
+      "check": "registry",
+      "normative": true,
+      "input": {
+        "kind": "registry",
+        "path": "conformance/loj-registry/v1alpha3/invalid/reg-007/registry"
+      },
+      "expected": "conformance/loj-registry/v1alpha3/expected/reg-007.json",
+      "success": false,
+      "derivedFrom": [
+        {
+          "path": "conformance/loj-registry/v1alpha3/invalid/reg-007/registry",
+          "from": "conformance/loj-registry/v1alpha3/valid/reg-001/registry",
+          "edits": [
+            {
+              "file": "records/19660625-act-86.yaml",
+              "old": "schemaVersion: loj-registry/v1alpha3\n",
+              "new": "schemaVersion: loj-registry/v1alpha2\n"
+            },
+            {
+              "file": "records/19660625-act-86.yaml",
+              "old": "id: 19660625-act-86\n",
+              "new": "id: 19660625-act-87\n"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

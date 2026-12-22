@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 登録台帳の検査で、版の混ざる登録台帳の処理不能の理由を定める（草案）
+
+登録台帳だけを対象とする検査で、版の違うRecordのファイルが混ざる登録台帳の処理不能の理由をどの診断で示すかが決まっていなかった（[law-of-japan/loj-spec#430](https://github.com/law-of-japan/loj-spec/issues/430)）。
+
+- common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、登録台帳の全体を処理不能とし、理由をCORE-05（`common/v1alpha3`、`class: error`）の診断で登録台帳ごとに一件示すことと、Recordのファイルの違反を報告しないことを加えた。
+- 負例を加えた: 版の混ざる登録台帳（loj-registry/v1alpha3のreg-006）と、ファイル名と`id`の不一致も持つもの（reg-007。不合格にしない）。生成は`scripts/author_registry_v3_cases.py`。
+- 理由は[DDR-038](docs/design-decisions/038-rebuild-versions.md#登録台帳の検査で版の混ざる登録台帳の処理不能の理由)にある。
+
 ## 登録台帳の版を、対応表の組の列から外す（草案）
 
 登録台帳は法令リポジトリと別のリポジトリで、版も別に上がるのに、その版を対応表の列にしていた。登録台帳の版だけが違う組が増え、登録台帳と法令を別々に移せなかった（[law-of-japan/loj-spec#428](https://github.com/law-of-japan/loj-spec/issues/428)）。

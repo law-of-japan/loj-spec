@@ -81,7 +81,7 @@
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_interval_order_cases.py` | common/v1alpha3の月の精度の時点の順序（common-043〜045） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_collation_change_cases.py` | common/v1alpha3の照合記録を従属して変える変更検査（common-046〜048） | rebuild-001の二つの版を組13にした入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
-| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜003 | loj-registry/v1alpha2のreg-001の写しの正例と、その一か所を変えた負例を書き出す。索引を書き直す |
+| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜007 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_successor_cases.py` | common/v1alpha3の期間中の後続版の再検査（common-070） | `author_xref_unprocessable_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
