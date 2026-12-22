@@ -16,6 +16,7 @@ OLD, NEW = "schemaVersion: loj-registry/v1alpha2\n", "schemaVersion: loj-registr
 ACT = "records/19660625-act-86.yaml"
 LAW = "records/19480720-law-178.yaml"
 
+# An edit is (file, old, new), or (file, content) for a file to add.
 # (title, requirements, edits of the positive, rules of the expected diagnostics); a common rule makes the reason of
 # an unprocessable registry (VAL-04), whose result is incomplete.
 NEGATIVES = [
@@ -46,6 +47,9 @@ NEGATIVES = [
     # The version so read also decides whether the registry mixes versions; the duplicate key is then not reported.
     ("版の違うRecordのファイルが混ざり、そのファイルに重複キーがある", ["CORE-05", "CORE-03", "VAL-04"],
      [(ACT, NEW, OLD), (ACT, "status: active\n", "status: active\nstatus: active\n")], "CORE-05"),
+    # Nothing about the registry is reported but the reason, whether or not the file belongs to a Record (VAL-04).
+    ("版の違うRecordのファイルが混ざり、records/にRecordのファイルでないファイルがある", ["CORE-05", "VAL-04"],
+     [(ACT, NEW, OLD), ("records/notes.txt", "作業メモ\n")], "CORE-05"),
 ]
 # Titles of the cases whose input YAML is outside the data model, and so fits no schema (CONTRIBUTING, rejectedBy).
 UNPARSABLE = {"YAMLの構文エラーのあるRecordのファイル", "版の違うRecordのファイルが混ざり、そのファイルに重複キーがある"}
@@ -53,13 +57,20 @@ COMMON = "common/v1alpha3"
 
 
 def copy(dest, source, edits):
-    """Copy source to dest and replace the first old with new in order; return the derivedFrom entry."""
+    """Copy source to dest and apply the edits in order (replace the first old with new, or add a file with content);
+    return the derivedFrom entry."""
     if dest.exists():
         shutil.rmtree(dest)
     shutil.copytree(ROOT / source, dest)
     record = []
-    for name, old, new in edits:
+    for name, *change in edits:
         path = dest / name
+        if len(change) == 1:
+            assert not path.exists(), (dest, name)
+            path.write_bytes(change[0].encode("utf-8"))
+            record.append({"file": name, "content": change[0]})
+            continue
+        old, new = change
         text = path.read_bytes().decode("utf-8")
         assert old in text, (dest, name, old)
         path.write_bytes(text.replace(old, new, 1).encode("utf-8"))
