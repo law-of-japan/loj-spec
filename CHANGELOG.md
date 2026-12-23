@@ -2,6 +2,15 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 空のlaw.yamlと、版の混ざる登録台帳のほかの違反の扱いを明記する（草案）
+
+[law-of-japan/loj-spec#430](https://github.com/law-of-japan/loj-spec/issues/430)・[law-of-japan/loj-spec#432](https://github.com/law-of-japan/loj-spec/issues/432)の規則を検査器に実装したとき、次の二点が本文に明記されていないと分かった。
+
+- 空の`law.yaml`は、`schemaVersion`の行がなく版を読めないので、処理不能とする。空のファイルを禁じる`loj/v1alpha4`の[BASIC-02](spec/v1alpha4/01-overview.md)の違反としては報告しない。common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、版を読めないファイルではCORE-03のほかの要件の違反も報告しないことを書いた。
+- 版の混ざる登録台帳では、Recordのファイルの違反だけでなく、登録台帳のほかの違反（置き場所の違反、Recordの間のIDの衝突等）も報告しない（VAL-04）。
+- 負例を加えた: v1alpha4のpkg-053（`scripts/author_yaml_model_cases.py`）と、loj-registry/v1alpha3のreg-010（`scripts/author_registry_v3_cases.py`）。既存の期待結果は変えていない。
+- DDR-016・038、要件との対応表、CONTRIBUTINGを合わせた。
+
 ## YAMLのデータモデルの違反のあるファイルの版をschemaVersionの行から読む（草案）
 
 バイトは正しいがYAMLとして解析できないファイルや重複キーのあるファイルを、違反と処理不能のどちらとし、どの版で報告するかが決まっていなかった（[law-of-japan/loj-spec#432](https://github.com/law-of-japan/loj-spec/issues/432)）。

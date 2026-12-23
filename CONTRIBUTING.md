@@ -76,13 +76,13 @@
 | `scripts/author_child_count_cases.py` | v1alpha4のpkg-042〜043 | 分類と附則の子の数（AST-01）の負例を展開する。`author_byte_cases.py`の後に実行する |
 | `scripts/author_single_file_cases.py` | v1alpha4のpkg-044〜045 | 一つのファイルで書く本則・附則（MAN-03）の負例を展開する。`author_child_count_cases.py`の後に実行する |
 | `scripts/author_manifest_cases.py` | v1alpha4のpkg-046〜049 | `law.yaml`の形（MAN-01）の負例を、v1alpha3の負例の写しとして展開する。`author_single_file_cases.py`の後に実行する |
-| `scripts/author_yaml_model_cases.py` | v1alpha4のpkg-050〜052 | YAMLのデータモデルの違反のある`law.yaml`の版の読み方（VAL-04）の負例を展開する。`author_manifest_cases.py`の後に実行する |
+| `scripts/author_yaml_model_cases.py` | v1alpha4のpkg-050〜053 | YAMLのデータモデルの違反のある`law.yaml`（空のファイルを含む）の版の読み方（VAL-04）の負例を展開する。`author_manifest_cases.py`の後に実行する |
 | `scripts/author_migration_cases.py` | common/v1alpha3のcommon-014〜020 | 条項参照の後に実行する。移行前後のcommitをbundleにし、索引と期待結果を更新する。生成後は差分とbase・headを確かめる。以後のケースは末尾に加える |
 | `scripts/author_glyph_shift_cases.py` | common/v1alpha3の字体注記の位置のずれの変更検査（common-036〜039） | 訂正の前後のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_interval_order_cases.py` | common/v1alpha3の月の精度の時点の順序（common-043〜045） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_collation_change_cases.py` | common/v1alpha3の照合記録を従属して変える変更検査（common-046〜048） | rebuild-001の二つの版を組13にした入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
-| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜009 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
+| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜010 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_successor_cases.py` | common/v1alpha3の期間中の後続版の再検査（common-070） | `author_xref_unprocessable_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |

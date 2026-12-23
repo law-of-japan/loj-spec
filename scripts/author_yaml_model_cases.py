@@ -1,5 +1,5 @@
 """Append the loj/v1alpha4 cases of a law.yaml that breaks the YAML data model (CORE-03 and VAL-04 of
-common/v1alpha3, law-of-japan/loj-spec#432).
+common/v1alpha3, law-of-japan/loj-spec#432), and of an empty law.yaml.
 
 The inputs and the expected results are written here by hand; no parser or validator is used. The version of such a
 file is read from its schemaVersion lines (VAL-04): with a known version the file breaks MAN-01, otherwise it is
@@ -27,6 +27,8 @@ CASES = [
      broken().replace(LINE, f"schemaVersion: {PKG} # 注\n", 1), "BASIC-01"),
     ("law.yamlの値の違う二つのschemaVersionの行",
      manifest_text().replace(LINE, LINE + "schemaVersion: loj/v1alpha3\n", 1), "BASIC-01"),
+    # No schemaVersion line: unprocessable, and the ban on empty files (BASIC-02) is not reported either.
+    ("空のlaw.yaml", "", "BASIC-01"),
 ]
 
 
