@@ -7,7 +7,7 @@
 指す先のファイルを読めない場合とない場合の扱いが、次の二点で決まっていなかった。
 
 - `replacedBy`の`record`を解決できないとき、登録台帳に`id`を読めないRecordのファイル（知らないschemaVersion、YAMLの構文エラー等）があれば、違反とせず判定不能とする。loj-registry/v1alpha3の[REG-02](spec/loj-registry/v1alpha3/01-registry.md#reg-02-recordのファイル)に置き、common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)から引いた（[law-of-japan/loj-spec#435](https://github.com/law-of-japan/loj-spec/issues/435)）。
-- `glyphNotes`が自身のパスを指すのに`glyphs.yaml`がないことを、loj-history/v1alpha2の[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)の違反とした。L3（根拠）は、違反とは別に未完了となる（[law-of-japan/loj-spec#436](https://github.com/law-of-japan/loj-spec/issues/436)）。公開したloj-history/v1alpha1の本文は変えていない。
+- `glyphNotes`が自身のパスを指すのに`glyphs.yaml`がないことを、loj-history/v1alpha2の[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)の違反とした。L3（根拠）は、違反とは別に未完了となる。ファイルの有無の判定と内容を読む判定の区別を、VAL-04に書いた（[law-of-japan/loj-spec#436](https://github.com/law-of-japan/loj-spec/issues/436)）。公開したloj-history/v1alpha1の本文は変えていない。
 - 負例を加えた: loj-registry/v1alpha3のreg-011〜013（`scripts/author_registry_v3_cases.py`）と、common/v1alpha3のcommon-085〜087（`scripts/author_missing_glyphs_cases.py`）。既存の期待結果は変えていない。
 - 理由は[DDR-018](docs/design-decisions/018-registry-and-record-ids.md)と[DDR-021](docs/design-decisions/021-glyph-notes.md#glyphnotesの指すファイルがない場合)にある。
 
