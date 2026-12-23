@@ -1,4 +1,4 @@
-"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327, #430, #432).
+"""Write the loj-registry/v1alpha3 cases (law-of-japan/loj-spec#324, #327, #430, #432, #435).
 
 The positive is the loj-registry/v1alpha2 positive (reg-001) with schemaVersion changed in every Record; each
 negative changes the positive. The expected results are written here by hand; nothing is parsed or judged.
@@ -13,12 +13,25 @@ SUITE = "loj-registry/v1alpha3"
 BASE = ROOT / "conformance" / SUITE
 SOURCE = "conformance/loj-registry/v1alpha2/valid/reg-001/registry"
 OLD, NEW = "schemaVersion: loj-registry/v1alpha2\n", "schemaVersion: loj-registry/v1alpha3\n"
+UNKNOWN = "schemaVersion: loj-registry/v9alpha9\n"
 ACT = "records/19660625-act-86.yaml"
 LAW = "records/19480720-law-178.yaml"
 
+DECREE = "records/tfy1ccapzk.yaml"
+UNDETERMINED = ("REG-02", "undetermined")
+
+
+def merged(target):
+    """Make ACT a merged Record whose replacedBy points to target."""
+    return (ACT, "status: active\n", "status: merged\nreplacedBy:\n  - record: {id: " + target + "}\n"
+            "    evidence: [{source: src-legacy-19480720-law-178, locator: 統合の記録（架空）}]\n"
+            "    verification: {state: confirmed}\n")
+
+
 # An edit is (file, old, new), or (file, content) for a file to add.
-# (title, requirements, edits of the positive, rules of the expected diagnostics); a common rule makes the reason of
-# an unprocessable registry (VAL-04), whose result is incomplete.
+# (title, requirements, edits of the positive, rules of the expected diagnostics[, result]); a common rule makes the
+# reason of an unprocessable registry (VAL-04), whose result is incomplete. A rule is an error unless it is given with
+# its class.
 NEGATIVES = [
     ("ファイル名とIDの不一致", ["REG-01"], [(ACT, "id: 19660625-act-86\n", "id: 19660625-act-87\n")], "REG-01"),
     # A case-only file-name collision cannot be stored on case-insensitive file systems, so the collision is made
@@ -50,9 +63,22 @@ NEGATIVES = [
     # Nothing about the registry is reported but the reason, whether or not the file belongs to a Record (VAL-04).
     ("版の違うRecordのファイルが混ざり、records/にRecordのファイルでないファイルがある", ["CORE-05", "VAL-04"],
      [(ACT, NEW, OLD), ("records/notes.txt", "作業メモ\n")], "CORE-05"),
+    # The id of an unprocessable file is unknown, so an unresolved replacedBy is no violation (REG-02, #435).
+    ("統合先のRecordのファイルが知らないschemaVersionを持つ", ["REG-02", "REG-01", "VAL-04"],
+     [merged("tfy1ccapzk"), (DECREE, NEW, UNKNOWN)], ["REG-01", UNDETERMINED], "incomplete"),
+    # The file name of the unprocessable file is not the id pointed to: names are not compared (VAL-03).
+    ("統合先と違う名前の、知らないschemaVersionのRecordのファイルがある", ["REG-02", "REG-01", "VAL-03", "VAL-04"],
+     [merged("k7m2p9qd3x"), (DECREE, NEW, UNKNOWN)], ["REG-01", UNDETERMINED], "incomplete"),
+    # A file outside the YAML data model has a known version here, so its REG-01 is a violation; its id is not read.
+    ("統合先のRecordのファイルにYAMLの構文エラーがある", ["REG-02", "REG-01", "CORE-03", "VAL-04"],
+     [merged("tfy1ccapzk"), (DECREE, "status: active\n", "status: [active\n")], ["REG-01", UNDETERMINED], "fail"),
 ]
-# Titles of the cases whose input YAML is outside the data model, and so fits no schema (CONTRIBUTING, rejectedBy).
-UNPARSABLE = {"YAMLの構文エラーのあるRecordのファイル", "版の違うRecordのファイルが混ざり、そのファイルに重複キーがある"}
+# Titles of the cases whose input YAML is outside the data model or has an unknown schemaVersion, and so fits no
+# schema (CONTRIBUTING, rejectedBy).
+NO_SCHEMA = {"YAMLの構文エラーのあるRecordのファイル", "版の違うRecordのファイルが混ざり、そのファイルに重複キーがある",
+             "統合先のRecordのファイルが知らないschemaVersionを持つ",
+             "統合先と違う名前の、知らないschemaVersionのRecordのファイルがある",
+             "統合先のRecordのファイルにYAMLの構文エラーがある"}
 COMMON = "common/v1alpha3"
 
 
@@ -91,18 +117,20 @@ def registry_v3_cases():
                       requirements=["REG-01", "REG-02", "REG-06", "RID-02"], check="registry", normative=True,
                       input=dict(kind="registry", path=rel(positive)), expected=rel(path), success=True,
                       derivedFrom=[derived]))
-    for n, (title, requirements, edits, rule) in enumerate(NEGATIVES, 2):
+    for n, (title, requirements, edits, rule, *given) in enumerate(NEGATIVES, 2):
         ident = f"reg-{n:03}"
         dest = BASE / "invalid" / ident / "registry"
         derived = copy(dest, rel(positive), edits)
         path = BASE / "expected" / (ident + ".json")
         rules = rule if isinstance(rule, list) else [rule]
-        mixed = rules == ["CORE-05"]
-        write_json(path, {"results": [{"check": "registry", "result": "incomplete" if mixed else "fail"}],
-                          "diagnostics": [diag(r, COMMON if mixed else SUITE) for r in rules]})
+        rules = [r if isinstance(r, tuple) else (r, "error") for r in rules]
+        mixed = rules == [("CORE-05", "error")]
+        result = given[0] if given else "incomplete" if mixed else "fail"
+        write_json(path, {"results": [{"check": "registry", "result": result}],
+                          "diagnostics": [diag(r, COMMON if mixed else SUITE, klass) for r, klass in rules]})
         cases.append(dict(id=ident, title=title, requirements=requirements, check="registry", normative=True,
                           input=dict(kind="registry", path=rel(dest)), expected=rel(path), success=False,
-                          **({"rejectedBy": "schema"} if title in UNPARSABLE else {}), derivedFrom=[derived]))
+                          **({"rejectedBy": "schema"} if title in NO_SCHEMA else {}), derivedFrom=[derived]))
     write_json(BASE / "manifest.json", {"suite": SUITE, "cases": cases})
 
 
