@@ -2,6 +2,12 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## law.yamlがない版のL0〜L2を未完了とする（草案）
+
+- 履歴マニフェストの`complete`・`partial`のRevisionに対応する`law.yaml`がないとき、その版のL0〜L2を、対象なしとせず処理不能（未完了）とする。理由はBASIC-01の診断で示す。common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に置き、loj-history/v1alpha2の[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)から引いた（[law-of-japan/loj-spec#438](https://github.com/law-of-japan/loj-spec/issues/438)）。loj/v1alpha4の[検査](spec/v1alpha4/10-validation.md)のL0だけを挙げた要約も、L0〜L2に合わせた。公開した版の本文は変えていない。
+- 負例common-088〜093を加えた（`scripts/author_missing_package_cases.py`）。既存の期待結果は変えていない。
+- 理由は[DDR-016](docs/design-decisions/016-l3-l4.md)にある。
+
 ## 読めない統合先と、ないglyphs.yamlの扱いを定める（草案）
 
 指す先のファイルを読めない場合とない場合の扱いが、次の二点で決まっていなかった。
