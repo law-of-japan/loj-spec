@@ -85,7 +85,10 @@
     - `history.yaml`が、読めない入力（ファイルがない場合を含む）か、知らないschemaVersionである。
     - `history.yaml`に[CORE-03](01-overview.md#core-03-ファイルのバイトとyamlのデータモデル)の違反がある。YAMLのパーサーが値を返しても、その一覧を使わない。解析できないファイルからどこまで値を得られるかが、パーサーによって違うためである。
     - 最上位の`revisions`がないか、配列でない。
-  - 理由は、HIST-01の診断（`class: error`）で示す。診断の`schemaVersion`は、`history.yaml`の`schemaVersion`を知っている値として読めたとき（CORE-03の違反のあるファイルでは、前の項の`schemaVersion`の行の読み方による）はその版とし、そうでないとき（読めない入力と、知らないschemaVersion）は、下の項の、ファイルから版を決められないときの版（`loj-history/v1alpha2`）とする。この診断は違反の報告ではなく、L0〜L2を不合格にしない。`history.yaml`の違反は、L3（履歴構造）で報告する。
+  - 理由は、HIST-01の診断（`class: error`）で示す。この診断は違反の報告ではなく、L0〜L2を不合格にしない。`history.yaml`の違反は、L3（履歴構造）で報告する。
+  - 理由の診断の`schemaVersion`は、次のとおりとする。
+    - `history.yaml`の`schemaVersion`を知っている値として読めたときは、その版とする。CORE-03の違反のあるファイルでは、前の項の`schemaVersion`の行の読み方で読む。
+    - 読めない入力と知らないschemaVersionでは、下の項の、ファイルから版を決められないときの版（`loj-history/v1alpha2`）とする。
   - `versions/`の下のディレクトリから、対象の版を推し量って検査してはならない（MUST NOT）。どの版があるかを定めるのは履歴マニフェストであり、ディレクトリだけからは、版の欠けも余分も分からないためである。
 - 法令リポジトリを入力とするL2では、二つ以上の版の参照の結果（`nodeReferences`）が一つの報告に並び、版が違っても同じ条項のノードIDは同じになる。結果の各項目に、その印のある版パッケージのrevision_idを`revision`として示さなければならない（MUST）。一つの版パッケージを入力とするL2では、入力からrevision_idを得られないので、`revision`を書いてはならない（MUST NOT）。
 - 処理不能の理由は、その種類の形式の要件（[CORE-02](01-overview.md#core-02-ファイルの種類とschemaversion)の表。版パッケージではBASIC-01）の診断（`class: error`）で示す。この診断は、結果を不合格にしない。
