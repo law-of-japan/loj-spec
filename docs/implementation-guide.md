@@ -26,7 +26,7 @@
 
 - 各判定は独立している（VAL-02）。履歴構造の検査は、版パッケージのL1の合格を前提にしない。数字の大きいレベルの合格で、小さいレベルの合格を代用しない。
 - 読めない入力、知らないschemaVersion、対応表にない組み合わせは、未完了（`incomplete`）とする。対象なし・未完了を合格とみなさない（VAL-04）。
-- 法令リポジトリを入力とするL0〜L2で、`history.yaml`からRevisionの一覧を得られないときは、対象なしとせず未完了とし、`versions/`の下から版を推し量らない（common/v1alpha3の[VAL-04](../spec/common/v1alpha3/03-validation.md#val-04-結果の値)）。
+- 法令リポジトリを入力とするL0〜L2で、`history.yaml`からRevisionの一覧を得られないときは、対象なしとせず未完了とし、`versions/`の下から版を推し量らない（common/v1alpha3の[VAL-04](../spec/common/v1alpha3/03-validation.md#val-04-結果の値)）。`id`や`text.status`が不正な版は、除かずに未完了とし、ほかの版の検査は続ける。版パッケージについての診断には、対象の版を`revision`で示す（同じくVAL-04）。
 - 判定の結果には、対象とした記録版（リポジトリと正本のcommit）を記録する（VAL-03）。
 
 ## 処理の流れ
