@@ -897,6 +897,9 @@ def audit_suite(name, validators, rules):
         validators[common + "/expected.schema.json"].validate(expected)
         require("nodeReferences" not in expected or (l2_formal and case["check"] == "L2"),
                 ident + " nodeReferences outside a formal L2 case")
+        # VAL-04 (common/v1alpha3): only the results of a law repository name the version package of each mark.
+        require(all(("revision" in ref) == (case["input"]["kind"] == "repository")
+                    for ref in expected.get("nodeReferences", [])), ident + " nodeReferences revision presence")
         source_case = case.get("category") == "sourceMatch" and common == "common/v1alpha3"
         require(("sourceMatch" in expected) == source_case, ident + " sourceMatch presence")
         if source_case:
