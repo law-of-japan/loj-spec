@@ -2,6 +2,17 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 法令リポジトリのL0〜L2で、版ごとの結果のまとめ方と診断の版を定める（草案）
+
+common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、次を加えた。
+
+- 対象に当たるか、または版パッケージのパスを決められないRevision（`id`や`text.status`がない・不正等）があるとき、その版の判定を処理不能とし、ほかの版の検査は続ける。空の`revisions`は、一覧を得られない場合に含める。理由はHIST-01の診断で示す（[law-of-japan/loj-spec#443](https://github.com/law-of-japan/loj-spec/issues/443)）。
+- 全版をまとめたL2の結果は、印が一つもない版を除いて決める。残る版がなければ対象なしとする（[law-of-japan/loj-spec#444](https://github.com/law-of-japan/loj-spec/issues/444)）。
+- 法令リポジトリを入力とするL0〜L2では、版パッケージについての診断に`revision`を示す。位置の`path`は、入力の種類によらず`law.yaml`のあるディレクトリからの相対パスとする。報告と期待結果のschema、[CONF-03・CONF-04](spec/common/v1alpha3/04-conformance.md)を合わせた（[law-of-japan/loj-spec#445](https://github.com/law-of-japan/loj-spec/issues/445)）。
+- 対象の版は`text.status`だけで決め、撤回・統合・分割したRevisionの版パッケージも対象とすることを明記した（[law-of-japan/loj-spec#446](https://github.com/law-of-japan/loj-spec/issues/446)）。
+- 正例common-107・108と負例common-103〜106・109〜111を加えた（`scripts/author_repository_revision_cases.py`）。既存の期待結果と、公開した版の本文は変えていない。`verify.py`は、期待結果の診断の`revision`が、書かない診断に付いていないかを検査する。
+- 理由は[DDR-016](docs/design-decisions/016-l3-l4.md)にある。
+
 ## 法令リポジトリのL0〜L2で、版の一覧を得られない場合と、参照の結果の版を定める（草案）
 
 - `history.yaml`からRevisionの一覧を得られないとき（ない、知らないschemaVersion、CORE-03の違反、`revisions`がないか配列でない）、L0〜L2を、対象なしとせず処理不能（未完了）とする。理由はHIST-01の診断で示し、`versions/`の下のディレクトリから版を推し量ることを禁じる。common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に置いた（[law-of-japan/loj-spec#440](https://github.com/law-of-japan/loj-spec/issues/440)）。

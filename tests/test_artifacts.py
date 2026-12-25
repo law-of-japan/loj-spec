@@ -1055,6 +1055,16 @@ class NextSuiteAuditTests(unittest.TestCase):
                     expected["nodeReferences"][0]["revision"] = "d5g8j3m6"
                 self.assert_rejected("nodeReferences revision presence", name, expected={path: expected})
 
+    def test_a_diagnostic_names_a_revision_only_where_val_04_allows_it(self):
+        for name, kind, rule in (("common/v1alpha3", "repository", "HIST-01"), ("loj/v1alpha4", "package", None)):
+            with self.subTest(kind=kind):
+                path, expected = next(
+                    (c["expected"], e) for c in self.indexes[name]["cases"]
+                    if c["input"]["kind"] == kind and c["check"] == "L0" and not c["success"]
+                    for e in [v.read_json(v.ROOT / c["expected"])] if rule in (None, e["diagnostics"][0]["rule"]))
+                expected["diagnostics"][0]["revision"] = "d5g8j3m6"
+                self.assert_rejected("diagnostic revision presence", name, expected={path: expected})
+
     def test_every_suite_passes_with_its_files(self):
         self.assertEqual(set(self.indexes), {"loj-glyphs/v1alpha3", "loj-collation/v1alpha1", "loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-glyphs/v1alpha2", "loj-registry/v1alpha1", "loj-registry/v1alpha2", "loj-registry/v1alpha3",

@@ -900,6 +900,10 @@ def audit_suite(name, validators, rules):
         # VAL-04 (common/v1alpha3): only the results of a law repository name the version package of each mark.
         require(all(("revision" in ref) == (case["input"]["kind"] == "repository")
                     for ref in expected.get("nodeReferences", [])), ident + " nodeReferences revision presence")
+        # VAL-04 (common/v1alpha3): no diagnostic of one version package names a revision, nor the HIST-01 reasons of L0 to L2.
+        require(not any("revision" in d and (case["input"]["kind"] == "package"
+                                             or (case["check"] in ("L0", "L1", "L2") and d["rule"] == "HIST-01"))
+                        for d in expected.get("diagnostics", [])), ident + " diagnostic revision presence")
         source_case = case.get("category") == "sourceMatch" and common == "common/v1alpha3"
         require(("sourceMatch" in expected) == source_case, ident + " sourceMatch presence")
         if source_case:
