@@ -1043,6 +1043,18 @@ class NextSuiteAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, pattern):
             self.audit(name, index, expected)
 
+    def test_node_references_name_the_revision_of_a_repository_input_only(self):
+        for name, kind in (("common/v1alpha3", "repository"), ("loj/v1alpha4", "package")):
+            with self.subTest(kind=kind):
+                path = next(c["expected"] for c in self.indexes[name]["cases"] if c["input"]["kind"] == kind
+                            and "nodeReferences" in v.read_json(v.ROOT / c["expected"]))
+                expected = v.read_json(v.ROOT / path)
+                if kind == "repository":
+                    del expected["nodeReferences"][0]["revision"]
+                else:
+                    expected["nodeReferences"][0]["revision"] = "d5g8j3m6"
+                self.assert_rejected("nodeReferences revision presence", name, expected={path: expected})
+
     def test_every_suite_passes_with_its_files(self):
         self.assertEqual(set(self.indexes), {"loj-glyphs/v1alpha3", "loj-collation/v1alpha1", "loj/v1alpha4", "common/v1alpha3", "loj/v1alpha3", "loj/v1alpha2", "common/v1alpha1", "loj-history/v1alpha1",
                                              "loj-glyphs/v1alpha1", "loj-glyphs/v1alpha2", "loj-registry/v1alpha1", "loj-registry/v1alpha2", "loj-registry/v1alpha3",

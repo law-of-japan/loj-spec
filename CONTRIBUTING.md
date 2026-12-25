@@ -92,6 +92,7 @@
 | `scripts/author_registry_version_cases.py` | common/v1alpha3の組の共通の型と違う版の登録台帳と、版の混ざる登録台帳の関係の解決（common-082〜084） | `author_record_file_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_missing_glyphs_cases.py` | common/v1alpha3の`glyphNotes`の指す`glyphs.yaml`がない法令リポジトリ（common-085〜087） | `author_registry_version_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_missing_package_cases.py` | common/v1alpha3の`law.yaml`がない版のある法令リポジトリのL0〜L2（common-088〜093） | `author_missing_glyphs_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
+| `scripts/author_repository_package_cases.py` | common/v1alpha3のRevisionの一覧を得られない法令リポジトリのL0〜L2（common-094〜100）と、版ごとのL2の参照の結果（common-101・102） | `author_missing_package_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_chg_shape_cases.py` | common/v1alpha3の正本ブランチのmergeのcommitと、実行可能にした版パッケージのファイル（common-078・079） | `author_alias_cases.py`の後に実行する。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_xref_unprocessable_cases.py` | common/v1alpha3の参照先のファイルを読めない条項参照の印（common-067〜069） | `author_xref_time_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_frozen_change_cases.py` | common/v1alpha3の検査器が処理しない版のcommitの変更検査（common-059〜061） | 知らない版（`loj/v9alpha9`）の版パッケージで処理しない版を表す。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |

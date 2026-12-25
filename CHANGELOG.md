@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 法令リポジトリのL0〜L2で、版の一覧を得られない場合と、参照の結果の版を定める（草案）
+
+- `history.yaml`からRevisionの一覧を得られないとき（ない、知らないschemaVersion、CORE-03の違反、`revisions`がないか配列でない）、L0〜L2を、対象なしとせず処理不能（未完了）とする。理由はHIST-01の診断で示し、`versions/`の下のディレクトリから版を推し量ることを禁じる。common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に置いた（[law-of-japan/loj-spec#440](https://github.com/law-of-japan/loj-spec/issues/440)）。
+- 法令リポジトリを入力とするL2の参照の結果（`nodeReferences`）の各項目に、印のある版のrevision_idを`revision`として示す。一つの版パッケージを入力とするときは書かない。同じくVAL-04に置き、common/v1alpha3の報告と期待結果のschema、[CONF-03・CONF-04](spec/common/v1alpha3/04-conformance.md)、loj/v1alpha4の[REF-07](spec/v1alpha4/08-references.md#ref-07-l2の判定と結果)の要約を合わせた（[law-of-japan/loj-spec#441](https://github.com/law-of-japan/loj-spec/issues/441)）。
+- 負例common-094〜100・102と正例common-101を加えた（`scripts/author_repository_package_cases.py`）。既存の期待結果と、公開した版の本文は変えていない。`verify.py`は、期待結果の`nodeReferences`の`revision`の有無が入力の種類と合うかを検査する。
+- 理由は[DDR-016](docs/design-decisions/016-l3-l4.md)にある。
+
 ## law.yamlがない版のL0〜L2を未完了とする（草案）
 
 - 履歴マニフェストの`complete`・`partial`のRevisionに対応する`law.yaml`がないとき、その版のL0〜L2を、対象なしとせず処理不能（未完了）とする。理由はBASIC-01の診断で示す。common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に置き、loj-history/v1alpha2の[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)から引いた（[law-of-japan/loj-spec#438](https://github.com/law-of-japan/loj-spec/issues/438)）。loj/v1alpha4の[検査](spec/v1alpha4/10-validation.md)のL0だけを挙げた要約も、L0〜L2に合わせた。公開した版の本文は変えていない。
