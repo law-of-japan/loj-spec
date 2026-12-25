@@ -321,7 +321,7 @@
         "type": "object",
         "properties": {
           "revision": {
-            "$comment": "VAL-04: the revision_id of the version package holding the mark. Given when the input is a law repository, omitted when it is one version package.",
+            "$comment": "VAL-04: the revision_id of the version package holding the mark. Given when the input is a law repository, omitted when it is one version package. VAL-04 requires both of the checker; this schema cannot tell the kind of input, so the property is optional here.",
             "$ref": "https://law-of-japan.github.io/loj-spec/schemas/common/v1alpha3/types.schema.json#/$defs/revisionId"
           },
           "from": {
