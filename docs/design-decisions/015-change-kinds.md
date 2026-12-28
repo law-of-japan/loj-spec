@@ -211,6 +211,19 @@
 - 制約: `revisionFix`の範囲（宣言した版）に照合記録が含まれるかは、字体注記と同じく本文に書いていない。照合記録だけの変更は`metadata`である。
 - 再検討: 照合記録の版を上げるとき。
 
+## 一部が欠けた版の比較と、本文の状態の宣言の訂正（2026-12-29）
+
+[law-of-japan/loj-spec#459](https://github.com/law-of-japan/loj-spec/issues/459)。common/v1alpha3だけを変えた。
+
+- 問題: CHG-04は「一部しか本文がない版」を、L1が不合格の版と並べて、ASTを比べられないとしていた。本文の状態が`partial`でもL1に合格する版は多く、その版を一つ持つRecordでは、`metadata`、`format`、別の版の`revisionAdd`が必ず未完了になる。図の位置だけを記録した版（[DDR-048](048-figures.md)）では、この場面が増える。また、`complete`とした版の欠落に後で気付いて`partial`に改める変更は、本文を変えないので`restoration`で宣言できず、`metadata`にできるかも決まらなかった。
+- 選択肢（ASTの比較）: ASTを生成できれば`partial`の版も比べる（採用）／今のまま判定不能とする。
+- 選択肢（宣言の訂正）: `metadata`とする（採用）／`restoration`に含める／新しい種類を作る。
+- 判断基準: 収録した本文が変わったことを見つけられること。判定できるものを判定不能にしないこと。
+- 採用した理由: 変更検査が確かめるのは、収録した本文が変わっていないことである。欠落があっても、変更前後のASTは比べられる。`restoration`は本文を補う変更なので、補わない訂正を含めると、CHG-01の「本文の内容を変えない版を宣言しない」と合わない。
+- 制約: 図の実体を加える変更を`metadata`と宣言した誤りは、データだけからは見分けられないので、レビューで確かめる（CHG-03の一覧）。公開したcommon/v1alpha1・v1alpha2の文と、そのケース（common/v1alpha1のcommon-083・084）は変えていない。同じ形の入力の結果が、版によって違う。
+- 適合ケース: common/v1alpha3のcommon-121〜124（`scripts/author_partial_change_cases.py`）。
+- 再検討: なし。
+
 ## 経緯
 
 [統合案](../archive/next-spec-integration.md)の§6、§10.14、§16.1（SCHEMA-06）。
