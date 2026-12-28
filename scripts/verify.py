@@ -533,8 +533,14 @@ INLINE_MARK = re.compile(r"\[([^\[\]\n]+)\]\((?i:lojref:)([^()\s]*)\)")
 CLAUSE_MARK = re.compile(r"(?<!!)\[([^\[\]\n]+)\]\((?i:lojxref:)([^()\s]*)\)")
 
 
+# RUBY-01/02 of loj/v1alpha4: a ruby is replaced in text by its base; code spans are left alone. Bounded to the positive
+# fixtures: no ruby in fenced or indented code, an HTML block, an image or an escape.
+RUBY = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)|<ruby>([^<>]+)<rt>([^<>]+)</rt></ruby>")
+
+
 def strip_marks(line, clauses=False):
     if clauses:
+        line = RUBY.sub(lambda m: m[0] if m[1] else m[2], line)
         line = CLAUSE_MARK.sub(r"\1", line)
     return INLINE_MARK.sub(r"\1", line)
 
@@ -613,6 +619,8 @@ def check_positive(path, man, expected, v2=False, marks=False):
     ids = check_tree(expected["ast"], man, v2)
     want = expected_trace(expected["ast"]["root"], v2)
     observed, spans = source_trace(path, man, v2, marks)
+    if man["schemaVersion"] == "loj/v1alpha4":
+        check_rubies(path, man, expected["ast"]["root"])
     require(observed == [(k, value) for k, value, _ in want], "Source/expected trace mismatch: " + str(path))
     by_id = {ident: span for (kind, _, ident), span in zip(want, spans) if kind in ("heading", "open")}
     for position in expected.get("positions", []):
@@ -621,6 +629,28 @@ def check_positive(path, man, expected, v2=False, marks=False):
         require(by_id[ident] == {k: v for k, v in position.items() if k != "nodeId"},
                 "Fixed byte position mismatch: " + str(position) + "; observed " + str(by_id[ident]))
     return len(ids)
+
+
+def check_rubies(path, man, root):
+    """RUBY-02 self-consistency of a positive: the rubies of the AST are those of the source, and lie on the text."""
+    texts, listed = own_texts(root), []
+
+    def visit(node):
+        end = 0
+        for ruby in node.get("rubies", []):
+            start = ruby["offset"]
+            require(start >= end, "Rubies out of order: " + node["id"])
+            end = start + len(ruby["base"])
+            require(texts[node["id"]][start:end] == ruby["base"], "Ruby base is not the text at offset: " + node["id"])
+            listed.append((ruby["base"], ruby["text"]))
+        for child in node["content"]:
+            if "text" not in child:
+                visit(child)
+
+    visit(root)
+    sources = [(path.parent / doc["path"]).read_text(encoding="utf-8") for doc in man["documents"]]
+    written = [(m[2], m[3]) for source in sources for line in source.splitlines() for m in RUBY.finditer(line) if m[2]]
+    require(sorted(listed) == sorted(written), "Rubies do not match the source: " + str(path))
 
 
 def own_texts(node, found=None):

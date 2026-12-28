@@ -1350,6 +1350,7 @@ class ClauseFixtureTests(unittest.TestCase):
         import author_manifest_cases as m
         import author_yaml_model_cases as y
         import author_omitted_structure_cases as o
+        import author_ruby_cases as r
 
         def files(root, folder):
             return {p.relative_to(root): p.read_bytes() for p in (root / folder).rglob("*") if p.is_file()}
@@ -1358,7 +1359,7 @@ class ClauseFixtureTests(unittest.TestCase):
                 mock.patch.object(d, "ROOT", Path(tmp)), mock.patch.object(h, "ROOT", Path(tmp)), mock.patch.object(b, "ROOT", Path(tmp)), \
                 mock.patch.object(c, "ROOT", Path(tmp)), mock.patch.object(s, "ROOT", Path(tmp)), \
                 mock.patch.object(m, "ROOT", Path(tmp)), mock.patch.object(y, "ROOT", Path(tmp)), \
-                mock.patch.object(o, "ROOT", Path(tmp)):
+                mock.patch.object(o, "ROOT", Path(tmp)), mock.patch.object(r, "ROOT", Path(tmp)):
             a.packages()
             d.main()
             h.main()
@@ -1368,6 +1369,7 @@ class ClauseFixtureTests(unittest.TestCase):
             m.main()
             y.yaml_model_cases()
             o.package_case()
+            r.package_cases()
             a.clauses()
             for folder in (a.P, a.C):
                 generated = files(a.ROOT, folder)
