@@ -159,6 +159,8 @@ def inspect_manifest(path, validator, version="loj/v1alpha1"):
 RANK = {"Part": 1, "Chapter": 2, "Section": 3, "Subsection": 4, "Division": 5, "Article": 6}
 TEXT_KINDS = {"Paragraph", "Item", "Subitem", "AppendedMaterial"}
 TEXT_KINDS_V2 = TEXT_KINDS | {"List", "Cell", "Preamble", "EnactStatement", "Toc", "Amendment", "AmendmentContent"}
+# FIG-01 of loj/v1alpha4: a figure is one marker line without a close; the kinds that may hold one.
+FIGURE_PARENTS = {"Paragraph", "Item", "Subitem", "AppendedMaterial"}
 CONTAINERS_V2 = {"paragraph": "Paragraph", "item": "Item", "subitem": "Subitem", "list": "List", "table": "Table", "row": "Row",
                  "cell": "Cell", "preamble": "Preamble", "enact-statement": "EnactStatement", "toc": "Toc",
                  "amendment": "Amendment", "amendment-content": "AmendmentContent"}
@@ -332,6 +334,13 @@ def check_tree(ast, man, v2=False):
             require(node["display"] == "", "Table display")
         if kind in RANK and kind != "Article" or kind in ("MainProvision", "SupplementaryProvision"):
             require(bool(children), "Empty structural container")
+        figures = [c for c in children if c["kind"] == "Figure"]
+        require(not figures or man["schemaVersion"] == "loj/v1alpha4" and kind in FIGURE_PARENTS, "Figure parent: " + ident)
+        require([c["number"] for c in figures] == [str(i) for i in range(1, len(figures) + 1)], "Figure order: " + ident)
+        if kind == "Figure":
+            require(not content and node["display"] == "", "Figure with content or display: " + ident)
+        # The rules below on the kinds of children do not concern figures.
+        children = [c for c in children if c["kind"] != "Figure"]
         child_kinds = [c["kind"] for c in children]
         if kind in RANK and kind != "Article":
             require(all(RANK.get(k, 0) > RANK[kind] for k in child_kinds), "Rank constraint")
@@ -430,8 +439,9 @@ def check_tree(ast, man, v2=False):
                 require(number == node["number"], "Display number mismatch")
             else:
                 require(kind == "Paragraph" and node["number"] == "1", "Required display")
-        for child in children:
-            visit(child, node, scope, quoted)
+        for child in content:
+            if "kind" in child:
+                visit(child, node, scope, quoted)
     visit(root)
     return seen
 
@@ -507,6 +517,8 @@ def expected_trace(node, v2=False):
         result.append(("label", {"kind": kind.lower(), "number": node["number"]}, node["id"]))
     if kind in RANK or kind in ("SupplementaryProvision", "AppendedMaterial"):
         result.append(("heading", node["display"], node["id"]))
+    if kind == "Figure":
+        result.append(("figure", node["number"], node["id"]))
     if v2 and kind in names:
         result.append(("open", (names[kind], marker_attrs(kind, node)), node["id"]))
     elif kind in ("Paragraph", "Item", "Subitem"):
@@ -578,13 +590,17 @@ def source_trace(path, man, v2=False, marks=False):
             marker = re.fullmatch(r"<!-- loj:(" + names + r")((?: [^ ]+)*) -->", clean) if i not in protected else None
             close = re.fullmatch(r"<!-- loj:end-(" + names + r") -->", clean) if i not in protected else None
             label = re.fullmatch(r"<!-- loj:heading((?: [^ ]+)*) -->", clean) if v2 and i not in protected else None
+            figure = (re.fullmatch(r"<!-- loj:figure number=([^ ]+) -->", clean)
+                      if man["schemaVersion"] == "loj/v1alpha4" and i not in protected else None)
             if appendix and not (first_scope and i == 0):
                 heading = None
                 if man["schemaVersion"] not in ("loj/v1alpha3", "loj/v1alpha4"):
                     marker = close = None
             # Directly inside an amendment content, a heading starts an article of the content (AMEND-02).
             in_content = v2 and bool(open_stack) and trace[open_stack[-1]][1][0] == "amendment-content"
-            if label:
+            if figure:
+                trace.append(("figure", figure[1])); spans.append(span)
+            elif label:
                 trace.append(("label", dict(pair.split("=", 1) for pair in label[1].split(" ") if pair))); spans.append(span)
             elif heading:
                 trace.append(("heading", heading[1])); spans.append(span)
@@ -622,7 +638,7 @@ def check_positive(path, man, expected, v2=False, marks=False):
     if man["schemaVersion"] == "loj/v1alpha4":
         check_rubies(path, man, expected["ast"]["root"])
     require(observed == [(k, value) for k, value, _ in want], "Source/expected trace mismatch: " + str(path))
-    by_id = {ident: span for (kind, _, ident), span in zip(want, spans) if kind in ("heading", "open")}
+    by_id = {ident: span for (kind, _, ident), span in zip(want, spans) if kind in ("heading", "open", "figure")}
     for position in expected.get("positions", []):
         ident = position["nodeId"]
         require(ident in ids, "Position ID missing")

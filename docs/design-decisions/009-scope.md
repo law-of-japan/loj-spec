@@ -31,4 +31,4 @@
 - 理由: `unsupportedFeatures`は値を箇所と結び付けないので、何が欠けているかを示せない。申告するとL1が不合格になって意味ASTを得られず、関係のない条文の原典照合や、`metadata`の変更検査まで判定不能になる（CHG-04）。`gaps`は箇所を示し、派生ビューも欠けた範囲を示す（VIEW-02）。欠けた原因で状態を分けないのは、読めない頁のある版と、読み手への影響が同じだからである。
 - 公開した版: loj/v1alpha3とloj-history/v1alpha1には、説明の補足として書いた。L1が判定するのは申告の有無だけなので、どの入力の結果も変わらない。loj/v1alpha3の本文は「内部構造」を定義しておらず、図がそれに当たるかは本文だけからは決まらなかった。補足は、二通りの読みのうちloj/v1alpha4と同じものを示す。loj/v1alpha2は、別表の内部構造を未対応に挙げ、不透明な附属資料を記録の対象外とする文を持たないので、除いた構造の補足だけを書いた。
 - 制約: `gaps`はノードまでしか指せず、一部だけを除いてもノード全体が原典照合の対象から外れる。版パッケージだけを読んでも、除いたことは分からない。除いたのに`complete`とした誤りは、機械では見つからない。
-- 再検討: 図（[law-of-japan/loj-spec#450](https://github.com/law-of-japan/loj-spec/issues/450)）とルビ（[law-of-japan/loj-spec#449](https://github.com/law-of-japan/loj-spec/issues/449)）を型付けするとき。本文のルビは[DDR-047](047-ruby.md)で型付けした。
+- 再検討: 図（[law-of-japan/loj-spec#450](https://github.com/law-of-japan/loj-spec/issues/450)）とルビ（[law-of-japan/loj-spec#449](https://github.com/law-of-japan/loj-spec/issues/449)）を型付けするとき。本文のルビは[DDR-047](047-ruby.md)で、図の位置は[DDR-048](048-figures.md)で型付けした。
