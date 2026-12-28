@@ -6,7 +6,7 @@
 
 - common/v1alpha3の[CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)で、本文の状態が`partial`の版も、L1に合格してASTを生成できれば、ASTを比べるとした。以前は判定不能としていた（[law-of-japan/loj-spec#459](https://github.com/law-of-japan/loj-spec/issues/459)）。
 - [CHG-01](spec/common/v1alpha3/07-changes.md#chg-01-変更の種類)で、本文を補わずに、本文の状態と欠落範囲の宣言だけを直す変更を`metadata`とした。図の欠落を解く変更を`metadata`と宣言する誤りを、CHG-03の、変更検査で判定しない誤りの一覧に加えた。
-- [TYPE-06](spec/common/v1alpha3/05-types.md#type-06-scope)に、`gaps`の`text`に原典にない番号の表記を書ける場合を、[TYPE-08](spec/common/v1alpha3/05-types.md#type-08-scopeのノードの記録版)に、`gaps`と`variances`の`nodes`が指す版を書いた。
+- [TYPE-06](spec/common/v1alpha3/05-types.md#type-06-scope)に、`gaps`の`text`の書き方の例外を、[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)に、原典に表示のない番号の表記も書けることを、[TYPE-08](spec/common/v1alpha3/05-types.md#type-08-scopeのノードの記録版)に、`gaps`と`variances`の`nodes`が指す版を書いた。
 - 正例common-121〜123と負例common-124を加えた（`scripts/author_partial_change_cases.py`）。既存の期待結果と、公開した版の本文は変えていない。
 - 理由は[DDR-015](docs/design-decisions/015-change-kinds.md)にある。
 
