@@ -1384,6 +1384,21 @@ class ClauseFixtureTests(unittest.TestCase):
                 self.assertEqual(generated, stored)
 
 
+class ApplicabilityFixtureTests(unittest.TestCase):
+    def test_authored_cases_match(self):
+        import author_applicability_cases as a
+
+        index = Path("conformance") / a.SUITE / "manifest.json"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(a, "ROOT", Path(tmp)):
+            (Path(tmp) / index).parent.mkdir(parents=True)
+            (Path(tmp) / index).write_bytes((v.ROOT / index).read_bytes())
+            a.applicability_cases()
+            built = [path for path in Path(tmp).rglob("*") if path.is_file()]
+            self.assertGreater(len(built), 1 + len(a.CASES))
+            for path in built:
+                self.assertEqual(path.read_bytes(), (v.ROOT / path.relative_to(tmp)).read_bytes(), path)
+
+
 class L2MarkTests(unittest.TestCase):
     """AST-01/REF-02 of loj/v1alpha3 as audited for positives: inline marks leave their link text in text."""
 

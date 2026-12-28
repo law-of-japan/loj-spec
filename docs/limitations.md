@@ -56,6 +56,7 @@
 | 明治6年1月1日より前の日付のグレゴリオ暦への換算 | 規則を定めない。`unknown`とし、原表記を記録する（TIME-02） |
 | `space.yaml`（登録空間の識別子のファイル）の形 | 定めない（REG-01）。登録空間の識別子は検査器への入力だけで確定し、`space.yaml`は読まない。入力がなければ、識別子を要する判定は判定不能（VAL-03、[law-of-japan/loj-spec#68](https://github.com/law-of-japan/loj-spec/issues/68)） |
 | 時点照会（指定した日・対象・条件に適用されるRevisionを求めること） | 規範にしない（HIST-07、[law-of-japan/loj-spec#69](https://github.com/law-of-japan/loj-spec/issues/69)）。履歴構造の合格は、ある日に適用されるRevisionが一つに決まることを保証しない。照会を提供する実装への禁止は、HIST-07にある |
+| 適用の条件（HIST-07） | 規定が適用の条件に当たるか、`noneConfirmed`とするために調べた範囲が足りるか、記録するRevisionが正しいかは、機械で検査しない（[law-of-japan/loj-spec#448](https://github.com/law-of-japan/loj-spec/issues/448)）。`noneConfirmed`は、後の改正法令や別の法律による適用の除外がないことを示さない。条件が関わる規定（`provisions`）は、組13（`loj-history/v1alpha2`）だけで書ける。「第十条本文」のように番号の後にその中を指す語が続くと、`nodes`との照合が判定不能になり、L3（根拠）は未完了になる（TYPE-07） |
 | 複数の登録空間 | 一度に一つの登録台帳だけを入力とする。他の登録空間のRecordへの参照は未取得になる（VAL-03、XREF-01） |
 | 原典資料の実体（画像・PDF等）の識別と保管 | 本版では見送り、次の版で扱う（[law-of-japan/loj-spec#130](https://github.com/law-of-japan/loj-spec/issues/130)）。Sourceは`uri`と`fixed`で所在と固定の手段を書くだけで、実体の内容識別子（ハッシュ）・メディアタイプ・保存先を構造として持たず、同じ実体を複数のRecordで共有する形もない（TYPE-02）。LoJの外の資料の`fixed`は記述の文字列であり、本版には、実体を取得して照合する検査がない。実体を法令リポジトリに置く書き方と、外に置いて`fixed`に固定の手段を書く書き方は、本版のまま使える |
 | 官報正誤の前の本文を、正誤の後の本文と並べて参照すること | 定めない。官報正誤は、同じRevisionの記録版を更新し、本文を正誤の後の文言にする（CHG-01の表、GLYPH-07）。正誤の前の本文は、更新の前のcommitを指す固定参照で、当時の記録版として指せる（FIXREF-03）。正誤の前と後の本文を、別のRevisionとして並べて指す手段はない |
