@@ -117,7 +117,8 @@
 | 成立根拠 | `basis` | Revisionを成立させた関係の`id`と内訳の`id`の組。段階施行では`enactment` | [HIST-05](../spec/loj-history/v1alpha1/01-history.md#hist-05-成立根拠) |
 | 段階施行 | `basis: enactment` | 制定時に施行時点が複数ある法令。起点に続くRevisionで表す。各版の本文は公布された本文の全体であり、後の施行時点を待つ規定（未施行の規定）を含む。未施行の範囲は後のRevisionの`basis`の`scope`で表す | [HIST-05](../spec/loj-history/v1alpha1/01-history.md#hist-05-成立根拠) |
 | 施行時点 | `effective` | Revisionの施行の時点値。すべてのRevisionが持つ | [HIST-06](../spec/loj-history/v1alpha1/01-history.md#hist-06-版の時間の情報と順序) |
-| 適用関係 | `applicability` | 適用の条件の調査結果。`noneConfirmed`（ないことを確認）、`unsurveyed`（未調査）、`conditions`（条件あり） | [HIST-07](../spec/loj-history/v1alpha1/01-history.md#hist-07-適用関係) |
+| 適用関係 | `applicability` | 適用の条件の調査結果。`noneConfirmed`（定めた範囲にないことを確認）、`unsurveyed`（未調査）、`conditions`（条件あり） | [HIST-07](../spec/loj-history/v1alpha2/01-history.md#hist-07-適用関係) |
+| 適用の条件 | `conditions` | 施行された版の全部又は一部の規定が、特定の対象に適用されるかどうかを定める規定。「なお従前の例による」、適用の除外等。内容の特例・読替えと、効力の発生の条件（施行時点）は含まない。条件が関わる規定は`provisions`で示す（loj-history/v1alpha2） | [HIST-07](../spec/loj-history/v1alpha2/01-history.md#hist-07-適用関係) |
 | 時点照会 | — | 指定した日・対象・条件に適用されるRevisionを求めること。本版では規範にしない | [HIST-07](../spec/loj-history/v1alpha1/01-history.md#hist-07-適用関係) |
 | 経過措置による併存 | — | 新旧の状態が同時に適用される状態。`basedOn`の分岐と適用関係で表す | [HIST-04](../spec/loj-history/v1alpha1/01-history.md#hist-04-起点と基礎状態)、[HIST-07](../spec/loj-history/v1alpha1/01-history.md#hist-07-適用関係) |
 | 本文の状態 | `text.status` | `complete`（そろっている）、`partial`（一部欠ける。欠落は`gaps`）、`absent`（本文がない） | [HIST-08](../spec/loj-history/v1alpha1/01-history.md#hist-08-本文の状態) |

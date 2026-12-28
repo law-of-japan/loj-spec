@@ -10,6 +10,15 @@
 - 公開したcommon/v1alpha1・v1alpha2の表にも、LISTとAMENDがなかった。表は変えず、L1の規則であるという説明の補足を加えた。loj/v1alpha2・v1alpha3の規則とレベルの表がすでにL1とし、既存の負例もL1の違反としているので、どの入力の適合の結果、診断の規則、ASTも変わらない。この二つの版と組み合わせるloj/v1alpha2・v1alpha3にはAST-03がなく、CLREFの系列もないので、ほかの行に欠けはない。
 - 適合ケースと期待結果は変えていない。
 
+## 適用の条件に当たる規定と、その記録の仕方を定める（草案）
+
+- loj-history/v1alpha2の[HIST-07](spec/loj-history/v1alpha2/01-history.md#hist-07-適用関係)に、適用の条件の定義を加えた。規定が特定の対象に適用されるかどうかを定めるもの（従前の例による旨、一部の規定の適用除外等）に限り、内容の特例・読替えと、効力の発生の条件を含めない。記録するRevisionと、`noneConfirmed`とするために調べる範囲も定めた（[law-of-japan/loj-spec#448](https://github.com/law-of-japan/loj-spec/issues/448)）。
+- 条件の各項目に、条件が関わる規定を示す任意の`provisions`（Scopeの一覧）を加えた。`scope`は、条件の対象の原文とした。
+- common/v1alpha3の[TYPE-07・TYPE-08](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)に、適用の条件のScopeの`nodes`が指す版と、`scope`を`nodes`の推奨の対象としないことを加えた。[VIEW-02](spec/common/v1alpha3/09-views.md#view-02-選択規則と主張の限界)で示す内容に、`provisions`の原文を加えた。
+- 公開したloj-history/v1alpha1のHIST-07には、説明の補足を加えた。検査は、規定が適用の条件に当たるかを判定しないので、どの入力の適合の結果、診断の規則も変わらない。
+- 正例common-114・115と負例common-116〜118を加えた（`scripts/author_applicability_cases.py`）。既存の期待結果は変えていない。
+- 理由は[DDR-017](docs/design-decisions/017-history-manifest.md)にある。
+
 ## 本文のルビの記法と意味ASTを定める（草案）
 
 - loj/v1alpha4に[RUBY-01・RUBY-02](spec/v1alpha4/11-ruby.md)と[ルビの文法](grammar/v1alpha4/ruby.ebnf)を加えた。本文のルビを`<ruby>親字<rt>ルビ</rt></ruby>`の形だけで書き、意味ASTでは`text`に親字を残し、ルビをノードの`rubies`に位置付きで置く。ほかの形のルビのタグはL1の違反とする（[law-of-japan/loj-spec#449](https://github.com/law-of-japan/loj-spec/issues/449)）。
