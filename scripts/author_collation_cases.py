@@ -75,7 +75,7 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
             gap["nodes"] = [PARA]
         content.update(status="partial", gaps=[gap])
     if mode == "figureGap":
-        # HIST-08: no artifact is cited for the figure, so the figure is a gap.
+        # HIST-08: the figure is on another page (二頁), whose artifact is not recorded, so the figure is a gap.
         content.update(status="partial", gaps=[dict(text="第一条第一項", nodes=[FIGURE])])
     if mode == "variance":
         content["variances"] = [dict(scope=dict(text="第一条第一項", nodes=[PARA]),
@@ -173,7 +173,7 @@ def cases():
         ("figure", "人が実体と確かめた図", FIGURE_BODY, "次の図のとおりとする。", "match", None),
         ("figureUnverified", "人が確かめていない図", FIGURE_BODY, "次の図のとおりとする。", "undetermined", "unverified"),
         ("figureMissing", "照合記録の項目のない図", FIGURE_BODY, "次の図のとおりとする。", "undetermined", "missingEntry"),
-        ("figureGap", "実体を指していない図を欠落として対象から除く", FIGURE_BODY, "次の図のとおりとする。", "match", None),
+        ("figureGap", "実体を記録していない頁の図を、欠落として対象から除く", FIGURE_BODY, "次の図のとおりとする。", "match", None),
         ("figureTranscribed", "図に翻字を置く", FIGURE_BODY, "次の図のとおりとする。", "transcribed", None),
     ]
     index = []

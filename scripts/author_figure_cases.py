@@ -2,6 +2,7 @@
 
 The inputs and the expected results are written here by hand; nothing is parsed or judged. Run after author_ruby_cases.py.
 Cases already in the index (matched by title) keep their IDs; new ones are appended.
+The change case (CHG-01, HIST-08) reads the files of coll-030; run author_collation_cases.py before it.
 """
 import json
 
@@ -129,5 +130,47 @@ def package_cases():
     write(P + "/manifest.json", manifest)
 
 
+CHANGE = "図の実体を加えて欠落を解く"
+
+
+def change_case():
+    """CHG-01, CHG-02, HIST-08: the page of the figure (二頁) is recorded and cited later.
+
+    text.status and gaps change and the AST does not. The change is a restoration, not metadata: the version before it
+    is partial, so its AST could not be compared (CHG-04).
+    """
+    from author_collation_cases import OTHER, digest
+    from author_next_cases import build_bundle
+
+    source = ruby.ROOT / "conformance/loj-collation/v1alpha1/valid/coll-030/repo"
+    old = {p.relative_to(source).as_posix(): p.read_bytes().decode() for p in sorted(source.rglob("*.*"))
+           if p.is_file() and p.suffix != ".bin" and p.name != "collation.yaml"}
+    history = json.loads(old["history.yaml"])
+    text = history["revisions"][0]["text"]
+    del text["gaps"]
+    text["status"] = "complete"
+    history["sources"][0]["artifacts"].append(
+        dict(digest=digest(OTHER), mediaType="application/octet-stream", size=len(OTHER), part="二頁"))
+    text["sources"].append(dict(source="primary", locator="二頁", artifacts=[digest(OTHER)]))
+    new = dict(old, **{"history.yaml": json.dumps(history, indent=2, ensure_ascii=False) + "\n"})
+    base = "conformance/" + ruby.COMMON
+    index = ruby.ROOT / base / "manifest.json"
+    manifest = json.loads(index.read_text(encoding="utf-8"))
+    cases = manifest["cases"]
+    known = {case["title"]: i for i, case in enumerate(cases)}
+    at = known.get(CHANGE, len(cases))
+    ident = cases[at]["id"] if at < len(cases) else f"common-{max(int(c['id'].split('-')[1]) for c in cases) + 1:03}"
+    bundle = f"{base}/valid/{ident}/repo.bundle"
+    hashes = build_bundle(ruby.ROOT / bundle, [("図の欠けた版を加える", "revisionAdd", False, old, "LoJ-Revisions: 6w3k9q2p\n"),
+                                               ("図の実体を加える", "restoration", False, new, "LoJ-Revisions: 6w3k9q2p\n")])
+    path = f"{base}/expected/{ident}.json"
+    write(path, dict(results=[dict(check="change", result="pass")]))
+    cases[at:at + 1] = [dict(id=ident, title=CHANGE, requirements=["CHG-01", "CHG-02", "HIST-08", "FIG-01"], check="change",
+                             normative=True, input=dict(kind="change", bundle=bundle, base=hashes[0], head=hashes[-1]),
+                             expected=path, success=True)]
+    write(base + "/manifest.json", manifest)
+
+
 if __name__ == "__main__":
     package_cases()
+    change_case()
