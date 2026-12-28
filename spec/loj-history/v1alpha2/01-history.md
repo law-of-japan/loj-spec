@@ -142,12 +142,12 @@
   | フィールド | 必須 | 内容 |
   |---|---|---|
   | `scope` | 必須 | 条件の対象（人、事件、行為、期間等）の原文（Scope）。条件が関わる規定は示さない |
-  | `provisions` | 任意 | 条件が関わる、このRevisionの規定（Scopeの一覧。一つ以上）。`text`は、条件の原文のうち規定を指す字句とする（例: 「第十条本文」） |
+  | `provisions` | 任意 | 条件が関わる、このRevisionの規定（Scopeの一覧）。`text`は、条件の原文のうち規定を指す字句とする（例: 「第十条本文」） |
   | `text` | 必須 | 条件の原文 |
   | `evidence`、`verification` | 必須 | 根拠と確認状態 |
   | `machineEvaluable` | 任意 | 条件を機械で評価できるか（真偽値）。評価の形は本版では定めない |
 
-- 版の一部の規定だけに関わる条件は、`provisions`を持つべきである（SHOULD）。`provisions`がないことは、関わる規定を示していないことだけを意味し、条件が版の全体に関わることを意味しない。旧い版にだけある規定は、このRevisionの規定ではないので、`provisions`に書かず、`text`の引用で示す。
+- 版の一部の規定だけに関わる条件は、`provisions`を持つべきである（SHOULD）。`provisions`を置くときは、一つ以上の項目を持たなければならない（MUST）。`provisions`がないことは、関わる規定を示していないことだけを意味し、条件が版の全体に関わることを意味しない。旧い版にだけある規定は、このRevisionの規定ではないので、`provisions`に書かず、`text`の引用で示す。
 - `scope`と`provisions`の`nodes`は、その条件を持つRevisionの版パッケージのノードを指す（[TYPE-08](../../common/v1alpha3/05-types.md#type-08-scopeのノードの記録版)）。
 - `state`が`conditions`でない`applicability`は、`conditions`を持ってはならない（MUST NOT）。
 - 効力が終了した後の適用（経過措置で「なお従前の例による」等）は、`applicability`で表す（HIST-12）。
