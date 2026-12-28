@@ -29,9 +29,10 @@ e-Govの本文は新字体に置き換えている。版の本文の根拠は公
 | TableStruct / Table / TableRow / TableColumn | `Table` / `Row` / `Cell` | 項・号・細分の本文の中の表（TABLE-01〜03）。罫線・配置・列の幅は記録しない。罫線を省いて上の欄が続く空の`TableColumn`は、上の欄の結合（`rowspan`）として書く（原典で確かめる）。罫線に囲まれた空の欄、セルの中の項・号・表、入れ子の表は未対応 |
 | SupplProvision | `SupplementaryProvision` | `law.yaml`の永続key。その法令自身の附則だけを収録する |
 | SupplProvision（`AmendLawNum`を持つ改正法の附則） | 収録しない | 改正法のRecordに属する（BASIC-03）。施行時点は履歴マニフェストの関係（`relations`）に記録する |
-| AppdxTable / AppdxNote / AppdxStyle / Appdx / AppdxFig / AppdxFormat | `AppendedMaterial` | 不透明な本文だけ。表のセル、図・様式の構造は未対応 |
+| AppdxTable / AppdxNote / AppdxStyle / Appdx / AppdxFig / AppdxFormat | `AppendedMaterial` | 不透明な本文と、図の位置（`loj/v1alpha4`のFIG-01）。様式の構造は未対応 |
 | SupplProvisionAppdx系 | 未対応 | 附則の中の附属資料としての関係は保持できない |
-| Ruby / Sup / Sub / Fig / ArithFormula / AmendProvision | 未対応 | 型付きの意味表現と往復の検査が必要 |
+| Fig | `Figure` | `loj/v1alpha4`では図の位置だけを記録する（FIG-01）。画像の所在は版パッケージに書かず、資料の実体で示す。ほかの版では未対応 |
+| Ruby / Sup / Sub / ArithFormula / AmendProvision | 未対応 | 型付きの意味表現と往復の検査が必要 |
 
 ## 履歴と識別子
 

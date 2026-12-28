@@ -1351,6 +1351,7 @@ class ClauseFixtureTests(unittest.TestCase):
         import author_yaml_model_cases as y
         import author_omitted_structure_cases as o
         import author_ruby_cases as r
+        import author_figure_cases as f
 
         def files(root, folder):
             return {p.relative_to(root): p.read_bytes() for p in (root / folder).rglob("*") if p.is_file()}
@@ -1370,6 +1371,7 @@ class ClauseFixtureTests(unittest.TestCase):
             y.yaml_model_cases()
             o.package_case()
             r.package_cases()
+            f.package_cases()
             a.clauses()
             for folder in (a.P, a.C):
                 generated = files(a.ROOT, folder)
@@ -1382,6 +1384,39 @@ class ClauseFixtureTests(unittest.TestCase):
                     stored = {p: data for p, data in stored.items() if any(
                         c["id"] in p.parts or p.stem == c["id"] for c in cases["cases"])}
                 self.assertEqual(generated, stored)
+
+
+class FigureTests(unittest.TestCase):
+    """FIG-01, FIG-02 of loj/v1alpha4 as audited for positives."""
+
+    def setUp(self):
+        folder = v.ROOT / "conformance/v1alpha4"
+        self.path = folder / "valid/pkg-074/law.yaml"
+        self.man = v.read_json(self.path)
+        self.expected = v.read_json(folder / "expected/pkg-074.json")
+        self.paragraph = self.expected["ast"]["root"]["content"][0]["content"][0]["content"][0]
+        self.figures = [c for c in self.paragraph["content"] if c.get("kind") == "Figure"]
+
+    def check(self, message):
+        with self.assertRaisesRegex(ValueError, message):
+            v.check_positive(self.path, self.man, self.expected, v2=True, marks=True)
+
+    def test_order(self):
+        self.figures[1].update(number="3", id=self.figures[1]["id"][:-1] + "3")
+        self.check("Figure order")
+
+    def test_display(self):
+        self.figures[0]["display"] = "図"
+        self.check("Figure with content or display")
+
+    def test_missing_figure(self):
+        self.paragraph["content"].remove(self.figures[1])
+        self.check("trace mismatch")
+
+    def test_parent(self):
+        article = self.expected["ast"]["root"]["content"][0]["content"][0]
+        article["content"].append(dict(self.figures[0], id=article["id"] + "/figure/1"))
+        self.check("Figure parent")
 
 
 class ApplicabilityFixtureTests(unittest.TestCase):
