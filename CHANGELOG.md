@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 本文の一部が欠けた版の変更検査と、欠落範囲の書き方を定める（草案）
+
+- common/v1alpha3の[CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)で、本文の状態が`partial`の版も、L1に合格してASTを生成できれば、ASTを比べるとした。以前は判定不能としていた（[law-of-japan/loj-spec#459](https://github.com/law-of-japan/loj-spec/issues/459)）。
+- [CHG-01](spec/common/v1alpha3/07-changes.md#chg-01-変更の種類)で、本文を補わずに、本文の状態と欠落範囲の宣言だけを直す変更を`metadata`とした。図の欠落を解く変更を`metadata`と宣言する誤りを、CHG-03の、変更検査で判定しない誤りの一覧に加えた。
+- [TYPE-06](spec/common/v1alpha3/05-types.md#type-06-scope)に、`gaps`の`text`の書き方の例外を、[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)に、原典に表示のない番号の表記も書けることを、[TYPE-08](spec/common/v1alpha3/05-types.md#type-08-scopeのノードの記録版)に、`gaps`と`variances`の`nodes`が指す版を書いた。
+- 正例common-121〜123と負例common-124を加えた（`scripts/author_partial_change_cases.py`）。既存の期待結果と、公開した版の本文は変えていない。
+- 理由は[DDR-015](docs/design-decisions/015-change-kinds.md)にある。
+
 ## 規則の系列とレベルの表に、欠けていた系列を加える
 
 [VAL-07](spec/common/v1alpha3/03-validation.md#val-07-規則と診断)の系列とレベルの表が、版パッケージの[規則とレベル](spec/v1alpha4/10-validation.md#規則とレベル)の表や、系列の定義と合っていなかった。
