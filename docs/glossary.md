@@ -93,7 +93,7 @@
 | 正規の番号 | `number`（例: `12-2-3`） | 各成分をASCIIの十進にしてハイフンで連ねた形。区切りの字によらず同じ | [NUM-01](../spec/v1alpha2/04-headings.md#num-01-番号) |
 | 表示番号、display | `display` | 原文のラベルや番号のtokenをそのまま保持した値。番号の比較には使わない | [DISP-01](../spec/v1alpha2/05-directives.md#disp-01-表示番号)、[HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形) |
 | 目次 | Toc、`toc` | 本則の前に置く目次。中身を解析しない不透明な本文として保持する | [TOC-01](../spec/v1alpha2/09-structures.md#toc-01-目次) |
-| 未対応の構造 | `unsupportedFeatures` | 本版が型付けしない構造（図、入れ子の表等）。含む入力は申告し、L1は不合格となる。ほかのL1の診断は参考の集計として報告できる | [BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
+| 未対応の構造 | `unsupportedFeatures` | 本版が型付けしない構造（図、入れ子の表等）。本文に書いた入力は申告し、L1は不合格となる。本文から除いた場合は申告せず、本文の状態（`partial`と`gaps`）で示す。ほかのL1の診断は参考の集計として報告できる | [BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | 意味AST | `root` | 版パッケージから導く規範のJSON表現。ノードは`kind`、`id`、`number`、`display`、`content`を持つ | [AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形)、[AST-02](../spec/v1alpha2/06-semantic-model.md#ast-02-意味の検査) |
 | ソースの位置 | `{path, start, end}` | 元のファイルのUTF-8のバイト数による半開区間。行・列はその代わりにならない | [SRC-01](../spec/v1alpha2/06-semantic-model.md#src-01-ソースの位置) |
 | 元の入力の保持 | — | 版パッケージのファイルを損失なく書き出す実装が、元の入力の全バイトとソースの対応を保つこと。検査の結果だけを返す実装には適用しない | [SRC-02](../spec/v1alpha2/06-semantic-model.md#src-02-元の入力の保持) |

@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 本文から除いた未対応の構造を、申告ではなく欠落として示す（草案）
+
+- loj/v1alpha4の[BASIC-03](spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの)に、`unsupportedFeatures`の申告が要るのは、未対応の構造を型で表さないまま本文に書いた入力だと書いた。不透明な附属資料で記録の対象外とするのは、字の間の関係だけであり、図と書いていない字は含まないことも書いた（[law-of-japan/loj-spec#452](https://github.com/law-of-japan/loj-spec/issues/452)）。
+- loj-history/v1alpha2の[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)に、仕様が表せない構造（図、ルビ等）を除いたRevisionを`partial`とし、除いた部分を`gaps`に挙げることを加えた（[law-of-japan/loj-spec#453](https://github.com/law-of-japan/loj-spec/issues/453)）。
+- 公開したloj/v1alpha2・v1alpha3とloj-history/v1alpha1には、説明の補足を加えた。どの入力の適合の結果、診断の規則、ASTも変わらない。loj/v1alpha2には、不透明な附属資料についての補足を加えていない。
+- 正例のpkg-054（loj/v1alpha4）とcommon-112（common/v1alpha3）を加えた（`scripts/author_omitted_structure_cases.py`）。既存の期待結果は変えていない。
+- 理由は[DDR-009](docs/design-decisions/009-scope.md)にある。
+
 ## 法令リポジトリのL0〜L2で、版ごとの結果のまとめ方と診断の版を定める（草案）
 
 common/v1alpha3の[VAL-04](spec/common/v1alpha3/03-validation.md#val-04-結果の値)に、次を加えた。
