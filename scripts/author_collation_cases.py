@@ -19,6 +19,11 @@ OTHER = b"synthetic second page"
 NOT_COMPARED = ("uri", "legacy", "digest", "none", "gapText", "unknownVersion")
 
 
+# RUBY-02, SRCM-03: 旗竿 with the ruby ざお on 竿. The rubies of the transcription by mode (None: not written).
+RUBY_BODY = "旗<ruby>竿<rt>ざお</rt></ruby>"
+RUBIES = {"ruby": "ざお", "rubyReplacement": "さお", "rubyMissing": None}
+
+
 def digest(data):
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
@@ -106,6 +111,8 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
             item["verification"] = dict(state="unverified", reason="照合前")
         elif mode != "human":
             item["transcription"] = dict(display=display, text=own)
+            if node == PARA and RUBIES.get(mode):
+                item["transcription"]["rubies"] = [dict(offset=1, base="竿", text=RUBIES[mode])]
         entries.append(item)
         if node == PARA and mode == "duplicate":
             # COLL-01 (#287): a second item for the same node.
@@ -144,6 +151,9 @@ def cases():
         ("unknownNode", "意味ASTにないノードを挙げる", "神", "神", "unknownNode", None),
         ("unknownVersion", "大文字・小文字だけが違うschemaVersionの照合記録", "神", "神", "unprocessable",
          "unprocessableCollation"),
+        ("ruby", "ルビを持つノードの翻字", RUBY_BODY, "旗竿", "match", None),
+        ("rubyReplacement", "ルビの字だけが違う翻字", RUBY_BODY, "旗竿", "mismatch", None),
+        ("rubyMissing", "本文にあるルビのない翻字", RUBY_BODY, "旗竿", "mismatch", None),
     ]
     index = []
     common = json.loads((ROOT / COMMON_INDEX).read_bytes())
@@ -182,7 +192,12 @@ def cases():
                 expected["diagnostics"].append({"rule": "SRCM-01", "schemaVersion": COMMON, "class": "undetermined"})
         elif status != "pass":
             diag = {"rule": "SRCM-01", "schemaVersion": COMMON, "class": "error" if not ok else "undetermined"}
-            if not ok:
+            if not ok and mode in RUBIES:
+                # SRCM-04: a ruby is reported as a whole, at the offset and length of its base.
+                diag["difference"] = dict(revision=S, node=PARA, field="ruby", offset=1, length=1, recorded="ざお",
+                                          transcription=RUBIES[mode] or "", kind="replacement" if RUBIES[mode] else "deletion",
+                                          evidence=[evidence("primary", PAGE)])
+            elif not ok:
                 start = 1 if i in (2, 13) else 0
                 diag["difference"] = dict(revision=S, node=PARA, field="text", offset=start,
                                           length=len(text) - start, recorded=text[start:], transcription=reading[start:],
@@ -204,6 +219,8 @@ def cases():
             else:
                 common["cases"].append(entry)
             continue
+        if mode in RUBIES:
+            entry["requirements"].append("RUBY-02")
         if mode == "unknownVersion":
             entry["requirements"] += ["CORE-02", "VAL-04"]
             entry["rejectedBy"] = "schema"
@@ -271,7 +288,44 @@ def glyph_cases():
         if rejected:
             case["rejectedBy"] = "schema"
         index.append(case)
+    # GLYPH-04 (#449): a note on a character of a ruby.
+    first = dict(field="ruby", ruby=0)
+    for i, (places, title, rule) in enumerate([
+        ([first], "ルビの判読不能の字の注記", None),
+        ([first, dict(field="ruby", ruby=1)], "ないルビを指す注記", "GLYPH-04"),
+        ([dict(field="ruby")], "ルビの順序のないルビの注記", "GLYPH-04"),
+        ([], "ルビの〓に注記がない", "GLYPH-02"),
+    ], len(index) + 1):
+        ident = f"glyph-{i:03}"
+        folder = base + ("/invalid/" if rule else "/valid/") + ident + "/repo"
+        ruby_inputs(folder, places)
+        expected = dict(results=[dict(check="L3", category="evidence", result="fail" if rule else "pass")])
+        if rule:
+            expected["diagnostics"] = [{"rule": rule, "schemaVersion": GLYPH, "class": "error"}]
+        path = f"{base}/expected/{ident}.json"
+        write(path, expected)
+        case = dict(id=ident, title=title, requirements=["GLYPH-02", "GLYPH-04", "RUBY-02"], check="L3", category="evidence",
+                    normative=True, input=dict(kind="repository", path=folder), expected=path, success=not rule)
+        if places == [dict(field="ruby")]:
+            case["rejectedBy"] = "schema"
+        index.append(case)
     write(base + "/manifest.json", dict(suite=GLYPH, cases=index))
+
+
+def ruby_inputs(folder, places):
+    """旗竿 with the ruby 〓お on 竿, whose first character is illegible, and one note for each place."""
+    path = "versions/" + S
+    package(folder + "/" + path, paragraph("旗<ruby>竿<rt>〓お</rt></ruby>"), SRC)
+    cited = [dict(source="primary", locator="一頁")]
+    notes = [dict(id=f"g{n}", node=PARA, **place, offset=0, recorded="〓", kind="illegible", basis="undetermined",
+                  evidence=cited, verification=CONFIRMED) for n, place in enumerate(places, 1)]
+    write(folder + "/" + path + "/glyphs.yaml", dict(schemaVersion=GLYPH, revision=S, notes=notes))
+    content = dict(status="complete", sources=cited, glyphCheck="unverified", glyphNotes=path + "/glyphs.yaml")
+    revision = dict(id=S, origin="enactment", status="active", effective=dict(date(1950), evidence=cited),
+                    applicability=dict(state="unsurveyed"), text=content)
+    write(folder + "/history.yaml", dict(schemaVersion="loj-history/v1alpha2", record=dict(id=SRC),
+          sources=[dict(id="primary", kind="promulgation", title="架空官報 第一号", glyphPreservation="preserved")],
+          relations=[], revisions=[revision], coverage=dict(state="unconfirmed", knownGaps=[dict(text="後の改正")])))
 
 
 def verified_inputs(folder, kinds):

@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 本文のルビの記法と意味ASTを定める（草案）
+
+- loj/v1alpha4に[RUBY-01・RUBY-02](spec/v1alpha4/11-ruby.md)と[ルビの文法](grammar/v1alpha4/ruby.ebnf)を加えた。本文のルビを`<ruby>親字<rt>ルビ</rt></ruby>`の形だけで書き、意味ASTでは`text`に親字を残し、ルビをノードの`rubies`に位置付きで置く。ほかの形のルビのタグはL1の違反とする（[law-of-japan/loj-spec#449](https://github.com/law-of-japan/loj-spec/issues/449)）。
+- [BASIC-03](spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの)の未対応の構造から「ルビの意味型」を除き、見出しと項の見出しのルビ、一つの親字に二つ以上付くルビ、傍点を挙げた。
+- 旧版からの移行の対応表（[AST-03](spec/v1alpha4/06-semantic-model.md#ast-03-旧版からのastの対応表)）の前提に、ルビのタグを持たないことを加えた。
+- loj-glyphs/v1alpha3の[GLYPH-04](spec/loj-glyphs/v1alpha3/01-glyphs.md#glyph-04-注記の位置)に、ルビの字を指す`field: ruby`と`ruby`を加えた。変更検査の位置のずれの警告（CHG-02）は、ルビの注記を対象にしない。
+- loj-collation/v1alpha1の翻字に`rubies`を加え、common/v1alpha3の[SRCM-03・SRCM-04](spec/common/v1alpha3/12-source-match.md#srcm-03-文字の比較)に、ルビの比較と差の報告を加えた。報告と期待結果のschemaの`difference`の`field`に`ruby`を加えた。
+- 正例のpkg-055〜057、glyph-010、coll-024と、負例のpkg-058〜072、common-113、glyph-011〜013、coll-025・026を加えた。既存の期待結果と、公開した版の本文は変えていない。`verify.py`は、正例のASTの`rubies`が入力のルビと合うかを検査する。
+- 理由は[DDR-047](docs/design-decisions/047-ruby.md)にある。
+
 ## 本文から除いた未対応の構造を、申告ではなく欠落として示す（草案）
 
 - loj/v1alpha4の[BASIC-03](spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの)に、`unsupportedFeatures`の申告が要るのは、未対応の構造を型で表さないまま本文に書いた入力だと書いた。不透明な附属資料で記録の対象外とするのは、字の間の関係だけであり、図と書いていない字は含まないことも書いた（[law-of-japan/loj-spec#452](https://github.com/law-of-japan/loj-spec/issues/452)）。

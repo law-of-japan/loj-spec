@@ -2160,6 +2160,26 @@
       },
       "expected": "conformance/common/v1alpha3/expected/common-112.json",
       "success": true
+    },
+    {
+      "id": "common-113",
+      "title": "ルビのタグを持つ版をv1alpha4へ移す",
+      "requirements": [
+        "AST-03",
+        "RUBY-01",
+        "CHG-02",
+        "CHG-09"
+      ],
+      "check": "change",
+      "normative": true,
+      "input": {
+        "kind": "change",
+        "bundle": "conformance/common/v1alpha3/invalid/common-113/repo.bundle",
+        "base": "eb009961831bb15450fa7196d6555d918f1abf54",
+        "head": "aa398bbb7901f1dd422e68378cb26d5f1745088b"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-113.json",
+      "success": false
     }
   ]
 }
