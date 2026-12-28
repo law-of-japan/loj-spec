@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 規則の系列とレベルの表に、欠けていた系列を加える
+
+[VAL-07](spec/common/v1alpha3/03-validation.md#val-07-規則と診断)の系列とレベルの表が、版パッケージの[規則とレベル](spec/v1alpha4/10-validation.md#規則とレベル)の表や、系列の定義と合っていなかった。
+
+- 草案のcommon/v1alpha3の表に、LISTとAMEND（L1）、CLREF（L4）を加えた。ASTは、一律にL1としていたのを、L1と変更検査に改めた。AST-03（旧版からのASTの対応表）が変更検査の規則であるためである。
+- 公開したcommon/v1alpha1・v1alpha2の表にも、LISTとAMENDがなかった。表は変えず、L1の規則であるという説明の補足を加えた。loj/v1alpha2・v1alpha3の規則とレベルの表がすでにL1とし、既存の負例もL1の違反としているので、どの入力の適合の結果、診断の規則、ASTも変わらない。この二つの版と組み合わせるloj/v1alpha2・v1alpha3にはAST-03がなく、CLREFの系列もないので、ほかの行に欠けはない。
+- 適合ケースと期待結果は変えていない。
+
 ## 本文のルビの記法と意味ASTを定める（草案）
 
 - loj/v1alpha4に[RUBY-01・RUBY-02](spec/v1alpha4/11-ruby.md)と[ルビの文法](grammar/v1alpha4/ruby.ebnf)を加えた。本文のルビを`<ruby>親字<rt>ルビ</rt></ruby>`の形だけで書き、意味ASTでは`text`に親字を残し、ルビをノードの`rubies`に位置付きで置く。ほかの形のルビのタグはL1の違反とする（[law-of-japan/loj-spec#449](https://github.com/law-of-japan/loj-spec/issues/449)）。
