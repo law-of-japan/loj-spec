@@ -2143,6 +2143,23 @@
       "expected": "conformance/common/v1alpha3/expected/common-111.json",
       "success": false,
       "rejectedBy": "schema"
+    },
+    {
+      "id": "common-112",
+      "title": "図とルビを除いてgapsに示し、申告しないpartialの版（L1）",
+      "requirements": [
+        "BASIC-03",
+        "HIST-08",
+        "VAL-04"
+      ],
+      "check": "L1",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-112/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-112.json",
+      "success": true
     }
   ]
 }
