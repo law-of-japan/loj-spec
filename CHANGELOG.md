@@ -12,7 +12,7 @@
 
 ## 規則の系列とレベルの表に、欠けていた系列を加える
 
-[VAL-07](spec/common/v1alpha3/03-validation.md#val-07-規則と診断)の系列とレベルの表が、版パッケージの[規則とレベル](spec/v1alpha4/10-validation.md#規則とレベル)の表や、系列の定義と合っていなかった。
+[VAL-07](spec/common/v1alpha3/03-validation.md#val-07-規則と診断)の系列とレベルの表が、版パッケージの[規則とレベル](spec/v1alpha4/10-validation.md#規則とレベル)の表や、系列の定義と合っていなかった。草案のcommon/v1alpha3では表を直し、公開したcommon/v1alpha1・v1alpha2には、意味を変えない説明の補足だけを加えた。
 
 - 草案のcommon/v1alpha3の表に、LISTとAMEND（L1）、CLREF（L4）を加えた。ASTは、一律にL1としていたのを、L1と変更検査に改めた。AST-03（旧版からのASTの対応表）が変更検査の規則であるためである。
 - 公開したcommon/v1alpha1・v1alpha2の表にも、LISTとAMENDがなかった。表は変えず、L1の規則であるという説明の補足を加えた。loj/v1alpha2・v1alpha3の規則とレベルの表がすでにL1とし、既存の負例もL1の違反としているので、どの入力の適合の結果、診断の規則、ASTも変わらない。この二つの版と組み合わせるloj/v1alpha2・v1alpha3にはAST-03がなく、CLREFの系列もないので、ほかの行に欠けはない。
