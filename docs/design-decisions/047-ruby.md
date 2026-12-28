@@ -38,5 +38,5 @@
 
 - 見出しと項の見出しのルビ: 見出しは装飾を禁じ、`display`と`caption`が原文のラベルを保持するので、本文とは別の設計が要る。附属資料の最初の見出しと`heading`のマーカーを付けた見出しは、HEAD-01の形の検査を受けないので、ルビのタグをRUBY-01で禁じた。禁じないと、`appendices[].title`に同じタグを書いた見出しが合格する。
 - 一つの親字に二つ以上付くルビ（両側のルビ等）と傍点: 実例を確かめていない。
-- 図: [law-of-japan/loj-spec#450](https://github.com/law-of-japan/loj-spec/issues/450)で扱う。
+- 図: [law-of-japan/loj-spec#450](https://github.com/law-of-japan/loj-spec/issues/450)で扱う（[DDR-048](048-figures.md)で定めた）。
 - 再検討: 上のものが、収録する法令の原典で見つかったとき。

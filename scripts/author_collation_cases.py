@@ -20,7 +20,12 @@ NOT_COMPARED = ("uri", "legacy", "digest", "none", "gapText", "unknownVersion")
 
 
 # RUBY-02, SRCM-03: 旗竿 with the ruby ざお on 竿. The rubies of the transcription by mode (None: not written).
+FIGURE_BODY = "次の図のとおりとする。\n<!-- loj:figure number=1 -->"
 RUBY_BODY = "旗<ruby>竿<rt>ざお</rt></ruby>"
+FIGURE = PARA + "/figure/1"
+# SRCM-01, SRCM-03: a paragraph with one figure. The outcome of the figure by mode: (result, reason), None if not compared.
+FIGURES = {"figure": ("confirmed", None), "figureUnverified": ("undetermined", "unverified"),
+           "figureMissing": ("undetermined", "missingEntry"), "figureGap": None, "figureTranscribed": ("confirmed", None)}
 RUBIES = {"ruby": "ざお", "rubyReplacement": "さお", "rubyMissing": None}
 
 
@@ -69,6 +74,9 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
         if mode == "gapNodes":
             gap["nodes"] = [PARA]
         content.update(status="partial", gaps=[gap])
+    if mode == "figureGap":
+        # HIST-08: no artifact is cited for the figure, so the figure is a gap.
+        content.update(status="partial", gaps=[dict(text="第一条第一項の図", nodes=[FIGURE])])
     if mode == "variance":
         content["variances"] = [dict(scope=dict(text="第一条第一項", nodes=[PARA]),
             readings=[dict(source="primary", locator="一頁", raw="施行"),
@@ -117,6 +125,14 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
         if node == PARA and mode == "duplicate":
             # COLL-01 (#287): a second item for the same node.
             entries.append(dict(item))
+    if mode in FIGURES and mode not in ("figureMissing", "figureGap"):
+        item = dict(nodes=[FIGURE], evidence=[ev], verification=CONFIRMED)
+        if mode == "figureUnverified":
+            item["verification"] = dict(state="unverified", reason="照合前")
+        if mode == "figureTranscribed":
+            # COLL-01: an empty transcription would otherwise look like a match.
+            item["transcription"] = dict(display="", text="")
+        entries.append(item)
     if mode == "unknownNode":
         # COLL-01 (#287): an item for a node that is not in the semantic AST of the version.
         entries.append(dict(nodes=[SRC + "/main/article/2"], evidence=[ev], verification=CONFIRMED))
@@ -154,6 +170,11 @@ def cases():
         ("ruby", "ルビを持つノードの翻字", RUBY_BODY, "旗竿", "match", None),
         ("rubyReplacement", "ルビの字だけが違う翻字", RUBY_BODY, "旗竿", "mismatch", None),
         ("rubyMissing", "本文にあるルビのない翻字", RUBY_BODY, "旗竿", "mismatch", None),
+        ("figure", "人が実体と確かめた図", FIGURE_BODY, "次の図のとおりとする。", "match", None),
+        ("figureUnverified", "人が確かめていない図", FIGURE_BODY, "次の図のとおりとする。", "undetermined", "unverified"),
+        ("figureMissing", "照合記録の項目のない図", FIGURE_BODY, "次の図のとおりとする。", "undetermined", "missingEntry"),
+        ("figureGap", "実体を指していない図を欠落として対象から除く", FIGURE_BODY, "次の図のとおりとする。", "match", None),
+        ("figureTranscribed", "図に翻字を置く", FIGURE_BODY, "次の図のとおりとする。", "transcribed", None),
     ]
     index = []
     common = json.loads((ROOT / COMMON_INDEX).read_bytes())
@@ -169,7 +190,7 @@ def cases():
             last = max(int(case["id"].split("-")[1]) for case in common["cases"])
             ident = known.get(title, f"common-{last + 1:03}")
         # The reason of an unprocessable file is an error diagnostic (VAL-04), which makes a negative case.
-        ok = outcome not in ("mismatch", "duplicate", "unknownNode", "unprocessable")
+        ok = outcome not in ("mismatch", "duplicate", "unknownNode", "unprocessable", "transcribed")
         folder = base + ("/valid/" if ok else "/invalid/") + ident + "/repo"
         inputs(folder, mode, text, reading)
         nodes = []
@@ -181,12 +202,19 @@ def cases():
             if result == "undetermined":
                 row["reason"] = reason
             nodes.append(row)
+        if mode in FIGURES:
+            # The paragraph itself is compared as usual; only the figure has the outcome of the mode.
+            nodes[-1] = dict(revision=S, node=PARA, result="match")
+            if FIGURES[mode]:
+                result, why = FIGURES[mode]
+                nodes.append(dict(revision=S, node=FIGURE, result=result, **(dict(reason=why) if why else {})))
         status = {"mismatch": "fail", "undetermined": "incomplete", "duplicate": "fail", "unknownNode": "fail",
+                  "transcribed": "fail",
                   "unprocessable": "incomplete"}.get(outcome, "pass")
         expected = dict(results=[dict(check="L3", category="sourceMatch", result=status)],
                         sourceMatch=dict(nodes=nodes, matched=sum(n["result"] == "match" for n in nodes),
-                                         confirmed=3 if mode == "human" else 0, networkUsed=False))
-        if mode in ("duplicate", "unknownNode", "unknownVersion"):
+                                         confirmed=3 if mode == "human" else sum(n["result"] == "confirmed" for n in nodes), networkUsed=False))
+        if mode in ("duplicate", "unknownNode", "unknownVersion", "figureTranscribed"):
             expected["diagnostics"] = [{"rule": "COLL-01", "schemaVersion": SUITE, "class": "error"}]
             if mode in ("duplicate", "unknownVersion"):
                 expected["diagnostics"].append({"rule": "SRCM-01", "schemaVersion": COMMON, "class": "undetermined"})
@@ -221,6 +249,8 @@ def cases():
             continue
         if mode in RUBIES:
             entry["requirements"].append("RUBY-02")
+        if mode in FIGURES:
+            entry["requirements"] += ["FIG-02"] + (["HIST-08"] if mode == "figureGap" else [])
         if mode == "unknownVersion":
             entry["requirements"] += ["CORE-02", "VAL-04"]
             entry["rejectedBy"] = "schema"
