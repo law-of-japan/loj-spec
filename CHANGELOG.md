@@ -8,7 +8,8 @@
 - [BASIC-03](spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの)の未対応の構造の「図」を、表のセル、改正内容、列記、前文、制定文、目次の中の図に改めた。マーカーの文法、DIR-01・DIR-02、HEAD-03、MAN-03、AST-01、ID-01、SRC-01、REF-05を合わせた。
 - 図の内容は、履歴マニフェストの資料の実体で示す。loj-history/v1alpha2の[HIST-08](spec/loj-history/v1alpha2/01-history.md#hist-08-本文の状態)に、実体を指していない図を欠落として`gaps`に挙げることを加えた。
 - common/v1alpha3の[SRCM-01・SRCM-03](spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)で`Figure`を原典照合の対象とし、人の確認だけで判定する。loj-collation/v1alpha1の[COLL-01](spec/loj-collation/v1alpha1/01-collation.md)で、図に翻字を置くことを禁じた。[VIEW-02](spec/common/v1alpha3/09-views.md#view-02-選択規則と主張の限界)に、図があることをビューで示すことを加えた。
-- 正例pkg-073〜076、coll-027〜030と、負例pkg-077〜085、coll-031を加えた。既存の期待結果と、公開した版の本文は変えていない。`verify.py`は、正例のASTの図が入力のマーカーと合うかを検査する。
+- common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、図のある箇所の番号で書いた欠落範囲が、その中の図のノードと一致するとした。[CHG-01・CHG-02](spec/common/v1alpha3/07-changes.md#chg-01-変更の種類)で、図の実体を後で加えて欠落を解く変更を`metadata`とした。
+- 正例pkg-073〜076、coll-027〜030、common-119と、負例pkg-077〜085、coll-031を加えた。既存の期待結果と、公開した版の本文は変えていない。`verify.py`は、正例のASTの図が入力のマーカーと合うかを検査する。
 - 理由は[DDR-048](docs/design-decisions/048-figures.md)にある。
 
 ## 適用の条件に当たる規定と、その記録の仕方を定める（草案）

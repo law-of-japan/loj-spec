@@ -20,7 +20,7 @@
 - 法令の改正に当たるのは`revisionAdd`だけである。官報正誤と記録訂正は法令の改正ではないので、新しいRevisionを作ってはならない（MUST NOT）。
 - 官報正誤（公布された本文の訂正）と記録訂正（LoJの記録の誤り）を区別しなければならない（MUST）。官報正誤は、官報正誤を根拠として記録する。
 - 種類を一つに決められない変更は、種類ごとに別のcommitに分けなければならない（MUST）。
-- `correction`・`officialCorrection`・`restoration`で宣言する版は、そのcommitで本文の内容を変える版に限る。本文の内容とは、版パッケージの本文が表す内容をいい、ASTを生成できる版ではそのASTである。本文の内容を変えない版を宣言してはならない（MUST NOT）。宣言する版の本文の内容を変えず、根拠・出典・確認状態等だけを更新する変更は、`metadata`とする。この宣言の誤りを変更検査で判定しないことは、[CHG-03](#chg-03-種類の宣言)の判定しない宣言の誤りの一覧による。
+- `correction`・`officialCorrection`・`restoration`で宣言する版は、そのcommitで本文の内容を変える版に限る。本文の内容とは、版パッケージの本文が表す内容をいい、ASTを生成できる版ではそのASTである。本文の内容を変えない版を宣言してはならない（MUST NOT）。宣言する版の本文の内容を変えず、根拠・出典・確認状態等だけを更新する変更は、`metadata`とする。本文に位置を記録した図の実体を後で加え、図の欠落を解く変更（[HIST-08](../../loj-history/v1alpha2/01-history.md#hist-08-本文の状態)）も、ASTを変えないので`metadata`であり、これに伴う`text.status`と`gaps`の更新を含む。この宣言の誤りを変更検査で判定しないことは、[CHG-03](#chg-03-種類の宣言)の判定しない宣言の誤りの一覧による。
 - 正本のデータのファイルは、法令リポジトリでは`history.yaml`、`rebuild.yaml`と、`versions/`の下のすべてのファイル、登録台帳のリポジトリでは`space.yaml`と、`records/`の下のすべてのファイルとする（[HIST-01](../../loj-history/v1alpha1/01-history.md)、[REG-01](../../loj-registry/v1alpha3/01-registry.md)の構成）。正本ブランチのそれ以外のファイル（CIの設定、生成器、文書等）を、正本のデータの外のファイルとする。
 - 正本のデータのファイルを変えないcommitは、`auxiliary`とする。ただし、正本ブランチの最初のcommit（旧履歴の境界を親とするcommitを含む）は、正本のデータのファイルを持たなくても、最初のcommitの種類の規定（[CHG-06](#chg-06-正本ブランチの形)）による。そのようなcommit（最初のcommitを除く）をほかの種類と宣言する誤りを変更検査で判定しないことは、[CHG-03](#chg-03-種類の宣言)の判定しない宣言の誤りの一覧による。正本のデータの外のファイルの変更は、どの種類の検査の対象にもならない。ほかの種類の変更と同じcommitに含めてもよく（MAY）、検査の結果を変えない。上の「種類ごとに別のcommitに分ける」には当たらない。
 
@@ -44,7 +44,7 @@ ASTは、`schemaVersion`・`law`・`root`への投影を、位置情報を除い
   - `officialCorrection`: 上に加えて、`text.sources`のEvidenceの少なくとも一つが、`kind: officialCorrection`のSource（官報正誤）を指す。
 - この確かめは、そのcommitが根拠を加えた・更新したことを求めない。根拠の内容が訂正に合うかは、原典と比べて確かめる事柄であり、変更検査では判定しない。
 - 本文のない版とは、`text.status: absent`のRevisionをいう。本文のない版は`text.sources`を持たない（[HIST-08](../../loj-history/v1alpha1/01-history.md)）。したがって、変更後の記録版で本文のない版である版を宣言した`correction`・`officialCorrection`は、上の根拠の確かめを満たさず、本要件の規則で不合格とする。本文のない版には、訂正する本文がない。本文の内容を変えない版の宣言は変更検査で判定しない（[CHG-03](#chg-03-種類の宣言)）が、この不合格は宣言の誤りの判定ではなく、宣言した種類の検査（根拠の確かめ）の結果である。
-- 変更前の記録版で本文のない版に、版パッケージを加えて本文を補う変更は、`restoration`とする。本文の状態（`text.status`）の変更は`restoration`の範囲であり、`correction`・`officialCorrection`の変更してよい範囲に入らない。`correction`・`officialCorrection`で、宣言した版の`text.status`を変えるcommitと、変更前の記録版で本文のない版に版パッケージを加えるcommitは、範囲の外の変更として、本要件の規則で不合格とする。
+- 変更前の記録版で本文のない版に、版パッケージを加えて本文を補う変更は、`restoration`とする。本文の状態（`text.status`）の変更は、図の実体を加えて欠落を解く`metadata`（[CHG-01](#chg-01-変更の種類)）を除いて、`restoration`の範囲であり、`correction`・`officialCorrection`の変更してよい範囲に入らない。`correction`・`officialCorrection`で、宣言した版の`text.status`を変えるcommitと、変更前の記録版で本文のない版に版パッケージを加えるcommitは、範囲の外の変更として、本要件の規則で不合格とする。
 - `restoration`は本文を補う変更であり、本文を減らして本文のない版にする変更を含まない。`restoration`で宣言した版が、変更後の記録版で本文のない版であれば、変更前の本文の状態によらず、本要件の規則で不合格とする。変更前も本文のない版であれば本文の状態の宣言が更新されておらず、変更前に本文があれば本文を補う変更に当たらないためである。
 - `revisionFix`の「撤回・統合・分割した旧IDを再利用していない」は、変更前の記録版で`status`が`retracted`・`merged`・`split`のRevisionのrevision_idで、変更前の記録版では一つのRevisionだけが持つものを、変更後の記録版の履歴マニフェストで二つ以上のRevisionが持つかを確かめる。持てば、旧IDの再利用として報告する。変更前から二つ以上のRevisionが持っていたidは、そのcommitが生じた再利用ではないので、この検査では報告しない（変更前の記録版のL3で検出する）。
   - 撤回・統合・分割したRevisionは履歴マニフェストに残る（[HIST-10](../../loj-history/v1alpha1/01-history.md)）ので、別のRevisionが同じidを持てば、二つの項目が同じidを持つ。

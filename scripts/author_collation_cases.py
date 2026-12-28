@@ -76,7 +76,7 @@ def inputs(folder, mode, text, reading, roles=("illegible", "readable")):
         content.update(status="partial", gaps=[gap])
     if mode == "figureGap":
         # HIST-08: no artifact is cited for the figure, so the figure is a gap.
-        content.update(status="partial", gaps=[dict(text="第一条第一項の図", nodes=[FIGURE])])
+        content.update(status="partial", gaps=[dict(text="第一条第一項", nodes=[FIGURE])])
     if mode == "variance":
         content["variances"] = [dict(scope=dict(text="第一条第一項", nodes=[PARA]),
             readings=[dict(source="primary", locator="一頁", raw="施行"),
@@ -256,6 +256,17 @@ def cases():
             entry["rejectedBy"] = "schema"
         index.append(entry)
     write(C + "/manifest.json", dict(suite=SUITE, cases=index))
+    # TYPE-07: the number of the place of a figure matches the Figure below it, in a Scope of gaps. The input is coll-030's.
+    title = "図のある項の番号で書き、図のノードを指す欠落範囲"
+    known = {case["title"]: k for k, case in enumerate(common["cases"])}
+    at = known.get(title, len(common["cases"]))
+    ident = (common["cases"][at]["id"] if at < len(common["cases"])
+             else f"common-{max(int(case['id'].split('-')[1]) for case in common['cases']) + 1:03}")
+    path = f"conformance/{COMMON}/expected/{ident}.json"
+    write(path, dict(results=[dict(check="L3", category="evidence", result="pass")]))
+    common["cases"][at:at + 1] = [dict(id=ident, title=title, requirements=["TYPE-07", "HIST-08", "FIG-02"], check="L3",
+        category="evidence", normative=True, input=dict(kind="repository", path=C + "/valid/coll-030/repo"),
+        expected=path, success=True)]
     write(COMMON_INDEX, common)
 
 

@@ -2311,6 +2311,24 @@
           ]
         }
       ]
+    },
+    {
+      "id": "common-119",
+      "title": "図のある項の番号で書き、図のノードを指す欠落範囲",
+      "requirements": [
+        "TYPE-07",
+        "HIST-08",
+        "FIG-02"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/loj-collation/v1alpha1/valid/coll-030/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-119.json",
+      "success": true
     }
   ]
 }

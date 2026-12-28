@@ -102,7 +102,7 @@
 | `scripts/author_xref_unprocessable_cases.py` | common/v1alpha3の参照先のファイルを読めない条項参照の印（common-067〜069） | `author_xref_time_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_frozen_change_cases.py` | common/v1alpha3の検査器が処理しない版のcommitの変更検査（common-059〜061） | 知らない版（`loj/v9alpha9`）の版パッケージで処理しない版を表す。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_base_change_cases.py` | common/v1alpha3の条件に合わない`base`を与えた変更検査（common-062〜064） | 入力のcommitと`head`から到達できない枝`side`をbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
-| `scripts/author_collation_cases.py` | 照合記録のcoll-001〜031（010は欠番）、組11の`fixed`の文字列だけの原典照合（common/v1alpha3のcommon-066）と字体注記v1alpha3のglyph-001〜013 | 合成したバイト列と手書きの期待結果を展開する。common-066は、common/v1alpha3の索引にあれば題で見つけて同じ番号のまま書き直し、なければ末尾に加える。末尾に追加し、生成後はハッシュと差分を確認する |
+| `scripts/author_collation_cases.py` | 照合記録のcoll-001〜031（010は欠番）、組11の`fixed`の文字列だけの原典照合（common/v1alpha3のcommon-066）、図の欠落範囲の番号（同common-119）と字体注記v1alpha3のglyph-001〜013 | 合成したバイト列と手書きの期待結果を展開する。common-066とcommon-119は、common/v1alpha3の索引にあれば題で見つけて同じ番号のまま書き直し、なければ末尾に加える。末尾に追加し、生成後はハッシュと差分を確認する |
 | `scripts/author_next_cases.py` | 共通・履歴・字体注記・登録台帳・再構築の索引 | 負例は正例の写しに一か所の変更を加えて作り、元と変更を索引の`derivedFrom`に書く。正例のファイルは手で書いて保守する。正例を直したら、このスクリプトを実行して写しを揃える |
 | `scripts/author_data.py` | v1alpha1の資料 | v1alpha1は凍結したので実行しない |
 
