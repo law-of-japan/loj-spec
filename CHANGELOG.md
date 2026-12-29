@@ -2,6 +2,14 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 範囲のラベルの照合のケースを加え、制限と対応表の古い記述を直す（草案）
+
+`loj/v1alpha4`と、組み合わせて使う版の公開の準備である。規範の本文、schema、既存の期待結果は変えていない。
+
+- common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)の、範囲のラベルの形の部分の照合を確かめるケースがなかったので、正例common-125〜127と負例common-128・129を加えた（`scripts/author_range_scope_cases.py`、[law-of-japan/loj-spec#265](https://github.com/law-of-japan/loj-spec/issues/265)）。
+- [要件との対応表](docs/coverage.md#ケースのない要件)の、照合記録の大文字・小文字の違いのケースがないとする記述を、coll-023で確かめているという記述に直した（[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)）。
+- [制限](docs/limitations.md#未対応予約)で、原典資料の実体の識別を、組13で記録できるという記述に直した。本文のある版を本文のない版に改める変更は、common/v1alpha3でも定めず見送ることを書いた。
+
 ## 改正内容の中の項・号・細分に置いた図を違反とする（草案）
 
 - loj/v1alpha4の[DIR-02](spec/v1alpha4/05-directives.md#dir-02-対応入れ子空の禁止)の親の表で、`figure`の親から、改正内容の中の項・号・細分を除いた。[BASIC-03](spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの)と[FIG-01](spec/v1alpha4/12-figures.md#fig-01-図の位置)は改正内容の中の図を未対応としていたが、DIR-02と[AST-01](spec/v1alpha4/06-semantic-model.md#ast-01-意味astの形)の表からは違反を導けなかった（[law-of-japan/loj-spec#462](https://github.com/law-of-japan/loj-spec/issues/462)）。
