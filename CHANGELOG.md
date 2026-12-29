@@ -18,6 +18,11 @@
 - 公開したcommon/v1alpha1・v1alpha2の表にも、LISTとAMENDがなかった。表は変えず、L1の規則であるという説明の補足を加えた。loj/v1alpha2・v1alpha3の規則とレベルの表がすでにL1とし、既存の負例もL1の違反としているので、どの入力の適合の結果、診断の規則、ASTも変わらない。この二つの版と組み合わせるloj/v1alpha2・v1alpha3にはAST-03がなく、CLREFの系列もないので、ほかの行に欠けはない。
 - 適合ケースと期待結果は変えていない。
 
+## 版パッケージの規則とレベルの表に、HEAD-05を加える（草案）
+
+- loj/v1alpha4の[規則とレベル](spec/v1alpha4/10-validation.md#規則とレベル)の表に、[HEAD-05](spec/v1alpha4/04-headings.md#head-05-底本の誤りのある見出し)（L1）がなかったので加えた。L1と原典照合の分担を各要件の本文に委ねる箇条にも挙げた。
+- この章は要件の要約であり、HEAD-05の本文、適合ケース、期待結果は変えていない。
+
 ## 図の位置と内容の記録の仕方を定める（草案）
 
 - loj/v1alpha4に[FIG-01・FIG-02](spec/v1alpha4/12-figures.md)を加えた。項・号・細分の本文と附属資料の図の位置を、`<!-- loj:figure number=1 -->`のマーカーで書き、意味ASTでは`Figure`ノードとする（[law-of-japan/loj-spec#450](https://github.com/law-of-japan/loj-spec/issues/450)）。図の中の字は、本文に起こさない（[law-of-japan/loj-spec#451](https://github.com/law-of-japan/loj-spec/issues/451)）。
