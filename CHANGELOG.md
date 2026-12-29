@@ -5,6 +5,7 @@
 ## 原典の行の間の空きを組版とし、本文に空行を書かないと定める（草案）
 
 - loj/v1alpha4の[MD-04](spec/v1alpha4/03-markdown.md#md-04-字間と改行)で、本文に空行を書かないことと、GFMの表・リスト等と前後の字の間にだけ空行を一つ書くことを定めた。以前は定めがなく、同じ字を写しても原典照合の結果が分かれた（[law-of-japan/loj-spec#467](https://github.com/law-of-japan/loj-spec/issues/467)）。
+- 空行で終わるHTMLブロック（`<div>`等）の後に見出し・マーカーの行が続くときも、空行を一つ書くとした。空行がないと、マーカーがHTMLブロックに取り込まれる。
 - [FIG-01](spec/v1alpha4/12-figures.md#fig-01-図の位置)の例から空行を除いた。
 - L1の結果、既存の期待結果、公開した版の本文は変えていない。
 - 理由は[DDR-012](docs/design-decisions/012-version-package-v1alpha2.md#本文の空行2026-12-29)にある。
