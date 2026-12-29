@@ -72,6 +72,10 @@ NEGATIVES = [
     # A file outside the YAML data model has a known version here, so its REG-01 is a violation; its id is not read.
     ("統合先のRecordのファイルにYAMLの構文エラーがある", ["REG-02", "REG-01", "CORE-03", "VAL-04"],
      [merged("tfy1ccapzk"), (DECREE, "status: active\n", "status: [active\n")], ["REG-01", UNDETERMINED], "fail"),
+    # The rules of the common types are reported with the version of the common types (VAL-07).
+    ("Recordのファイルの中で重複するSourceのid", ["TYPE-02"],
+     [(LAW, "numbers:\n", "  - id: src-egov\n    kind: other\n    title: 同じidの別の資料（適合ケース）\nnumbers:\n")],
+     "TYPE-02"),
 ]
 # Titles of the cases whose input YAML is outside the data model or has an unknown schemaVersion, and so fits no
 # schema (CONTRIBUTING, rejectedBy).
@@ -127,7 +131,7 @@ def registry_v3_cases():
         mixed = rules == [("CORE-05", "error")]
         result = given[0] if given else "incomplete" if mixed else "fail"
         write_json(path, {"results": [{"check": "registry", "result": result}],
-                          "diagnostics": [diag(r, COMMON if mixed else SUITE, klass) for r, klass in rules]})
+                          "diagnostics": [diag(r, COMMON if mixed or r.startswith("TYPE-") else SUITE, klass) for r, klass in rules]})
         cases.append(dict(id=ident, title=title, requirements=requirements, check="registry", normative=True,
                           input=dict(kind="registry", path=rel(dest)), expected=rel(path), success=False,
                           **({"rejectedBy": "schema"} if title in NO_SCHEMA else {}), derivedFrom=[derived]))

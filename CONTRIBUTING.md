@@ -82,7 +82,7 @@
 | `scripts/author_l4_combination_cases.py` | common/v1alpha3のRecordごとの組のL4（common-040〜042） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_interval_order_cases.py` | common/v1alpha3の月の精度の時点の順序（common-043〜045） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_collation_change_cases.py` | common/v1alpha3の照合記録を従属して変える変更検査（common-046〜048） | rebuild-001の二つの版を組13にした入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
-| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜013 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
+| `scripts/author_registry_v3_cases.py` | loj-registry/v1alpha3のreg-001〜014 | loj-registry/v1alpha2のreg-001の写しの正例と、それを変えた負例を書き出す。索引を書き直す |
 | `scripts/author_pair_common_cases.py` | common/v1alpha3の組の共通の型の版で公開した種類の版のファイルを判定するケース（common-054・055） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_time_cases.py` | common/v1alpha3の版を省いた条項参照の施行時点の比べ方（common-049〜053） | 入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_xref_successor_cases.py` | common/v1alpha3の期間中の後続版の再検査（common-070） | `author_xref_unprocessable_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
@@ -100,6 +100,7 @@
 | `scripts/author_figure_cases.py` | v1alpha4のpkg-073〜089（図の位置）と、common/v1alpha3のcommon-120（図の実体を加える変更） | `author_ruby_cases.py`と`author_collation_cases.py`の後に実行する（common-120は、coll-030のファイルを読んで`git bundle`を作る）。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す。図の原典照合のケース（coll-027〜031）は`author_collation_cases.py`が作る |
 | `scripts/author_partial_change_cases.py` | common/v1alpha3の、本文の一部が欠けた版の変更検査（common-121〜124） | `author_figure_cases.py`の後に実行する。coll-030のファイルを読んで`git bundle`を作り、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_range_scope_cases.py` | common/v1alpha3の、Scopeの範囲のラベルの形の部分の照合（common-125〜130） | `author_partial_change_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。写しで作る入力は、元と変更を索引の`derivedFrom`に書く。索引にあるケースは題で見つけて同じ番号のまま書き直す |
+| `scripts/author_source_id_cases.py` | common/v1alpha3の、履歴マニフェストの中で重複するSourceの`id`（common-131） | `author_range_scope_cases.py`の後に実行する |
 | `scripts/author_chg_shape_cases.py` | common/v1alpha3の正本ブランチのmergeのcommitと、実行可能にした版パッケージのファイル（common-078・079） | `author_alias_cases.py`の後に実行する。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
 | `scripts/author_xref_unprocessable_cases.py` | common/v1alpha3の参照先のファイルを読めない条項参照の印（common-067〜069） | `author_xref_time_cases.py`の後に実行する。入力と期待結果を書き出し、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま書き直す |
 | `scripts/author_frozen_change_cases.py` | common/v1alpha3の検査器が処理しない版のcommitの変更検査（common-059〜061） | 知らない版（`loj/v9alpha9`）の版パッケージで処理しない版を表す。入力のcommitをbundleにし、索引の末尾に加える。索引にあるケースは題で見つけて同じ番号のまま作り直す。生成後は差分とbase・headを確かめる |
