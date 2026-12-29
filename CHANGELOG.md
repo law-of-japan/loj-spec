@@ -2,6 +2,16 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 組11・13の7つの版の公開（2026-12-29）
+
+[組み合わせて使える版](spec/README.md#組み合わせて使える版)の組11・13で使う7つの版を、草案から公開にした（[版の状態](spec/README.md#版の状態)）。以後、これらの版の意味は変えない。意味を変えるときは、版番号を上げた新しい版を草案として作る（CORE-04）。
+
+- 公開した版: `loj/v1alpha4`、`common/v1alpha3`（共通の型）、`loj-history/v1alpha2`、`loj-glyphs/v1alpha3`、`loj-collation/v1alpha1`、`loj-registry/v1alpha3`、`loj-rebuild/v1alpha2`。
+- 対応表の組は、すべて公開した版からなる。組11・13、再構築報告の版、登録台帳の版の表から「草案」の印を外した。
+- 公開の前の手順（[CONTRIBUTING](CONTRIBUTING.md#版の状態と公開)）: 規範のケース1,066件を検査器（`loj-validator` `9fe818a`）で実行し、すべて期待どおりであった。公開の後では版番号を上げないと直せない論点を、解決するか[制限](docs/limitations.md)に書いた。
+- 公開したcommitに、schemaVersionと同じ名前のタグ（共通の型は`common/v1alpha3`）を打つ。
+- README・制限・要件との対応表と、`common/v1alpha3`の冒頭の、これらの版を草案とした記述を直した。意味は変えていない。
+
 ## 原典の行の間の空きを組版とし、本文に空行を書かないと定める（草案）
 
 - loj/v1alpha4の[MD-04](spec/v1alpha4/03-markdown.md#md-04-字間と改行)で、本文に空行を書かないことと、GFMの表・リスト等と前後の字の間にだけ空行を一つ書くことを定めた。以前は定めがなく、同じ字を写しても原典照合の結果が分かれた（[law-of-japan/loj-spec#467](https://github.com/law-of-japan/loj-spec/issues/467)）。
