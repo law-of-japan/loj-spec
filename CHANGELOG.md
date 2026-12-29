@@ -8,7 +8,7 @@
 
 - 公開した版: `loj/v1alpha4`、`common/v1alpha3`（共通の型）、`loj-history/v1alpha2`、`loj-glyphs/v1alpha3`、`loj-collation/v1alpha1`、`loj-registry/v1alpha3`、`loj-rebuild/v1alpha2`。
 - 対応表の組は、すべて公開した版からなる。組11・13、再構築報告の版、登録台帳の版の表から「草案」の印を外した。
-- 公開の前の手順（[CONTRIBUTING](CONTRIBUTING.md#版の状態と公開)）: 規範のケース1,066件を検査器（`loj-validator` `9fe818a`）で実行し、すべて期待どおりであった。公開の後では版番号を上げないと直せない論点を、解決するか[制限](docs/limitations.md)に書いた。
+- 公開の前の手順（[CONTRIBUTING](CONTRIBUTING.md#版の状態と公開)）: 規範のケース1,066件を検査器（`loj-validator` `9fe818a`）で実行し、すべて期待どおりであった（結果は公開のPR [law-of-japan/loj-spec#470](https://github.com/law-of-japan/loj-spec/pull/470#issuecomment-8188606896) に添付した）。公開の後では版番号を上げないと直せない論点を、解決するか[制限](docs/limitations.md)に書いた。
 - 公開したcommitに、schemaVersionと同じ名前のタグ（共通の型は`common/v1alpha3`）を打つ。
 - README・制限・要件との対応表と、`common/v1alpha3`の冒頭の、これらの版を草案とした記述を直した。意味は変えていない。
 

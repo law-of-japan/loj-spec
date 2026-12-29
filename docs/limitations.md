@@ -105,7 +105,7 @@
 
 ### 組11・13の公開の前の実行（2026-12-29）
 
-検査器の`main`（[9fe818a](https://github.com/law-of-japan/loj-validator/commit/9fe818ab0aa8410928cc2291b381f733a5d874e3)）で、規範のケースをすべて実行した。検査器が固定する仕様の写しは、公開のPRの元のcommit（[50843ca](https://github.com/law-of-japan/loj-spec/commit/50843ca21929e34cceaa6269afee4bb6c133b84e)）と同じである。15索引の規範の1,066件すべてが期待結果と一致した。ケースごとの結果は公開のPRに添付し、このリポジトリには置かない（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
+検査器の`main`（[9fe818a](https://github.com/law-of-japan/loj-validator/commit/9fe818ab0aa8410928cc2291b381f733a5d874e3)）で、規範のケースをすべて実行した。検査器が固定する仕様の写しは、公開のPRの元のcommit（[50843ca](https://github.com/law-of-japan/loj-spec/commit/50843ca21929e34cceaa6269afee4bb6c133b84e)）と同じである。15索引の規範の1,066件すべてが期待結果と一致した。結果は公開のPR（[law-of-japan/loj-spec#470](https://github.com/law-of-japan/loj-spec/pull/470#issuecomment-8188606896)）に添付し、このリポジトリには置かない（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
 
 ## 凍結した版（loj/v1alpha1）
 
