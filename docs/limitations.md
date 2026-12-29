@@ -2,18 +2,18 @@
 
 ## 正式な範囲
 
-[組み合わせて使える版](../spec/README.md#組み合わせて使える版)の組1・3・4・5は、すべて公開した版からなる（組1は2026-11-26、組3〜5は2026-12-03に公開）。組2・6・7・8〜10・12は欠番である。組1・4を除く組に付ける再構築報告v1alpha2は草案である。組13は履歴v1alpha2、[字体注記v1alpha3](../spec/loj-glyphs/v1alpha3/01-glyphs.md)と照合記録v1alpha1を使う。組11・13は版パッケージv1alpha4と共通の型v1alpha3の草案を使う。版の状態は[版の状態](../spec/README.md#版の状態)による。
+[組み合わせて使える版](../spec/README.md#組み合わせて使える版)の組は、すべて公開した版からなる（組1は2026-11-26、組3〜5は2026-12-03、組11・13は2026-12-29に公開）。組2・6・7・8〜10・12は欠番である。組13は履歴v1alpha2、[字体注記v1alpha3](../spec/loj-glyphs/v1alpha3/01-glyphs.md)と照合記録v1alpha1を使う。組11・13は版パッケージv1alpha4と共通の型v1alpha3を使う。版の状態は[版の状態](../spec/README.md#版の状態)による。
 
 | 組 | 版パッケージと共通の型 | 履歴 | 字体注記 | 付けられる再構築報告 |
 |---|---|---|---|---|
 | 1 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha1 | v1alpha1 |
-| 3 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha1 | v1alpha2（草案） |
+| 3 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha1 | v1alpha2 |
 | 4 | v1alpha2・common/v1alpha1 | v1alpha1 | v1alpha2 | v1alpha1 |
-| 5 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha2 | v1alpha2（草案） |
-| 11（草案） | v1alpha4・common/v1alpha3 | v1alpha1 | v1alpha2 | v1alpha2（草案） |
-| 13（草案） | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha3 | v1alpha2（草案） |
+| 5 | v1alpha3・common/v1alpha2 | v1alpha1 | v1alpha2 | v1alpha2 |
+| 11 | v1alpha4・common/v1alpha3 | v1alpha1 | v1alpha2 | v1alpha2 |
+| 13 | v1alpha4・common/v1alpha3 | v1alpha2 | v1alpha3 | v1alpha2 |
 
-登録台帳の版は組を区別する列ではなく、いまはどの組でも`loj-registry/v1alpha1`・`v1alpha2`・`v1alpha3`（草案）の登録台帳を一緒に読める（[登録台帳の版](../spec/README.md#登録台帳の版)）。一つの登録台帳に版の違うRecordのファイルが混ざる記録版は、処理不能になる。
+登録台帳の版は組を区別する列ではなく、いまはどの組でも`loj-registry/v1alpha1`・`v1alpha2`・`v1alpha3`の登録台帳を一緒に読める（[登録台帳の版](../spec/README.md#登録台帳の版)）。一つの登録台帳に版の違うRecordのファイルが混ざる記録版は、処理不能になる。
 再構築報告は組を区別する列ではなく、旧リポジトリから移したRecordだけが付ける（[再構築報告の版](../spec/README.md#再構築報告の版)）。組13は照合記録v1alpha1も使える。
 
 - 版パッケージ（`loj/v1alpha2`）のL0・L1: 編〜目、条、項、号、細分1〜10、枝番号、削除条、本則、keyを持つ附則、不透明な附属資料、無番号の項、項・号・細分の本文の中の表、前文と制定文、不透明な目次（[BASIC-03](../spec/v1alpha2/01-overview.md)）。
@@ -33,8 +33,8 @@
 | 他法令・同じ法令の別の版・改正規定の中の参照（L2の印） | 印で表さない（REF-03、REF-04）。組11・13では他法令と明記した自法令の別の版を条項参照で指せる。自法令を改める改正規定の中の参照も、印を置けない |
 | 表のセルと法令全体を指す参照（L2の印） | 参照先にできない（REF-05）。セルのIDは行の中の位置で決まり、法令全体は同じ版パッケージの中で必ず解決するため |
 | 布告等の配布本との照合 | loj-glyphs/v1alpha1では官報創刊前の公布本文を定めていない。v1alpha2では配布本との照合状態を版単位で記録する。照合した範囲と `glyphCheck` の値が合うかは機械で検査しない。一部だけを照合した場合の範囲は、各Evidenceの箇所と資料から読み取る。頒布による公布の正誤の扱いは定めていない（GLYPH-07） |
-| L3の原典照合（SRCM-01） | [common/v1alpha3の草案](../spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)で定めた。組13ではノード単位で照合できる。翻字の独立性、画像との一致、注記の判断は人が確かめる。頁内の領域やノード内の頁の境目は記録しない。組11では照合記録を持てず、本文のある版は未完了である |
-| L4の条項参照の解決（XREF-04） | [組11・13の草案](../spec/common/v1alpha3/10-cross-record.md)で定める。印は任意で、網羅性や語句との対応を保証しない。立法上の誤りで当初から存在しない条は印を付けずに記録できる。登録空間を指定する構文はない。以前の組では予約であり、v1alpha3は`lojxref:`をL1で拒む |
+| L3の原典照合（SRCM-01） | [common/v1alpha3](../spec/common/v1alpha3/12-source-match.md#srcm-01-l3の原典照合)で定めた。組13ではノード単位で照合できる。翻字の独立性、画像との一致、注記の判断は人が確かめる。頁内の領域やノード内の頁の境目は記録しない。組11では照合記録を持てず、本文のある版は未完了である |
+| L4の条項参照の解決（XREF-04） | [組11・13の共通の型](../spec/common/v1alpha3/10-cross-record.md)で定める。印は任意で、網羅性や語句との対応を保証しない。立法上の誤りで当初から存在しない条は印を付けずに記録できる。登録空間を指定する構文はない。以前の組では予約であり、v1alpha3は`lojxref:`をL1で拒む |
 | 再構築報告を持つリポジトリ | 組1・4では再構築報告v1alpha1、ほかのすべての組では再構築報告v1alpha2で報告を保持できる（[再構築報告の版](../spec/README.md#再構築報告の版)）。組11への[移行](../spec/v1alpha4/06-semantic-model.md#ast-03-旧版からのastの対応表)には全版の比較可能なASTが必要である。v1alpha2で予約スキームのリンクを持つ入力は先に直す。[調査した7件](design-decisions/039-migration.md)のうち民法はL1不合格で、移行の判定は未完了になる |
 | 号の順位表示 | 「第」と漢数字一成分だけ。枝番号や算用数字との組合せを順位表示として受け付けない。通常の号との混在を許す（[DISP-01](../spec/v1alpha3/05-directives.md)） |
 | 表の参照と字体注記 | 不透明な附属資料では内部の行を指せない。構造を記録してもセルはL2の参照先にならない。構造化に伴い注記のノードと位置を見直す（[DDR-036](design-decisions/036-appendix-tables.md)） |
@@ -102,6 +102,10 @@
 [検査器 651f603](https://github.com/law-of-japan/loj-validator/commit/651f603d5a9e2b477626b40bb0da5ae07e5e51c8)と[仕様 2c47c8d](https://github.com/law-of-japan/loj-spec/commit/2c47c8d543e8bf254425f187da698677259c7d50)で再検証した。上の23件を含め、回帰検査も合わせた9索引の規範の782件すべてが期待結果と一致した。この組み合わせで未解決の食い違いはない。
 
 公開の前に（2026-12-03）、検査器の`main`（[efbe34d](https://github.com/law-of-japan/loj-validator/commit/efbe34d9870f312ae126d31ab5345764d0b864c6)。651f603の後に、附属資料のマーカーの判定の順とScopeの照合の区別の修正を含む）で、規範のケースをすべて実行し直した。検査器が固定する仕様の写しは2c47c8dで、置き換えずに実行した。2c47c8dから公開のPRの元のcommitまでの差は、制限一覧と変更履歴だけである。9索引の規範の782件すべてが期待結果と一致した。結果は公開のPR（[law-of-japan/loj-spec#237](https://github.com/law-of-japan/loj-spec/pull/237#issuecomment-7378405418)）に添付し、このリポジトリには置かない（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
+
+### 組11・13の公開の前の実行（2026-12-29）
+
+検査器の`main`（[9fe818a](https://github.com/law-of-japan/loj-validator/commit/9fe818ab0aa8410928cc2291b381f733a5d874e3)）で、規範のケースをすべて実行した。検査器が固定する仕様の写しは、公開のPRの元のcommit（[50843ca](https://github.com/law-of-japan/loj-spec/commit/50843ca21929e34cceaa6269afee4bb6c133b84e)）と同じである。15索引の規範の1,066件すべてが期待結果と一致した。結果は公開のPR（[law-of-japan/loj-spec#470](https://github.com/law-of-japan/loj-spec/pull/470#issuecomment-8188606896)）に添付し、このリポジトリには置かない（[公開の手順](../CONTRIBUTING.md#版の状態と公開)）。
 
 ## 凍結した版（loj/v1alpha1）
 
