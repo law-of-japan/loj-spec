@@ -2551,6 +2551,37 @@
           ]
         }
       ]
+    },
+    {
+      "id": "common-130",
+      "title": "範囲のラベルの形の部分の端が、版の別の範囲の削除条に含まれるときを判定不能とする",
+      "requirements": [
+        "TYPE-07",
+        "TYPE-08",
+        "HEAD-04"
+      ],
+      "check": "L3",
+      "category": "evidence",
+      "normative": true,
+      "input": {
+        "kind": "repository",
+        "path": "conformance/common/v1alpha3/valid/common-130/repo"
+      },
+      "expected": "conformance/common/v1alpha3/expected/common-130.json",
+      "success": true,
+      "derivedFrom": [
+        {
+          "path": "conformance/common/v1alpha3/valid/common-130/repo",
+          "from": "conformance/common/v1alpha3/valid/common-125/repo",
+          "edits": [
+            {
+              "file": "history.yaml",
+              "old": "{text: 第二條乃至第四條, nodes: [\"8ab2m4d9cd/main/article/2:4\"]}",
+              "new": "{text: 第一条及び第三条, nodes: [\"8ab2m4d9cd/main/article/1\", \"8ab2m4d9cd/main/article/2:4\"]}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
