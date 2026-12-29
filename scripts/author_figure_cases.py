@@ -89,18 +89,30 @@ POSITIVE = [
 ]
 
 BODY = "雲旗の形は、次の図のとおりとする。\n"
+
+
+def amended(instruction, content):
+    return article("架空雲法の一部を次のように改正する。\n<!-- loj:amendment number=1 -->\n" + instruction
+                   + "<!-- loj:amendment-content -->\n" + content
+                   + "<!-- loj:end-amendment-content -->\n<!-- loj:end-amendment -->\n")
+
+
 NEGATIVE = [
     ("連番でない図の番号", article(BODY + figure(1) + "旗竿の形は、次の図のとおりとする。\n" + figure(3)), "FIG-01"),
     ("重複した図の番号", article(BODY + figure(1) + "旗竿の形は、次の図のとおりとする。\n" + figure(1)), "FIG-01"),
     ("numberのない図のマーカー", article(BODY + "<!-- loj:figure -->\n"), "DIR-01"),
     ("図の終了のマーカー", article(BODY + figure(1) + "<!-- loj:end-figure -->\n"), "DIR-01"),
     ("表のセルの中の図", article("雲旗の形は、次の表のとおりとする。\n" + TABLE.format("旗の図\n" + figure(1))), "DIR-02"),
-    ("改正内容の中の図", article("架空雲法の一部を次のように改正する。\n<!-- loj:amendment number=1 -->\n別図を次のように改める。\n"
-                        "<!-- loj:amendment-content -->\n旗の図\n" + figure(1)
-                        + "<!-- loj:end-amendment-content -->\n<!-- loj:end-amendment -->\n"), "DIR-02"),
+    ("改正内容の中の図", amended("別図を次のように改める。\n", "旗の図\n" + figure(1)), "DIR-02"),
     ("列記の中の図", article("雲旗の色は、次のとおりとする。\n<!-- loj:list number=1 -->\n白\n" + figure(1) + "<!-- loj:end-list -->\n"), "DIR-02"),
     ("条の直下の図", "# 第一条\n" + figure(1) + paragraph("雲旗の形は、前の図のとおりとする。\n"), "DIR-02"),
     ("図だけで本文のない項", article(figure(1)), "DIR-02"),
+    ("改正内容の中の項の図", amended("第二条に次の一項を加える。\n", "<!-- loj:paragraph number=2 -->\n２　雲旗の形は、次の図のとおりとする。\n"
+                           + figure(1) + "<!-- loj:end-paragraph -->\n"), "DIR-02"),
+    ("改正内容の中の条の項の図", amended("第二条を次のように改める。\n", "# 第二条\n" + paragraph(BODY + figure(1))), "DIR-02"),
+    ("改正内容の中の号の図", amended("第二条に次の一号を加える。\n", item("一　雲の形は、次の図による。\n" + figure(1))), "DIR-02"),
+    ("改正内容の中の細分の図", amended("第二条第一号に次のように加える。\n", "<!-- loj:subitem level=1 number=1 -->\nイ　積雲の形は、次の図による。\n"
+                            + figure(1) + "<!-- loj:end-subitem -->\n"), "DIR-02"),
 ]
 
 

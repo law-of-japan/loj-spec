@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 改正内容の中の項・号・細分に置いた図を違反とする（草案）
+
+- loj/v1alpha4の[DIR-02](spec/v1alpha4/05-directives.md#dir-02-対応入れ子空の禁止)の親の表で、`figure`の親から、改正内容の中の項・号・細分を除いた。[BASIC-03](spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの)と[FIG-01](spec/v1alpha4/12-figures.md#fig-01-図の位置)は改正内容の中の図を未対応としていたが、DIR-02と[AST-01](spec/v1alpha4/06-semantic-model.md#ast-01-意味astの形)の表からは違反を導けなかった（[law-of-japan/loj-spec#462](https://github.com/law-of-japan/loj-spec/issues/462)）。
+- 改正内容の中の図は、改正内容の直下か、その中の項・号・細分（条の中のものを含む）かによらず、DIR-02の規則で報告する。BASIC-03、FIG-01、AST-01、[LIST-02](spec/v1alpha4/09-structures.md#list-02-列記の範囲)の記述をそろえた。
+- 負例pkg-086〜089を加えた。既存の期待結果と、公開した版の本文は変えていない。`verify.py`は、正例のASTで、改正内容の中に図がないかを検査する。
+- 理由は[DDR-048](docs/design-decisions/048-figures.md#改正内容の中の項号細分の図)にある。
+
 ## 本文の一部が欠けた版の変更検査と、欠落範囲の書き方を定める（草案）
 
 - common/v1alpha3の[CHG-04](spec/common/v1alpha3/07-changes.md#chg-04-astを生成できない版)で、本文の状態が`partial`の版も、L1に合格してASTを生成できれば、ASTを比べるとした。以前は判定不能としていた（[law-of-japan/loj-spec#459](https://github.com/law-of-japan/loj-spec/issues/459)）。
