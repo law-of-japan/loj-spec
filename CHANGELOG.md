@@ -5,7 +5,7 @@
 ## Sourceのidの重複の適合ケースを加える
 
 - `common/v1alpha3`の[TYPE-02](spec/common/v1alpha3/05-types.md#type-02-source)が定める、ファイルの中でのSourceの`id`の一意に、負例を加えた。履歴マニフェスト（common-131）は根拠の区分、登録台帳のRecord（reg-014）は登録台帳の検査で不合格とし、どちらもTYPE-02で報告する。
-- 仕様の本文、schema、既存の期待結果は変えていない。ケースがなかったため、検査器の誤りが公開の前の全件実行で見つからなかった（[law-of-japan/loj-spec#470](https://github.com/law-of-japan/loj-spec/pull/470)）。
+- 公開した版へのケースの追加であり、版の意味は変えない。仕様の本文、schema、既存の期待結果も変えていない。ケースがなかったため、検査器の誤りが公開の前の全件実行で見つからなかった（[law-of-japan/loj-spec#470](https://github.com/law-of-japan/loj-spec/pull/470)）。
 
 ## 組11・13の7つの版の公開（2026-12-29）
 
