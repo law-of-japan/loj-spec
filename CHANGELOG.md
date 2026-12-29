@@ -8,7 +8,7 @@
 
 - common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)の、範囲のラベルの形の部分の照合を確かめるケースがなかったので、正例common-125〜127と負例common-128・129を加えた（`scripts/author_range_scope_cases.py`、[law-of-japan/loj-spec#265](https://github.com/law-of-japan/loj-spec/issues/265)）。
 - [要件との対応表](docs/coverage.md#ケースのない要件)の、照合記録の大文字・小文字の違いのケースがないとする記述を、coll-023で確かめているという記述に直した（[law-of-japan/loj-spec#321](https://github.com/law-of-japan/loj-spec/issues/321)）。
-- [制限](docs/limitations.md#未対応予約)で、原典資料の実体の識別を、組13で記録できるという記述に直した。本文のある版を本文のない版に改める変更は、common/v1alpha3でも定めず見送ることを書いた。
+- [制限](docs/limitations.md#未対応予約)で、原典資料の実体の識別を、組13で記録できるという記述に直した。公開した組の版では見送った論点（[law-of-japan/loj-spec#130](https://github.com/law-of-japan/loj-spec/issues/130)）で、草案の版で定めたことに制限の記述が追い付いていなかった。理由は[DDR-040](docs/design-decisions/040-artifacts.md)にある。本文のある版を本文のない版に改める変更は、common/v1alpha3でも定めず見送ることを書いた。
 
 ## 改正内容の中の項・号・細分に置いた図を違反とする（草案）
 
