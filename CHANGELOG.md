@@ -2,6 +2,13 @@
 
 見出しの「草案」は、[草案の版](spec/README.md#版の状態)への変更であることを示す。版の状態の正は、[規範仕様の入口](spec/README.md#規範とするもの)の表にある。版を公開したときは、公開の日付の項目を加える。
 
+## 原典の行の間の空きを組版とし、本文に空行を書かないと定める（草案）
+
+- loj/v1alpha4の[MD-04](spec/v1alpha4/03-markdown.md#md-04-字間と改行)で、本文に空行を書かないことと、GFMの表・リスト等と前後の字の間にだけ空行を一つ書くことを定めた。以前は定めがなく、同じ字を写しても原典照合の結果が分かれた（[law-of-japan/loj-spec#467](https://github.com/law-of-japan/loj-spec/issues/467)）。
+- [FIG-01](spec/v1alpha4/12-figures.md#fig-01-図の位置)の例から空行を除いた。
+- L1の結果、既存の期待結果、公開した版の本文は変えていない。
+- 理由は[DDR-012](docs/design-decisions/012-version-package-v1alpha2.md#本文の空行2026-12-29)にある。
+
 ## 範囲のラベルの形の部分の切り出しと、一致に要るノードの場所を書く（草案）
 
 - common/v1alpha3の[TYPE-07](spec/common/v1alpha3/05-types.md#type-07-scopeとノードの照合)で、範囲のラベルの形の部分（「第二條乃至第四條」等）は、列の定義によらず全体を一つの番号で指す部分とすることと、一致に要るノードは`nodes`にあるものとすることを書いた。文だけでは別の読みを排除できなかった（[law-of-japan/loj-spec#465](https://github.com/law-of-japan/loj-spec/issues/465)）。
