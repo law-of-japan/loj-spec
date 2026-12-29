@@ -159,7 +159,8 @@ def inspect_manifest(path, validator, version="loj/v1alpha1"):
 RANK = {"Part": 1, "Chapter": 2, "Section": 3, "Subsection": 4, "Division": 5, "Article": 6}
 TEXT_KINDS = {"Paragraph", "Item", "Subitem", "AppendedMaterial"}
 TEXT_KINDS_V2 = TEXT_KINDS | {"List", "Cell", "Preamble", "EnactStatement", "Toc", "Amendment", "AmendmentContent"}
-# FIG-01 of loj/v1alpha4: a figure is one marker line without a close; the kinds that may hold one.
+# FIG-01, DIR-02 of loj/v1alpha4: a figure is one marker line without a close; the kinds that may hold one,
+# outside the content of an amendment.
 FIGURE_PARENTS = {"Paragraph", "Item", "Subitem", "AppendedMaterial"}
 CONTAINERS_V2 = {"paragraph": "Paragraph", "item": "Item", "subitem": "Subitem", "list": "List", "table": "Table", "row": "Row",
                  "cell": "Cell", "preamble": "Preamble", "enact-statement": "EnactStatement", "toc": "Toc",
@@ -335,7 +336,8 @@ def check_tree(ast, man, v2=False):
         if kind in RANK and kind != "Article" or kind in ("MainProvision", "SupplementaryProvision"):
             require(bool(children), "Empty structural container")
         figures = [c for c in children if c["kind"] == "Figure"]
-        require(not figures or man["schemaVersion"] == "loj/v1alpha4" and kind in FIGURE_PARENTS, "Figure parent: " + ident)
+        require(not figures or man["schemaVersion"] == "loj/v1alpha4" and kind in FIGURE_PARENTS and not quoted,
+                "Figure parent: " + ident)
         require([c["number"] for c in figures] == [str(i) for i in range(1, len(figures) + 1)], "Figure order: " + ident)
         if kind == "Figure":
             require(not content and node["display"] == "", "Figure with content or display: " + ident)

@@ -1418,6 +1418,17 @@ class FigureTests(unittest.TestCase):
         article["content"].append(dict(self.figures[0], id=article["id"] + "/figure/1"))
         self.check("Figure parent")
 
+    def test_parent_in_amendment_content(self):
+        parent = self.paragraph["id"] + "/amendment/1/content/paragraph/2"
+        fields = dict(number=None, display="")
+        figure = dict(self.figures[0], id=parent + "/figure/1")
+        quoted = dict(kind="Paragraph", id=parent, number="2", display="２", numbering="explicit",
+                      content=[{"text": "２　雲旗の形は、次の図のとおりとする。\n"}, figure])
+        content = dict(fields, kind="AmendmentContent", id=self.paragraph["id"] + "/amendment/1/content", content=[quoted])
+        self.paragraph["content"].append(dict(kind="Amendment", id=self.paragraph["id"] + "/amendment/1", number="1", display="",
+                                              instruction="explicit", content=[{"text": "第二条に次の一項を加える。\n"}, content]))
+        self.check("Figure parent: " + parent)
+
 
 class ApplicabilityFixtureTests(unittest.TestCase):
     def test_authored_cases_match(self):

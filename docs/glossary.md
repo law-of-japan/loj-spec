@@ -94,7 +94,7 @@
 | 表示番号、display | `display` | 原文のラベルや番号のtokenをそのまま保持した値。番号の比較には使わない | [DISP-01](../spec/v1alpha2/05-directives.md#disp-01-表示番号)、[HEAD-01](../spec/v1alpha2/04-headings.md#head-01-見出しの形)、[AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形) |
 | 目次 | Toc、`toc` | 本則の前に置く目次。中身を解析しない不透明な本文として保持する | [TOC-01](../spec/v1alpha2/09-structures.md#toc-01-目次) |
 | ルビ、親字 | `<ruby>…<rt>…</rt></ruby>`、`rubies` | 本文の字に付く振り仮名と、それが付く字。意味ASTでは`text`に親字だけを残し、ルビをノードの`rubies`に位置付きで置く。`loj/v1alpha4`で加えた | [RUBY-01](../spec/v1alpha4/11-ruby.md#ruby-01-ルビの記法)、[RUBY-02](../spec/v1alpha4/11-ruby.md#ruby-02-ルビの意味ast) |
-| 図 | Figure、`figure` | 原典で法令の内容として掲げられた図形、楽譜、地図等。本文には位置だけをマーカーで書き、内容は資料の実体で示す。図の中の字は本文に起こさない。`loj/v1alpha4`で加えた | [FIG-01](../spec/v1alpha4/12-figures.md#fig-01-図の位置)、[FIG-02](../spec/v1alpha4/12-figures.md#fig-02-図の意味astと内容) |
+| 図 | Figure、`figure` | 原典で法令の内容として掲げられた図形、楽譜、地図等。本文には位置だけをマーカーで書き、内容は資料の実体で示す。改正内容の中の図は未対応。図の中の字は本文に起こさない。`loj/v1alpha4`で加えた | [FIG-01](../spec/v1alpha4/12-figures.md#fig-01-図の位置)、[FIG-02](../spec/v1alpha4/12-figures.md#fig-02-図の意味astと内容) |
 | 未対応の構造 | `unsupportedFeatures` | 本版が型付けしない構造（入れ子の表等）。本文に書いた入力は申告し、L1は不合格となる。本文から除いた場合は申告せず、本文の状態（`partial`と`gaps`）で示す。ほかのL1の診断は参考の集計として報告できる | [BASIC-03](../spec/v1alpha2/01-overview.md#basic-03-対象とする構造と収録しないもの)、[BASIC-03（v1alpha4）](../spec/v1alpha4/01-overview.md#basic-03-対象とする構造と収録しないもの) |
 | 意味AST | `root` | 版パッケージから導く規範のJSON表現。ノードは`kind`、`id`、`number`、`display`、`content`を持つ | [AST-01](../spec/v1alpha2/06-semantic-model.md#ast-01-意味astの形)、[AST-02](../spec/v1alpha2/06-semantic-model.md#ast-02-意味の検査) |
 | ソースの位置 | `{path, start, end}` | 元のファイルのUTF-8のバイト数による半開区間。行・列はその代わりにならない | [SRC-01](../spec/v1alpha2/06-semantic-model.md#src-01-ソースの位置) |
