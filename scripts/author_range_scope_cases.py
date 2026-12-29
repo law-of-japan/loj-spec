@@ -1,4 +1,4 @@
-"""Write the common/v1alpha3 cases of the range labels in a Scope (TYPE-07, law-of-japan/loj-spec#265).
+"""Write the common/v1alpha3 cases of the range labels in a Scope (TYPE-07, law-of-japan/loj-spec#265, #465).
 
 The inputs and the expected results are written here by hand; nothing is parsed or judged. The version is loj/v1alpha4,
 with either one range-deleted article or one article for each number. An input made from another one lists its changes
@@ -84,6 +84,9 @@ CASES = [
      RANGE_TITLE, RANGE_DELETED, RANGE, scope("第二條乃至第四條", "1")),
     ("範囲のラベルの形の部分に、片方の端の条のノードだけを挙げる", "fail", "error",
      ENDS_TITLE, SEPARATE, ENDS, scope("第二条から第四条まで", "2")),
+    # The version has no article 1:3, and the end 3 is inside the range 2:4.
+    ("範囲のラベルの形の部分の端が、版の別の範囲の削除条に含まれるときを判定不能とする", "incomplete", "undetermined",
+     RANGE_TITLE, RANGE_DELETED, RANGE, scope("第一条及び第三条", "1", "2:4")),
 ]
 
 
